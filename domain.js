@@ -1,4 +1,5 @@
 import Moneda from './enums.ts'
+import { estaEntre } from './funciones.js'
 class Alojamiento {
     
     #anfitrion
@@ -67,8 +68,8 @@ class Alojamiento {
         return this.#fotos
     }
 
-    estasDisponibleEn(rangoDeFechas) {
-        
+    estasDisponibleEn(rangoConsultado) {
+        return this.#reservas.every(reserva => !reserva.rangoDeFechas.coincideCon(rangoConsultado))
     }
     
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
@@ -100,6 +101,11 @@ class RangoFechas {
     }
     get fechaFin() {
         return this.#fechaFin
+    }
+
+    coincideCon(otroRangoDeFechas) {
+        return !estaEntre(otroRangoDeFechas.fechaInicio, this.fechaInicio, this.fechaFin) &&
+            !estaEntre(otroRangoDeFechas.fechaFin, this.fechaInicio, this.fechaFin)
     }
 }
 
