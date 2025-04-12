@@ -12,14 +12,14 @@ function estadoAString(estado){
         case CONFIRMADA: return "Confirmada"; break
         case CANCELADA: return "Cancelada"; break
     }
-} 
+}
 
 function remover(item, lista) {
     const index = lista.findIndex(i => i === item);
     if (index !== -1) {
-        lista.splice(index+1, 1);
+        lista.splice(index, 1);
     }
 }
 
 
-export {estaEntre, estaEntreEstricto, estadoAString};
+export {estaEntre, estaEntreEstricto, estadoAString, remover};
