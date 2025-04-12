@@ -1,3 +1,4 @@
+import {FactoryNotificacion} from "../notificaciones/factoryNotificacion.js"
 class Reserva {
     #fechaAlta
     #huespedReservador
@@ -7,20 +8,26 @@ class Reserva {
     #estado
     #precioPorNoche
     
-    constructor(fechaAlta,huespedReservador, cantHuespedes, alojamiento,rangoDeFechas, precioPorNoche) {
+    constructor(fechaAlta, huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) {
         this.#fechaAlta = fechaAlta
         this.#huespedReservador = huespedReservador
         this.#cantHuespedes = cantHuespedes
         this.#alojamiento = alojamiento
-        this.#rangoFechas = rangoDeFechas
+        this.#rangoFechas = rangoFechas
         this.#precioPorNoche = precioPorNoche
-        this.actualizarEstado(EstadoReserva.PENDIENTE, null) // TODO: Revisar parametro motivo
     }
 
-    actualizarEstado(nuevoEstado, motivo) { // TODO: Revisar parametro motivo
+    actualizarEstado(nuevoEstado) { // TODO: Revisar parametro motivo
         this.#estado = nuevoEstado
+    }
+
+    notificarCambioEstado(motivo){
         const factory = new FactoryNotificacion()
         factory.crearSegunReserva(this, motivo) // TODO: Revisar parametro motivo
+    }
+    
+    get huespedReservador() {
+        return this.#huespedReservador
     }
     
     get rangoFechas() {
@@ -30,6 +37,14 @@ class Reserva {
     get estado() {
         return this.#estado
     }
+    
+    get alojamiento() {
+        return this.#alojamiento
+    }
+
+    set estado(nuevoEstado){
+        this.#estado = nuevoEstado
+    }
 
     elEstadoEs(estado) {
         return this.#estado == estado
@@ -37,19 +52,4 @@ class Reserva {
     
 }
 
-class CambioEstadoReserva {
-    #fecha
-    #estado
-    #reserva
-    #motivo
-    #usuario
-
-    constructor(fecha, estado, reserva, motivo, usuario) {
-        this.#fecha = fecha
-        this.#estado = estado
-        this.#reserva = reserva
-        this.#motivo = motivo
-        this.#usuario = usuario
-    }
-}
-export {Reserva, CambioEstadoReserva}
+export {Reserva}

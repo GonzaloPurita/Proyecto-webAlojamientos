@@ -28,12 +28,24 @@ class Alojamiento {
         this.#fotos = fotos
     }
 
+    get nombre() {
+        return this.#nombre
+    }
+
+    get anfitrion() {
+        return this.#anfitrion
+    }
+
+    get reservas() {
+        return this.#reservas
+    }
+
     #reservasEnPie() {
         return this.#reservas.filter( reserva => elEstadoEs(EstadoReserva.CANCELADA))
     }
 
     estasDisponibleEn(rangoConsultado) {
-        return this.#reservasEnPie().every(reserva => !reserva.rangoDeFechas.coincideCon(rangoConsultado))
+        return this.#reservasEnPie().every(reserva => !reserva.rangoFechas.coincideCon(rangoConsultado))
     }
     
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {

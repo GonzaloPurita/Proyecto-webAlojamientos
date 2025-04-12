@@ -8,3 +8,5 @@ class Foto {
         return this.#path
     }
 }
+
+export {Foto}
