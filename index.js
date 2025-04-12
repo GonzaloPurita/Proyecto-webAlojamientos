@@ -3,6 +3,7 @@ import "dotenv/config"
 const app = express()
 
 app.get("/health", (req,res) =>{
+    // Qué hacer cuando se hace una petición a esa ruta
     res.json({
         "status":"ok"
     })

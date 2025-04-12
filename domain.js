@@ -1,5 +1,6 @@
 import Moneda from './enums.ts'
 import { estaEntre } from './funciones.js'
+
 class Alojamiento {
     
     #anfitrion
@@ -29,43 +30,6 @@ class Alojamiento {
         this.#caracteristicas = caracteristicas
         this.#reservas = reservas
         this.#fotos = fotos
-    }
-
-    get anfitrion() {
-        return this.#anfitrion
-    }
-    get nombre() {
-        return this.#nombre
-    }
-    get descripcion() {
-        return this.#descripcion
-    }
-    get precioPorNoche() {
-        return this.#precioPorNoche
-    }
-    get moneda() {
-        return this.#moneda
-    }
-    get horarioCheckIn() {
-        return this.#horarioCheckIn
-    }
-    get horarioCheckOut() {
-        return this.#horarioCheckOut
-    }
-    get direccion() {
-        return this.#direccion
-    }
-    get cantHuespedMax() {
-        return this.#cantHuespedMax
-    }
-    get caracteristicas() {
-        return this.#caracteristicas
-    }
-    get reservas() {
-        return this.#reservas
-    }
-    get fotos() {
-        return this.#fotos
     }
 
     estasDisponibleEn(rangoConsultado) {
@@ -123,26 +87,6 @@ class Direccion {
         this.latitud = latitud
         this.longitud = longitud
     }
-
-    get calle() {
-        return this.#calle
-    }
-    
-    get altura() {
-        return this.#altura
-    }
-
-    get ciudad() {
-        return this.#ciudad
-    }
-    
-    get latitud() {
-        return this.#latitud
-    }
-    
-    get longitud() {
-        return this.#longitud
-    }
     
 }
 
@@ -154,14 +98,6 @@ class Ciudad {
         this.#nombre = nombre
         this.#pais = pais
     }
-    
-    get nombre() {
-        return this.#nombre
-    }
-
-    get pais() {
-        return this.#pais
-    }
 }
 
 class Pais {
@@ -169,10 +105,6 @@ class Pais {
     
     constructor(nombre) {
         this.#nombre = nombre
-    }
-    
-    get nombre() {
-        return this.#nombre
     }
 }
 
@@ -191,25 +123,6 @@ class CambioEstadoReserva {
         this.#usuario = usuario
     }
 
-    get fecha() {
-        return this.#fecha
-    }
-    
-    get estado() {
-        return this.#estado
-    }
-    
-    get reserva() {
-        return this.#reserva
-    }
-
-    get motivo() {
-        return this.#motivo
-    }
-    
-    get usuario() {
-        return this.#usuario
-    }
 }
 
 
@@ -230,15 +143,11 @@ class Reserva {
     }
 
     actualizarEstado(estadoReserva) {
-        this.estado(estadoReserva)
+        this.#estado(estadoReserva)
     }
 
-    get estado() {
+    get rangoFechas() {
         return this.#estado
-    }
-    
-    set estado(nuevoEstado) {
-        this.#estado = nuevoEstado
     }
 }
 
@@ -269,26 +178,7 @@ class Notificacion {
         this.#fechaLeida = fechaLeida
     }
     
-    get mensaje() {
-        return this.#mensaje
-    }
-    
-    get usuario() {
-        return this.#usuario
-    }
-    
-    get fechaAlta() {
-        return this.#fechaAlta
-    }
 
-    get leida() {
-        return this.#leida
-    }
-    
-    get fechaLeida() {
-        return this.#fechaLeida
-    }
-    
 }
 
 
@@ -299,13 +189,7 @@ class Foto {
     constructor (descripcion, path) {
         this.#descripcion = descripcion
         this.#path = path
-    }
-
-    get descripcion() {
-        return this.#descripcion
-    }
-    get path() {
-        return this.#path
+   return this.#path
     }
 }
 
@@ -318,17 +202,5 @@ class Usuario {
         this.#nombre = nombre
         this.#email = email
         this.#tipo = tipo
-    }
-
-    get nombre() {
-        return this.#nombre
-    }
-
-    get email() {
-        return this.#email
-    }
-
-    get tipo() {
-        return this.#tipo
     }
 }
