@@ -2,7 +2,6 @@ import Moneda from './enums.ts'
 import { estaEntre } from './funciones.js'
 
 class Alojamiento {
-    
     #anfitrion
     #nombre
     #descripcion
@@ -122,7 +121,6 @@ class CambioEstadoReserva {
         this.#motivo = motivo
         this.#usuario = usuario
     }
-
 }
 
 
