@@ -65,7 +65,7 @@ class Alojamiento {
     }
 
     #eliminarReservasCanceladas() {
-        this.#reservas = this.#reservas.filter(reserva => elEstadoEs(EstadoReserva.CANCELADA)) // TODO: Ver cada cuanto tiempo eliminar las reservas canceladas
+        this.#reservas = this.#reservas.filter(reserva => !elEstadoEs(EstadoReserva.CANCELADA)) // TODO: Ver cada cuanto tiempo eliminar las reservas canceladas
     }
 }
 
