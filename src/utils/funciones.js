@@ -22,4 +22,4 @@ function remover(item, lista) {
 }
 
 
-module.exports = {estaEntre, estaEntreEstricto, estadoAString, remover};
+export {estaEntre, estaEntreEstricto, estadoAString, remover};
