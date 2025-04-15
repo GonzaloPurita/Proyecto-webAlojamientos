@@ -2,31 +2,35 @@ import { EstadoReserva } from "../../utils/enums.js"
 import { Notificacion } from "./notificacion.js"
 
 class FactoryNotificacion { 
-    crearSegunReserva(cambioEstadoReserva) {
-        const receptor = cambioEstadoReserva.reserva.estado == EstadoReserva.CONFIRMADA ? 
-                        cambioEstadoReserva.reserva.huespedReservador : cambioEstadoReserva.reserva.alojamiento.anfitrion
+    crearSegunReserva(reserva) {
+        const receptor = reserva.estado == EstadoReserva.CONFIRMADA ? reserva.huespedReservador : reserva.alojamiento.anfitrion
         
-        const rangoFechasReserva = cambioEstadoReserva.reserva.rangoFechas
+        const nombreAnfitrion = reserva.alojamiento.anfitrion.nombre
+        const nombreHuespedReservador = reserva.huespedReservador.nombre
+        const fechaInicio = reserva.rangoFechas.fechaInicio.toLocaleDateString('es-AR')
+        const cantidadDias = reserva.rangoFechas.cantDias()
+        const nombreAlojamiento = reserva.alojamiento.nombre
+        const motivo = reserva.cambiosDeEstados.last().motivo
+
         let mensaje = null
         switch(reserva.estado) {
             case EstadoReserva.PENDIENTE:
-            mensaje = `¡${cambioEstadoReserva.usuario.nombre} realizó una reserva para el ${rangoFechasReserva.fechaInicio.toLocaleDateString('es-AR')} de ${rangoFechasReserva.cantDias()} dias en ${cambioEstadoReserva.reserva.alojamiento.nombre}!`;
+                mensaje = `¡${nombreHuespedReservador} realizó una reserva para el ${fechaInicio} de ${cantidadDias} dias en ${nombreAnfitrion}!`
             break
 
             case EstadoReserva.CONFIRMADA:
-            mensaje = `¡Tu reserva para el ${rangoFechasReserva.fechaInicio.toLocaleDateString('es-AR')} en ${cambioEstadoReserva.reserva.alojamiento.nombre} fue confirmada!`;
+                mensaje = `¡Tu reserva para el ${fechaInicio} en ${nombreAlojamiento} fue confirmada!`
             break
 
             case EstadoReserva.CANCELADA: 
-            mensaje = `¡${cambioEstadoReserva.usuario.nombre} canceló la reserva del ${rangoFechasReserva.fechaInicio.toLocaleDateString('es-AR')} en ${cambioEstadoReserva.reserva.alojamiento.nombre} debido a: ${!cambioEstadoReserva.motivo ? "Sin motivo" : cambioEstadoReserva.motivo}`; //TODO: MOTIVO de donde sale
+                mensaje = `¡${nombreHuespedReservador} canceló la reserva del ${fechaInicio} en ${nombreAlojamiento} debido a: ${!motivo ? "Sin motivo" : motivo}`
             break
 
             default:
                 throw new Error ("Estado de la reserva desconocido")
-            break
         }
-        const notificacion = new Notificacion(mensaje, receptor) 
-        receptor.recibirNotificacion(notificacion)
+        const notificacion = new Notificacion(mensaje, receptor)
+        return notificacion
     }
 }
 

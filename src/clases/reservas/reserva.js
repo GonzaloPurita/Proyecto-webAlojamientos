@@ -8,28 +8,29 @@ class Reserva {
     #rangoFechas
     #estado
     #precioPorNoche
-
+    #cambiosDeEstados
+    
     constructor(huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) {
         if(!huespedReservador || !cantHuespedes || !alojamiento || !rangoFechas || !precioPorNoche)
             throw new Error("Faltan datos obligatorios del alojamiento")
-        
         this.#fechaAlta = new Date()
         this.#huespedReservador = huespedReservador
         this.#cantHuespedes = cantHuespedes
         this.#alojamiento = alojamiento
         this.#rangoFechas = rangoFechas
         this.#precioPorNoche = precioPorNoche
+        this.#cambiosDeEstados = []
+        // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
     }
-
-    actualizarEstado(nuevoEstado) { // TODO: revisar pq se grafica este setter (es su unico comportamiento?)
+    
+    actualizarEstado(nuevoEstado) {
         if(typeof nuevoEstado !== 'enum') throw new Error ("Estado inválido")
-        this.#estado = nuevoEstado  // Leonel Arian Contreras Pisano cree q hay magia
+        this.#estado = nuevoEstado
+        const factory = new FactoryNotificacion()
+        const notificacion = factory.crearSegunReserva(this)
+        return notificacion
+        // ToDo: Flujo de notificacion prox. entrega !?
     }
-
-    // notificarCambioEstado(motivo) {
-    //     const factory = new FactoryNotificacion()
-    //     factory.crearSegunReserva(this, motivo)
-    // }
 
     get huespedReservador() {
         return this.#huespedReservador
@@ -45,6 +46,12 @@ class Reserva {
 
     get alojamiento() {
         return this.#alojamiento
+    }
+
+    agregarCambiosDeEstado(cambioDeEstado) {
+        if(!(estado instanceof CambioEstadoReserva))
+            throw new Error("Instancia de Estado inválida")
+        this.#cambiosDeEstados.push(cambioDeEstado)
     }
 
     elEstadoEs(estado) {

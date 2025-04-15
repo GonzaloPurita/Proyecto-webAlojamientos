@@ -17,8 +17,6 @@ class Usuario {
     }
     
     get nombre() {return this.#nombre}
-
-
 }
 
 export {Usuario}

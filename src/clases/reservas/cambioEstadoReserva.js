@@ -21,11 +21,6 @@ class CambioEstadoReserva {
         this.#motivo = nuevoMotivo
     }
 
-    cambiarEstadoReserva() {
-        this.#reserva.actualizarEstado(this.#estado) // TODO: Revisar parametro motivo && la eliminacion de la reserva cancelada
-        this.#reserva.notificarCambioEstado(this.#motivo)
-    }
-
     get usuario() {return this.#usuario}
 
     get reserva() {return this.#reserva}
