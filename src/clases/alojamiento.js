@@ -12,20 +12,19 @@ class Alojamiento {
     #reservas
     #fotos
 
-    constructor(anfitrion, nombre, descripcion, precioPorNoche, moneda, horarioCheckIn, 
-        horarioCheckOut, direccion, cantHuespedMax, caracteristicas, reservas, fotos) {
+    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax) {
+        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax)
+            throw new Error("Faltan datos obligatorios del alojamiento")
+        
         this.#anfitrion = anfitrion
         this.#nombre = nombre
-        this.#descripcion = descripcion
         this.#precioPorNoche = precioPorNoche
         this.#moneda = moneda
-        this.#horarioCheckIn = horarioCheckIn
-        this.#horarioCheckOut = horarioCheckOut
         this.#direccion = direccion
         this.#cantHuespedMax = cantHuespedMax
-        this.#caracteristicas = caracteristicas
-        this.#reservas = reservas
-        this.#fotos = fotos
+        this.#caracteristicas = []
+        this.#reservas = []
+        this.#fotos = []
     }
 
     get nombre() {
@@ -40,33 +39,51 @@ class Alojamiento {
         return this.#reservas
     }
 
+    agregarReserva(reserva) {
+        if(!(reserva instanceof Reserva))
+            throw new Error("Instancia de reserva invalida")
+        this.#reservas.push(reserva)
+    }
+
+    agregarCaracteristica(caracteristica) {
+        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida")
+        this.#caracteristicas.push(caracteristica)
+    } 
+
+    agregarFoto(foto) {
+        if(!(foto instanceof Foto))
+            throw new Error("Instancia de Foto inválida")
+        this.#fotos.push(foto)
+    }
+
     #reservasEnPie() {
-        return this.#reservas.filter( reserva => elEstadoEs(EstadoReserva.CANCELADA))
+        return this.#reservas.filter(reserva => elEstadoEs(EstadoReserva.CANCELADA))
     }
 
     estasDisponibleEn(rangoConsultado) {
+        if(!(rangoConsultado instanceof RangoFechas))
+            throw new Error("Instancia de rango a consultar inválida")
         return this.#reservasEnPie().every(reserva => !reserva.rangoFechas.coincideCon(rangoConsultado))
     }
     
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
+        if(typeof valorMinimo !== 'number' || typeof valorMaximo !== 'number') throw new Error ("Valores inválidos")
         return estaEntreEstricto(this.#precioPorNoche, valorMinimo, valorMaximo)
     }
 
     tenesCaracteristica(caracteristica) {
+        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida")
         return this.#caracteristicas.includes(caracteristica)
     }
 
     puedenAlojarse(cantHuespedes) {
+        if(typeof cantHuespedes !== 'number') throw new Error ("Valor inválidos")
         return cantHuespedes <= this.#cantHuespedMax
     }
 
-    agregarReserva(reserva) {
-        this.#reservas.push(reserva)
-    }
-
-    #eliminarReservasCanceladas() {
-        this.#reservas = this.#reservas.filter(reserva => !elEstadoEs(EstadoReserva.CANCELADA)) // TODO: Ver cada cuanto tiempo eliminar las reservas canceladas
-    }
+    // #eliminarReservasCanceladas() {
+    //     this.#reservas = this.#reservas.filter(reserva => !elEstadoEs(EstadoReserva.CANCELADA)) // TODO: Ver cada cuanto tiempo eliminar las reservas canceladas
+    // } // YAGNI 
 }
 
 export {Alojamiento}

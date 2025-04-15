@@ -6,6 +6,9 @@ class Notificacion {
     #fechaLeida
     
     constructor(mensaje, usuario) {
+        if(!mensaje || !usuario)
+            throw new Error("Faltan datos obligatorios del alojamiento")
+        
         this.#mensaje = mensaje
         this.#usuario = usuario
         this.#fechaAlta = new Date() //TODO: Las fechas se inicializan siempre como hoy?

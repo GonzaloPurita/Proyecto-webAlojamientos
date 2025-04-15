@@ -2,10 +2,11 @@ class Foto {
     #descripcion
     #path
     
-    constructor (descripcion, path) {
-        this.#descripcion = descripcion
+    constructor (path) {
+        if(!path)
+            throw new Error("Faltan datos obligatorios de la foto")
+
         this.#path = path
-        return this.#path
     }
 }
 
