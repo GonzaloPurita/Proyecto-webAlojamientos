@@ -30,6 +30,12 @@ class RangoFechas {
         const dias = Math.floor(diferenciaEnMs / (1000 * 60 * 60 * 24)) // Devuelve los dias pasando la diferencia anterior a unidad de dias
         return dias
     }
+
+    fechaInicialArg() {
+        return this.#fechaInicio.toLocaleDateString('es-AR')
+    }
+
+
 }
 
 export {RangoFechas}

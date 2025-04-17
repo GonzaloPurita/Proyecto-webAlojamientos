@@ -4,27 +4,20 @@ import { Notificacion } from "./notificacion.js"
 class FactoryNotificacion { 
     crearSegunReserva(reserva) {
         const receptor = reserva.estado == EstadoReserva.CONFIRMADA ? reserva.huespedReservador : reserva.alojamiento.anfitrion
-        
-        const nombreAnfitrion = reserva.alojamiento.anfitrion.nombre
-        const nombreHuespedReservador = reserva.huespedReservador.nombre
-        const fechaInicio = reserva.rangoFechas.fechaInicio.toLocaleDateString('es-AR')
-        const cantidadDias = reserva.rangoFechas.cantDias()
-        const nombreAlojamiento = reserva.alojamiento.nombre
-        const motivo = reserva.cambiosDeEstados.last().motivo
-
+        const motivo = reserva.motivoDeCancelacion()
         let mensaje = null
         switch(reserva.estado) {
             case EstadoReserva.PENDIENTE:
-                mensaje = `¡${nombreHuespedReservador} realizó una reserva para el ${fechaInicio} de ${cantidadDias} dias en ${nombreAnfitrion}!`
+                mensaje = `¡${reserva.nombreDeReservador()} realizó una reserva para el ${reserva.fechaInicialEnArg()} de ${reserva.cantDiasEstadia()} dias en ${reserva.nombreDeAnfitrion()}!`
             break
 
             case EstadoReserva.CONFIRMADA:
-                mensaje = `¡Tu reserva para el ${fechaInicio} en ${nombreAlojamiento} fue confirmada!`
+                mensaje = `¡Tu reserva para el ${reserva.fechaInicialEnArg()} en ${reserva.nombreDeAlojamiento} fue confirmada!`
             break
 
             case EstadoReserva.CANCELADA: 
-                mensaje = `¡${nombreHuespedReservador} canceló la reserva del ${fechaInicio} en ${nombreAlojamiento} debido a: ${!motivo ? "Sin motivo" : motivo}`
-            break
+                mensaje = `¡${reserva.nombreDeReservador()} canceló la reserva del ${reserva.fechaInicialEnArg()} en ${reserva.nombreDeAlojamiento()} debido a: ${!motivo? "Sin motivo" : motivo}`
+            break // ToDo: CREO q se puede hacer con el ?? la eleccion del motivo, pero ya me tengo que ir
 
             default:
                 throw new Error ("Estado de la reserva desconocido")

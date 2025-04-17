@@ -59,6 +59,30 @@ class Reserva {
         return this.#estado == estado // Todo esto es un type check
     }
 
+    nombreDeAnfitrion() {
+        return this.#alojamiento.nombreAnfitrion()
+    }
+
+    nombreDeReservador() {
+        return this.#huespedReservador.nombre
+    }
+
+    nombreDeAlojamiento() {
+        return this.#alojamiento.nombre
+    }
+
+    motivoDeCancelacion() {
+        return this.#cambiosDeEstados.last().motivo
+    }
+
+    fechaInicialEnArg() {
+        return this.#rangoFechas.fechaInicialArg()
+    }
+
+    cantDiasEstadia() {
+        return this.#rangoFechas.cantDias()
+    }
+
 }
 
 export {Reserva}
