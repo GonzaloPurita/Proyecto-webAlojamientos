@@ -15,6 +15,7 @@ class CambioEstadoReserva {
         this.#estado = estado
         this.#reserva = reserva
         this.#usuario = usuario
+        this.#motivo = "sin motivo"
     }
     
     set motivo(nuevoMotivo) {

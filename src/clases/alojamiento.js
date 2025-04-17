@@ -12,8 +12,8 @@ class Alojamiento {
     #reservas
     #fotos
 
-    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax) {
-        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax)
+    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax, caracteristica) {
+        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax || !caracteristica)
             throw new Error("Faltan datos obligatorios del alojamiento")
         
         this.#anfitrion = anfitrion
@@ -22,7 +22,7 @@ class Alojamiento {
         this.#moneda = moneda
         this.#direccion = direccion
         this.#cantHuespedMax = cantHuespedMax
-        this.#caracteristicas = []
+        this.#caracteristicas = caracteristica
         this.#reservas = []
         this.#fotos = []
     }
@@ -38,6 +38,8 @@ class Alojamiento {
     get reservas() {
         return this.#reservas
     }
+
+    get precioPorNoche() {return this.#precioPorNoche}
 
     agregarReserva(reserva) {
         if(!(reserva instanceof Reserva))

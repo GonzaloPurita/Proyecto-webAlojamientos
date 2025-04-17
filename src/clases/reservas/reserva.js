@@ -24,10 +24,9 @@ class Reserva {
     }
     
     actualizarEstado(nuevoEstado) {
-        if(typeof nuevoEstado !== 'enum') throw new Error ("Estado inválido")
+        if(typeof nuevoEstado !== 'string') throw new Error ("Estado inválido")
         this.#estado = nuevoEstado
-        const factory = new FactoryNotificacion()
-        const notificacion = factory.crearSegunReserva(this)
+        const notificacion = FactoryNotificacion.crearSegunReserva(this)
         return notificacion
         // ToDo: Flujo de notificacion prox. entrega !?
     }
@@ -72,7 +71,10 @@ class Reserva {
     }
 
     motivoDeCancelacion() {
-        return this.#cambiosDeEstados.last().motivo
+        if(this.#cambiosDeEstados.length === 0) 
+            return "no hay motivo"
+        else
+        return this.#cambiosDeEstados[this.#cambiosDeEstados.length - 1].motivo //no existe last() nativamente
     }
 
     fechaInicialEnArg() {
