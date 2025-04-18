@@ -1,4 +1,4 @@
-import { estaEntre } from '../utils/funciones.js'
+import { estaEntre, estaEntreEstricto } from '../utils/funciones.js'
 import '../utils/funciones.js'
 
 class RangoFechas {
@@ -21,8 +21,7 @@ class RangoFechas {
 
     coincideCon(otroRangoFechas) {
         if(!(otroRangoFechas instanceof RangoFechas)) throw new Error("Rango de fechas inválido")
-        return !estaEntre(otroRangoFechas.fechaInicio, this.fechaInicio, this.fechaFin) &&
-            !estaEntre(otroRangoFechas.fechaFin, this.fechaInicio, this.fechaFin)
+        return this.fechaInicio <= otroRangoFechas.fechaFin && otroRangoFechas.fechaInicio <= this.fechaFin
     }
     
     cantDias() {

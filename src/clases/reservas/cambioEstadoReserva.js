@@ -27,10 +27,6 @@ class CambioEstadoReserva {
     get reserva() {return this.#reserva}
 
     get motivo() {return this.#motivo}
-
-    motivoReciente() {
-        return motivo
-    }
 }
 
 export {CambioEstadoReserva}
