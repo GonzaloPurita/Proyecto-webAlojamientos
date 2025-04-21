@@ -10,14 +10,14 @@ class Reserva {
     #precioPorNoche
     #cambiosDeEstados
     
-    constructor(huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) {
+    constructor(huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) { //TODO: Correccion - Constructor
         if(!huespedReservador || !cantHuespedes || !alojamiento || !rangoFechas || !precioPorNoche)
             throw new Error("Faltan datos obligatorios del alojamiento")
         this.#fechaAlta = new Date()
-        this.#huespedReservador = huespedReservador
+        this.#huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
         this.#cantHuespedes = cantHuespedes
         this.#alojamiento = alojamiento
-        this.#rangoFechas = rangoFechas
+        this.#rangoFechas = rangoFechas 
         this.#precioPorNoche = precioPorNoche
         this.#cambiosDeEstados = []
         // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
@@ -72,7 +72,7 @@ class Reserva {
 
     motivoDeCancelacion() {
         if(this.#cambiosDeEstados.length === 0) 
-            return "no hay motivo"
+            return "no hay motivo" //TODO: Correccion - Hardcodeo de no hay motivo
         else
         return this.#cambiosDeEstados[this.#cambiosDeEstados.length - 1].motivo //no existe last() nativamente
     }

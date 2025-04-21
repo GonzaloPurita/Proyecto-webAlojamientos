@@ -10,9 +10,9 @@ class Usuario {
     #tipo
     
     constructor (nombre, email, tipo) {
-        if(!nombre || !email || !tipo) throw new Error ("Faltan datos obligatorios del alojamiento")
+        if(!nombre || !email || !tipo) throw new Error ("Faltan datos obligatorios del alojamiento") //TODO: Correccion - Validacion enum
         this.#nombre = nombre
-        this.#email = email
+        this.#email = email // TODO: Correccion - Validar email - VALIDADORES - Validación en profunidad: desconfiar del front
         this.#tipo = tipo
     }
     

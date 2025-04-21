@@ -1,3 +1,4 @@
+//TODO: Correccion - Ojo 1 solo archivo de enums - 1 archivo por cada enum
 const TipodeUsuario = {
     HUESPED: 'huesped',
     ANFITRION: 'anfitrion'

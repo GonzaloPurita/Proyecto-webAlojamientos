@@ -12,8 +12,8 @@ class Alojamiento {
     #reservas
     #fotos
 
-    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax, caracteristica) {
-        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax || !caracteristica)
+    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax, caracteristica) { //TODO: Correccion - Limpiar constructor - Validador enum
+        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax || !caracteristica) //TODO: Correccion - Validacion
             throw new Error("Faltan datos obligatorios del alojamiento")
         
         this.#anfitrion = anfitrion
@@ -22,7 +22,7 @@ class Alojamiento {
         this.#moneda = moneda
         this.#direccion = direccion
         this.#cantHuespedMax = cantHuespedMax
-        this.#caracteristicas = caracteristica
+        this.#caracteristicas = [] // TODO: Es una coleccion
         this.#reservas = []
         this.#fotos = []
     }
@@ -48,7 +48,7 @@ class Alojamiento {
     }
 
     agregarCaracteristica(caracteristica) {
-        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida")
+        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida") //TODO: && Validar ENUM caracteristica
         this.#caracteristicas.push(caracteristica)
     } 
 

@@ -3,6 +3,7 @@ import { Notificacion } from "./notificacion.js"
 
 class FactoryNotificacion { 
     static crearSegunReserva(reserva) {
+        //TODO: Correccion - Delegar mejor en otros métodos privados; calculos de receptor, motivo y mensaje. Solo orquestación de pasos. -Resolver el hardcodeo de string en Factory. ¿Si lo devolvemos en inglés y no en español, 
         const receptor = reserva.estado == EstadoReserva.CONFIRMADA ? reserva.huespedReservador : reserva.alojamiento.anfitrion
         const motivo = reserva.motivoDeCancelacion()
         let mensaje = null
