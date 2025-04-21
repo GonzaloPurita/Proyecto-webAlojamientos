@@ -1,0 +1,3 @@
+class validador {
+    // ToDo
+}

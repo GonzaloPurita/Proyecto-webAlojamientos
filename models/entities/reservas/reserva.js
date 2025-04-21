@@ -10,15 +10,13 @@ class Reserva {
     #precioPorNoche
     #cambiosDeEstados
     
-    constructor(huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) { //TODO: Correccion - Constructor
-        if(!huespedReservador || !cantHuespedes || !alojamiento || !rangoFechas || !precioPorNoche)
+    constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
+        if(!huespedReservador || !alojamiento || !rangoFechas)
             throw new Error("Faltan datos obligatorios del alojamiento")
         this.#fechaAlta = new Date()
         this.#huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
-        this.#cantHuespedes = cantHuespedes
         this.#alojamiento = alojamiento
         this.#rangoFechas = rangoFechas 
-        this.#precioPorNoche = precioPorNoche
         this.#cambiosDeEstados = []
         // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
     }
@@ -45,6 +43,18 @@ class Reserva {
 
     get alojamiento() {
         return this.#alojamiento
+    }
+
+    set cantHuespedes(cantHuespedes) {
+        if(typeof cantHuespedes !== 'number')
+            throw new Error("Cantidad de Huespedes no es un número!")
+        this.#cantHuespedes = cantHuespedes
+    }
+
+    set precioPorNoche(precioPorNoche) {
+        if(typeof precioPorNoche !== 'number')
+            throw new Error("Cantidad de Huespedes no es un precio!")
+        this.#precioPorNoche = precioPorNoche
     }
 
     agregarCambiosDeEstado(cambioDeEstado) {

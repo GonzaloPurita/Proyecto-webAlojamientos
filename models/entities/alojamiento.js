@@ -12,19 +12,28 @@ class Alojamiento {
     #reservas
     #fotos
 
-    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax, caracteristica) { //TODO: Correccion - Limpiar constructor - Validador enum
-        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax || !caracteristica) //TODO: Correccion - Validacion
+    constructor(anfitrion, nombre, direccion) { 
+        if(!anfitrion || !nombre || !direccion) //TODO: Correccion - Validacion enum
             throw new Error("Faltan datos obligatorios del alojamiento")
         
         this.#anfitrion = anfitrion
         this.#nombre = nombre
-        this.#precioPorNoche = precioPorNoche
-        this.#moneda = moneda
         this.#direccion = direccion
-        this.#cantHuespedMax = cantHuespedMax
-        this.#caracteristicas = [] // TODO: Es una coleccion
+        this.#caracteristicas = [] 
         this.#reservas = []
         this.#fotos = []
+    }
+
+    set cantHuespedMax(cantHuespuedMax) {
+        this.#cantHuespedMax = cantHuespuedMax
+    }
+
+    set moneda(moneda) {
+        this.#moneda = moneda // ToDo: validacion de enum
+    }
+
+    set precioPorNoche(precioPorNoche) {
+        this.#precioPorNoche = precioPorNoche
     }
 
     get nombre() {
