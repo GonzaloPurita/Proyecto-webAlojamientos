@@ -59,7 +59,7 @@ class Alojamiento {
     }
 
     #reservasEnPie() {
-        return this.#reservas.filter(reserva => reserva.elEstadoEs(EstadoReserva.CANCELADA))
+        return this.#reservas.filter(reserva => !reserva.elEstadoEs(EstadoReserva.CANCELADA))
     }
 
     estasDisponibleEn(rangoConsultado) {
