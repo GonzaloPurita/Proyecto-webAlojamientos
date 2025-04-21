@@ -8,7 +8,7 @@ class FactoryNotificacion {
         let mensaje = null
         switch(reserva.estado) {
             case EstadoReserva.PENDIENTE:
-                mensaje = `¡${reserva.nombreDeReservador()} realizó una reserva para el ${reserva.fechaInicialEnArg()} de ${reserva.cantDiasEstadia()} dias en ${reserva.nombreDeAnfitrion()}!`
+                mensaje = `¡${reserva.nombreDeReservador()} realizó una reserva para el ${reserva.fechaInicialEnArg()} de ${reserva.cantDiasEstadia()} dias en ${reserva.nombreDeAlojamiento()}!`
             break
 
             case EstadoReserva.CONFIRMADA:
