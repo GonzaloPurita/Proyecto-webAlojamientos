@@ -1,4 +1,3 @@
-import { Reserva } from "./reserva.js"
 
 class CambioEstadoReserva {
     #fecha

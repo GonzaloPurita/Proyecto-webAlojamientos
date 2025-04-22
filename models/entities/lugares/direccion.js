@@ -6,7 +6,7 @@ class Direccion {
     #longitud
     
     constructor(calle, altura, ciudad) {
-        if(!calle || !altura || !ciudad || !latitud || !longitud)
+        if(!calle || !altura || !ciudad)
             throw new Error("Faltan datos obligatorios del alojamiento") // TODO: Correccion - Poco claro / Errores personalizados / Viaje de campos faltantes
         
         this.calle = calle

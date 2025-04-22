@@ -1,4 +1,4 @@
-import { EstadoReserva } from "../../utils/enums.js"
+import { EstadoReserva } from "../enums/estadoReserva.js"
 import { Notificacion } from "./notificacion.js"
 
 class FactoryNotificacion { 

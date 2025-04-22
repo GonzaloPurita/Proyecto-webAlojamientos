@@ -1,5 +1,5 @@
-import {FactoryNotificacion} from "../notificaciones/factoryNotificacion.js"
-
+import { FactoryNotificacion } from "../notificaciones/factoryNotificacion.js"
+import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
 class Reserva {
     #fechaAlta
     #huespedReservador

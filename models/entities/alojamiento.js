@@ -1,5 +1,6 @@
-import {Caracteristica} from './enums/caracteristica.js'
-import {Moneda} from './enums/moneda.js'
+import { Moneda} from "./enums/moneda.js"
+import { Caracteristica } from "./enums/caracteristica.js"
+
 class Alojamiento {
     #anfitrion
     #nombre
