@@ -1,5 +1,8 @@
 import { Moneda} from "./enums/moneda.js"
 import { Caracteristica } from "./enums/caracteristica.js"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum } from "../../validadores/validadores.js"
+import { Reserva } from "./reservas/reserva.js";
+import { Foto } from "./foto.js"
 
 class Alojamiento {
     #anfitrion
@@ -16,32 +19,29 @@ class Alojamiento {
     #fotos
 
     constructor(anfitrion, nombre, direccion) { 
-        if(!anfitrion || !nombre || !direccion)
-            throw new Error("Faltan datos obligatorios del alojamiento")
+        esNoNuloNiUndefined(this.constructor.name, anfitrion, nombre, direccion) // This.constructor.name permite que se pueda saber el nombre de la clase antes de que rompa por un valor nulo
         
         this.#anfitrion = anfitrion
         this.#nombre = nombre
         this.#direccion = direccion
+
         this.#caracteristicas = [] 
         this.#reservas = []
         this.#fotos = []
     }
 
     set cantHuespedMax(cantHuespuedMax) {
-        if(typeof cantHuespuedMax != 'number')
-            throw new Error("Cantidad de huéspedes ingresada es inválida")
+        esNumeroPositivo(cantHuespuedMax)
         this.#cantHuespedMax = cantHuespuedMax
     }
 
     set moneda(moneda) {
-        if(Object.values(Moneda).includes(moneda))
-            throw new Error("La moneda ingresada no es válida")
+        esValorDelEnum(Moneda, moneda)
         this.#moneda = moneda // ToDo: validacion de enum
     }
 
     set precioPorNoche(precioPorNoche) {
-        if(typeof cantHuespuedMax != 'number')
-            throw new Error("Precio por noche ingresado es inválido")
+        esNumero(precioPorNoche)
         this.#precioPorNoche = precioPorNoche
     }
 
@@ -60,20 +60,17 @@ class Alojamiento {
     get precioPorNoche() {return this.#precioPorNoche}
 
     agregarReserva(reserva) {
-        if(!(reserva instanceof Reserva))
-            throw new Error("Instancia de reserva invalida")
+        esDeLaClase(Reserva, reserva)
         this.#reservas.push(reserva)
     }
 
     agregarCaracteristica(caracteristica) {
-        if(!(Object.values(Caracteristica).includes(caracteristica))) 
-            throw new Error ("Caracteristica inválida") 
+        esValorDelEnum(Caracteristica, caracteristica)
         this.#caracteristicas.push(caracteristica)
     } 
 
     agregarFoto(foto) {
-        if(!(foto instanceof Foto))
-            throw new Error("Instancia de Foto inválida")
+        esDeLaClase(Foto, foto)
         this.#fotos.push(foto)
     }
 

@@ -17,4 +17,4 @@ const buenosAires = new Ciudad("Buenos Aires", argentina)
 const ubi1 = new Direccion("Av. Livertador", 225, buenosAires)
 const alojamientoPalermo = new Alojamiento(persona1, "Depto Palermo City", ubi1)
 
-
+alojamientoPalermo.agregarReserva("aaa")
