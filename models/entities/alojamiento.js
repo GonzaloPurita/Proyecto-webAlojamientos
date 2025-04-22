@@ -1,3 +1,5 @@
+import {Caracteristica} from './enums/caracteristica.js'
+import {Moneda} from './enums/moneda.js'
 class Alojamiento {
     #anfitrion
     #nombre
@@ -13,7 +15,7 @@ class Alojamiento {
     #fotos
 
     constructor(anfitrion, nombre, direccion) { 
-        if(!anfitrion || !nombre || !direccion) //TODO: Correccion - Validacion enum
+        if(!anfitrion || !nombre || !direccion)
             throw new Error("Faltan datos obligatorios del alojamiento")
         
         this.#anfitrion = anfitrion
@@ -25,14 +27,20 @@ class Alojamiento {
     }
 
     set cantHuespedMax(cantHuespuedMax) {
+        if(typeof cantHuespuedMax != 'number')
+            throw new Error("Cantidad de huéspedes ingresada es inválida")
         this.#cantHuespedMax = cantHuespuedMax
     }
 
     set moneda(moneda) {
+        if(Object.values(Moneda).includes(moneda))
+            throw new Error("La moneda ingresada no es válida")
         this.#moneda = moneda // ToDo: validacion de enum
     }
 
     set precioPorNoche(precioPorNoche) {
+        if(typeof cantHuespuedMax != 'number')
+            throw new Error("Precio por noche ingresado es inválido")
         this.#precioPorNoche = precioPorNoche
     }
 
@@ -57,7 +65,8 @@ class Alojamiento {
     }
 
     agregarCaracteristica(caracteristica) {
-        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida") //TODO: && Validar ENUM caracteristica
+        if(!(Object.values(Caracteristica).includes(caracteristica))) 
+            throw new Error ("Caracteristica inválida") 
         this.#caracteristicas.push(caracteristica)
     } 
 

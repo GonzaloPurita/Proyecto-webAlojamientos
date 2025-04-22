@@ -64,7 +64,8 @@ class Reserva {
     }
 
     elEstadoEs(estado) {
-        if(typeof nuevoEstado !== 'enum') throw new Error ("Estado inválido")
+        if(!(Object.values(EstadoReserva).includes(estado))) 
+            throw new Error ("Estado de la reserva inválido")
         return this.#estado == estado // Todo esto es un type check
     }
 
