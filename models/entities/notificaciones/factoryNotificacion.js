@@ -1,30 +1,65 @@
 import { EstadoReserva } from "../../utils/enums.js"
 import { Notificacion } from "./notificacion.js"
 
-class FactoryNotificacion { 
-    static crearSegunReserva(reserva) {
-        //TODO: Correccion - Delegar mejor en otros métodos privados; calculos de receptor, motivo y mensaje. Solo orquestación de pasos. -Resolver el hardcodeo de string en Factory. ¿Si lo devolvemos en inglés y no en español, 
-        const receptor = reserva.estado == EstadoReserva.CONFIRMADA ? reserva.huespedReservador : reserva.alojamiento.anfitrion
-        const motivo = reserva.motivoDeCancelacion()
-        let mensaje = null
-        switch(reserva.estado) {
-            case EstadoReserva.PENDIENTE:
-                mensaje = `¡${reserva.nombreDeReservador()} realizó una reserva para el ${reserva.fechaInicialEnArg()} de ${reserva.cantDiasEstadia()} dias en ${reserva.nombreDeAlojamiento()}!`
-            break
+class FactoryNotificacion {
+    #plantillaMensajes
 
-            case EstadoReserva.CONFIRMADA:
-                mensaje = `¡Tu reserva para el ${reserva.fechaInicialEnArg()} en ${reserva.nombreDeAlojamiento()} fue confirmada!`
-            break
+    constructor(){
+        this.plantillaMensajes = this.inicializarPlantillaMensajes();
+    }
 
-            case EstadoReserva.CANCELADA: 
-                mensaje = `¡${reserva.nombreDeReservador()} canceló la reserva del ${reserva.fechaInicialEnArg()} en ${reserva.nombreDeAlojamiento()} debido a: ${!motivo? "Sin motivo" : motivo}`
-            break
-
-            default:
-                throw new Error ("Estado de la reserva desconocido")
-        }
+    static crearNotificacionSegunReserva(reserva) {
+        const receptor = this.calcularReceptor(reserva)
+        let mensaje = this.crearMensajeSegunEstadoReserva(reserva)
         const notificacion = new Notificacion(mensaje, receptor)
         return notificacion
+    }
+    
+    calcularReceptor(reserva) {
+        const receptor = reserva.estado == EstadoReserva.CONFIRMADA ? reserva.huespedReservador : reserva.alojamiento.anfitrion
+        return receptor;
+    }
+
+    crearMensajeSegunEstadoReserva(reserva) {
+        const estado = reserva.estado;
+
+        const plantilla = this.plantillaMensajes['reservasSegunEstado'][estado];
+        if (!plantilla) throw new Error("Estado de la reserva desconocido");
+        
+        const variablesMensaje = this.crearVariablesMensajeEstadoReserva(reserva)
+      
+        return this.interpolarEnMensaje(plantilla, variablesMensaje);
+    }
+
+    crearMotivo(reserva) {
+        const motivo = reserva.motivoDeCancelacion();
+        return motivo;
+    }
+
+    inicializarPlantillaMensajes(){
+        const mensajes = {
+            reservasSegunEstado: {
+                PENDIENTE: "¡{nombre} realizó una reserva para el {fecha} de {dias} días en {alojamiento}!",
+                CONFIRMADA: "¡Tu reserva para el {fecha} en {alojamiento} fue confirmada!",
+                CANCELADA: "¡{nombre} canceló la reserva del {fecha} en {alojamiento} debido a: {motivo}!",
+            }
+        };
+        return mensajes;
+    }
+
+    interpolarEnMensaje(plantillaMensaje, variables) {
+        return plantillaMensaje.replace(/\{(\w+)\}/g, (_, key) => variables[key] ?? "");
+    }
+
+    crearVariablesMensajeEstadoReserva(reserva) {
+        const variables = {
+            nombre: reserva.nombreDeReservador(),
+            fecha: reserva.fechaInicialEnArg(),
+            dias: reserva.cantDiasEstadia(),
+            alojamiento: reserva.nombreDeAlojamiento(),
+            motivo: this.crearMotivo(reserva) || "Sin motivo"
+        };
+        return variables;
     }
 }
 
