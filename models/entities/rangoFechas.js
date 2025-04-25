@@ -1,3 +1,4 @@
+import { esDeLaClase, esNoNuloNiUndefined } from '../../validadores/validadores.js'
 import { estaEntre, estaEntreEstricto } from '../utils/funciones.js'
 import '../utils/funciones.js'
 
@@ -6,9 +7,10 @@ class RangoFechas {
     #fechaFin
     
     constructor(fechaInicio, fechaFin) {
-        if(!fechaInicio || !fechaFin)
-            throw new Error("Faltan datos obligatorios del alojamiento")
-        this.#fechaInicio = fechaInicio,
+        esNoNuloNiUndefined(this.constructor.name, fechaInicio, fechaFin)
+        esDeLaClase(Date, fechaInicio)
+        esDeLaClase(Date, fechaFin)
+        this.#fechaInicio = fechaInicio
         this.#fechaFin = fechaFin
     }
     
@@ -20,7 +22,7 @@ class RangoFechas {
     }
 
     coincideCon(otroRangoFechas) {
-        if(!(otroRangoFechas instanceof RangoFechas)) throw new Error("Rango de fechas inválido")
+        esDeLaClase(RangoFechas, otroRangoFechas)
         return this.fechaInicio <= otroRangoFechas.fechaFin && otroRangoFechas.fechaInicio <= this.fechaFin
     }
     
@@ -37,4 +39,4 @@ class RangoFechas {
 
 }
 
-export {RangoFechas}
+export { RangoFechas }

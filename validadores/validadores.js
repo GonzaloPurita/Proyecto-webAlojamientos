@@ -37,3 +37,9 @@ export function esNoNuloNiUndefined(tipoClase, ... valores) {
         }
     })
 }
+
+export function esPathValido(tipoClase, path) {
+    const regex = /^(?:[a-zA-Z]:)?(?:[\\/][\w\s.-]+)+[\\/]?$/
+    if(!regex.test(path))
+        throw new Error(`El path ingresado en '${tipoClase}' es inválido!`)
+}

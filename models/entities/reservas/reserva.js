@@ -1,5 +1,10 @@
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum } from "../../../validadores/validadores.js"
+import { Alojamiento } from "../alojamiento.js"
 import { FactoryNotificacion } from "../notificaciones/factoryNotificacion.js"
+import { RangoFechas } from "../rangoFechas.js"
 import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
+import { Usuario } from "../usuario.js"
+import { EstadoReserva } from "../enums/estadoReserva.js"
 class Reserva {
     #fechaAlta
     #huespedReservador
@@ -11,8 +16,10 @@ class Reserva {
     #cambiosDeEstados
     
     constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
-        if(!huespedReservador || !alojamiento || !rangoFechas)
-            throw new Error("Faltan datos obligatorios del alojamiento")
+        esNoNuloNiUndefined(this.constructor.name, huespedReservador, alojamiento, rangoFechas)
+        esDeLaClase(Usuario, huespedReservador)
+        esDeLaClase(Alojamiento, alojamiento)
+        esDeLaClase(RangoFechas, rangoFechas)
         this.#fechaAlta = new Date()
         this.#huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
         this.#alojamiento = alojamiento
@@ -22,7 +29,7 @@ class Reserva {
     }
     
     actualizarEstado(nuevoEstado) {
-        if(typeof nuevoEstado !== 'string') throw new Error ("Estado inválido")
+        esValorDelEnum(EstadoReserva, nuevoEstado)
         this.#estado = nuevoEstado
         const notificacion = FactoryNotificacion.crearSegunReserva(this)
         return notificacion
@@ -46,26 +53,22 @@ class Reserva {
     }
 
     set cantHuespedes(cantHuespedes) {
-        if(typeof cantHuespedes !== 'number')
-            throw new Error("Cantidad de Huespedes no es un número!")
+        esNumeroPositivo(cantHuespedes)
         this.#cantHuespedes = cantHuespedes
     }
 
     set precioPorNoche(precioPorNoche) {
-        if(typeof precioPorNoche !== 'number')
-            throw new Error("Cantidad de Huespedes no es un precio!")
+        esNumeroPositivo(precioPorNoche)
         this.#precioPorNoche = precioPorNoche
     }
 
     agregarCambiosDeEstado(cambioDeEstado) {
-        if(!(estado instanceof CambioEstadoReserva))
-            throw new Error("Instancia de Estado inválida")
+        esDeLaClase(CambioEstadoReserva, cambioDeEstado)
         this.#cambiosDeEstados.push(cambioDeEstado)
     }
 
     elEstadoEs(estado) {
-        if(!(Object.values(EstadoReserva).includes(estado))) 
-            throw new Error ("Estado de la reserva inválido")
+        esValorDelEnum(EstadoReserva, estado)
         return this.#estado == estado // Todo esto es un type check
     }
 

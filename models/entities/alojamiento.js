@@ -3,6 +3,8 @@ import { Caracteristica } from "./enums/caracteristica.js"
 import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum } from "../../validadores/validadores.js"
 import { Reserva } from "./reservas/reserva.js";
 import { Foto } from "./foto.js"
+import { Usuario } from "./usuario.js"
+import { Direccion } from "./lugares/direccion.js"
 
 class Alojamiento {
     #anfitrion
@@ -20,7 +22,9 @@ class Alojamiento {
 
     constructor(anfitrion, nombre, direccion) { 
         esNoNuloNiUndefined(this.constructor.name, anfitrion, nombre, direccion) // This.constructor.name permite que se pueda saber el nombre de la clase antes de que rompa por un valor nulo
-        
+        esDeLaClase(Usuario, anfitrion)
+        esString(nombre)
+        esDeLaClase(Direccion, direccion)
         this.#anfitrion = anfitrion
         this.#nombre = nombre
         this.#direccion = direccion

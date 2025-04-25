@@ -1,3 +1,5 @@
+import { esDeLaClase, esNoNuloNiUndefined, esNumero, esNumeroPositivo, esString } from "../../../validadores/validadores"
+import { Ciudad } from "./ciudad.js"
 class Direccion {
     #calle
     #altura
@@ -6,19 +8,22 @@ class Direccion {
     #longitud
     
     constructor(calle, altura, ciudad) {
-        if(!calle || !altura || !ciudad)
-            throw new Error("Faltan datos obligatorios del alojamiento") // TODO: Correccion - Poco claro / Errores personalizados / Viaje de campos faltantes
-        
+        esNoNuloNiUndefined(this.constructor.name, calle, altura, ciudad)
+        esDeLaClase(Ciudad, ciudad)
+        esNumeroPositivo(altura)
+        esString(calle)
         this.calle = calle
         this.altura = altura
         this.ciudad = ciudad
     }
 
     set latitud(latitud) {
+        esNumero(latitud)
         this.#latitud = latitud
     }
 
     set longitud(longitud) {
+        esNumero(longitud)
         this.#longitud = longitud
     }
 }

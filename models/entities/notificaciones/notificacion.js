@@ -1,3 +1,5 @@
+import { esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores"
+import { Usuario } from "../usuario.js"
 class Notificacion {
     #mensaje
     #usuario
@@ -6,9 +8,9 @@ class Notificacion {
     #fechaLeida
     
     constructor(mensaje, usuario) {
-        if(!mensaje || !usuario)
-            throw new Error("Faltan datos obligatorios del alojamiento")
-
+        esNoNuloNiUndefined(this.constructor.name, mensaje, usuario)
+        esDeLaClase(Usuario, usuario)
+        esString(mensaje)
         this.#mensaje = mensaje
         this.#usuario = usuario
         this.#fechaAlta = new Date() //TODO: Las fechas se inicializan siempre como hoy?
