@@ -5,7 +5,7 @@ class FactoryNotificacion {
     #plantillaMensajes
 
     constructor(){
-        this.plantillaMensajes = this.inicializarPlantillaMensajes();
+        this.#plantillaMensajes = this.inicializarPlantillaMensajes();
     }
 
     static crearNotificacionSegunReserva(reserva) {
@@ -23,8 +23,8 @@ class FactoryNotificacion {
     crearMensajeSegunEstadoReserva(reserva) {
         const estado = reserva.estado;
 
-        const plantilla = this.plantillaMensajes['reservasSegunEstado'][estado];
-        if (!plantilla) throw new Error("Estado de la reserva desconocido");
+        const plantilla = this.#plantillaMensajes['reservasSegunEstado'][estado];
+        if (!plantilla) throw new Error(`Estado de la reserva desconocido: ${estado}`);
         
         const variablesMensaje = this.crearVariablesMensajeEstadoReserva(reserva)
       
