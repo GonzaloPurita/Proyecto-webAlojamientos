@@ -6,8 +6,20 @@ Utilizaremos el siguiente GitHub Flow:
     <img src="/public/gitflow.png" alt="Git Flow Diagram" width=100%>
 </div>
 
-## Rama Main
-Esta rama será la que estará expuesta al público. Estará protegida, por lo que estarán restringidos: push y borrados. Requerirá pull request para realizar el merge.
+# Flujo de trabajo (Git Flow)
 
-## Rama Change
-En este tipo de ramas se trabajará todo cambio que sea necesario, ya sean: errores productivos, desarrollos de agregados y evolutivos.
+- Existirá una rama principal llamada **main**, que siempre debe contener código limpio y listo para ser entregado a un potencial cliente.
+- **La única forma de actualizar `main` será a través de Pull Requests.**
+
+## Estructura de trabajo para cada entrega:
+
+- Para cada entrega parcial se creará una nueva rama siguiendo la nomenclatura: **ENTREGA_N**, donde **N** representa el número de entrega correspondiente.
+- Durante el desarrollo de cada entrega, los cambios deberán mergearse continuamente en la rama correspondiente (**ENTREGA_N**) para mantenerla actualizada.
+
+## Entregas parciales:
+
+- Al llegar a una fecha de Entrega Parcial, se creará un **Pull Request** solicitando el merge de **ENTREGA_N** hacia **main**.
+
+## Cambios Intermedios
+- En base a la RAMA: **ENTREGA_N**, se crearan nuevas ramas que buscarán implementar features específicas de esa entrega.
+
