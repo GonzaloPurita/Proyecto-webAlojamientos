@@ -18,6 +18,19 @@ export function esDeLaClase(tipoClase, valor) {
         throw new Error(`El valor ingresado: "${valor}" no es del tipo: "${tipoClase.name}"`)
 }
 
+export function sonDeLaClase(entidades, tiposClase) {
+    if (entidades.length !== tiposClase.length) {
+        throw new Error("Los arrays de entidades y tipos de clase deben tener la misma longitud");
+    }
+
+    entidades.forEach((entidad, index) => {
+        const tipoClase = tiposClase[index];
+        if (!(entidad instanceof tipoClase)) {
+            throw new Error(`La entidad en la posición '${index}' no es del tipo: "${tipoClase.name}"`);
+        }
+    });
+}
+
 export function esMailValido(mail) { // El test lo que hace es aplicarle la regla al mail, es decir, dado un regex, le aplica este sobre el valor pasado.
     const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/ 
     if(!regex.test(mail))
@@ -42,4 +55,15 @@ export function esPathValido(tipoClase, path) {
     const regex = /^(?:[a-zA-Z]:)?(?:[\\/][\w\s.-]+)+[\\/]?$/
     if(!regex.test(path))
         throw new Error(`El path ingresado en '${tipoClase}' es inválido!`)
+}
+
+export function latitudValida(latitud) {
+    if (latitud < -90 || latitud > 90) {
+        throw new Error(`La latitud ingresada '${latitud}' es inválida!`)
+    }
+}
+export function longitudValida(longitud) {
+    if (longitud < -180 || longitud > 180) {
+        throw new Error(`La longitud ingresada '${longitud}' es inválida!`)
+    }
 }
