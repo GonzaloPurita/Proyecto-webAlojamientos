@@ -22,9 +22,8 @@ class Alojamiento {
 
     constructor(anfitrion, nombre, direccion) { 
         esNoNuloNiUndefined(this.constructor.name, anfitrion, nombre, direccion) // This.constructor.name permite que se pueda saber el nombre de la clase antes de que rompa por un valor nulo
-        esDeLaClase(Usuario, anfitrion)
         esString(nombre)
-        esDeLaClase(Direccion, direccion)
+        sonDeLaClase([anfitrion, direccion], [Usuario, Direccion]) //TODO: les parece mejor asi o de forma individual? De esta forma cada vez que querramos agregar un nuevo atributo al alojamiento tenemos que agregarlo en el constructor y en el validador de la clase
         this.#anfitrion = anfitrion
         this.#nombre = nombre
         this.#direccion = direccion

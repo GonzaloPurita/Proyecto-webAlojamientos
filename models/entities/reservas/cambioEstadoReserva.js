@@ -13,8 +13,7 @@ class CambioEstadoReserva {
     constructor(estado, reserva, usuario) {
         esNoNuloNiUndefined(this.constructor.name, estado, reserva, usuario)
         esValorDelEnum(EstadoReserva, estado)
-        esDeLaClase(Reserva, reserva)
-        esDeLaClase(Usuario, usuario)
+        sonDeLaClase([reserva, usuario], [Reserva, Usuario])
         this.#fecha = new Date()
         this.#estado = estado
         this.#reserva = reserva

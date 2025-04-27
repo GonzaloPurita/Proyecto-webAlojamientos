@@ -25,9 +25,7 @@ export function sonDeLaClase(entidades, tiposClase) {
 
     entidades.forEach((entidad, index) => {
         const tipoClase = tiposClase[index];
-        if (!(entidad instanceof tipoClase)) {
-            throw new Error(`La entidad en la posición '${index}' no es del tipo: "${tipoClase.name}"`);
-        }
+        esDeLaClase(tipoClase, entidad);
     });
 }
 
