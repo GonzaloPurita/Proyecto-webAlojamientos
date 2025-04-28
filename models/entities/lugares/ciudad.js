@@ -1,11 +1,13 @@
+import { esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores"
+import { Pais } from "./pais.js"
 class Ciudad {
     #nombre
     #pais
     
     constructor (nombre, pais) {
-        if ( !nombre || !pais )
-            throw new Error("Faltan datos obligatorios de la ciudad")
-        
+        esNoNuloNiUndefined(this.constructor.name, nombre, pais)
+        esString(nombre)
+        esDeLaClase(Pais, pais)
         this.#nombre = nombre
         this.#pais = pais
     }

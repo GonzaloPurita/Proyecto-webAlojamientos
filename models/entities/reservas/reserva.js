@@ -1,5 +1,10 @@
-import {FactoryNotificacion} from "../notificaciones/factoryNotificacion.js"
-
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum, sonDeLaClase } from "../../../validadores/validadores.js"
+import { Alojamiento } from "../alojamiento.js"
+import { FactoryNotificacion } from "../notificaciones/factoryNotificacion.js"
+import { RangoFechas } from "../rangoFechas.js"
+import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
+import { Usuario } from "../usuario.js"
+import { EstadoReserva } from "../enums/estadoReserva.js"
 class Reserva {
     #fechaAlta
     #huespedReservador
@@ -10,21 +15,19 @@ class Reserva {
     #precioPorNoche
     #cambiosDeEstados
     
-    constructor(huespedReservador, cantHuespedes, alojamiento, rangoFechas, precioPorNoche) { //TODO: Correccion - Constructor
-        if(!huespedReservador || !cantHuespedes || !alojamiento || !rangoFechas || !precioPorNoche)
-            throw new Error("Faltan datos obligatorios del alojamiento")
+    constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
+        esNoNuloNiUndefined(this.constructor.name, huespedReservador, alojamiento, rangoFechas)
+        sonDeLaClase([huespedReservador, alojamiento, rangoFechas], [Usuario, Alojamiento, RangoFechas])  //TODO: les parece mejor asi o de forma individual? De esta forma cada vez que querramos agregar un nuevo atributo a la reserva tenemos que agregarlo en el constructor y en el validador de la clase
         this.#fechaAlta = new Date()
         this.#huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
-        this.#cantHuespedes = cantHuespedes
         this.#alojamiento = alojamiento
         this.#rangoFechas = rangoFechas 
-        this.#precioPorNoche = precioPorNoche
         this.#cambiosDeEstados = []
         // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
     }
     
     actualizarEstado(nuevoEstado) {
-        if(typeof nuevoEstado !== 'string') throw new Error ("Estado inválido")
+        esValorDelEnum(EstadoReserva, nuevoEstado)
         this.#estado = nuevoEstado
         const notificacion = FactoryNotificacion.crearSegunReserva(this)
         return notificacion
@@ -47,14 +50,23 @@ class Reserva {
         return this.#alojamiento
     }
 
+    set cantHuespedes(cantHuespedes) {
+        esNumeroPositivo(cantHuespedes)
+        this.#cantHuespedes = cantHuespedes
+    }
+
+    set precioPorNoche(precioPorNoche) {
+        esNumeroPositivo(precioPorNoche)
+        this.#precioPorNoche = precioPorNoche
+    }
+
     agregarCambiosDeEstado(cambioDeEstado) {
-        if(!(estado instanceof CambioEstadoReserva))
-            throw new Error("Instancia de Estado inválida")
+        esDeLaClase(CambioEstadoReserva, cambioDeEstado)
         this.#cambiosDeEstados.push(cambioDeEstado)
     }
 
     elEstadoEs(estado) {
-        if(typeof nuevoEstado !== 'enum') throw new Error ("Estado inválido")
+        esValorDelEnum(EstadoReserva, estado)
         return this.#estado == estado // Todo esto es un type check
     }
 

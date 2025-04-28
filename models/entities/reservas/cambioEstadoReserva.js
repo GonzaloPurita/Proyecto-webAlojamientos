@@ -1,4 +1,7 @@
-import { Reserva } from "./reserva.js"
+import { esDeLaClase, esNoNuloNiUndefined, esValorDelEnum } from "../../../validadores/validadores"
+import { EstadoReserva } from "../enums/estadoReserva.js"
+import { Usuario } from "../usuario.js"
+import { Reserva } from "../reservas/reserva.js"
 
 class CambioEstadoReserva {
     #fecha
@@ -8,17 +11,17 @@ class CambioEstadoReserva {
     #usuario
 
     constructor(estado, reserva, usuario) {
-        if (!estado || !reserva || !usuario)
-            throw new Error("Faltan datos obligatorios del CambioEstadoReserva")
-
+        esNoNuloNiUndefined(this.constructor.name, estado, reserva, usuario)
+        esValorDelEnum(EstadoReserva, estado)
+        sonDeLaClase([reserva, usuario], [Reserva, Usuario])
         this.#fecha = new Date()
         this.#estado = estado
         this.#reserva = reserva
         this.#usuario = usuario
-        this.#motivo = "sin motivo" //TODO: Correccion - Hardcodeado mal
     }
     
     set motivo(nuevoMotivo) {
+        esString(nuevoMotivo)
         this.#motivo = nuevoMotivo
     }
 

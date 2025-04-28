@@ -1,11 +1,11 @@
+import { esNoNuloNiUndefined } from "../../../validadores/validadores"
 
 class Pais {
     #nombre
     
     constructor(nombre) {
-        if(!nombre)
-            throw new Error("Faltan datos obligatorios del alojamiento")
-        
+        esNoNuloNiUndefined(this.constructor.name, nombre)
+        esString(nombre)
         this.#nombre = nombre
     }
 }

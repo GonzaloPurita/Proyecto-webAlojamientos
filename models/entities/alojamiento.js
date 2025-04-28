@@ -1,3 +1,11 @@
+import { Moneda} from "./enums/moneda.js"
+import { Caracteristica } from "./enums/caracteristica.js"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum } from "../../validadores/validadores.js"
+import { Reserva } from "./reservas/reserva.js";
+import { Foto } from "./foto.js"
+import { Usuario } from "./usuario.js"
+import { Direccion } from "./lugares/direccion.js"
+
 class Alojamiento {
     #anfitrion
     #nombre
@@ -12,19 +20,32 @@ class Alojamiento {
     #reservas
     #fotos
 
-    constructor(anfitrion, nombre, precioPorNoche, moneda, direccion, cantHuespedMax, caracteristica) { //TODO: Correccion - Limpiar constructor - Validador enum
-        if(!anfitrion || !nombre || !precioPorNoche || !moneda || !direccion || !cantHuespedMax || !caracteristica) //TODO: Correccion - Validacion
-            throw new Error("Faltan datos obligatorios del alojamiento")
-        
+    constructor(anfitrion, nombre, direccion) { 
+        esNoNuloNiUndefined(this.constructor.name, anfitrion, nombre, direccion) // This.constructor.name permite que se pueda saber el nombre de la clase antes de que rompa por un valor nulo
+        esString(nombre)
+        sonDeLaClase([anfitrion, direccion], [Usuario, Direccion]) //TODO: les parece mejor asi o de forma individual? De esta forma cada vez que querramos agregar un nuevo atributo al alojamiento tenemos que agregarlo en el constructor y en el validador de la clase
         this.#anfitrion = anfitrion
         this.#nombre = nombre
-        this.#precioPorNoche = precioPorNoche
-        this.#moneda = moneda
         this.#direccion = direccion
-        this.#cantHuespedMax = cantHuespedMax
-        this.#caracteristicas = [] // TODO: Es una coleccion
+
+        this.#caracteristicas = [] 
         this.#reservas = []
         this.#fotos = []
+    }
+
+    set cantHuespedMax(cantHuespuedMax) {
+        esNumeroPositivo(cantHuespuedMax)
+        this.#cantHuespedMax = cantHuespuedMax
+    }
+
+    set moneda(moneda) {
+        esValorDelEnum(Moneda, moneda)
+        this.#moneda = moneda // ToDo: validacion de enum
+    }
+
+    set precioPorNoche(precioPorNoche) {
+        esNumero(precioPorNoche)
+        this.#precioPorNoche = precioPorNoche
     }
 
     get nombre() {
@@ -42,19 +63,17 @@ class Alojamiento {
     get precioPorNoche() {return this.#precioPorNoche}
 
     agregarReserva(reserva) {
-        if(!(reserva instanceof Reserva))
-            throw new Error("Instancia de reserva invalida")
+        esDeLaClase(Reserva, reserva)
         this.#reservas.push(reserva)
     }
 
     agregarCaracteristica(caracteristica) {
-        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida") //TODO: && Validar ENUM caracteristica
+        esValorDelEnum(Caracteristica, caracteristica)
         this.#caracteristicas.push(caracteristica)
     } 
 
     agregarFoto(foto) {
-        if(!(foto instanceof Foto))
-            throw new Error("Instancia de Foto inválida")
+        esDeLaClase(Foto, foto)
         this.#fotos.push(foto)
     }
 
