@@ -1,6 +1,6 @@
 import { Moneda} from "./enums/moneda.js"
 import { Caracteristica } from "./enums/caracteristica.js"
-import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum } from "../../validadores/validadores.js"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esString, esValorDelEnum } from "../../validadores/validadores.js"
 import { Reserva } from "./reservas/reserva.js";
 import { Foto } from "./foto.js"
 import { Usuario } from "./usuario.js"
@@ -82,29 +82,25 @@ class Alojamiento {
     }
 
     estasDisponibleEn(rangoConsultado) {
-        if(!(rangoConsultado instanceof RangoFechas))
-            throw new Error("Instancia de rango a consultar inválida")
+        esDeLaClase(Date, rangoConsultado)
         return this.#reservasEnPie().every(reserva => !reserva.rangoFechas.coincideCon(rangoConsultado))
     }
     
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
-        if(typeof valorMinimo !== 'number' || typeof valorMaximo !== 'number') throw new Error ("Valores inválidos")
+        esNumeroPositivo(valorMaximo)
+        esNumeroPositivo(valorMaximo)
         return estaEntreEstricto(this.#precioPorNoche, valorMinimo, valorMaximo)
     }
 
     tenesCaracteristica(caracteristica) {
-        if(!(typeof caracteristica !== 'string' )) throw new Error ("Caracteristica inválida")
+        esString(caracteristica)
         return this.#caracteristicas.includes(caracteristica)
     }
 
     puedenAlojarse(cantHuespedes) {
-        if(typeof cantHuespedes !== 'number') throw new Error ("Valor inválidos")
+        esNumeroPositivo(cantHuespedes)
         return cantHuespedes <= this.#cantHuespedMax
     }
-
-    // #eliminarReservasCanceladas() {
-    //     this.#reservas = this.#reservas.filter(reserva => !elEstadoEs(EstadoReserva.CANCELADA)) // TODO: Ver cada cuanto tiempo eliminar las reservas canceladas
-    // } // YAGNI 
 
     nombreAnfitrion() {
         return this.#anfitrion.nombre
