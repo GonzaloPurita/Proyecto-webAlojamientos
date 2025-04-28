@@ -15,18 +15,7 @@ export class AlojamientoService {
         let alojamientos = this.alojamientoRepository.findByPage(pageNum, limitNum)
         alojamientos = alojamientos.filter(alojamiento => alojamiento.estaDisponible)
 
-        if(ubicacion !== null) 
-            alojamientos = alojamientos.filter(alojamiento => alojamiento.seUbicaEn(ubicacion)) //todo
-
-        if(precioMin !== null || precioMax !== null)
-            alojamientos = alojamientos.filter(alojamiento => alojamiento.tuPrecioEstaDentroDe(precioMin, precioMax))
-
-        if(cantHuespedesMax !== null)
-            alojamientos = alojamientos.filter(alojamiento => alojamiento.puedenAlojarse(cantHuespedes))
-
-        if(caracteristicasBuscadas != []) {
-            alojamientos = alojamientos.filter(alojamiento => alojamiento.tenesTodaCaracteristica(caracteristicasBuscadas))
-        }
+        alojamientos = this.filtrarAlojamientos(alojamientos, {ubicacion, precioMin , precioMax , cantHuespedes , caracteristicasBuscadas});
 
         const total_alojamientos = this.alojamientoRepository.countAll(); 
         const total_paginas = Math.ceil(total_alojamientos / limitNum); // Calculamos la cantidad total de paginas
@@ -48,6 +37,38 @@ export class AlojamientoService {
             precio: alojamiento.precioPorNoche,
             cantidadHuespedes: alojamiento.cantHuespedesMax
         }
+    }
+
+    
+
+    filtrarAlojamientos(alojamientos, filtros) {
+        const filtrosDisponibles = [
+            {
+                aplicar: ({ ubicacion }) => ubicacion !== null,
+                cumple: (alojamiento, { ubicacion }) => alojamiento.seUbicaEn(ubicacion)
+            },
+            {
+                aplicar: ({ precioMin, precioMax }) => precioMin !== null || precioMax !== null,
+                cumple: (alojamiento, { precioMin, precioMax }) => alojamiento.tuPrecioEstaDentroDe(precioMin, precioMax)
+            },
+            {
+                aplicar: ({ cantHuespedes }) => cantHuespedes !== null,
+                cumple: (alojamiento, { cantHuespedes }) => alojamiento.puedenAlojarse(cantHuespedes)
+            },
+            {
+                aplicar: ({ caracteristicasBuscadas }) => caracteristicasBuscadas && caracteristicasBuscadas.length > 0,
+                cumple: (alojamiento, { caracteristicasBuscadas }) => alojamiento.tenesTodaCaracteristica(caracteristicasBuscadas)
+            }
+        ];
+
+        return alojamientos.filter(alojamiento =>
+            filtrosDisponibles.every(filtro => {
+                if (filtro.aplicar(filtros)) {
+                    return filtro.cumple(alojamiento, filtros);
+                }
+                return true; // si no aplica, no filtra nada
+            })
+        );
     }
 
 }
