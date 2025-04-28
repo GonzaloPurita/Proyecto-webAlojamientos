@@ -13,12 +13,12 @@ export class AlojamientoService {
         const limitNum = Math.min(Math.max(Number(limit), 1), 20)
 
         let alojamientos = this.alojamientoRepository.findByPage(pageNum, limitNum)
-        alojamientos = alojamientos.filter(alojamiento => alojamiento.estaDisponible)
+        // alojamientos = alojamientos.filter(alojamiento => alojamiento.estaDisponible)
 
-        alojamientos = this.filtrarAlojamientos(alojamientos, {ubicacion, precioMin , precioMax , cantHuespedes , caracteristicasBuscadas});
+        // alojamientos = this.filtrarAlojamientos(alojamientos, {ubicacion, precioMin , precioMax , cantHuespedes , caracteristicasBuscadas});
 
-        const total_alojamientos = this.alojamientoRepository.countAll(); 
-        const total_paginas = Math.ceil(total_alojamientos / limitNum); // Calculamos la cantidad total de paginas
+        const totalAlojamientos = this.alojamientoRepository.countAll(); 
+        const totalPaginas = Math.ceil(total_alojamientos / limitNum); // Calculamos la cantidad total de paginas
         
         const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
         return {
@@ -32,6 +32,7 @@ export class AlojamientoService {
     // Convertimos el alojamiento como tal a Data Transfer Object
     toDTO(alojamiento) { // ToDo
         return {
+            id: alojamiento.id,
             nombre: alojamiento.nombre,
             anfitrion: alojamiento.anfitrion.nombre,
             precio: alojamiento.precioPorNoche,

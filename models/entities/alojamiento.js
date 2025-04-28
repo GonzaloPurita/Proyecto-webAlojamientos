@@ -7,6 +7,7 @@ import { Usuario } from "./usuario.js"
 import { Direccion } from "./lugares/direccion.js"
 
 class Alojamiento {
+    #id
     #anfitrion
     #nombre
     #descripcion
@@ -31,6 +32,10 @@ class Alojamiento {
         this.#caracteristicas = [] 
         this.#reservas = []
         this.#fotos = []
+    }
+
+    get id() {
+        return this.#id
     }
 
     set cantHuespedMax(cantHuespuedMax) {
