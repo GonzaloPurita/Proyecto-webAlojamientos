@@ -12,7 +12,7 @@ export class AlojamientoController {
     */
 
     findAll = (req, res) => {
-        const {ubicacion, precioMin, precioMax, cantHuespedesMax, caracteristicasBuscadas, page = 1 , limit = 20} = req.query
+        const {ubicaciones, precioMin, precioMax, cantHuespedesMax, caracteristicasBuscadas, page = 1 , limit = 20} = req.query
         const alojamientosPaginados = this.alojamientoService.findAll({req}) 
         res.json(alojamientosPaginados);
     }

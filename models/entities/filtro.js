@@ -26,4 +26,12 @@ export class Filtro {
         esValorDelEnum(caracteristica, caracteristica)
         this.#caracteristicas.push(caracteristica)
     }
+
+    agregarTodaUbicacion(ubicacionesBuscadas) {
+        ubicacionesBuscadas.forEach(ubicacion => this.agregarUbicacion(ubicacion))
+    }
+
+    agregarTodaCaracteristica(caracteristicasBuscadas) {
+        caracteristicasBuscadas.forEach(caracteristica => this.agregarCaracteristica(caracteristica))
+    }
 }
