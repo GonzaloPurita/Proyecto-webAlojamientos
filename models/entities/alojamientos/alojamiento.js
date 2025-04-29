@@ -96,10 +96,6 @@ class Alojamiento {
         return estaEntreEstricto(this.#precioPorNoche, valorMinimo, valorMaximo)
     }
 
-    tenesTodaCaracteristica(caracteristicasBuscadas){
-        caracteristicasBuscadas.every(caracteristicaBuscada => this.tenesCaracteristica(caracteristicaBuscada))
-    }
-
     tenesCaracteristica(caracteristica) {
         esValorDelEnum(Caracteristica, caracteristica)
         return this.#caracteristicas.includes(caracteristica)
@@ -116,7 +112,7 @@ class Alojamiento {
 
     seSituaEn(ubicacion) { // Consideramos que no es un code smell ya que es necesario este pasamano
         return this.#direccion.perteneceA(ubicacion)
-    }
+    } // ToDo: no se termino de cerrar la idea
 
 }
 

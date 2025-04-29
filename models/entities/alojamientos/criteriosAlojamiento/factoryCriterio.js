@@ -3,8 +3,14 @@ export class FactoryCriterios {
     static crearCriterios(parametros) {
         const criterios = []
 
-        if (parametros.ubicaciones.length > 0)
-            criterios.push(new CriterioUbicaciones().agregarTodaUbicacion(parametros.ubicaciones))
+        if(parametros.ciudad)
+            criterios.push(new CriterioCiudad(parametros.ciudad))
+
+        if(parametros.pais)
+            criterios.push(new CriterioPais(parametros.pais))
+
+        if(parametros.calle && parametros.altura)
+            criterios.push(new CriterioCalleAltura(parametros.calle, parametros.altura))
 
         if (parametros.precioMin && parametros.precioMax)
             criterios.push(new CriterioPrecio(parametros.precioMin, parametros.precioMax))
