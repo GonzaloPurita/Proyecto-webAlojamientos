@@ -10,7 +10,7 @@ export class AlojamientoService {
         const numeroPaginas = Math.max(Number(page), 1)
         const numeroLimiteDePags = Math.min(Math.max(Number(limit), 1), 20)
 
-        const alojamientosFiltrados = this.obtenerAlojamientosFiltrados()
+        const alojamientosFiltrados = this.obtenerAlojamientosFiltrados(numeroPaginas, numeroLimiteDePags, parametrosCriterios)
 
         const totalAlojamientos = this.alojamientoRepository.countAll();
         const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePags); // Calculamos la cantidad total de paginas
@@ -35,8 +35,8 @@ export class AlojamientoService {
         }
     }
 
-    obtenerAlojamientosFiltrados() {
-        let alojamientos = this.alojamientoRepository.findByPage(pageNum, limitNum)
+    obtenerAlojamientosFiltrados(numeroPaginas, numeroLimiteDePags, parametrosCriterios) {
+        let alojamientos = this.alojamientoRepository.findByPage(numeroPaginas, numeroLimiteDePags)
         const criteriosDeBusqueda = FactoryCriterio.crearCriterios(parametrosCriterios)
         const filtroDeAlojamiento = new FiltroAlojamientos()
         filtroDeAlojamiento.agregarTodoCriterio(criteriosDeBusqueda)

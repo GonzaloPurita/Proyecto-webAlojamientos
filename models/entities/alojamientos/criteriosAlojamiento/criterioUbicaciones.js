@@ -1,22 +1,21 @@
-export class CriterioUbicaciones extends CriterioAlojamiento {
-    #ubicaciones
+export class CriterioLugares extends CriterioAlojamiento {
+    #lugares
     
     constructor() {
-        this.#ubicaciones = []
+        this.#lugares = []
     }
 
-    agregarUbicacion(ubicacion) {
-        esUnaUbicacion(ubicacion)
-        this.#ubicaciones.push(ubicacion)
+    agregarUbicacion(lugar) {
+        esUnaUbicacion(lugar) // ToDo: por ahora siempre va a dar false porque la ubicacion es pasada con en String
+        this.#lugares.push(lugar)
     }
 
-    agregarTodaUbicacion(ubicacionesBuscadas) {
-        ubicacionesBuscadas.forEach(ubicacion => this.agregarUbicacion(ubicacion))
+    agregarTodaUbicacion(lugaresBuscados) {
+        lugaresBuscados.forEach(lugar => this.agregarUbicacion(lugar))
     }
 
     cumpleCriterio(alojamiento) { // Queremos hacer que el criterio contemple a aquellos alojamientos que cumplen con al menos UNA ubicacion
-        // return this.#ubicaciones.any(ubicacion => )
-        // return this.#ubicaciones.any(ubicacion => ubicacion.contiene(alojamiento.direccion))
+        return this.#lugares.any(lugar => alojamiento.seSituaEn(lugar))
     }
 }
 

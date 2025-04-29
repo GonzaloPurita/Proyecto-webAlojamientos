@@ -114,6 +114,9 @@ class Alojamiento {
         return this.#anfitrion.nombre
     }
 
+    seSituaEn(ubicacion) { // Consideramos que no es un code smell ya que es necesario este pasamano
+        return this.#direccion.perteneceA(ubicacion)
+    }
 
 }
 

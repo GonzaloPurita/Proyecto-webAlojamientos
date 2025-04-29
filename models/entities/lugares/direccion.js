@@ -26,6 +26,11 @@ class Direccion {
         longitudValida(longitud)
         this.#longitud = longitud
     }
+
+    perteneceA(ubicacion) {
+        return 
+    }
+
 }
 
 export {Direccion}

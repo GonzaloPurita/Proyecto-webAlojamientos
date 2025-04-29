@@ -1,5 +1,5 @@
 
-export class FactoryCriterio {
+export class FactoryCriterios {
     static crearCriterios(parametros) {
         const criterios = []
 
@@ -14,7 +14,10 @@ export class FactoryCriterio {
 
         if (parametros.caracteristicasBuscadas.length > 0)
             criterios.push(new CriterioCaracteristicas().agregarTodaCaracteristica(parametros.caracteristicasBuscadas))
-
+        
+        if (parametros.latitud && parametros.longitud) 
+            criterios.push(new CriterioCoordenadas(parametros.latitud, parametros.longitud))
+        
         return criterios
     }
 }
