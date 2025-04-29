@@ -8,8 +8,6 @@ class RangoFechas {
     
     constructor(fechaInicio, fechaFin) {
         esNoNuloNiUndefined(this.constructor.name, fechaInicio, fechaFin)
-        esDeLaClase(Date, fechaInicio)
-        esDeLaClase(Date, fechaFin)
         sonDeLaClase([fechaInicio, fechaFin], [Date, Date])
         this.#fechaInicio = fechaInicio
         this.#fechaFin = fechaFin

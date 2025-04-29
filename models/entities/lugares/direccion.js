@@ -18,13 +18,11 @@ class Direccion {
     }
 
     set latitud(latitud) {
-        esNumero(latitud)
         latitudValida(latitud)
         this.#latitud = latitud
     }
 
     set longitud(longitud) {
-        esNumero(longitud)
         longitudValida(longitud)
         this.#longitud = longitud
     }

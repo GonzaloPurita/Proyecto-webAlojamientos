@@ -1,12 +1,13 @@
-import { Moneda} from "./enums/moneda.js"
-import { Caracteristica } from "./enums/caracteristica.js"
-import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esString, esValorDelEnum } from "../../validadores/validadores.js"
-import { Reserva } from "./reservas/reserva.js";
-import { Foto } from "./foto.js"
-import { Usuario } from "./usuario.js"
-import { Direccion } from "./lugares/direccion.js"
+import { Moneda} from "../enums/moneda.js"
+import { Caracteristica } from "../enums/caracteristica.js"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esString, esValorDelEnum } from "../../../validadores/validadores.js"
+import { Reserva } from "../reservas/reserva.js";
+import { Foto } from "../foto.js"
+import { Usuario } from "../usuario.js"
+import { Direccion } from "../lugares/direccion.js"
 
 class Alojamiento {
+    #id
     #anfitrion
     #nombre
     #descripcion
@@ -31,6 +32,10 @@ class Alojamiento {
         this.#caracteristicas = [] 
         this.#reservas = []
         this.#fotos = []
+    }
+
+    get id() {
+        return this.#id
     }
 
     set cantHuespedMax(cantHuespuedMax) {
@@ -87,8 +92,7 @@ class Alojamiento {
     }
     
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
-        esNumeroPositivo(valorMaximo)
-        esNumeroPositivo(valorMaximo)
+        esNumeroPositivo(valorMaximo, valorMinimo)
         return estaEntreEstricto(this.#precioPorNoche, valorMinimo, valorMaximo)
     }
 
@@ -110,7 +114,6 @@ class Alojamiento {
         return this.#anfitrion.nombre
     }
 
-    
 
 }
 

@@ -9,8 +9,8 @@ export class AlojamientoService {
     }
 
     findall({ubicacion = null, precioMin = null, precioMax = null, cantHuespedes = null, caracteristicasBuscadas = [], page = 1 , limit = 20}) {
-        const pageNum = Math.max(Number(page), 1)
-        const limitNum = Math.min(Math.max(Number(limit), 1), 20)
+        const numeroPaginas = Math.max(Number(page), 1)
+        const numeroLimiteDePag = Math.min(Math.max(Number(limit), 1), 20)
 
         let alojamientos = this.alojamientoRepository.findByPage(pageNum, limitNum)
         // alojamientos = alojamientos.filter(alojamiento => alojamiento.estaDisponible)
@@ -18,11 +18,11 @@ export class AlojamientoService {
         // alojamientos = this.filtrarAlojamientos(alojamientos, {ubicacion, precioMin , precioMax , cantHuespedes , caracteristicasBuscadas});
 
         const totalAlojamientos = this.alojamientoRepository.countAll(); 
-        const totalPaginas = Math.ceil(total_alojamientos / limitNum); // Calculamos la cantidad total de paginas
+        const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePag); // Calculamos la cantidad total de paginas
         
         const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
         return {
-            pagina: pageNum,
+            pagina: numeroPaginas,
             total_de_paginas: total_paginas,
             alojamientos_por_pagina: limitNum,
             datos: alojamientosDTO
