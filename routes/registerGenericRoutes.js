@@ -5,3 +5,4 @@ export function registerGenericRoutes(app, getController) {
     );
 
   }
+
