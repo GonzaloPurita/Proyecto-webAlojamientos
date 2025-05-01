@@ -5,13 +5,13 @@ export class ReservasController {
     
     async create(req, res) {
         const reserva = req.body;
-        const { huespedReservador, alojamiento, rangoFechas, cantHuespedes } = reserva;
+        const { huespedReservadorID, alojamientoID, rangoFechas, cantHuespedes } = reserva;
     
-        if (!huespedReservador || !alojamiento || !rangoFechas || !cantHuespedes) {
+        if (!huespedReservadorID || !alojamientoID || !rangoFechas || !cantHuespedes) {
           return res.status(400).json({ error: "Datos inválidos" });
         }
     
-        const nuevaReserva = await this.reservasService.create(huespedReservador, alojamiento, rangoFechas, cantHuespedes);
+        const nuevaReserva = await this.reservasService.create(huespedReservadorID, alojamientoID, rangoFechas, cantHuespedes);
 
         res.status(201).json(nuevo);
     }
