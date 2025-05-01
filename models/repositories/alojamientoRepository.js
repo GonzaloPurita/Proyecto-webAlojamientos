@@ -44,7 +44,7 @@ function mapToAlojamientos(dataObjects) {
 function mapToAlojamiento(data) {
   const pais = new Pais(data.direccion.ciudad.pais.nombre);
   const ciudad = new Ciudad(data.direccion.ciudad.nombre, pais);
-  const direccion = new Direccion(data.direccion.calle, altura, ciudad); // ToDo: Hay un temita con la altura, ni aun haciendo parseInt se pasa a Number, y tira error
+  const direccion = new Direccion(data.direccion.calle, Number(data.direccion.altura), ciudad); // ToDo: Hay un temita con la altura, ni aun haciendo parseInt se pasa a Number, y tira error
   const anfitrion = new Usuario(data.anifitrion.nombre, data.anifitrion.email, TipoDeUsuario.ANFITRION);
   return new Alojamiento(anfitrion, data.nombre, direccion);
 }

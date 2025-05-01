@@ -5,8 +5,8 @@ export class CriterioPrecio extends CriterioAlojamiento {
 
     constructor(precioMin, precioMax) {
         super()
-        this.precioMin = parseFloat(precioMin) // Se parsea ya que el req.query los da en string
-        this.precioMax = parseFloat(precioMax)
+        this.precioMin = Number(precioMin) // Se parsea ya que el req.query los da en string
+        this.precioMax = Number(precioMax)
     }
 
     cumpleCriterio(alojamiento) { // HAY PROBLEMITAS CUANDO SE LEE DESDE LA QUERY, NO SÉ POR QUE NO LOS DETECTA COMO NUMBER NI AUN HACIENDO PARSEFLOAT O PARSEINT
