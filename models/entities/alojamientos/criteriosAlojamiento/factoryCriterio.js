@@ -1,3 +1,4 @@
+import { CriterioPrecio } from "./criterioPrecio.js"
 
 export class FactoryCriterios {
     static crearCriterios(parametros) {
@@ -18,8 +19,8 @@ export class FactoryCriterios {
         if (parametros.cantHuespedes)
             criterios.push(new CriterioCantidadHuespedes(parametros.cantHuespedes))
 
-        if (parametros.caracteristicasBuscadas.length > 0)
-            criterios.push(new CriterioCaracteristicas().agregarTodaCaracteristica(parametros.caracteristicasBuscadas))
+        if (parametros.caracteristicasBuscada)
+            criterios.push(new CriterioCaracteristicas(parametros.caracteristicasBuscada))
         
         if (parametros.latitud && parametros.longitud) 
             criterios.push(new CriterioCoordenadas(parametros.latitud, parametros.longitud))

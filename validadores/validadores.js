@@ -39,7 +39,7 @@ export function esMailValido(mail) { // El test lo que hace es aplicarle la regl
 
 export function esNumeroPositivo(... numeros) { 
     esNumero(numeros)
-    if(numeros.every(numero => numero < 0)) 
+    if(!numeros.every(numero => numero > 0)) 
         throw new Error("El valor ingresado no es un número positivo")
 }
 

@@ -1,4 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined, esNumero, esNumeroPositivo, esString, longitudValida } from "../../../validadores/validadores"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esString, longitudValida, latitudValida } from "../../../validadores/validadores.js"
 import { Ciudad } from "./ciudad.js"
 class Direccion {
     #calle
@@ -10,7 +10,7 @@ class Direccion {
     constructor(calle, altura, ciudad) {
         esNoNuloNiUndefined(this.constructor.name, calle, altura, ciudad)
         esDeLaClase(Ciudad, ciudad)
-        esNumeroPositivo(altura)
+        esNumeroPositivo(altura) // ToDo, ver por que falla cuando llamo desde el postman a la ruta de alojamientos
         esString(calle)
         this.#calle = calle
         this.#altura = altura

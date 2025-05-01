@@ -1,6 +1,6 @@
 import { Moneda} from "../enums/moneda.js"
 import { Caracteristica } from "../enums/caracteristica.js"
-import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esString, esValorDelEnum } from "../../../validadores/validadores.js"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esString, esValorDelEnum, sonDeLaClase } from "../../../validadores/validadores.js"
 import { Reserva } from "../reservas/reserva.js";
 import { Foto } from "../foto.js"
 import { Usuario } from "../usuario.js"

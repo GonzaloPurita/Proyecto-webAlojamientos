@@ -1,5 +1,5 @@
 import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum, sonDeLaClase } from "../../../validadores/validadores.js"
-import { Alojamiento } from "../alojamiento.js"
+import { Alojamiento } from "../alojamientos/alojamiento.js"
 import { FactoryNotificacion } from "../notificaciones/factoryNotificacion.js"
 import { RangoFechas } from "../rangoFechas.js"
 import { CambioEstadoReserva } from "./cambioEstadoReserva.js"

@@ -1,7 +1,7 @@
 import { AlojamientoController } from "../controllers/alojamientoController.js";
 import express from 'express'
 
-const PATH_ALOJAMIENTO = "/alojamiento"
+const PATH_ALOJAMIENTO = "/alojamientos"
 
 export default function alojamientoRoutes(getController) {
     const router = express.Router() // El express.Router permite que se encapsulen las rutas por módulo, facilitando la extensibilidad y legibilidad

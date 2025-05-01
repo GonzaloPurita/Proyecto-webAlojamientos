@@ -1,4 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores"
+import { esDeLaClase, esNoNuloNiUndefined, esString } from "../../../validadores/validadores.js"
 import { Pais } from "./pais.js"
 class Ciudad {
     #nombre

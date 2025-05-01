@@ -1,11 +1,14 @@
+
+
 export class AlojamientoController {
     constructor(alojamientoService) {
         this.alojamientoService = alojamientoService
     }
 
-    findAll = (req, res) => {
+    findAll = async (req, res) => {
         const parametros = req.query
-        const alojamientosPaginados = this.alojamientoService.findAll(parametros) 
+        const alojamientosPaginados = await this.alojamientoService.findAll(parametros)
+        console.log(alojamientosPaginados.length)
         res.json(alojamientosPaginados);
     }
 
