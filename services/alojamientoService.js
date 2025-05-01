@@ -13,7 +13,7 @@ export class AlojamientoService {
         const numeroLimiteDePags = Math.min(Math.max(Number(limit), 1), 20)
 
         const alojamientosFiltrados = await this.obtenerAlojamientosFiltrados(numeroPaginas, numeroLimiteDePags, parametrosCriterios)
-        // console.log(alojamientosFiltrados.length) // Hasta aca llega bien
+        
         const totalAlojamientos = this.alojamientoRepository.countAll();
         const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePags); // Calculamos la cantidad total de paginas
 
