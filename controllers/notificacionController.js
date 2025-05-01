@@ -4,6 +4,7 @@ export class NotificacionController {
         this.notificacionService = notificacionService
     }
 
+    //Endpoint para obtener la lista de notificaciones sin leer de un usuario
     async findUnreadByUser = (req,res) => {
         try {
             const {userId} = req.params;
@@ -22,16 +23,13 @@ export class NotificacionController {
             res.status(500).jason({error: "Error interno del servidor"})
         }
     }
-//TODO: Endpoint obtener todas las notificaciones 
+    //TODO: Endpoint para obtener la lista de notificaciones leídas de un usuario
+    findReadByUser = (req,res) => {
+        //TODO: logica de traer notificaciones leidas de un usuario
+    }
 
-//TODO: Endpoint para obtener la lista de notificaciones sin leer de un usuario
-
-
-//TODO: Endpoint para obtener la lista de notificaciones leídas de un usuario
-
-
-//TODO: Endpoint para marcar una notificación como leída
-
+    //TODO: Endpoint para marcar una notificación como leída
+    
 }
 
 export default NotificacionController

@@ -5,7 +5,7 @@ export class NotificacionService {
     }
 
     async findUnreadByUser(userId) {
-        return await this.notificacionRepository.findUnreadByUser(userId)
+        //TODO: hacer logica para encontrar todas las notificaciones sin leer de un usuario
     }
 }
 
