@@ -1,5 +1,5 @@
-import healtCheckRoute from "./healthRoute"
-import alojamientoRoutes from "./alojamientoRoutes"
+import healtCheckRoute from "./healthRoute.js"
+import alojamientoRoutes from "./alojamientoRoutes.js"
 
 const routes = [
     healtCheckRoute,

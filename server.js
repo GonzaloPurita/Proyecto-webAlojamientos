@@ -11,6 +11,7 @@ export class Server {
   constructor(app, port = 3000) {
     this.#app = app
     this.port = port
+    this.#routes = []
     this.#app.use(express.json()) 
     /* Esto es para habilitar el middleware que tiene express. Este parsea un JSON enviado desde una ruta
     a un Objeto de JavaScript llamado 'body' (req.body). Es esencial para que cuando se haga un POST o un PUT

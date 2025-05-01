@@ -1,9 +1,9 @@
-import { AlojamientoController } from "../controllers/alojamientoController";
+import { AlojamientoController } from "../controllers/alojamientoController.js";
 import express from 'express'
 
 const PATH_ALOJAMIENTO = "/alojamiento"
 
-export default function alojamientoRoutes(alojamientoController) {
+export default function alojamientoRoutes(getController) {
     const router = express.Router() // El express.Router permite que se encapsulen las rutas por módulo, facilitando la extensibilidad y legibilidad
 
     /* Una particularidad del router es que se basa en el patter matching para ver por qué ruta entrar */
@@ -19,5 +19,5 @@ export default function alojamientoRoutes(alojamientoController) {
         getController(AlojamientoController).save(req, res)
     })
 
-    return router
+    return router // Devolvemos el router debido a que ya guarda todas las rutas y debido a que app.use necesita un Router como parametro
 }
