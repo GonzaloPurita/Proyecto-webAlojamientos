@@ -6,4 +6,6 @@ export class CriterioCalleAltura extends CriterioAlojamiento {
         this.calle = calle
         this.altura = altura
     }
+
+    // ToDo
 }

@@ -6,7 +6,7 @@ export class AlojamientoService {
 
     findall(reqQuery) {
         const { page = 1, limit = 20, ...parametrosCriterios } = reqQuery
-
+        
         const numeroPaginas = Math.max(Number(page), 1)
         const numeroLimiteDePags = Math.min(Math.max(Number(limit), 1), 20)
 

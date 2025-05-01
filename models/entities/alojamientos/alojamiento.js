@@ -34,6 +34,10 @@ class Alojamiento {
         this.#fotos = []
     }
 
+    set id(id) {
+        this.#id = id
+    }
+
     get id() {
         return this.#id
     }

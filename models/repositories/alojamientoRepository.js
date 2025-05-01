@@ -1,4 +1,7 @@
 export class AlojamientoRepository {
+    constructor() {
+        this.alojamientos = []
+    }
     
     findall() {
         const data = baseDeDatos
