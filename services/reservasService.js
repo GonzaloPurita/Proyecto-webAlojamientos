@@ -1,36 +1,37 @@
+import { toReserva } from "../funcionesMAP";
 import { Reserva } from "../models/entities/reservas/reserva"
 
 export class ReservaService {
-    constructor(reservasRepository) {
-        this.reservasRepository = reservasRepository
+  constructor(reservasRepository) {
+      this.reservasRepository = reservasRepository
+  }
+
+  async create(reservaDTO) {
+    const { huespedReservadorID, alojamientoID, rangoFechas, cantHuespedes } = reservaDTO;
+
+    const huesped = await this.huespedesRepository.findById(huespedReservadorID)  
+    const alojamiento = await this.alojamientosRepository.findById(alojamientoID) // me devuelve el alojamiento como de la clase Alojamiento
+    
+    // TODO: Funcion aparte
+    const dataRangoFecha = JSON.parse(rangoFechas);  // de json a objeto js  TODO: esta bien parseado?
+    const stringFechaInicio = dataRangoFecha.fechaInicio;
+    const stringFechaFin = dataRangoFecha.fechaFin;
+    const fechaInicio = new Date(stringFechaInicio);
+    const fechaFin = new Date(stringFechaFin);
+    const nuevoRango = new RangoFechas(fechaInicio, fechaFin);
+
+    if (!alojamiento.estasDisponibleEn(nuevoRango)) {
+      throw new RangoNoDisponibleError(nuevoRango) //TODO: Crear error personalizado
     }
-
-    async create(huespedReservadorID, alojamientoID, rangoFechas, cantHuespedesString) {  // huespedReservador es un id, al igual que alojamiento
-        const huesped = await this.huespedesRepository.findById(huespedReservadorID)
-        const alojamiento = await this.alojamientosRepository.findById(alojamientoID)
-        
-        // TODO: Funcion aparte
-        const dataRangoFecha = JSON.parse(rangoFechas);  // de json a objeto js
-        const stringFechaInicio = dataRangoFecha.fechaInicio;
-        const stringFechaFin = dataRangoFecha.fechaFin;
-        const fechaInicio = new Date(stringFechaInicio);
-        const fechaFin = new Date(stringFechaInicio);
-        const rangoConsultado = new RangoFechas(fechaInicio, fechaFin);
-
-        const cantHuespedes = Number(cantHuespedesString);
-
-        if (!alojamiento.estasDisponibleEn(rangoConsultado)) {
-          throw new RangoNoDisponibleError(rangoConsultado) //TODO: Crear error personalizado
-        }
-        
-        if (!alojamiento.puedenAlojarse(cantHuespedes)) {
-          throw new CantidadHuespedesInvalidaError(cantHuespedes) //TODO: Crear error personalizado
-        }
-        
-        const nuevaReserva = new Reserva(huesped, alojamiento, rangoConsultado)
-        await this.reservasRepository.save(nuevaReserva)  // TODO: Implementar el save en el repositorio de reservas
-        return this.mapToDataObjectReserva(nuevaReserva)  // TODO: hay que parsear la reserva a un DTO de salida para reservas
+    
+    if (!alojamiento.puedenAlojarse(cantHuespedes)) {
+      throw new CantidadHuespedesInvalidaError(cantHuespedes) //TODO: Crear error personalizado
     }
+    
+    const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
+    await this.reservasRepository.save(nuevaReserva)
+    return this.toDTOReservaOutput(nuevaReserva)  // TODO: hay que parsear la reserva a un DTO de salida para reservas
+  }
 }
 
 

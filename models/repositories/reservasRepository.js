@@ -1,22 +1,23 @@
+import { mapToDTOReservaOutput } from "../../funcionesMAP"
 
 
 export class ReservasRepository {
-    //static reservasPath = path.join("data", "reservas.json")    // TODO: Tal vez estaria bueno tener temporalmente un archivo en memoria con las reservas, al igual q con los alojamientos, etc
+    static reservasPath = path.join("data", "reservas.json")    // TODO: Tal vez estaria bueno tener temporalmente un archivo en memoria con las reservas, al igual q con los alojamientos, etc
                                                                   // O simplemente una lista en repository (temporal)
     
-    async save(reserva) {
-        const reservas = await this.findAll()
-        // Si reserva tuviera un ID, lo asignamos aca
-        reservas.push(reserva)
-        const reservaDTO = mapToDTOReservaInput(prods) 
-        //await fs.writeFile(ReservasRepository.reservasPath, JSON.stringify(reservaDTO))   //?? Si es q usamos lo del archivo en memoria
-        return reserva
+    async findAll() {
+        const data = await fs.readFile(ReservasRepository.reservasPath)  // leo los json del archivo
+        const dataReservas = JSON.parse(data)  // a objetos js pelados
+        const reservas = mapToReservaOutput(dataReservas)  // los parseo a objetos de la clase reserva
+        return reservas
     }
 
-    async findAll() {
-        const data = await fs.readFile(ReservasRepository.reservasPath)  //?? Nuevamente, si es q usamos lo del archivo en memoria
-        const reservaDTO = JSON.parse(data)  
-        const reservas = mapToProducts(reservas)  
-        return reservas
+    async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
+        const reservas = await this.findAll()
+        reserva.id = reservas.length +1
+        reservas.push(reserva)
+        const reservasDTO = mapToDTOReservaOutput(reservas)  // los paso a json para guardarlos en el archivo
+        await fs.writeFile(ReservasRepository.reservasPath, JSON.stringify(reservasDTO))
+        return reserva  // devuelvo la reserva ya guardada, con el id asignado
     }
 }

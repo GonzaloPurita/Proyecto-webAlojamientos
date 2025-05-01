@@ -5,14 +5,14 @@ export class ReservasController {
     
     async create(req, res) {
         const reserva = req.body;
-        const { huespedReservadorID, alojamientoID, rangoFechas, cantHuespedes } = reserva;
+        const { huespedReservadorID, alojamientoID, rangoFechas, cantHuespedes } = reserva;  // TODO: y si en el futuro hay mas atributos?
     
-        if (!huespedReservadorID || !alojamientoID || !rangoFechas || !cantHuespedes) {
+        if (typeof huespedReservadorID !== "number" || typeof alojamientoID !== "number" || !rangoFechas || typeof cantHuespedes !== "number") {  // que en el body le lleguen numero o strings
           return res.status(400).json({ error: "Datos inválidos" });
         }
     
-        const nuevaReserva = await this.reservasService.create(huespedReservadorID, alojamientoID, rangoFechas, cantHuespedes);
+        const nuevaReserva = await this.reservasService.create(reserva);
 
-        res.status(201).json(nuevo);
+        res.status(201).json(nuevaReserva);
     }
 }

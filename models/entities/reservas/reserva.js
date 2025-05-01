@@ -6,6 +6,7 @@ import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
 import { Usuario } from "../usuario.js"
 import { EstadoReserva } from "../enums/estadoReserva.js"
 class Reserva {
+    #id
     #fechaAlta
     #huespedReservador
     #cantHuespedes
@@ -48,6 +49,15 @@ class Reserva {
 
     get alojamiento() {
         return this.#alojamiento
+    }
+
+    get id() {
+        return this.#id
+    }
+
+    set id(id) {
+        esNumeroPositivo(id)
+        this.#id = id
     }
 
     set cantHuespedes(cantHuespedes) {

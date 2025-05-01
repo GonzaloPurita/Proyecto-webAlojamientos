@@ -1,29 +1,6 @@
-function mapToProducts(dataObjects) {
-    return dataObjects.map(mapToProduct)
-  }
-  
-  function mapToProduct(dataObject) {
-    const { nombre, descripcion, precioBase } = dataObject
-    const prod = new Producto(nombre, precioBase, descripcion)
-    prod.id = dataObject.id
-    return prod
-  }
+// TO DTO
 
-  // TOOD: Revisar esta funcion considerando que huesped es un objeto
-  function mapToDataObject(reserva) {
-    const { huesped, alojamiento, rangoFecha } = reserva
-    return {
-      huesped,
-      alojamiento,
-      rangoFecha
-    }
-  }
-  
-  function mapToDataObjects(productos) {
-    return productos.map(mapToDataObject)
-  }
-
-export function mapToDTOReservaOutput(reserva) {
+export function toDTOReservaOutput(reserva) {  // TODO: el output deveria devolver todos los datos de la reserva
   return {
     id: reserva.id,
     huesped: {
@@ -42,7 +19,7 @@ export function mapToDTOReservaOutput(reserva) {
   };
 }
 
-export function mapToDTOReservaInput(reserva) {
+export function toDTOReservaInput(reserva) {
   const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;
 
   const rangoFechasObj = {
@@ -56,4 +33,23 @@ export function mapToDTOReservaInput(reserva) {
     rangoFechas: rangoFechasObj,
     cantHuespedes,
   };
+}
+
+export function mapToDTOReservaInput(reservas) {
+  return reservas.map(toDTOReservaInput);
+}
+
+export function mapToDTOReservaOutput(reservas) {
+  return reservas.map(toDTOReservaOutput);
+}
+
+
+// FROM DTO
+
+export function toReserva(reservaDTO) {
+  // TODO
+}
+
+export function mapToReserva(reservasDTO) {
+  return reservasDTO.map(toReserva);
 }
