@@ -7,6 +7,12 @@ export class NotificacionService {
     async findUnreadByUser(userId) {
         //TODO: hacer logica para encontrar todas las notificaciones sin leer de un usuario
     }
+
+    async findReadByUser(userId){
+        //TODO: hacer logica para encontrar todas las notificaciones leidas de un usuario
+    }
+
+    
 }
 
 export default NotificacionService
