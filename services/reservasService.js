@@ -1,4 +1,4 @@
-import { Reserva } from "../models/entities/reservas/reserva"
+import { Reserva } from "../models/entities/reservas/reserva.js"
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {

@@ -1,4 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined, esNumero, esNumeroPositivo, esString, longitudValida } from "../../../validadores/validadores"
+import { esDeLaClase, esNoNuloNiUndefined, esNumero, esNumeroPositivo, esString, longitudValida } from "../../../validadores/validadores.js"
 import { Ciudad } from "./ciudad.js"
 class Direccion {
     #calle

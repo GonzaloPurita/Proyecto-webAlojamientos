@@ -1,5 +1,4 @@
 import express from "express";
-import { registerGenericRoutes }from "./routes/registerGenericRoutes.js"
 
 export class Server {
   #controllers = {};

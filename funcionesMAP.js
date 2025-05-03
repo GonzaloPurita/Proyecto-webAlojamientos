@@ -46,13 +46,13 @@ export function mapToDTOReservaOutput(reservas) {
 
 // FROM DTO
 
-export function toReserva(reservaDTO) {
+/*export function toReserva(reservaDTO) {
   // TODO
-}
+}*/
 
-export function mapToReserva(reservasDTO) {
+/*export function mapToReserva(reservasDTO) {
   return reservasDTO.map(toReserva);
-}
+}*/
 
 // MAP GENERICO
 

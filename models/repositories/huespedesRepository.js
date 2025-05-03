@@ -1,9 +1,8 @@
 import path from "node:path"
 import fs from "node:fs/promises"
-import { Usuario } from "../entities/usuario.js"
-import { RangoNoDisponibleError } from "../../exceptions/rangoNoDisponible.js" // TODO: Crear archivo
-import { CantidadHuespedesInvalidaError } from "../../exceptions/cantidadHuespedesInvalida.js" // TODO: Crear archivo
-import { AlojamientoNoEncontradoError } from "../../exceptions/alojamientoNoEncontrado.js" // TODO: Crear archivo
+// import { RangoNoDisponibleError } from "../../exceptions/rangoNoDisponible.js" // TODO: Crear archivo
+// import { CantidadHuespedesInvalidaError } from "../../exceptions/cantidadHuespedesInvalida.js" // TODO: Crear archivo
+// import { AlojamientoNoEncontradoError } from "../../exceptions/alojamientoNoEncontrado.js" // TODO: Crear archivo
 
 export class HuespedesRepository {
   static huespedesPath = path.join("data", "huespedes.json")

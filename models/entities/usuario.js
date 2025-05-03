@@ -1,4 +1,4 @@
-import { esMailValido, esNoNuloNiUndefined, esValorDelEnum } from "../../validadores/validadores"
+import { esMailValido, esNoNuloNiUndefined, esValorDelEnum } from "../../validadores/validadores.js"
 import { TipoDeUsuario } from "./enums/tipoDeUsuario.js"
 class Usuario {
     #id

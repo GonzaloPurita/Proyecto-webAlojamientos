@@ -1,4 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined, esValorDelEnum } from "../../../validadores/validadores"
+import { esDeLaClase, esNoNuloNiUndefined, esValorDelEnum } from "../../../validadores/validadores.js"
 import { EstadoReserva } from "../enums/estadoReserva.js"
 import { Usuario } from "../usuario.js"
 import { Reserva } from "../reservas/reserva.js"

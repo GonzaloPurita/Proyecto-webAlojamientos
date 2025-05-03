@@ -1,9 +1,9 @@
-import path from "node:path";
-import fs from "node:fs/promises";
-import { Alojamiento } from "../entities/alojamiento.js";
-import { RangoNoDisponibleError } from "../../exceptions/rangoNoDisponible.js"; // TODO: Crear archivo error
-import { CantidadHuespedesInvalidaError } from "../../exceptions/cantidadHuespedesInvalida.js"; // TODO: Crear archivo error
-import { AlojamientoNoEncontradoError } from "../../exceptions/alojamientoNoEncontrado.js"; // TODO: Crear archivo error
+import path from "node:path"
+import fs from "node:fs/promises"
+import { Alojamiento } from "../entities/alojamiento.js"
+// import { RangoNoDisponibleError } from "../../exceptions/rangoNoDisponible.js"; // TODO: Crear archivo error
+// import { CantidadHuespedesInvalidaError } from "../../exceptions/cantidadHuespedesInvalida.js"; // TODO: Crear archivo error
+// import { AlojamientoNoEncontradoError } from "../../exceptions/alojamientoNoEncontrado.js"; // TODO: Crear archivo error
 
 export class AlojamientosRepository {
   static alojamientosPath = path.join("data", "alojamientos.json"); // TODO: Revisar alojamientos.json?

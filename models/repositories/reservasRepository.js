@@ -1,8 +1,8 @@
 import path from "node:path"
 import fs from "node:fs/promises"
-import { Reserva } from "../clases/reserva.js"
-import mapToDTO from "../../funcionesMAP"
-import mapToReserva from "../../funcionesMAP.js"
+import { Reserva } from "../entities/reservas/reserva.js"
+import { mapToDTO } from "../../funcionesMAP.js"
+import { mapToReserva } from "../../funcionesMAP.js"
 
 export class ReservasRepository {
     static reservasPath = path.join("data", "reservas.json")    // TODO: Tal vez estaria bueno tener temporalmente un archivo en memoria con las reservas, al igual q con los alojamientos, etc

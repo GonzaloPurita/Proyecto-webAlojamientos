@@ -1,7 +1,7 @@
-const TipodeUsuario = {
+const TipoDeUsuario = {
     HUESPED: 'huesped',
     ANFITRION: 'anfitrion'
 }
-Object.freeze(TipodeUsuario);
+Object.freeze(TipoDeUsuario);
 
-export {TipodeUsuario}
+export {TipoDeUsuario}

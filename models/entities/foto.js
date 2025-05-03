@@ -1,4 +1,4 @@
-import { esNoNuloNiUndefined, esPathValido } from "../../validadores/validadores"
+import { esNoNuloNiUndefined, esPathValido } from "../../validadores/validadores.js"
 
 class Foto {
     #descripcion
