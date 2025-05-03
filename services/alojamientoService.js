@@ -28,8 +28,8 @@ export class AlojamientoService {
         }
     }
 
-    async findByid(id) {
-        const alojamiento = await this.alojamientoRepository.findByid(id)
+    async findById(id) {
+        const alojamiento = await this.alojamientoRepository.findById(id)
         return alojamiento ? this.toDTO(alojamiento) : null
     }
 

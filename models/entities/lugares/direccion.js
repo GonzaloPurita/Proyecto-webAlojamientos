@@ -27,6 +27,10 @@ class Direccion {
         this.#longitud = longitud
     }
 
+    get calle() {return this.#calle}
+
+    get altura() {return this.#altura}
+
     perteneceA(ubicacion) {
         return 
     }

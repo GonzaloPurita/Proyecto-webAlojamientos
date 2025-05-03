@@ -25,7 +25,8 @@ export class AlojamientoRepository {
 
   async findById(id) {
     const alojamientos = await this.findAll()
-    producto = alojamientos.find(alojamiento => alojamiento.id === id)
+    const producto = alojamientos.find(alojamiento => alojamiento.id === id)
+    return producto
   }
 
   async save(alojamiento) {

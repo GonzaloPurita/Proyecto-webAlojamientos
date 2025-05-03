@@ -4,8 +4,10 @@ export class CriterioCalleAltura extends CriterioAlojamiento {
 
     constructor(calle, altura) {
         this.calle = calle
-        this.altura = altura
+        this.altura = Number(altura)
     }
 
-    // ToDo
+    cumpleCriterio(alojamiento) { 
+        return alojamiento.direccion.calle == calle && alojamiento.direccion.altura == altura
+    }
 }

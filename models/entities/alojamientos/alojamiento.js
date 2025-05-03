@@ -72,6 +72,8 @@ class Alojamiento {
 
     get precioPorNoche() {return this.#precioPorNoche}
 
+    get direccion() {return this.#direccion}
+
     agregarReserva(reserva) {
         esDeLaClase(Reserva, reserva)
         this.#reservas.push(reserva)

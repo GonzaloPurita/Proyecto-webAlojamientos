@@ -1,9 +1,10 @@
 import { CriterioPrecio } from "./criterioPrecio.js"
+import { CriterioCantidadHuespedes } from "./criterioCantidadHuespedes.js"
+import { CriterioCaracteristica } from "./criterioCaracteristica.js"
 
 export class FactoryCriterios {
     static crearCriterios(parametros) {
         const criterios = []
-
         if(parametros.ciudad)
             criterios.push(new CriterioCiudad(parametros.ciudad))
 
@@ -19,8 +20,8 @@ export class FactoryCriterios {
         if (parametros.cantHuespedes)
             criterios.push(new CriterioCantidadHuespedes(parametros.cantHuespedes))
 
-        if (parametros.caracteristicasBuscada)
-            criterios.push(new CriterioCaracteristicas(parametros.caracteristicasBuscada))
+        if (parametros.caracteristica)
+            criterios.push(new CriterioCaracteristica(parametros.caracteristica))
         
         if (parametros.latitud && parametros.longitud) 
             criterios.push(new CriterioCoordenadas(parametros.latitud, parametros.longitud))
