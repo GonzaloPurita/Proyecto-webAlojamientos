@@ -1,6 +1,7 @@
 import { esMailValido, esNoNuloNiUndefined, esValorDelEnum } from "../../validadores/validadores"
 import { TipoDeUsuario } from "./enums/tipoDeUsuario.js"
 class Usuario {
+    #id
     #nombre
     #email
     #tipo

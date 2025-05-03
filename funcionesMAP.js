@@ -1,4 +1,4 @@
-// TO DTO
+// TO DTO posta
 
 export function toDTOReservaOutput(reserva) {  // TODO: el output deveria devolver todos los datos de la reserva
   return {
@@ -48,6 +48,39 @@ export function mapToDTOReservaOutput(reservas) {
 
 export function toReserva(reservaDTO) {
   // TODO
+}
+
+export function mapToReserva(reservasDTO) {
+  return reservasDTO.map(toReserva);
+}
+
+// MAP GENERICO
+
+export function toDTO(reserva) {
+  return {
+    id: reserva.id,
+    alojamientoId: reserva.alojamiento.id,
+    rangoFechas: {
+      fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
+      fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
+    },
+    cantHuespedes: reserva.cantHuespedes,
+  };
+}
+
+export function mapToDTO(reservas) {
+  return reservas.map(toDTO);
+}
+
+export function toReserva(reservaDTO) {
+  const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reservaDTO;
+
+  const rangoFechasObj = {
+    fechaInicio: new Date(rangoFechas.fechaInicio),
+    fechaFin: new Date(rangoFechas.fechaFin),
+  };
+
+  return new Reserva(huespedId, alojamientoId, rangoFechasObj, cantHuespedes);
 }
 
 export function mapToReserva(reservasDTO) {

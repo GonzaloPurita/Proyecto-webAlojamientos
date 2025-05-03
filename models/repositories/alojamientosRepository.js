@@ -18,9 +18,9 @@ export class AlojamientosRepository {
   async findById(id) {
     const alojamientos = await this.findAll();
     const alojamiento = alojamientos.find((a) => a.id === id);
-    if (!alojamiento) {
+    /*if (!alojamiento) {
       throw new AlojamientoNoEncontradoError(id);
-    }
+    }*/
     return alojamiento;
   }
 }

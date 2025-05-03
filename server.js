@@ -6,7 +6,7 @@ export class Server {
   #routes = [];
   #app;
 
-  constructor(app, port = 3000) {
+  constructor(app, port) {
     this.#app = app;
     this.port = port;
     this.#app.use(express.json());

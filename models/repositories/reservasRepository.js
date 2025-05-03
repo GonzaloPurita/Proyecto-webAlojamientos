@@ -1,5 +1,8 @@
-import { mapToDTOReservaOutput } from "../../funcionesMAP"
-
+import path from "node:path"
+import fs from "node:fs/promises"
+import { Reserva } from "../clases/reserva.js"
+import mapToDTO from "../../funcionesMAP"
+import mapToReserva from "../../funcionesMAP.js"
 
 export class ReservasRepository {
     static reservasPath = path.join("data", "reservas.json")    // TODO: Tal vez estaria bueno tener temporalmente un archivo en memoria con las reservas, al igual q con los alojamientos, etc
@@ -8,7 +11,7 @@ export class ReservasRepository {
     async findAll() {
         const data = await fs.readFile(ReservasRepository.reservasPath)  // leo los json del archivo
         const dataReservas = JSON.parse(data)  // a objetos js pelados
-        const reservas = mapToReservaOutput(dataReservas)  // los parseo a objetos de la clase reserva
+        const reservas = mapToReserva(dataReservas)  // los parseo a objetos de la clase reserva
         return reservas
     }
 
@@ -16,8 +19,10 @@ export class ReservasRepository {
         const reservas = await this.findAll()
         reserva.id = reservas.length +1
         reservas.push(reserva)
-        const reservasDTO = mapToDTOReservaOutput(reservas)  // los paso a json para guardarlos en el archivo
+        const reservasDTO = mapToDTO(reservas)  // los paso a json para guardarlos en el archivo
         await fs.writeFile(ReservasRepository.reservasPath, JSON.stringify(reservasDTO))
         return reserva  // devuelvo la reserva ya guardada, con el id asignado
     }
+
+    
 }

@@ -18,7 +18,7 @@ export class HuespedesRepository {
   async findById(id) {
     const huespedes = await this.findAll()
     const huesped = huespedes.find(h => h.id === id)
-    if (!huesped) { throw new HuespedNoEncontradoError(id) }
+    //if (!huesped) { throw new HuespedNoEncontradoError(id) }
     return huesped
   }
 }
