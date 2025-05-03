@@ -1,6 +1,6 @@
 import { Moneda} from "./enums/moneda.js"
 import { Caracteristica } from "./enums/caracteristica.js"
-import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum } from "../../validadores/validadores.js"
+import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum, esString, sonDeLaClase } from "../../validadores/validadores.js"
 import { Reserva } from "./reservas/reserva.js";
 import { Foto } from "./foto.js"
 import { Usuario } from "./usuario.js"
@@ -47,6 +47,11 @@ class Alojamiento {
     set precioPorNoche(precioPorNoche) {
         esNumero(precioPorNoche)
         this.#precioPorNoche = precioPorNoche
+    }
+
+    set id(id) {
+        esNumeroPositivo(id)
+        this.#id = id
     }
 
     get nombre() {

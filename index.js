@@ -6,6 +6,9 @@ import { ReservasController } from "./controllers/reservasController.js";
 import { AlojamientosRepository } from "./models/repositories/alojamientosRepository.js";
 import { HuespedesRepository } from "./models/repositories/huespedesRepository.js";
 
+import { HealthController } from "./controllers/healthController.js";
+import routes from "./routes/routes.js";
+
 dotenv.config(); 
 
 import express from "express"
@@ -22,12 +25,15 @@ const reservasRepository = new ReservasRepository()
 const reservasService = new ReservaService(reservasRepository, huespedesRepository, alojamientosRepository)
 const reservasController = new ReservasController(reservasService)
 
-// const healthController = new HealthController();
+const healthController = new HealthController();
 
 // Registro del controlador en el servidor
-// server.setController(HealthController, healthController);
+//server.setController(HealthController, healthController);
 server.setController(ReservasController, reservasController);
 
 // Configuración de rutas y lanzamiento
+routes.forEach(r => {
+    server.addRoute(r)
+})
 server.configureRoutes();
 server.launch();

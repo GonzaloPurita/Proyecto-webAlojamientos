@@ -60,6 +60,10 @@ class Reserva {
         this.#id = id
     }
 
+    get cantHuespedes() {
+        return this.#cantHuespedes
+    }
+
     set cantHuespedes(cantHuespedes) {
         esNumeroPositivo(cantHuespedes)
         this.#cantHuespedes = cantHuespedes
@@ -68,6 +72,21 @@ class Reserva {
     set precioPorNoche(precioPorNoche) {
         esNumeroPositivo(precioPorNoche)
         this.#precioPorNoche = precioPorNoche
+    }
+
+    set rangoFechas(rangoFechas) {
+        esDeLaClase(RangoFechas, rangoFechas)
+        this.#rangoFechas = rangoFechas
+    }
+
+    set huespedReservador(huespedReservador) {
+        esDeLaClase(Usuario, huespedReservador)
+        this.#huespedReservador = huespedReservador
+    }
+
+    set alojamiento(alojamiento) {
+        esDeLaClase(Alojamiento, alojamiento)
+        this.#alojamiento = alojamiento
     }
 
     agregarCambiosDeEstado(cambioDeEstado) {
@@ -90,6 +109,14 @@ class Reserva {
 
     nombreDeAlojamiento() {
         return this.#alojamiento.nombre
+    }
+
+    idDeAlojamiento() {
+        return this.#alojamiento.id
+    }
+
+    idDeReservador() {
+        return this.#huespedReservador.id
     }
 
     motivoDeCancelacion() {

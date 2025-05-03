@@ -1,6 +1,5 @@
 import path from "node:path"
 import fs from "node:fs/promises"
-import { Reserva } from "../entities/reservas/reserva.js"
 import { mapToDTO } from "../../funcionesMAP.js"
 import { mapToReserva } from "../../funcionesMAP.js"
 
@@ -9,7 +8,11 @@ export class ReservasRepository {
                                                                   // O simplemente una lista en repository (temporal)
     
     async findAll() {
-        const data = await fs.readFile(ReservasRepository.reservasPath)  // leo los json del archivo
+        const data = await fs.readFile(ReservasRepository.reservasPath, "utf-8")  // leo los json del archivo
+        if (!data.trim()) {
+            // Si el archivo está vacío, retorna un array vacío
+            return [];
+        }
         const dataReservas = JSON.parse(data)  // a objetos js pelados
         const reservas = mapToReserva(dataReservas)  // los parseo a objetos de la clase reserva
         return reservas
@@ -17,7 +20,7 @@ export class ReservasRepository {
 
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
         const reservas = await this.findAll()
-        reserva.id = reservas.length +1
+        reserva.id = reservas.length + 1
         reservas.push(reserva)
         const reservasDTO = mapToDTO(reservas)  // los paso a json para guardarlos en el archivo
         await fs.writeFile(ReservasRepository.reservasPath, JSON.stringify(reservasDTO))

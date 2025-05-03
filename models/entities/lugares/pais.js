@@ -1,4 +1,4 @@
-import { esNoNuloNiUndefined } from "../../../validadores/validadores.js"
+import { esNoNuloNiUndefined, esString } from "../../../validadores/validadores.js"
 
 class Pais {
     #nombre

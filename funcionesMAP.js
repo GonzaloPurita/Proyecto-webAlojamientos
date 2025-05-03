@@ -1,6 +1,6 @@
 // TO DTO posta
 
-export function toDTOReservaOutput(reserva) {  // TODO: el output deveria devolver todos los datos de la reserva
+export function toDTOReservaOutput(reserva) {
   return {
     id: reserva.id,
     huesped: {
@@ -59,7 +59,8 @@ export function mapToDTOReservaOutput(reservas) {
 export function toDTO(reserva) {
   return {
     id: reserva.id,
-    alojamientoId: reserva.alojamiento.id,
+    huespedId: reserva.alojamiento.id,
+    alojamientoId: reserva.huesped.id,
     rangoFechas: {
       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),

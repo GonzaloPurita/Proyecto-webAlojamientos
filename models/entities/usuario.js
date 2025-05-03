@@ -8,11 +8,16 @@ class Usuario {
     
     constructor (nombre, email, tipo) {
         esNoNuloNiUndefined(this.constructor.name, nombre, email, tipo)
-        esMailValido(email)
+        //esMailValido(email)
         esValorDelEnum(TipoDeUsuario, tipo)
         this.#nombre = nombre
         this.#email = email // TODO: Correccion - Validar email - VALIDADORES - Validación en profunidad: desconfiar del front
         this.#tipo = tipo
+    }
+
+    set id(id) {
+        esNoNuloNiUndefined(this.constructor.name, id)
+        this.#id = id
     }
     
     get nombre() {return this.#nombre}
