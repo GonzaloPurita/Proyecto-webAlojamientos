@@ -1,3 +1,11 @@
+import { Reserva } from "./models/entities/reservas/reserva.js";
+import { Alojamiento } from "./models/entities/alojamiento.js";
+import { Usuario } from "./models/entities/usuario.js";
+import { Direccion } from "./models/entities/lugares/direccion.js";
+import { Ciudad } from "./models/entities/lugares/ciudad.js";
+import { Pais } from "./models/entities/lugares/pais.js";
+import { RangoFechas } from "./models/entities/rangoFechas.js";
+
 // TO DTO posta
 
 export function toDTOReservaOutput(reserva) {
@@ -59,8 +67,8 @@ export function mapToDTOReservaOutput(reservas) {
 export function toDTO(reserva) {
   return {
     id: reserva.id,
-    huespedId: reserva.alojamiento.id,
-    alojamientoId: reserva.huesped.id,
+    //huespedId: reserva.alojamiento.id,
+    //alojamientoId: reserva.huespedReservador.id,
     rangoFechas: {
       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
@@ -80,8 +88,14 @@ export function toReserva(reservaDTO) {
     fechaInicio: new Date(rangoFechas.fechaInicio),
     fechaFin: new Date(rangoFechas.fechaFin),
   };
+  //const rangoFechasClase = new RangoFechas(rangoFechasObj.fechaInicio, rangoFechasObj.fechaFin);
 
-  return new Reserva(huespedId, alojamientoId, rangoFechasObj, cantHuespedes);
+  // const huesped = 
+  // const alojamiento = 
+
+  const reserva = new Reserva(huesped, alojamiento, rangoFechasObj);
+  reserva.id = id; // Asignar el ID a la reserva
+  return reserva;
 }
 
 export function mapToReserva(reservasDTO) {

@@ -45,7 +45,7 @@ export class ReservaService {
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
     nuevaReserva.cantHuespedes = cantHuespedes
     await this.reservasRepository.save(nuevaReserva)
-    return toDTO(nuevaReserva)  // TODO: hay que parsear la reserva a un DTO de salida para reservas
+    return toDTO(nuevaReserva)
   }
 }
 

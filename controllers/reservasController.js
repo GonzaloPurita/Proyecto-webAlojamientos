@@ -6,7 +6,7 @@ export class ReservasController {
 
     async findAll(req, res) {
         const reservas = await this.reservasService.findAll();  // es el ultimo wait del findAll.
-        res.toDTO(reservas);
+        res.json(reservas);
     };
     
     async create(req, res) {
