@@ -1,4 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores"
+import { esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores.js"
 import { Usuario } from "../usuario.js"
 class Notificacion {
     #mensaje

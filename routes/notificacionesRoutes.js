@@ -3,16 +3,16 @@ import express from 'express'
 
 const PATH_NOTIFICACION = "/notificaciones"
 
-export default function notificacionesRoutes(app,getController) {
+export default function notificacionesRoutes(getController) {
     const router = express.Router()
 
-    app.get("/notificaciones/no-leidas/:userId",(req,res) =>{
-        const { userId } = req.params
-        getController(NotificacionController).findUnreadByUser(userId,res)
+    router.get("/notificaciones/no-leidas/:userId",(req,res) =>{
+        //const { userId } = req.params.userId
+        getController(NotificacionController).findUnreadByUser(req,res)
     }
     )
     
-    app.get("/notificaciones/leidas/:userId",(req,res) =>{
+    router.get("/notificaciones/leidas/:userId",(req,res) =>{
         const { userId } = req.params
         getController(NotificacionController).findReadByUser(userId,res)
     }

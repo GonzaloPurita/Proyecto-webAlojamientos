@@ -1,9 +1,10 @@
-import { esMailValido, esNoNuloNiUndefined, esValorDelEnum } from "../../validadores/validadores"
-import { TipoDeUsuario } from "./enums/tipoDeUsuario.js"
+import { esMailValido, esNoNuloNiUndefined, esValorDelEnum } from "../../validadores/validadores.js"
+import { TipodeUsuario } from "./enums/tipoDeUsuario.js"
 class Usuario {
     #nombre
     #email
     #tipo
+    #id
     
     constructor (nombre, email, tipo) {
         esNoNuloNiUndefined(this.constructor.name, nombre, email, tipo)

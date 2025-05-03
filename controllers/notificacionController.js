@@ -5,22 +5,27 @@ export class NotificacionController {
     }
 
     //Endpoint para obtener la lista de notificaciones sin leer de un usuario
+    //TODO: verificar el userId en req.params
      findUnreadByUser = async (req,res) => {
         try {
-            const {userId} = req.params;
+            const {userId} = req.params.userId;
+            console.log("usurario recibido:", userId)
             if(!userId){
                 return res.status(400).json({error: "ID de usuario requerido"})
             }
 
             const notificaciones = await this.notificacionService.findUnreadByUser(userId);
 
-            if(!notificaciones.lenght){
+            if(!notificaciones.length){
                 return res.status(404).json({message:"No hay notificaciones sin leer"})
             }
 
             res.jason(notificaciones)
         } catch(error){
-            res.status(500).jason({error: "Error interno del servidor"})
+            console.error(error)
+            res.status(500).json({error: "Error interno del servidor",
+                                  detalle: error.message  
+            })
         }
     }
 

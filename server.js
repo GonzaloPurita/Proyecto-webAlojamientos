@@ -1,13 +1,17 @@
 import express from "express";
-import { registerGenericRoutes }from "./routes/registerGenericRoutes.js"
+import healtCheckRoute from "./routes/healthRoute.js"
+import notificacionesRoutes from "./routes/notificacionesRoutes.js"
+import routes from "./routes/routes.js"
 
 export class Server {
   #controllers = {};
   #app;
+  #routes
 
   constructor(app, port = 3000) {
     this.#app = app;
     this.port = port;
+    this.#routes = []
     this.#app.use(express.json());
   }
 
@@ -27,8 +31,13 @@ export class Server {
     return controller;
   }
 
+  addRoute(route) {
+    this.#routes.push(route)
+  }
+
   configureRoutes() {
-    registerGenericRoutes(this.app, this.getController.bind(this));
+    this.#routes.forEach(route => this.#app.use(route(this.getController.bind(this))))
+    //registerGenericRoutes(this.app, this.getController.bind(this));
   }
 
   launch() {
