@@ -11,16 +11,21 @@ export class AlojamientoRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
 
   async findAll() {
-    const data = await fs.readFile(AlojamientoRepository.alojamientosPath);
-    const dataObjects = JSON.parse(data);
-    const alojamientos = mapToAlojamientos(dataObjects);
-    return alojamientos;
+    const data = await fs.readFile(AlojamientoRepository.alojamientosPath)
+    const dataObjects = JSON.parse(data)
+    const alojamientos = mapToAlojamientos(dataObjects)
+    return alojamientos
   }
 
   async findByPage(pageNum, limitNum) {
-    const alojamientos = await this.findAll();
-    const offset = (pageNum - 1) * limitNum;
-    return alojamientos.slice(offset, offset + limitNum);
+    const alojamientos = await this.findAll()
+    const offset = (pageNum - 1) * limitNum
+    return alojamientos.slice(offset, offset + limitNum)
+  }
+
+  async findById(id) {
+    const alojamientos = await this.findAll()
+    producto = alojamientos.find(alojamiento => alojamiento.id === id)
   }
 
   async save(alojamiento) {
@@ -42,9 +47,9 @@ function mapToAlojamientos(dataObjects) {
 }
 
 function mapToAlojamiento(data) {
-  const pais = new Pais(data.direccion.ciudad.pais.nombre);
-  const ciudad = new Ciudad(data.direccion.ciudad.nombre, pais);
-  const direccion = new Direccion(data.direccion.calle, Number(data.direccion.altura), ciudad); // ToDo: Hay un temita con la altura, ni aun haciendo parseInt se pasa a Number, y tira error
-  const anfitrion = new Usuario(data.anifitrion.nombre, data.anifitrion.email, TipoDeUsuario.ANFITRION);
-  return new Alojamiento(anfitrion, data.nombre, direccion);
+  const pais = new Pais(data.direccion.ciudad.pais.nombre)
+  const ciudad = new Ciudad(data.direccion.ciudad.nombre, pais)
+  const direccion = new Direccion(data.direccion.calle, Number(data.direccion.altura), ciudad) // ToDo: Hay un temita con la altura, ni aun haciendo parseInt se pasa a Number, y tira error
+  const anfitrion = new Usuario(data.anifitrion.nombre, data.anifitrion.email, TipoDeUsuario.ANFITRION)
+  return new Alojamiento(anfitrion, data.nombre, direccion)
 }

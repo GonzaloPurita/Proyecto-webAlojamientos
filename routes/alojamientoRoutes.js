@@ -16,7 +16,7 @@ export default function alojamientoRoutes(getController) {
     }) 
 
     router.post(PATH_ALOJAMIENTO, (req, res) => {
-        getController(AlojamientoController).save(req, res)
+        getController(AlojamientoController).create(req, res)
     })
 
     return router // Devolvemos el router debido a que ya guarda todas las rutas y debido a que app.use necesita un Router como parametro
