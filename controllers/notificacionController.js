@@ -5,13 +5,13 @@ export class NotificacionController {
     }
 
     //TODO: el findeAll todavia no funciona
-    async findAll(req,res) {
+    findAll= async (req,res) => {
         try {
-            const notificaciones = this.notificacionService.findAll(req,res)
+            const notificaciones = await this.notificacionService.findAll(req,res)
             res.json(notificaciones)
         }
         catch (err){
-            res.status(500).json({error: "Error del servidor"})
+            res.status(500).json({error: "Error del servidor", mensaje: err.message})
         }
     }
 
