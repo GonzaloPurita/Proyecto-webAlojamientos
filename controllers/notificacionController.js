@@ -4,11 +4,22 @@ export class NotificacionController {
         this.notificacionService = notificacionService
     }
 
-    //Endpoint para obtener la lista de notificaciones sin leer de un usuario
-    //TODO: verificar el userId en req.params
-     findUnreadByUser = async (req,res) => {
+    //TODO: el findeAll todavia no funciona
+    async findAll(req,res) {
         try {
-            const {userId} = req.params.userId;
+            const notificaciones = this.notificacionService.findAll(req,res)
+            res.json(notificaciones)
+        }
+        catch (err){
+            res.status(500).json({error: "Error del servidor"})
+        }
+    }
+
+    //Endpoint para obtener la lista de notificaciones sin leer de un usuario
+    //TODO: chequear errores y ver si hay que aplicar errores personalizados
+    findUnreadByUser = async (req,res) => {
+        try {
+            const userId = req.params.userId;
             console.log("usurario recibido:", userId)
             if(!userId){
                 return res.status(400).json({error: "ID de usuario requerido"})
@@ -19,8 +30,7 @@ export class NotificacionController {
             if(!notificaciones.length){
                 return res.status(404).json({message:"No hay notificaciones sin leer"})
             }
-
-            res.jason(notificaciones)
+            res.json(notificaciones)
         } catch(error){
             console.error(error)
             res.status(500).json({error: "Error interno del servidor",
@@ -30,6 +40,7 @@ export class NotificacionController {
     }
 
     //Endpoint para obtener la lista de notificaciones leídas de un usuario
+    //TODO: chequear errores y ver si hay que aplicar errores personalizados
     findReadByUser = async (req,res) => {
         try {
             const { userId } = req.params
@@ -38,13 +49,22 @@ export class NotificacionController {
             }
 
             const notificacionesLeidas = await this.notificacionService.findReadByUser(userId)
+            if(!notificacionesLeidas.length){
+                return res.status(404).json({message:"Este usuario no tiene notificaciones leidas"})
+            }
+            
+            res.json(notificacionesLeidas)
+
         } catch(err){
-            res.status(500).json({error:"Error interno del servidor"})
+            res.status(500).json({error:"Error interno del servidor", message: err.message})
         }
     }
 
     //TODO: Endpoint para marcar una notificación como leída
     
+    //TODO: habria que hacer un endpoint para agregar un notificacion 
+
+    //TODO: habria que hacer un endpoint para modificar una notificacion
     
 }
 

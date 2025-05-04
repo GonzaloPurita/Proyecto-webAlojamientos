@@ -1,4 +1,4 @@
-import { Alojamiento } from "../models/entities/alojamiento.js"
+import {Notificacion} from "../models/entities/notificaciones/notificacion.js"
 import { Usuario } from "../models/entities/usuario.js";
 
 export class NotificacionService {
@@ -7,24 +7,46 @@ export class NotificacionService {
         this.notificacionRepository = notificacionRepository
     }
 
-    async findUnreadByUser(userId) {
-        const rawNotificaciones = await this.notificacionRepository.findUnreadByUser(userId);
-        return rawNotificaciones.map(notif => this.toNotificacionInstance(notif));
+    async findAll(req,res){
+        return await this.notificacionRepository.findAll()
     }
+
+    async findUnreadByUser(userId) {
+        const notificacionesSinLeer = await this.notificacionRepository.findUnreadByUser(userId)
+        return notificacionesSinLeer.map(notificacion => this.toDTO(notificacion))
+        
+    }   
 
     async findReadByUser(userId){
-        //TODO: hacer logica para encontrar todas las notificaciones leidas de un usuario
+        const notificacionesLeidas = await this.notificacionRepository.findReadByUser(userId)
+        return notificacionesLeidas.map(notificacion => this.toDTO(notificacion))
     }
 
-    toNotificacionInstance(notif) {
+    toDTO(notificacion){
+        return {
+            id: notificacion.id,
+            mensaje: notificacion.mensaje,
+            isRead: notificacion.isRead,
+            UserId: notificacion.UserId
+        }
+
+    }
+
+    mapToNotificaciones(dataObjects){
+        return dataObjects.map(this.mapToNotificacion)
+    }
+    
+    mapToNotificacion(notif) {
+        const usuario = new Usuario(notif.usuario.nombre, notif.usuario.email,TipodeUsuario.HUESPED,notif.usuario.UserId)
         return new Notificacion(
-            notif.id,
-            new Usuario(notif.usuario.id, notif.usuario.nombre, notif.usuario.email),
+            Number(notif.id),
             notif.mensaje,
-            notif.fecha,
+            usuario,
             notif.isRead
         );
     }
+
+    
 
     
 }

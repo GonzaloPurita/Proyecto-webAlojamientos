@@ -1,20 +1,22 @@
-import { esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores.js"
+import { esString, esDeLaClase, esNoNuloNiUndefined } from "../../../validadores/validadores.js"
 import { Usuario } from "../usuario.js"
 class Notificacion {
+    #id
     #mensaje
     #usuario
     #fechaAlta
     #leida
     #fechaLeida
     
-    constructor(mensaje, usuario) {
+    constructor(id, mensaje, usuario, isRead) {
         esNoNuloNiUndefined(this.constructor.name, mensaje, usuario)
         esDeLaClase(Usuario, usuario)
-        esString(mensaje)
+        //esString(mensaje)
         this.#mensaje = mensaje
         this.#usuario = usuario
         this.#fechaAlta = new Date() //TODO: Las fechas se inicializan siempre como hoy?
-        this.#leida = false
+        this.#leida = isRead
+        this.#id = id
     }
     
     marcarComoLeida() {
