@@ -19,6 +19,10 @@ class Usuario {
         esNoNuloNiUndefined(this.constructor.name, id)
         this.#id = id
     }
+
+    get id() {
+        return this.#id
+    }
     
     get nombre() {return this.#nombre}
 }

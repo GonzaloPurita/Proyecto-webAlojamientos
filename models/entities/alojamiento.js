@@ -54,6 +54,10 @@ class Alojamiento {
         this.#id = id
     }
 
+    get id(){
+        return this.#id
+    }
+
     get nombre() {
         return this.#nombre
     }

@@ -4,6 +4,11 @@ import { mapToDTO } from "../../funcionesMAP.js"
 import { mapToReserva } from "../../funcionesMAP.js"
 
 export class ReservasRepository {
+    constructor(huespedesRepository, alojamientosRepository) {
+        this.huespedesRepository = huespedesRepository
+        this.alojamientosRepository = alojamientosRepository
+      }
+
     static reservasPath = path.join("data", "reservas.json")    // TODO: Tal vez estaria bueno tener temporalmente un archivo en memoria con las reservas, al igual q con los alojamientos, etc
                                                                   // O simplemente una lista en repository (temporal)
     
@@ -14,7 +19,7 @@ export class ReservasRepository {
             return [];
         }
         const dataReservas = JSON.parse(data)  // a objetos js pelados
-        const reservas = mapToReserva(dataReservas)  // los parseo a objetos de la clase reserva
+        const reservas = mapToReserva(dataReservas, this.huespedesRepository, this.alojamientosRepository)  // los parseo a objetos de la clase reserva
         return reservas
     }
 

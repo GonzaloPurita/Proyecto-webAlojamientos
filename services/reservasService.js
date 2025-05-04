@@ -9,9 +9,9 @@ import { toDTO } from "../funcionesMAP.js";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
-      this.reservasRepository = reservasRepository
-      this.huespedesRepository = huespedesRepository
-      this.alojamientosRepository = alojamientosRepository
+    this.reservasRepository = reservasRepository
+    this.huespedesRepository = huespedesRepository
+    this.alojamientosRepository = alojamientosRepository
   }
 
   async findAll(req, res) { 

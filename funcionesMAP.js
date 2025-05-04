@@ -65,23 +65,24 @@ export function mapToDTOReservaOutput(reservas) {
 // MAP GENERICO
 
 export function toDTO(reserva) {
-  return {
+  const reservaDTO = {
     id: reserva.id,
-    //huespedId: reserva.alojamiento.id,
-    //alojamientoId: reserva.huespedReservador.id,
+    huespedId: reserva.huespedReservador.id,
+    alojamientoId: reserva.alojamiento.id,
     rangoFechas: {
       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
     },
     cantHuespedes: reserva.cantHuespedes,
   };
+  return reservaDTO
 }
 
 export function mapToDTO(reservas) {
   return reservas.map(toDTO);
 }
 
-export function toReserva(reservaDTO) {
+export function toReserva(reservaDTO, huespedesRepository, alojamientosRepository) {
   const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reservaDTO;
 
   const rangoFechasObj = {
@@ -90,14 +91,14 @@ export function toReserva(reservaDTO) {
   };
   //const rangoFechasClase = new RangoFechas(rangoFechasObj.fechaInicio, rangoFechasObj.fechaFin);
 
-  // const huesped = 
-  // const alojamiento = 
+  const huesped = huespedesRepository.findById(huespedId)
+  const alojamiento = alojamientosRepository.findById(alojamientoId)
 
-  const reserva = new Reserva(huesped, alojamiento, rangoFechasObj);
+  const reserva = new Reserva(huesped, alojamiento, rangoFechasObj)
   reserva.id = id; // Asignar el ID a la reserva
   return reserva;
 }
 
-export function mapToReserva(reservasDTO) {
-  return reservasDTO.map(toReserva);
+export function mapToReserva(reservasDTO, huespedesRepository, alojamientosRepository) {
+    return reservasDTO.map(reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository));
 }
