@@ -1,10 +1,14 @@
 import { CriterioAlojamiento } from "./criterioAlojamiento";
 
 export class CriterioCiudad extends CriterioAlojamiento {
+    #ciudad
     
     constructor(ciudad) {
-        this.ciudad = ciudad
+        super()
+        this.#ciudad = ciudad
     }
 
-    // ToDo
+    cumpleCriterio(alojamiento) {
+        return alojamiento.direccion.perteneceACiudad(this.#ciudad)
+    }
 }

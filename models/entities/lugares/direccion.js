@@ -6,7 +6,7 @@ class Direccion {
     #ciudad
     #latitud
     #longitud
-    
+
     constructor(calle, altura, ciudad) {
         esNoNuloNiUndefined(this.constructor.name, calle, altura, ciudad)
         esDeLaClase(Ciudad, ciudad)
@@ -27,14 +27,30 @@ class Direccion {
         this.#longitud = longitud
     }
 
-    get calle() {return this.#calle}
+    get calle() { return this.#calle }
 
-    get altura() {return this.#altura}
+    get altura() { return this.#altura }
 
-    perteneceA(ubicacion) {
-        return 
+    get latitud() { return this.#latitud }
+
+    get longitud() { return this.#longitud }
+
+    estaEnDireccion(unaCalle, unaAltura) {
+        return this.#calle == unaCalle && this.altura == unaAltura
+    }
+
+    estaEnCoordenadas(unaLatitud, unaLongitud) {
+        return this.#latitud == unaLatitud && this.#longitud == unaLongitud
+    }
+
+    perteneceACiudad(unaCiudad) {
+        return this.#ciudad == unaCiudad
+    }
+
+    perteneceAPais(pais) {
+        return this.#ciudad.perteneceAPais(pais)
     }
 
 }
 
-export {Direccion}
+export { Direccion }

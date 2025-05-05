@@ -1,10 +1,14 @@
 import { CriterioAlojamiento } from "./criterioAlojamiento";
 
 export class CriterioPais extends CriterioAlojamiento {
-    
+    #pais
+
     constructor(pais) {
-        this.pais = pais
+        super()
+        this.#pais = pais
     }
 
-    // ToDo    
+    cumpleCriterio(alojamiento) {
+        alojamiento.direccion.estaEnPais(this.#pais)
+    }
 }
