@@ -97,6 +97,7 @@ export async function toReserva(reservaDTO, huespedesRepository, alojamientosRep
   const alojamiento = await alojamientosRepository.findById(alojamientoId)
 
   const reserva = new Reserva(huesped, alojamiento, rangoFechasClase)
+  reserva.cantHuespedes = cantHuespedes;
   return reserva;
 }
 
