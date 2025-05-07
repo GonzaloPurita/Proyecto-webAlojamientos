@@ -5,6 +5,8 @@ import { Direccion } from "./models/entities/lugares/direccion.js";
 import { Ciudad } from "./models/entities/lugares/ciudad.js";
 import { Pais } from "./models/entities/lugares/pais.js";
 import { RangoFechas } from "./models/entities/rangoFechas.js";
+import { HuespedesRepository } from "./models/repositories/huespedesRepository.js";
+import { AlojamientoRepository } from "./models/repositories/alojamientosRepository.js";
 
 // TO DTO posta
 
@@ -82,23 +84,22 @@ export function mapToDTO(reservas) {
   return reservas.map(toDTO);
 }
 
-export function toReserva(reservaDTO, huespedesRepository, alojamientosRepository) {
+export async function toReserva(reservaDTO, huespedesRepository, alojamientosRepository) {
   const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reservaDTO;
 
   const rangoFechasObj = {
     fechaInicio: new Date(rangoFechas.fechaInicio),
     fechaFin: new Date(rangoFechas.fechaFin),
   };
-  //const rangoFechasClase = new RangoFechas(rangoFechasObj.fechaInicio, rangoFechasObj.fechaFin);
+  const rangoFechasClase = new RangoFechas(rangoFechasObj.fechaInicio, rangoFechasObj.fechaFin);
 
-  const huesped = huespedesRepository.findById(huespedId)
-  const alojamiento = alojamientosRepository.findById(alojamientoId)
+  const huesped = await huespedesRepository.findById(huespedId)
+  const alojamiento = await alojamientosRepository.findById(alojamientoId)
 
-  const reserva = new Reserva(huesped, alojamiento, rangoFechasObj)
-  reserva.id = id; // Asignar el ID a la reserva
+  const reserva = new Reserva(huesped, alojamiento, rangoFechasClase)
   return reserva;
 }
 
 export function mapToReserva(reservasDTO, huespedesRepository, alojamientosRepository) {
-    return reservasDTO.map(reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository));
+    return reservasDTO.map(async reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository));
 }

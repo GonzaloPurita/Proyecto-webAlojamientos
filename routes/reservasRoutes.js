@@ -15,7 +15,7 @@ export default function reservasRoutes(getController) {
   });
 
   router.get("/reservas", async (req, res) => {
-    getController(ReservasController).findAll(req, res)
+    await getController(ReservasController).findAll(req, res)
     // try {
     //   getController(reservasController).findAll(req, res)
     // } catch (error) {

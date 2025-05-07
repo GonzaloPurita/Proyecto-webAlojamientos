@@ -19,8 +19,20 @@ export class ReservasRepository {
             return [];
         }
         const dataReservas = JSON.parse(data)  // a objetos js pelados
-        const reservas = mapToReserva(dataReservas, this.huespedesRepository, this.alojamientosRepository)  // los parseo a objetos de la clase reserva
+        //const promesasResueltas = await Promise.all(dataReservas); // Resolver las promesas si es necesario
+        const reservas = await mapToReserva(dataReservas, this.huespedesRepository, this.alojamientosRepository)  // los parseo a objetos de la clase reserva
         return reservas
+    }
+
+    async countAll() {
+        const reservas = await this.findAll()
+        return reservas.length
+    }
+
+    async findByPage(pageNum, limitNum) {
+        const reservas = await this.findAll()  
+        const offset = (pageNum - 1) * limitNum 
+        return reservas.slice(offset, offset + limitNum) 
     }
 
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva

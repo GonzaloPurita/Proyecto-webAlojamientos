@@ -1,6 +1,6 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import { Alojamiento } from "../../models/entities/alojamientos/alojamiento.js";
+import { Alojamiento } from "../entities/alojamiento.js";
 import { Usuario } from "../entities/usuario.js";
 import { Direccion } from "../entities/lugares/direccion.js";
 import { TipoDeUsuario } from "../entities/enums/tipoDeUsuario.js";

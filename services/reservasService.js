@@ -1,11 +1,11 @@
 import { Alojamiento } from "../models/entities/alojamiento.js";
 import { RangoFechas } from "../models/entities/rangoFechas.js";
 import { Usuario } from "../models/entities/usuario.js";
-import { Reserva } from "../models/entities/reservas/reserva.js"
+import { Reserva } from "../models/entities/reservas/reserva.js";
 import { Direccion } from "../models/entities/lugares/direccion.js";
 import { Ciudad } from "../models/entities/lugares/ciudad.js";
 import { Pais } from "../models/entities/lugares/pais.js";
-import { toDTO } from "../funcionesMAP.js";
+import { toDTO, mapToDTO } from "../funcionesMAP.js";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
@@ -14,8 +14,24 @@ export class ReservaService {
     this.alojamientosRepository = alojamientosRepository
   }
 
-  async findAll(req, res) { 
-    await this.reservasRepository.findAll();
+  async findAll({ page = 1, limit = 10 }) { 
+    const pageNum = Math.max(Number(page), 1)
+    const limitNum = Math.min(Math.max(Number(limit), 1), 100)
+
+    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum)  // productRepository.findByPage devuelve una promesa
+    reservas = await Promise.all(reservas)
+
+    const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
+    const total_pages = Math.ceil(total / limitNum)  // total de paginas a mostrar
+    
+    const data = reservas.map(reserva => toDTO(reserva))
+    return {  // retorno los datos paginados
+      page: pageNum,
+      per_page: limitNum,
+      total: total,
+      total_pages: total_pages,
+      data: data,
+    }
   }
 
   async create(huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
