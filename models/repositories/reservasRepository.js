@@ -19,8 +19,10 @@ export class ReservasRepository {
             return [];
         }
         const dataReservas = JSON.parse(data)  // a objetos js pelados
-        //const promesasResueltas = await Promise.all(dataReservas); // Resolver las promesas si es necesario
-        const reservas = await mapToReserva(dataReservas, this.huespedesRepository, this.alojamientosRepository)  // los parseo a objetos de la clase reserva
+        //const reservas = await mapToReserva(dataReservas, this.huespedesRepository, this.alojamientosRepository)  // los parseo a objetos de la clase reserva
+        const reservas = await Promise.all(
+            mapToReserva(dataReservas, this.huespedesRepository, this.alojamientosRepository)
+        );
         return reservas
     }
 
@@ -31,7 +33,8 @@ export class ReservasRepository {
 
     async findByPage(pageNum, limitNum) {
         const reservas = await this.findAll()  
-        const offset = (pageNum - 1) * limitNum 
+        const offset = (pageNum - 1) * limitNum
+        
         return reservas.slice(offset, offset + limitNum) 
     }
 

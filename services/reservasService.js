@@ -19,12 +19,12 @@ export class ReservaService {
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
 
     let reservas = await this.reservasRepository.findByPage(pageNum, limitNum)  // productRepository.findByPage devuelve una promesa
-    reservas = await Promise.all(reservas)
+    // reservas = await Promise.all(reservas)
 
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
     const total_pages = Math.ceil(total / limitNum)  // total de paginas a mostrar
     
-    const data = reservas.map(reserva => toDTO(reserva))
+    const data = mapToDTO(reservas)
     return {  // retorno los datos paginados
       page: pageNum,
       per_page: limitNum,
