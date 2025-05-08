@@ -14,7 +14,7 @@ export default function reservasRoutes(getController) {
     // }
   });
 
-  router.get("/reservas", async (req, res) => {
+  router.get("/reservas", async (req, res) => { // ruta para filtrar por ID huesped ---> localhost:3000/reservas?huespedId=1
     await getController(ReservasController).findAll(req, res)
     // try {
     //   getController(reservasController).findAll(req, res)
@@ -24,12 +24,12 @@ export default function reservasRoutes(getController) {
   }
   );
 
-  // router.get("/reservas/:huespedReservadorId", async (req, res, next) => {
-  //   try {
-  //     await getController(reservasController).findByHuespedResevadorId(req, res)
-  //   } catch (err) {
-  //     next(err)
-  //   }
+  // router.get("/reservas/:huespedId", async (req, res) => {
+  //   await getController(ReservasController).findByHuespedResevadorId(req, res)
+  //   // try {
+  //   // } catch (err) {
+  //   //   next(err)
+  //   // }
   // }
   // );
 
