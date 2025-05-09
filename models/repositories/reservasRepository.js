@@ -40,7 +40,7 @@ export class ReservasRepository {
 
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
         const reservas = await this.findAll()
-        //reserva.id = reservas.length + 1
+        reserva.id = reservas.length + 1
         reservas.push(reserva)
         const reservasDTO = mapToDTO(reservas)  // los paso a json para guardarlos en el archivo
         await fs.writeFile(ReservasRepository.reservasPath, JSON.stringify(reservasDTO))

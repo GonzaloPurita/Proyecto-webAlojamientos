@@ -45,7 +45,7 @@ export class ReservaService {
     return reservasFiltradas
   }
 
-  async create(id, huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
+  async create(huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
 
     const huesped = await this.huespedesRepository.findById(huespedId)
     const alojamiento = await this.alojamientosRepository.findById(alojamientoId) // me devuelve el alojamiento como de la clase Alojamiento
@@ -66,7 +66,6 @@ export class ReservaService {
 
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
     nuevaReserva.cantHuespedes = cantHuespedes
-    nuevaReserva.id = id
     await this.reservasRepository.save(nuevaReserva)
     return toDTO(nuevaReserva)
   }
