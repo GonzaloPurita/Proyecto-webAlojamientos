@@ -5,9 +5,9 @@ export class ReservasController {
     }
 
     async findAll(req, res) {
-        const { page = 1, limit = 10 } = req.query;
-        const reservas = await this.reservasService.findAll({ page, limit});  // es el ultimo wait del findAll.
-        res.json(reservas);
+        const parametros = req.query
+        const reservas = await this.reservasService.findAll(parametros)  // es el ultimo wait del findAll.
+        res.json(reservas)
     };
     
     async create(req, res) {

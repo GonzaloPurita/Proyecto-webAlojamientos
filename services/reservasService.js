@@ -14,11 +14,14 @@ export class ReservaService {
     this.alojamientosRepository = alojamientosRepository
   }
 
-  async findAll({ page = 1, limit = 10 }) { 
+  async findAll(reqQuery) { 
+    const { page = 1, limit = 20, huespedId } = reqQuery  // el huespedId puede ser null o undefined, no hara ningun filtrado
+
     const pageNum = Math.max(Number(page), 1)
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
 
-    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum)  // productRepository.findByPage devuelve una promesa
+    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum)  // reservasRepository.findByPage devuelve una promesa
+    reservas = this.aplicarFiltrado(reservas, huespedId)  // TODO: no se si hacer el filtrado antes o despues de paginar
     // reservas = await Promise.all(reservas)
 
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
@@ -34,10 +37,18 @@ export class ReservaService {
     }
   }
 
+  aplicarFiltrado(reservas, huespedId) {
+    if(huespedId == null || huespedId == undefined) return reservas
+    const reservasFiltradas = reservas.filter(reserva => {
+      return reserva.huespedReservador.id == huespedId
+    })
+    return reservasFiltradas
+  }
+
   async create(huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
 
-    // const huesped = await this.huespedesRepository.findById(huespedReservadorID)
-    // const alojamiento = await this.alojamientosRepository.findById(alojamientoID) // me devuelve el alojamiento como de la clase Alojamiento
+    const huesped = await this.huespedesRepository.findById(huespedId)
+    const alojamiento = await this.alojamientosRepository.findById(alojamientoId) // me devuelve el alojamiento como de la clase Alojamiento
     
     // TODO: Funcion aparte
     // const dataRangoFecha = JSON.parse(rangoFechas);  // de json a objeto js pelados
@@ -52,11 +63,6 @@ export class ReservaService {
     // if (!alojamiento.puedenAlojarse(cantHuespedes)) {
     //   throw new CantidadHuespedesInvalidaError(cantHuespedes) //TODO: Crear error personalizado
     // }
-
-    const huesped = new Usuario('gonza', '@', 'huesped')
-    huesped.id = huespedId
-    const alojamiento = new Alojamiento(new Usuario('gonza', '@', 'huesped'), 'alojamiento', new Direccion('calle', '10', new Ciudad('ciudad', new Pais('pais'))))
-    alojamiento.id = alojamientoId
 
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
     nuevaReserva.cantHuespedes = cantHuespedes

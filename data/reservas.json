@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 [{"huespedId":2,"alojamientoId":5,"rangoFechas":{"fechaInicio":"2025-05-03T10:00:00.000Z","fechaFin":"2025-06-03T10:00:00.000Z"},"cantHuespedes":1},{"id":2,"huespedId":2,"alojamientoId":5,"rangoFechas":{"fechaInicio":"2025-05-03T10:00:00.000Z","fechaFin":"2025-06-03T10:00:00.000Z"},"cantHuespedes":1}]
+=======
+[{"id":1,"huespedId":2,"alojamientoId":5,"rangoFechas":{"fechaInicio":"2025-05-03T10:00:00.000Z","fechaFin":"2025-06-03T10:00:00.000Z"},"cantHuespedes":1},{"id":2,"huespedId":2,"alojamientoId":5,"rangoFechas":{"fechaInicio":"2025-05-03T10:00:00.000Z","fechaFin":"2025-06-03T10:00:00.000Z"},"cantHuespedes":4}]
+>>>>>>> 4c90eee07d802f4f2e03599af7affe58bfd310d1
