@@ -29,17 +29,13 @@ export default function reservasRoutes(getController) {
   }
   );
 
-  // router.get("/reservas/:huespedId", async (req, res) => {
-  //   await getController(ReservasController).findByHuespedResevadorId(req, res)
-  //   // try {
-  //   // } catch (err) {
-  //   //   next(err)
-  //   // }
-  // }
-  // );
-
   router.delete("/reservas/:id", async (req, res) => {
     await getController(ReservasController).delete(req, res)
+  }
+  );
+
+  router.put("/reservas/:id", (req, res) => {
+    getController(ReservasController).update(req, res)
   }
   );
 

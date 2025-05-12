@@ -32,4 +32,9 @@ export class ReservasController {
         await this.reservasService.delete(req.params.id);
         res.status(204).send();
     }
+
+    async update(req, res) {
+        const actualizado = await this.reservasService.update(req.params.id, req.body);
+        res.json(actualizado);
+    }
 }

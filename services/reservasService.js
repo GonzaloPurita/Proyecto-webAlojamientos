@@ -79,6 +79,12 @@ export class ReservaService {
     const deleted = await this.reservasRepository.deleteById(id);
     return deleted;
   }
+
+  async update(id, reserva) {
+    reserva.id = id;
+    const reservaActualizada = await this.reservasRepository.save(reserva);
+    return toDTO(reservaActualizada);
+  }
 }
 
 
