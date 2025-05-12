@@ -22,4 +22,9 @@ export class ReservasController {
 
         res.status(201).json(nuevaReserva);
     }
+
+    async delete(req, res) {
+        await this.reservasService.delete(req.params.id);
+        res.status(204).send();
+    }
 }

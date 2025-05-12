@@ -68,9 +68,8 @@ export function mapToDTOReservaOutput(reservas) {
 
 export function toDTO(reserva) {
   const reservaDTO = {
-    id: reserva.id,
-    huespedId: reserva.huespedReservador.id,
-    alojamientoId: reserva.alojamiento.id,
+    // huespedId: reserva.huespedReservador.id,
+    // alojamientoId: reserva.alojamiento.id,
     rangoFechas: {
       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
@@ -85,7 +84,7 @@ export function mapToDTO(reservas) {
 }
 
 export async function toReserva(reservaDTO, huespedesRepository, alojamientosRepository) {
-  const { id, huespedId, alojamientoId, rangoFechas, cantHuespedes } = reservaDTO;
+  const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reservaDTO;
 
   const rangoFechasObj = {
     fechaInicio: new Date(rangoFechas.fechaInicio),
@@ -98,10 +97,9 @@ export async function toReserva(reservaDTO, huespedesRepository, alojamientosRep
 
   const reserva = new Reserva(huesped, alojamiento, rangoFechasClase)
   reserva.cantHuespedes = cantHuespedes
-  reserva.id = id
   return reserva
 }
 
 export function mapToReserva(reservasDTO, huespedesRepository, alojamientosRepository) {
-    return reservasDTO.map(async reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository))
+  return reservasDTO.map(async reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository))
 }

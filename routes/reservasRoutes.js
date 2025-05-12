@@ -33,6 +33,11 @@ export default function reservasRoutes(getController) {
   // }
   // );
 
+  router.delete("/reservas/:id", async (req, res) => {
+    await getController(ReservasController).delete(req, res)
+  }
+  );
+
   //router.use(productsErrorHandler)
 
   return router

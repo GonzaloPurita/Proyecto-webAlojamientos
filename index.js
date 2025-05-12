@@ -6,6 +6,7 @@ import { ReservasController } from "./controllers/reservasController.js";
 import { AlojamientoRepository } from "./models/repositories/alojamientosRepository.js";
 import { HuespedesRepository } from "./models/repositories/huespedesRepository.js";
 import routes from "./routes/routes.js";
+import { MongoDBClient } from "./config/database.js";
 
 dotenv.config(); 
 
@@ -21,7 +22,7 @@ MongoDBClient.connect();
 const huespedesRepository = new HuespedesRepository()
 const alojamientosRepository = new AlojamientoRepository()
 
-const reservasRepository = new ReservasRepository(huespedesRepository, alojamientosRepository)
+const reservasRepository = new ReservasRepository()
 const reservasService = new ReservaService(reservasRepository, huespedesRepository, alojamientosRepository)
 const reservasController = new ReservasController(reservasService)
 

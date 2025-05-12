@@ -15,13 +15,13 @@ export class ReservaService {
   }
 
   async findAll(reqQuery) { 
-    const { page = 1, limit = 20, huespedId } = reqQuery  // el huespedId puede ser null o undefined, no hara ningun filtrado
+    const { page, limit, ...parametrosCriterios } = reqQuery  // el huespedId puede ser null o undefined, no hara ningun filtrado
 
     const pageNum = Math.max(Number(page), 1)
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
 
-    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum)  // reservasRepository.findByPage devuelve una promesa
-    reservas = this.aplicarFiltrado(reservas, huespedId)  // TODO: no se si hacer el filtrado antes o despues de paginar
+    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum, parametrosCriterios)  // reservasRepository.findByPage devuelve una promesa
+    //reservas = this.aplicarFiltrado(reservas, huespedId)
     // reservas = await Promise.all(reservas)
 
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
@@ -68,6 +68,11 @@ export class ReservaService {
     nuevaReserva.cantHuespedes = cantHuespedes
     await this.reservasRepository.save(nuevaReserva)
     return toDTO(nuevaReserva)
+  }
+
+  async delete(id) {
+    const deleted = await this.reservasRepository.deleteById(id);
+    return deleted;
   }
 }
 
