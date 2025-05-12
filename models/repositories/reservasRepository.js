@@ -30,6 +30,10 @@ export class ReservasRepository {
         return reservas.slice(offset, offset + limitNum) 
     }
 
+    async findById(id) {
+        return await this.model.findById(id);
+    }
+
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
         if(reserva.id) {
             // PUT

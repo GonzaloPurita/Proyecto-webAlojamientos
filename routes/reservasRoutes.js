@@ -24,6 +24,11 @@ export default function reservasRoutes(getController) {
   }
   );
 
+  router.get("/reservas/:id", (req, res) => {
+    getController(ReservasController).findById(req, res)
+  }
+  );
+
   // router.get("/reservas/:huespedId", async (req, res) => {
   //   await getController(ReservasController).findByHuespedResevadorId(req, res)
   //   // try {

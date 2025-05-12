@@ -9,6 +9,11 @@ export class ReservasController {
         const reservas = await this.reservasService.findAll(parametros)  // es el ultimo wait del findAll.
         res.json(reservas)
     };
+
+    async findById(req, res) {
+        const reserva = await this.reservasService.findById(req.params.id);
+        res.json(reserva);
+    }
     
     async create(req, res) {
         const reserva = req.body;

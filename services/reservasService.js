@@ -45,6 +45,11 @@ export class ReservaService {
     return reservasFiltradas
   }
 
+  async findById(id) {
+    const reserva = await this.reservasRepository.findById(id);
+    return toDTO(reserva);
+  }
+
   async create(huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
 
     const huesped = await this.huespedesRepository.findById(huespedId)
