@@ -68,7 +68,12 @@ export function mapToDTOReservaOutput(reservas) {
 
 export function toDTO(reserva) {
   const reservaDTO = {
-    // huespedId: reserva.huespedReservador.id,
+    huesped: {
+      id: reserva.huespedReservador._id, 
+      nombre: reserva.huespedReservador.nombre,
+      email: reserva.huespedReservador.email,
+      tipo: reserva.huespedReservador.tipo,
+    },
     // alojamientoId: reserva.alojamiento.id,
     rangoFechas: {
       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),

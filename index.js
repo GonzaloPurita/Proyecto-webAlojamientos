@@ -5,6 +5,8 @@ import { ReservaService } from "./services/reservasService.js";
 import { ReservasController } from "./controllers/reservasController.js";
 import { AlojamientoRepository } from "./models/repositories/alojamientosRepository.js";
 import { HuespedesRepository } from "./models/repositories/huespedesRepository.js";
+import { HuespedesService } from "./services/huespedesService.js";
+import { HuespedesController } from "./controllers/huespedesController.js";
 import routes from "./routes/routes.js";
 import { MongoDBClient } from "./config/database.js";
 
@@ -29,6 +31,11 @@ const reservasController = new ReservasController(reservasService)
 // Registro del controlador en el servidor
 //server.setController(HealthController, healthController);
 server.setController(ReservasController, reservasController);
+
+const huespedesService = new HuespedesService(huespedesRepository)
+const huespedesController = new HuespedesController(huespedesService)
+
+server.setController(HuespedesController, huespedesController);
 
 // Configuración de rutas y lanzamiento
 routes.forEach(r => {

@@ -19,7 +19,7 @@ export class ReservasController {
         const reserva = req.body;
         const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;
     
-        if (typeof huespedId !== "number" || typeof alojamientoId !== "number" || !rangoFechas || typeof cantHuespedes !== "number") {  // que en el body le lleguen numero o strings
+        if (typeof huespedId !== "string" || typeof alojamientoId !== "number" || !rangoFechas || typeof cantHuespedes !== "number") {  // que en el body le lleguen numero o strings
           return res.status(400).json({ error: "Datos inválidos" });
         }
     

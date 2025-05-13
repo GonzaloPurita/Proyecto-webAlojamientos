@@ -1,12 +1,8 @@
-import { Alojamiento } from "../models/entities/alojamiento.js";
 import { RangoFechas } from "../models/entities/rangoFechas.js";
-import { Usuario } from "../models/entities/usuario.js";
 import { Reserva } from "../models/entities/reservas/reserva.js";
-import { Direccion } from "../models/entities/lugares/direccion.js";
-import { Ciudad } from "../models/entities/lugares/ciudad.js";
-import { Pais } from "../models/entities/lugares/pais.js";
 import { toDTO, mapToDTO } from "../funcionesMAP.js";
 import { ConflictError } from "../models/excepciones/conflictError.js";
+import mongoose from "mongoose";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
@@ -76,8 +72,8 @@ export class ReservaService {
 
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
     nuevaReserva.cantHuespedes = cantHuespedes
-    await this.reservasRepository.save(nuevaReserva)
-    return toDTO(nuevaReserva)
+    const reservGuardada = await this.reservasRepository.save(nuevaReserva)
+    return toDTO(reservGuardada)
   }
 
   async delete(id) {

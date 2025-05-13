@@ -16,12 +16,11 @@ const rangoFechasSchema = new mongoose.Schema({
 rangoFechasSchema.loadClass(RangoFechas);
 
 const reservaSchema = new mongoose.Schema({
-    // huespedId: {
-    //     //type: mongoose.Schema.Types.ObjectId,
-    //     //ref: 'Usuario',
-    //     type: Number,
-    //     required: true
-    // },
+    huespedReservador: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Huesped',
+        required: true
+    },
     // alojamientoId: {
     //     //type: mongoose.Schema.Types.ObjectId,
     //     //ref: 'Alojamiento',

@@ -1,5 +1,5 @@
 import { ReservasController } from "../controllers/reservasController.js";
-import express from 'express'
+import express from 'express';
 import { errorHandler } from "../middleware/errorHandler.js";
 
 export default function reservasRoutes(getController) {
@@ -14,28 +14,39 @@ export default function reservasRoutes(getController) {
     }
   });
 
-  router.get("/reservas", async (req, res) => { // ruta para filtrar por ID huesped ---> localhost:3000/reservas?huespedId=1
-    await getController(ReservasController).findAll(req, res)
-    // try {
-    //   getController(reservasController).findAll(req, res)
-    // } catch (error) {
-    //   next(error)
-    // }
+  router.get("/reservas", async (req, res, next) => { // ruta para filtrar por ID huesped ---> localhost:3000/reservas?huespedId=1
+    try {
+      await getController(ReservasController).findAll(req, res)
+    } catch (err) {
+      next(err)
+    }
   }
   );
 
-  router.get("/reservas/:id", (req, res) => {
-    getController(ReservasController).findById(req, res)
+  router.get("/reservas/:id", async (req, res, next) => {
+    try {
+      await getController(ReservasController).findById(req, res)
+    } catch (err) {
+      next(err)
+    }
   }
   );
 
-  router.delete("/reservas/:id", async (req, res) => {
-    await getController(ReservasController).delete(req, res)
+  router.delete("/reservas/:id", async (req, res, next) => {
+    try {
+      await getController(ReservasController).delete(req, res)
+    } catch (err) {
+      next(err)
+    }
   }
   );
 
-  router.put("/reservas/:id", (req, res) => {
-    getController(ReservasController).update(req, res)
+  router.put("/reservas/:id", async (req, res, next) => {
+    try {
+      await getController(ReservasController).update(req, res)
+    } catch (err) {
+      next(err)
+    }
   }
   );
 
