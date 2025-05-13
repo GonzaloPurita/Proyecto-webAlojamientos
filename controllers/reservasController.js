@@ -5,9 +5,9 @@ export class ReservasController {
     }
 
     async findAll(req, res) {
-        const parametros = req.query
-        const reservas = await this.reservasService.findAll(parametros)  // es el ultimo wait del findAll.
-        res.json(reservas)
+        const parametros = req.query;
+        const reservas = await this.reservasService.findAll(parametros);
+        res.json(reservas);
     };
 
     async findById(req, res) {

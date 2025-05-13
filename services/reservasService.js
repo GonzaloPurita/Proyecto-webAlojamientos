@@ -6,6 +6,7 @@ import { Direccion } from "../models/entities/lugares/direccion.js";
 import { Ciudad } from "../models/entities/lugares/ciudad.js";
 import { Pais } from "../models/entities/lugares/pais.js";
 import { toDTO, mapToDTO } from "../funcionesMAP.js";
+import { ConflictError } from "../models/excepciones/conflictError.js";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
@@ -52,6 +53,10 @@ export class ReservaService {
 
   async create(huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
 
+    if(cantHuespedes <= 0) {
+      throw new ConflictError('La cantidad de huespedes no puede ser menor a 1');
+    }
+
     const huesped = await this.huespedesRepository.findById(huespedId)
     const alojamiento = await this.alojamientosRepository.findById(alojamientoId) // me devuelve el alojamiento como de la clase Alojamiento
     
@@ -61,9 +66,9 @@ export class ReservaService {
     const fechaFin = new Date(rangoFechas.fechaFin);
     const nuevoRango = new RangoFechas(fechaInicio, fechaFin);
 
-    // if (!alojamiento.estasDisponibleEn(nuevoRango)) {
-    //   throw new RangoNoDisponibleError(nuevoRango) //TODO: Crear error personalizado
-    // }
+    if (!alojamiento.estasDisponibleEn(nuevoRango)) {
+      throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${rangoFechas.fechaInicio} - ${rangoFechas.fechaFin}`);
+    }
     
     // if (!alojamiento.puedenAlojarse(cantHuespedes)) {
     //   throw new CantidadHuespedesInvalidaError(cantHuespedes) //TODO: Crear error personalizado

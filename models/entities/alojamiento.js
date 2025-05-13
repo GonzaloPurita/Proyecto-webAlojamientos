@@ -54,8 +54,8 @@ class Alojamiento {
     }
 
     estasDisponibleEn(rangoConsultado) {
-        if(!(rangoConsultado instanceof RangoFechas))
-            throw new Error("Instancia de rango a consultar inválida")
+        // if(!(rangoConsultado instanceof RangoFechas))
+        //     throw new Error("Instancia de rango a consultar inválida")
         return this.#reservasEnPie().every(reserva => !reserva.rangoFechas.coincideCon(rangoConsultado))
     }
     
@@ -70,7 +70,7 @@ class Alojamiento {
     }
 
     puedenAlojarse(cantHuespedes) {
-        if(typeof cantHuespedes !== 'number') throw new Error ("Valor inválidos")
+        //if(typeof cantHuespedes !== 'number') throw new Error ("Valor inválidos")
         return cantHuespedes <= this.cantHuespedMax
     }
 

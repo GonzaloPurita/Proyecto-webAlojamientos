@@ -1,17 +1,17 @@
 import { ReservasController } from "../controllers/reservasController.js";
 import express from 'express'
+import { errorHandler } from "../middleware/errorHandler.js";
 
 export default function reservasRoutes(getController) {
   const router = express.Router()
 
   // Creación de una reserva, asegurando la disponibilidad del alojamiento en las fechas seleccionadas.
-  router.post("/reservas", async (req, res) => {
-    await getController(ReservasController).create(req, res)
-    // try {
-    //   await getController(reservasController).create(req, res)
-    // } catch (err) {
-    //   next(err)
-    // }
+  router.post("/reservas", async (req, res, next) => {
+    try {
+      await getController(ReservasController).create(req, res)
+    } catch (err) {
+      next(err)
+    }
   });
 
   router.get("/reservas", async (req, res) => { // ruta para filtrar por ID huesped ---> localhost:3000/reservas?huespedId=1
@@ -39,7 +39,7 @@ export default function reservasRoutes(getController) {
   }
   );
 
-  //router.use(productsErrorHandler)
+  router.use(errorHandler);
 
   return router
 }
