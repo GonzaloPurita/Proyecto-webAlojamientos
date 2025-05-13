@@ -18,7 +18,8 @@ class Reserva {
     
     constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
         esNoNuloNiUndefined(this.constructor.name, huespedReservador, alojamiento, rangoFechas)
-        sonDeLaClase([huespedReservador, alojamiento, rangoFechas], [Usuario, Alojamiento, RangoFechas])  //TODO: les parece mejor asi o de forma individual? De esta forma cada vez que querramos agregar un nuevo atributo a la reserva tenemos que agregarlo en el constructor y en el validador de la clase
+        // comente lo de abajo porque en el service de la reserva no le estoy guardando un huespedReservador como entidad Usuario, le stoy guardando el documento de la BD
+        //sonDeLaClase([huespedReservador, alojamiento, rangoFechas], [Usuario, Alojamiento, RangoFechas])  //TODO: les parece mejor asi o de forma individual? De esta forma cada vez que querramos agregar un nuevo atributo a la reserva tenemos que agregarlo en el constructor y en el validador de la clase
         this.fechaAlta = new Date()
         this.huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
         this.alojamiento = alojamiento

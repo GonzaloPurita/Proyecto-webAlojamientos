@@ -10,20 +10,20 @@ export class HuespedesRepository {
 
   async findById(id) {
     const huespedEnBD = await this.model.findById(id);
-    const huesped = new Usuario(huespedEnBD.nombre, huespedEnBD.email, huespedEnBD.tipo);
-    huesped.id = huespedEnBD._id;
-    return huesped;
+    // const huesped = new Usuario(huespedEnBD.nombre, huespedEnBD.email, huespedEnBD.tipo);
+    // huesped.id = huespedEnBD._id;
+    return huespedEnBD;
   }
 
   async save(huesped) {  // le llega la reserva ya parseada a la clase reserva
-    if(huesped.id) {
+    if(huesped._id) {
         // PUT
-        return this.model.findByIdAndUpdate(huesped.id, huesped);
+        return this.model.findByIdAndUpdate(huesped._id, huesped, { new: true, runValidators: true });
     }
     else {
         // POST
         const nuevoHuesped = new this.model(huesped);
-        const huespedGuardado = nuevoHuesped.save();
+        const huespedGuardado = await nuevoHuesped.save();
         return huespedGuardado;
     }
 }

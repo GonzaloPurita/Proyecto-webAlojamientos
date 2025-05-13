@@ -68,8 +68,8 @@ export function mapToDTOReservaOutput(reservas) {
 
 export function toDTO(reserva) {
   const reservaDTO = {
+    id: reserva._id,
     huesped: {
-      id: reserva.huespedReservador._id, 
       nombre: reserva.huespedReservador.nombre,
       email: reserva.huespedReservador.email,
       tipo: reserva.huespedReservador.tipo,

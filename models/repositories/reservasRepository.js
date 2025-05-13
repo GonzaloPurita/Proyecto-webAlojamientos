@@ -37,11 +37,11 @@ export class ReservasRepository {
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
         if(reserva.id) {
             // PUT
-            return this.model.findByIdAndUpdate(reserva.id, reserva).populate('huespedReservador');
+            return this.model.findByIdAndUpdate(reserva.id, reserva, { new: true, runValidators: true }).populate('huespedReservador');
         }
         else {
             // POST
-            reserva.huespedReservador = reserva.huespedReservador.id;
+            //reserva.huespedReservador = reserva.huespedReservador._id;
             const nuevaReserva = new this.model(reserva);
             const reservaGuardada = await nuevaReserva.save();
             return this.model.findById(reservaGuardada._id).populate('huespedReservador');
