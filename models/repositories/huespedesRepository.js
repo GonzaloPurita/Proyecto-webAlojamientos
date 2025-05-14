@@ -16,7 +16,7 @@ export class HuespedesRepository {
   }
 
   async save(huesped) {  // le llega la reserva ya parseada a la clase reserva
-    if(huesped._id) {
+    if(huesped.id) {
         // PUT
         return this.model.findByIdAndUpdate(huesped._id, huesped, { new: true, runValidators: true });
     }

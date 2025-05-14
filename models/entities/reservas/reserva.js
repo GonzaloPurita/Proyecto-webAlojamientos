@@ -28,58 +28,58 @@ class Reserva {
         // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
     }
     
-    // actualizarEstado(nuevoEstado) {
-    //     esValorDelEnum(EstadoReserva, nuevoEstado)
-    //     this.#estado = nuevoEstado
-    //     const notificacion = FactoryNotificacion.crearSegunReserva(this)
-    //     return notificacion
-    //     // ToDo: Flujo de notificacion prox. entrega !?
-    // }
+    actualizarEstado(nuevoEstado) {
+        esValorDelEnum(EstadoReserva, nuevoEstado)
+        this.estado = nuevoEstado
+        const notificacion = FactoryNotificacion.crearSegunReserva(this)
+        return notificacion
+        // ToDo: Flujo de notificacion prox. entrega !?
+    }
 
-    // agregarCambiosDeEstado(cambioDeEstado) {
-    //     esDeLaClase(CambioEstadoReserva, cambioDeEstado)
-    //     this.#cambiosDeEstados.push(cambioDeEstado)
-    // }
+    agregarCambiosDeEstado(cambioDeEstado) {
+        esDeLaClase(CambioEstadoReserva, cambioDeEstado)
+        this.cambiosDeEstados.push(cambioDeEstado)
+    }
 
-    // elEstadoEs(estado) {
-    //     esValorDelEnum(EstadoReserva, estado)
-    //     return this.#estado == estado // Todo esto es un type check
-    // }
+    elEstadoEs(estado) {
+        esValorDelEnum(EstadoReserva, estado)
+        return this.estado == estado // Todo esto es un type check
+    }
 
-    // nombreDeAnfitrion() {
-    //     return this.#alojamiento.nombreAnfitrion()
-    // }
+    nombreDeAnfitrion() {
+        return this.alojamiento.nombreAnfitrion()
+    }
 
-    // nombreDeReservador() {
-    //     return this.#huespedReservador.nombre
-    // }
+    nombreDeReservador() {
+        return this.huespedReservador.nombre
+    }
 
-    // nombreDeAlojamiento() {
-    //     return this.#alojamiento.nombre
-    // }
+    nombreDeAlojamiento() {
+        return this.alojamiento.nombre
+    }
 
-    // idDeAlojamiento() {
-    //     return this.#alojamiento.id
-    // }
+    idDeAlojamiento() {
+        return this.alojamiento.id
+    }
 
-    // idDeReservador() {
-    //     return this.#huespedReservador.id
-    // }
+    idDeReservador() {
+        return this.huespedReservador.id
+    }
 
-    // motivoDeCancelacion() {
-    //     if(this.#cambiosDeEstados.length === 0) 
-    //         return "no hay motivo" //TODO: Correccion - Hardcodeo de no hay motivo
-    //     else
-    //     return this.#cambiosDeEstados[this.#cambiosDeEstados.length - 1].motivo //no existe last() nativamente
-    // }
+    motivoDeCancelacion() {
+        if(this.cambiosDeEstados.length === 0) 
+            return "no hay motivo" //TODO: Correccion - Hardcodeo de no hay motivo
+        else
+        return this.cambiosDeEstados[this.cambiosDeEstados.length - 1].motivo //no existe last() nativamente
+    }
 
-    // fechaInicialEnArg() {
-    //     return this.#rangoFechas.fechaInicialArg()
-    // }
+    fechaInicialEnArg() {
+        return this.rangoFechas.fechaInicialArg()
+    }
 
-    // cantDiasEstadia() {
-    //     return this.#rangoFechas.cantDias()
-    // }
+    cantDiasEstadia() {
+        return this.rangoFechas.cantDias()
+    }
 
 }
 

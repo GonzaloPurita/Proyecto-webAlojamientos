@@ -3,6 +3,7 @@ import { Reserva } from "../models/entities/reservas/reserva.js";
 import { toDTO, mapToDTO } from "../funcionesMAP.js";
 import { ConflictError } from "../models/excepciones/conflictError.js";
 import mongoose from "mongoose";
+import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
@@ -47,7 +48,8 @@ export class ReservaService {
     return toDTO(reserva);
   }
 
-  async create(huespedId, alojamientoId, rangoFechas, cantHuespedes) {  // ya vienen como objetos js
+  async create(reserva) {  // reserva viene como DTO
+    const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;   
 
     if(cantHuespedes <= 0) {
       throw new ConflictError('La cantidad de huespedes no puede ser menor a 1');
@@ -67,10 +69,11 @@ export class ReservaService {
     }
     
     // if (!alojamiento.puedenAlojarse(cantHuespedes)) {
-    //   throw new CantidadHuespedesInvalidaError(cantHuespedes) //TODO: Crear error personalizado
+    //   throw new ConflictError(`No pueden alojarse ${cantHuespedes} en el alojamiento`);  // TODO: esto se va a romper porque alojamiento es un documento de mongoose
     // }
 
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
+    nuevaReserva.estado = EstadoReserva.PENDIENTE
     nuevaReserva.cantHuespedes = cantHuespedes
     const reservGuardada = await this.reservasRepository.save(nuevaReserva)
     return toDTO(reservGuardada)
@@ -85,6 +88,22 @@ export class ReservaService {
     reserva.id = id;
     const reservaActualizada = await this.reservasRepository.save(reserva);
     return toDTO(reservaActualizada);
+  }
+  
+  async updateCancelacion(id, reserva) {
+    reserva.id = id;
+
+    if (reserva.rangoFechas.fechaInicio > Date.now()) {
+      throw new ConflictError(`Las cancelaciones debian realizarse antes de iniciar la reserva: ${reserva.rangoFechas.fechaInicio}`);
+    }
+
+    if (reserva.estado == EstadoReserva.CANCELADA) {
+      throw new ConflictError(`La reserva ya ha sido cancelada`);
+    }
+    reserva.estado = EstadoReserva.CANCELADA
+    
+    const reservaCancelada = await this.reservasRepository.save(reserva);
+    return toDTO(reservaCancelada);
   }
 }
 

@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { Reserva } from '../entities/reservas/reserva.js';
 import { RangoFechas } from '../entities/rangoFechas.js';
+import { EstadoReserva } from '../entities/enums/estadoReserva.js';
 
 const rangoFechasSchema = new mongoose.Schema({
     fechaInicio: {
@@ -35,6 +36,10 @@ const reservaSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    estado: {
+        type: String,
+        required: true
+    }
 }, {
     timestamps: true,
     collection: 'reservas'

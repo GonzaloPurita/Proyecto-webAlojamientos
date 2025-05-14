@@ -15,15 +15,12 @@ export class ReservasController {
         res.json(reserva);
     }
     
-    async create(req, res) {
-        const reserva = req.body;
-        const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;
-    
-        if (typeof huespedId !== "string" || typeof alojamientoId !== "number" || !rangoFechas || typeof cantHuespedes !== "number") {  // que en el body le lleguen numero o strings
-          return res.status(400).json({ error: "Datos inválidos" });
-        }
-    
-        const nuevaReserva = await this.reservasService.create(huespedId, alojamientoId, rangoFechas, cantHuespedes);
+    async create(req, res) { 
+        // if (typeof huespedId !== "string" || typeof alojamientoId !== "number" || !rangoFechas || typeof cantHuespedes !== "number") {  // que en el body le lleguen numero o strings
+        //   return res.status(400).json({ error: "Datos inválidos" });
+        // }
+        // SE VALIDA EN EL SCHEMA
+        const nuevaReserva = await this.reservasService.create(req.body);
 
         res.status(201).json(nuevaReserva);
     }
@@ -37,4 +34,11 @@ export class ReservasController {
         const actualizado = await this.reservasService.update(req.params.id, req.body);
         res.json(actualizado);
     }
+    
+    async updateCancelacion(req, res) {
+        const reserva = await this.reservasService.findById(req.params.id);
+        const cancelada = await this.reservasService.updateCancelacion(req.params.id, reserva);
+        res.json(cancelada);
+    }
+
 }
