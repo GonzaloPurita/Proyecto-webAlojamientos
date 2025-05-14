@@ -26,12 +26,12 @@ export class AlojamientoMongooseRepository {
       query.altura = filtros.altura
     }
 
-    if (filtros.precio_lt) {
-      query.precio.$lt = Number(filtros.precio_lt)
-    }
-
-    if (filtros.precio_gt) {
-      query.precio.$gt = Number(filtros.precio_gt)
+    if (filtros.precio_lt || filtros.precio_gt) {
+      query.precio = {}
+      if(filtros.precio_lt)
+        query.precio.$lt = Number(filtros.precio_lt)
+      if(filtros.precio_gt)
+        query.precio.$gt = Number(filtros.precio_gt)
     }
 
     if (filtros.cantHuespedes) {
@@ -73,7 +73,6 @@ export class AlojamientoMongooseRepository {
     ).populate('reserva')
 }
 
-  
   async countAll() {
     return await this.model.countDocuments()
   }

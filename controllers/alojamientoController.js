@@ -20,14 +20,12 @@ export class AlojamientoController {
     }
 
     create = async(req, res) => {
-        const alojamiento = req.body
-        const {nombre, anfitrion, calle, altura, ciudad, pais} = alojamiento
-        if(!nombre || !anfitrion || !calle || altura !== "number" || !ciudad || !pais) //todo hace falta comprobar caso por caso?
-            return res.status(400).json({error: "Datos invalidos"})
-        
-        const nuevo = await this.alojamientoService.create(nombre, anfitrion, precio, cantidadHuespedes)
-        if(!nuevo) 
-            return res.status(409).json({ error: "alojamiento ya existente" })
-        res.status(201).json(nuevo)
+        try{
+            const alojamiento = this.alojamientoService.create(req.body)
+            res.status(201).json(alojamiento)
+        } catch(error) {
+            log.error("rompio en cargar alojamiento")
+            //next(error)
+        }
     }
 }

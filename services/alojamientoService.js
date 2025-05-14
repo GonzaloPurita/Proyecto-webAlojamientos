@@ -2,6 +2,8 @@ import { Alojamiento } from "../models/entities/alojamientos/alojamiento.js"
 import { FactoryCriterios } from "../models/entities/alojamientos/criteriosAlojamiento/factoryCriterio.js"
 import { FiltroAlojamientos } from "../models/entities/alojamientos/filtroAlojamientos.js"
 import { Direccion } from "../models/entities/lugares/direccion.js"
+import { Pais } from "../models/entities/lugares/pais.js"
+import { Ciudad } from "../models/entities/lugares/ciudad.js"
 
 export class AlojamientoService {
     constructor(alojamientoRepository) {
@@ -14,10 +16,10 @@ export class AlojamientoService {
         const numeroPaginas = Math.max(Number(page), 1)
         const numeroLimiteDePags = Math.min(Math.max(Number(limit), 1), 20)
         
-        const alojamientos = await this.alojamientoRepository.findAll(filtros)
+        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios)
         
-        const totalAlojamientos = this.alojamientoRepository.countAll();
-        const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePags); // Calculamos la cantidad total de paginas
+        const totalAlojamientos = this.alojamientoRepository.countAll()
+        const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePags) // Calculamos la cantidad total de paginas
 
         const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
         return {
@@ -33,27 +35,25 @@ export class AlojamientoService {
         return alojamiento ? this.toDTO(alojamiento) : null
     }
 
-    async create(nombre, anfitrion, calle, altura, ciudad, pais) {
-        // todo verificar si ya existe o no, no se cual es el campo unico
-
-        const paisAlojamiento = new Pais(pais)
-        const ciudadAlojamiento = new Ciudad(ciudad, paisAlojamiento)
-        const direccionAlojamiento = new Direccion(calle, altura, ciudadAlojamiento)
+    async create(alojamiento) {
+        const { nombre, usuario, direccion} = alojamiento
+        const anfitrion = new Usuario(usuario)
+        const paisAlojamiento = new Pais(direccion.ciudad.pais.nombre)
+        const ciudadAlojamiento = new Ciudad(direccion.ciudad.nombre, paisAlojamiento)
+        const direccionAlojamiento = new Direccion(direccion.calle, direccion.altura, ciudadAlojamiento)
         const alojamientoNuevo = new Alojamiento(anfitrion, nombre, direccionAlojamiento)
-        await this.alojamientoRepository.save(alojamientoNuevo)
-        return this.toDTO(alojamientoNuevo)
+        const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoNuevo)
+        return this.toDTO(alojamientoGuardado)
 
     }
 
-
     // Convertimos el alojamiento como tal a Data Transfer Object
-    toDTO(alojamiento) { // ToDo: ver bien qué devolver
+    toDTO(alojamiento) { 
         return {
             id: alojamiento.id,
             nombre: alojamiento.nombre,
             anfitrion: alojamiento.anfitrion.nombre,
-            precio: alojamiento.precioPorNoche,
-            cantidadHuespedes: alojamiento.cantHuespedesMax
+            direccion: alojamiento.direccion
         }
     }
 }

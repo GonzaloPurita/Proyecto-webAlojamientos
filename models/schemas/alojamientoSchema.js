@@ -1,21 +1,12 @@
 import mongoose from 'mongoose';
-import alojamiento from '../entities/alojamientos/alojamiento.js'
+import { Alojamiento } from '../entities/alojamientos/alojamiento.js'
+import { Moneda } from '../entities/enums/moneda.js';
+import { Caracteristica } from '../entities/enums/caracteristica.js';
 
 const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
-        type: {
-            nombre: {
-                type: String,
-                required: true,
-                trim: true
-            },
-            email: {
-                type: String,
-                trim: true,
-                match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, '¡Email inválido!']
-            }
-        },
-        required: true
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'usuario'
     },
     nombre: {
         type: String,
@@ -97,7 +88,7 @@ const alojamientoSchema = new mongoose.Schema({
     },
     reserva: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'reserva'
+        ref: 'Reserva'
     },
     fotos: {
         type: {
@@ -113,10 +104,14 @@ const alojamientoSchema = new mongoose.Schema({
             }
         }
     }
-})
+}, {
+    timestamps: true,
+    collection: 'alojamientos'
+}
+)
 
 // Esta linea tiene el objetivo de matchear el Schema con la Clase "alojamiento", es decir, para que el Schema pueda usar los metodos de alojamiento
-alojamientoSchema.loadClass(alojamiento)
+alojamientoSchema.loadClass(Alojamiento)
 
 // Esta linea tiene el objetivo de crear el modelo que relaciona a MongoDB con alojamiento, creando así, una coleccion llamada 'alojamientos'. MongoDB pluraliza el nombre automaticamente
 export const alojamientoModel = mongoose.model('alojamiento', alojamientoSchema)
