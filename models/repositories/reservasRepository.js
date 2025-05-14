@@ -14,7 +14,7 @@ export class ReservasRepository {
         if (parametrosCriterios.cantLT) {
             query.cantHuespedes = { $lt: Number(parametrosCriterios.cantLT) };
         }
-        return this.model.find(query);
+        return this.model.find(query).populate('huespedReservador');
     }
 
     async countAll() {
@@ -31,7 +31,7 @@ export class ReservasRepository {
     }
 
     async findById(id) {
-        return await this.model.findById(id);
+        return await this.model.findById(id).populate('huespedReservador');
     }
 
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
