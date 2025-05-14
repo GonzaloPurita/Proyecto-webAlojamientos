@@ -9,7 +9,7 @@ import { AlojamientoController } from "./controllers/alojamientoController.js";
 import { HealthController } from "./controllers/healthController.js";
 
 // Importamos los Repositories
-import { AlojamientoRepository } from "./models/repositories/alojamientoRepository.js"
+import { AlojamientoMongooseRepository } from "./models/repositories/alojamientoMongooseRepository.js"
 
 // Importamos los Services
 import { AlojamientoService } from "./services/alojamientoService.js"
@@ -36,7 +36,7 @@ async function connectToDB() {
 connectToDB().catch(err => console.log(err))
 
 // Capas de Alojamiento
-const alojamientoRepository = new AlojamientoRepository()
+const alojamientoRepository = new AlojamientoMongooseRepository()
 const alojamientoService = new AlojamientoService(alojamientoRepository)
 const alojamientoController = new AlojamientoController(alojamientoService)
 

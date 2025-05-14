@@ -1,20 +1,30 @@
 import path from "node:path";
 import fs from "node:fs/promises";
-import { Alojamiento } from "../../models/entities/alojamientos/alojamiento.js";
+import { Alojamiento } from "../entities/alojamientos/alojamiento.js";
 import { Usuario } from "../entities/usuario.js";
 import { Direccion } from "../entities/lugares/direccion.js";
 import { TipoDeUsuario } from "../entities/enums/tipoDeUsuario.js";
 import { Pais } from "../entities/lugares/pais.js";
 import { Ciudad } from "../entities/lugares/ciudad.js";
 
-export class AlojamientoRepository {
+export class AlojamientoFileRepository {
   static alojamientosPath = path.join("data", "alojamientos.json");
 
-  async findAll() {
+  async findAll(filtros) {
     const data = await fs.readFile(AlojamientoRepository.alojamientosPath)
     const dataObjects = JSON.parse(data)
     const alojamientos = mapToAlojamientos(dataObjects)
     return alojamientos
+  }
+
+//const alojamientosFiltrados = await this.obtenerAlojamientosFiltrados(numeroPaginas, numeroLimiteDePags, parametrosCriterios)
+
+ async obtenerAlojamientosFiltrados(numeroPaginas, numeroLimiteDePags, parametrosCriterios) {
+        let alojamientos = await this.findByPage(numeroPaginas, numeroLimiteDePags)
+        const criteriosDeBusqueda = FactoryCriterios.crearCriterios(parametrosCriterios)
+        let filtroDeAlojamiento = new FiltroAlojamientos()
+        filtroDeAlojamiento.agregarTodoCriterio(criteriosDeBusqueda)
+        return filtroDeAlojamiento.aplicarCriterios(alojamientos)
   }
 
   async findByPage(pageNum, limitNum) {

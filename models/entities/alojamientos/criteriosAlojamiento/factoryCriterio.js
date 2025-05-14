@@ -14,8 +14,8 @@ export class FactoryCriterios {
         if(parametros.calle && parametros.altura)
             criterios.push(new CriterioCalleAltura(parametros.calle, parametros.altura))
 
-        if (parametros.precioMin && parametros.precioMax)
-            criterios.push(new CriterioPrecio(parametros.precioMin, parametros.precioMax))
+        if (parametros.precio_gt && parametros.precio_gt)
+            criterios.push(new CriterioPrecio(parametros.precio_gt, parametros.precio_gt))
 
         if (parametros.cantHuespedes)
             criterios.push(new CriterioCantidadHuespedes(parametros.cantHuespedes))
