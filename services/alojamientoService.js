@@ -16,11 +16,12 @@ export class AlojamientoService {
         const numeroPaginas = Math.max(Number(page), 1)
         const numeroLimiteDePags = Math.min(Math.max(Number(limit), 1), 20)
         
-        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios)
+        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, page, limit)
         
-        const totalAlojamientos = this.alojamientoRepository.countAll()
+        const totalAlojamientos = await this.alojamientoRepository.countAll()
+   
         const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePags) // Calculamos la cantidad total de paginas
-
+        
         const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
         return {
             pagina: numeroPaginas,
@@ -36,9 +37,8 @@ export class AlojamientoService {
     }
 
     async create(alojamiento) {
-        const { nombre, usuario, direccion} = alojamiento
-        const anfitrion = usuario
-        //if(/get/usuarios/id)
+        const { nombre, usuarioId, direccion} = alojamiento
+        
         const paisAlojamiento = new Pais(direccion.ciudad.pais.nombre)
         const ciudadAlojamiento = new Ciudad(direccion.ciudad.nombre, paisAlojamiento)
         const direccionAlojamiento = new Direccion(direccion.calle, direccion.altura, ciudadAlojamiento)
@@ -52,9 +52,17 @@ export class AlojamientoService {
     toDTO(alojamiento) { 
         return {
             id: alojamiento.id,
-            nombre: alojamiento.nombre,
             anfitrion: alojamiento.anfitrion.nombre,
-            direccion: alojamiento.direccion
+            nombre: alojamiento.nombre,
+            descripcion: alojamiento.descripcion,
+            precioPorNoche: alojamiento.precioPorNoche,
+            moneda: alojamiento.moneda,
+            horarioCheckIn: alojamiento.horarioCheckIn,
+            horarioCheckIn: alojamiento.horarioCheckout,
+            direccion: alojamiento.direccion,
+            cantHuespedesMax: alojamiento.cantHuespedesMax,
+            reservas: alojamiento.reservas,
+            fotos: alojamiento.fotos
         }
     }
 }
