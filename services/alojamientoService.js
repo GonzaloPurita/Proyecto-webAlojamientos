@@ -52,15 +52,16 @@ export class AlojamientoService {
     toDTO(alojamiento) { 
         return {
             id: alojamiento.id,
-            anfitrion: alojamiento.anfitrion.nombre,
+            anfitrion: alojamiento.anfitrion,
             nombre: alojamiento.nombre,
             descripcion: alojamiento.descripcion,
             precioPorNoche: alojamiento.precioPorNoche,
             moneda: alojamiento.moneda,
             horarioCheckIn: alojamiento.horarioCheckIn,
-            horarioCheckIn: alojamiento.horarioCheckout,
+            horarioCheckOut: alojamiento.horarioCheckOut,
             direccion: alojamiento.direccion,
-            cantHuespedesMax: alojamiento.cantHuespedesMax,
+            cantHuespedes: alojamiento.cantHuespedes,
+            caracteristicas: alojamiento.caracteristicas,
             reservas: alojamiento.reservas,
             fotos: alojamiento.fotos
         }

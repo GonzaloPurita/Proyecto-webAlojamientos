@@ -25,7 +25,7 @@ const alojamientoSchema = new mongoose.Schema({
         type: String,
         enum: Object.values(Moneda) // Esto es un chiche de Mongoose que nos permite verificar si el String pertenezca al enum
     },
-    horaroCheckIn: {
+    horarioCheckIn: {
         type: String,
         trim: true
     },
@@ -77,7 +77,7 @@ const alojamientoSchema = new mongoose.Schema({
         required: true,
         trim: true
     },
-    cantHuespedMax: {
+    cantHuespedes: {
         type: Number,
         min: [0, '¡La cantidad de huéspedes máximos tiene que ser mayor a 0!']
     },
@@ -86,7 +86,7 @@ const alojamientoSchema = new mongoose.Schema({
         enum: Object.values(Caracteristica)
 
     },
-    reserva: {
+    reservas: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Reserva'
     },

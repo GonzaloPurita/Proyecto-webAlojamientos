@@ -17,7 +17,6 @@ export class UsuarioService {
         return this.toDTO(usuarioGuardado)
     }
 
-
     toDTO(usuario) { 
         return {
             id: usuario.id,

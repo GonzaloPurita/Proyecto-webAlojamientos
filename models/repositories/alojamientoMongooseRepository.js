@@ -17,7 +17,7 @@ export class AlojamientoMongooseRepository {
       query["direccion.ciudad.nombre"] = filtros.ciudad;
     }
     if (filtros.calle && !filtros.altura) {
-      query.calle = filtros.calle;
+      query["direccion.calle"] = filtros.calle;
     }
 
     if (filtros.altura && filtros.calle) {
@@ -52,11 +52,11 @@ export class AlojamientoMongooseRepository {
       .find(query)
       .skip(offset)
       .limit(limit)
-      .populate("reserva");
+      .populate("reservas").populate("anfitrion");
   }
 
   async findById(id) {
-    return await this.model.findById(id).populate("reserva");
+    return await this.model.findById(id).populate("reserva").populate("anfitrion");
   }
 
   async save(alojamiento) {
@@ -73,7 +73,7 @@ export class AlojamientoMongooseRepository {
           upsert: true, // UPdate + inSERT => Actualiza si existe, crea si no existe
         }
       )
-      .populate("reserva");
+      .populate("reserva").populate("anfitrion");
   }
 
   async countAll() {
