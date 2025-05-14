@@ -1,4 +1,6 @@
-import { TipoDeUsuario } from "../entities/enums/tipoDeUsuario"
+import { TipoDeUsuario } from "../entities/enums/tipoDeUsuario.js"
+import { Usuario } from "../entities/usuario.js"
+import mongoose from "mongoose"
 
 const usuarioSchema = new mongoose.Schema({
     nombre: {

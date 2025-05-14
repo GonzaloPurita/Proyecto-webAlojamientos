@@ -37,7 +37,8 @@ export class AlojamientoService {
 
     async create(alojamiento) {
         const { nombre, usuario, direccion} = alojamiento
-        const anfitrion = new Usuario(usuario)
+        const anfitrion = usuario
+        //if(/get/usuarios/id)
         const paisAlojamiento = new Pais(direccion.ciudad.pais.nombre)
         const ciudadAlojamiento = new Ciudad(direccion.ciudad.nombre, paisAlojamiento)
         const direccionAlojamiento = new Direccion(direccion.calle, direccion.altura, ciudadAlojamiento)

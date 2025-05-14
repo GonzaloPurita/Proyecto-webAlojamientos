@@ -8,7 +8,6 @@ import { Usuario } from "../usuario.js"
 import { Direccion } from "../lugares/direccion.js"
 
 class Alojamiento {
-    id
     anfitrion
     nombre
     descripcion

@@ -7,8 +7,8 @@ export class Server {
   #controllers = {}
   #app
   #routes
-
-  constructor(app, port = 3000) {
+  
+  constructor(app, port) {
     this.#app = app
     this.port = port
     this.#routes = []

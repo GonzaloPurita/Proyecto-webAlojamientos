@@ -7,18 +7,22 @@ import { Server } from "./server.js";
 // Importamos los Controllers
 import { AlojamientoController } from "./controllers/alojamientoController.js";
 import { HealthController } from "./controllers/healthController.js";
+import { UsuarioController } from "./controllers/usuarioController.js";
 
 // Importamos los Repositories
 import { AlojamientoMongooseRepository } from "./models/repositories/alojamientoMongooseRepository.js"
+import { UsuarioRepository } from "./models/repositories/usuarioRepository.js";
 
 // Importamos los Services
 import { AlojamientoService } from "./services/alojamientoService.js"
+import { UsuarioService } from "./services/usuarioService.js";
 
 // Importamos las rutas
 import routes from "./routes/routes.js";
 
 // Importamos Mongoose para conectar la base de datos
 import mongoose from "mongoose"
+
 
 // Inicializacion
 const app = express()
@@ -40,11 +44,16 @@ const alojamientoRepository = new AlojamientoMongooseRepository()
 const alojamientoService = new AlojamientoService(alojamientoRepository)
 const alojamientoController = new AlojamientoController(alojamientoService)
 
+const usuarioRepository = new UsuarioRepository()
+const usuarioService = new UsuarioService(usuarioRepository)
+const usuarioController = new UsuarioController(usuarioService)
+
 const healthController = new HealthController()
 
 // Registro de controladores para el servidor
 server.setController(HealthController, healthController)
 server.setController(AlojamientoController, alojamientoController)
+server.setController(UsuarioController, usuarioController)
 
 // Configuración de rutas y lanzamiento
 routes.forEach(route => server.addRoute(route))
