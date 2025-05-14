@@ -80,7 +80,9 @@ export function toDTO(reserva) {
       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
     },
     cantHuespedes: reserva.cantHuespedes,
-    estado: reserva.estado
+    estado: reserva.estado,
+    precioPorNoche: reserva.precioPorNoche,
+    fechaAlta: reserva.fechaAlta.toISOString()
   };
   return reservaDTO
 }

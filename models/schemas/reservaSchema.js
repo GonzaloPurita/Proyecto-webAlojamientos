@@ -38,8 +38,17 @@ const reservaSchema = new mongoose.Schema({
     },
     estado: {
         type: String,
+        trim: true,
         required: true
-    }
+    },
+    precioPorNoche: {
+        type: Number,
+        required: true
+    },
+    fechaAlta: {
+        type: Date,
+        required: true,
+    },
 }, {
     timestamps: true,
     collection: 'reservas'

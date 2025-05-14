@@ -49,7 +49,7 @@ export class ReservaService {
   }
 
   async create(reserva) {  // reserva viene como DTO
-    const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;   
+    const { huespedId, alojamientoId, rangoFechas, cantHuespedes, precioPorNoche } = reserva;   
 
     if(cantHuespedes <= 0) {
       throw new ConflictError('La cantidad de huespedes no puede ser menor a 1');
@@ -75,6 +75,7 @@ export class ReservaService {
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
     nuevaReserva.estado = EstadoReserva.PENDIENTE
     nuevaReserva.cantHuespedes = cantHuespedes
+    nuevaReserva.precioPorNoche = precioPorNoche
     const reservGuardada = await this.reservasRepository.save(nuevaReserva)
     return toDTO(reservGuardada)
   }
