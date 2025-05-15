@@ -46,11 +46,6 @@ export class NotificacionRepository {
     }
 
     async save(notificacion){
-        
-        return nueva
-    }
-
-    async save(notificacion){
         const query = notificacion.id ? {_id: notificacion.id} : {_id: new this.model()._id}
         return await this.model.findOneAndUpdate(
             query,
@@ -58,9 +53,26 @@ export class NotificacionRepository {
             {new:true,runValidators:true,upsert: true}
         )
     }
-   
 
-     
+    async markAsRead(id){
+        const doc = await this.model.findById(id)
+
+        if(!doc){
+            throw new Error ("documento no encontrado")
+        }
+
+        const notificacion = new Notificacion(doc.mensaje,doc.usuario)
+        notificacion.marcarComoLeida()
+
+        doc.leida = notificacion.leida
+
+        await doc.save()
+
+        return notificacion
+        
+    }
+   
+    
 }
 
 

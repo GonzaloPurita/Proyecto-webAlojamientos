@@ -19,7 +19,7 @@ class Notificacion {
     
     marcarComoLeida() { 
         this.leida = true
-        this.fechaLeida = new Date()   //TODO: Hay que eliminar este metodo probablemente
+        this.fechaLeida = new Date()   
     } 
 
 }

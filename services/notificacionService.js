@@ -8,12 +8,12 @@ export class NotificacionService {
     }
 
     async findAll(reqQuery){
-        const { page, limit } = reqQuery
+        const { page, limit} = reqQuery
         
         const pageNum = Math.max(Number(page), 1)
         const limitNum = Math.min(Math.max(Number(limit),1),100)
 
-        let data = await this.notificacionRepository.findByPage(pageNum,limitNum,)
+        let data = await this.notificacionRepository.findByPage(pageNum,limitNum,criterios)
 
         const total = await this.notificacionRepository.count()
         const total_pages = Math.ceil(total/limitNum)
@@ -53,6 +53,11 @@ export class NotificacionService {
         notificacion.id = id;
         const notificacionActualizada = await this.notificacionRepository.save(notificacion)
         return this.toDTO(notificacionActualizada)
+    }
+
+    async markAsRead(id){
+        const notificacionLeida = await this.notificacionRepository.markAsRead(id)
+        return this.toDTO(notificacionLeida)
     }
 
    toDTO(notificacion){

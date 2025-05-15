@@ -72,7 +72,7 @@ export class NotificacionController {
         }
     }
 
-    //TODO: Endpoint para marcar una notificación como leída
+    
     update = async (req,res) => {
         try {
             const notificacionModificada = await this.notificacionService.update(req.params.id,req.body)
@@ -80,6 +80,27 @@ export class NotificacionController {
         }
         catch (err){
             res.status(500).json({error: mensaje})
+        }
+    }
+
+    markAsRead = async (req,res) => {
+        try{
+            const { id } = req.params
+
+            if(!id){
+                res.status(400).json({message: "error, id requerido"})
+            }
+
+            const notificacionLeida = await this.notificacionService.markAsRead(id)
+
+            if (!notificacionLeida) {
+            return res.status(404).json({ message: "Notificación no encontrada" });
+            }
+
+            res.json(notificacionLeida)
+        }
+        catch(err){
+            res.status(500).json({error: err.message})
         }
     }
      
