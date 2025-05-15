@@ -7,6 +7,7 @@ import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
 import { Alojamiento } from "../models/entities/alojamiento.js";
 import { Usuario } from "../models/entities/usuario.js";
+import { Direccion } from "../models/entities/lugares/direccion.js";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
@@ -111,17 +112,18 @@ export class ReservaService {
 
     // TODO: Esto podría realizarse directo en la reserva?
     // TODO: Esto podría hacerse en una función
+    const huesped = new Usuario(
+      reserva.huesped.nombre,
+      reserva.huesped.email,
+      reserva.huesped.tipo
+    )
 
-    const huespedId = reserva.huesped.id
-    const alojamientoId = reserva.huesped.id
-
-    const huespedDocument = await this.huespedesRepository.findById(huespedId)
-    const alojamientoDocument = await this.alojamientosRepository.findById(alojamientoId)
-
-    // const huesped = new Usuario(
-    //   huespedDocument.nombr
-    // )
-    // const alojamiento = new Alojamiento
+    // TODO: ------------- Esto está harcodeado porque lo integramos con lo de los chicos -------------
+    const argentina = new Pais("Argentina");
+    const buenosAires = new Ciudad("Buenos Aires", argentina);
+    const direccion = new Direccion("Avenida Corrientes", 1234, buenosAires);
+    const alojamiento = new Alojamiento(huesped, "Alojamiento Hardcodeado", new Direccion())
+    // TODO: -------------------------------------------------------------------------------------------
 
     const reservaInstancia =  await toReserva(reserva, huesped, alojamiento)
     const notificacion = reservaInstancia.actualizarEstado(EstadoReserva.CANCELADA)

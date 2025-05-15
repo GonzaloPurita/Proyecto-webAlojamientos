@@ -34,7 +34,8 @@ const reservaSchema = new mongoose.Schema({
     },
     cantHuespedes: {
         type: Number,
-        required: true
+        required: true,
+        min: 1
     },
     estado: {
         type: String,

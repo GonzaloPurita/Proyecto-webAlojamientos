@@ -91,7 +91,7 @@ export function mapToDTO(reservas) {
   return reservas.map(toDTO);
 }
 
-export async function toReserva(reservaDTO, huespedesRepository, alojamientosRepository) {
+export async function toReserva(reservaDTO, huesped, alojamiento) {
   const { huespedId, alojamientoId, rangoFechas, cantHuespedOes, estado} = reservaDTO;
 
   const rangoFechasObj = {
@@ -103,6 +103,8 @@ export async function toReserva(reservaDTO, huespedesRepository, alojamientosRep
   const reserva = new Reserva(huesped, alojamiento, rangoFechasClase)
   reserva.cantHuespedes = cantHuespedes
   reserva.estado = estado
+  reserva.huesped = huesped
+  reserva.alojamiento = alojamiento
   return reserva
 }
 
