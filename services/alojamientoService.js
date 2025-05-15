@@ -19,7 +19,8 @@ export class AlojamientoService {
 
         const numeroPaginas = this.obtenerMaximoNumero(page)
         const numeroLimiteDePags = Math.min(this.obtenerMaximoNumero(limit), 20)
-        return await this.obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios)
+        const alojamientosPaginados = await this.obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios)
+        return alojamientosPaginados
     }
 
     async findById(id) {
@@ -32,8 +33,8 @@ export class AlojamientoService {
     }
 
     async create(alojamiento) {
-        const {nombre, anfitrionID, direccion} = alojamiento
-        if(!nombre || anfitrionID || direccion) {
+        const {nombre, anfitrionID, direccion, otrosDatos} = alojamiento
+        if(!nombre || !anfitrionID || !direccion) {
             throw new ValidationError("¡Faltan campos para crear un alojamiento!")
         }
 
@@ -42,11 +43,11 @@ export class AlojamientoService {
             throw new NotFoundError("¡Anfitrion no encontrado!")
         }
 
-        const anfitrionAlojamiento = new Usuario(anfitrion.nombre, anfitrion.email)
         const paisAlojamiento = new Pais(direccion.ciudad.pais.nombre)
         const ciudadAlojamiento = new Ciudad(direccion.ciudad.nombre, paisAlojamiento)
         const direccionAlojamiento = new Direccion(direccion.calle, direccion.altura, ciudadAlojamiento)
-        const alojamientoNuevo = new Alojamiento(anfitrionAlojamiento, nombre, direccionAlojamiento)
+        const alojamientoNuevo = new Alojamiento(anfitrion, nombre, direccionAlojamiento)
+
         const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoNuevo)
         return this.toDTO(alojamientoGuardado)
     }
@@ -71,7 +72,7 @@ export class AlojamientoService {
     }
 
     async obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios) {
-        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, page, limit)
+        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, numeroPaginas, numeroLimiteDePags)
         const totalAlojamientos = await this.alojamientoRepository.countAll()
         const totalPaginas = this.obtenerCantPags(totalAlojamientos, numeroLimiteDePags)  // Calculamos la cantidad total de paginas
         

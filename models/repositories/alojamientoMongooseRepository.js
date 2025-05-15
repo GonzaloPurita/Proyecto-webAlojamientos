@@ -56,15 +56,13 @@ export class AlojamientoMongooseRepository {
   }
 
   async findById(id) {
-    return await this.model.findById(id).populate("reserva").populate("anfitrion");
+    const alojamiento = await this.model.findById(id).populate("reservas").populate("anfitrion");
+    return alojamiento
   }
 
   async save(alojamiento) {
-    const query = alojamiento.id
-      ? { _id: alojamiento.id }
-      : { _id: new this.model()._id }; // SI trae un id, es update, sino es crear
-    return await this.model
-      .findOneAndUpdate(
+    const query = alojamiento.id ? { _id: alojamiento.id } : { _id: new this.model()._id }; // SI trae un id, es update, sino es crear
+    return await this.model.findOneAndUpdate(
         query, // Trae el id nuevo o a buscar
         alojamiento,
         {
@@ -73,7 +71,7 @@ export class AlojamientoMongooseRepository {
           upsert: true, // UPdate + inSERT => Actualiza si existe, crea si no existe
         }
       )
-      .populate("reserva").populate("anfitrion");
+      .populate("reservas").populate("anfitrion");
   }
 
   async countAll() {

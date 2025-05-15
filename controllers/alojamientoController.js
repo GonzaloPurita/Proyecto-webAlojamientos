@@ -15,7 +15,7 @@ export class AlojamientoController {
 
     findById = async(req, res, next) => {
         try {
-            const id = Number(req.params.id)
+            const id = req.params.id
             const alojamiento = await this.alojamientoService.findById(id)
             res.status(200).json(alojamiento)
         } catch(error) {
