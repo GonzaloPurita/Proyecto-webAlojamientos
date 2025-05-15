@@ -6,6 +6,9 @@ export class UsuarioService {
     }
 
     async findById(id) {
+        if(!isValidObjectId(id)) {
+            throw new CastError(`¡El ID: ${id} no es válido!`)
+        }
         const usuario = await this.usuarioRepository.findById(id)
         return usuario ? this.toDTO(usuario) : null
     }

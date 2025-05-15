@@ -6,10 +6,10 @@ export class AlojamientoMongooseRepository {
   }
 
   async findAll(filtros = {}, pageNum = 0, limit = 20) {
-    const query = {}; // El query es para transformar los filtros en valores "legibles" para mongoose
+    const query = {}; // El query es para transformar los filtros en valores "legibles" (planos) para mongoose
     const offset = (pageNum - 1) * limit;
 
-    if (filtros.pais) {
+    if (filtros.pais) { // ToDo: delegar todo en una clase filtro/builder
       query["direccion.ciudad.pais.nombre"] = filtros.pais;
     }
 

@@ -1,3 +1,6 @@
+import dotenv from "dotenv";
+dotenv.config(); 
+
 export const errorHandler = (err, req, res, next) => {
   // Si el error no tiene código, le pongo 500 (error del servidor)
   err.statusCode = err.statusCode || 500

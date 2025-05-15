@@ -4,9 +4,10 @@ import { FiltroAlojamientos } from "../models/entities/alojamientos/filtroAlojam
 import { Direccion } from "../models/entities/lugares/direccion.js"
 import { Pais } from "../models/entities/lugares/pais.js"
 import { Ciudad } from "../models/entities/lugares/ciudad.js"
-import { NotFoundError, ValidationError } from "../errors/birbnbError.js"
+import { NotFoundError, ValidationError, CastError } from "../errors/birbnbError.js"
 import { UsuarioRepository } from "../models/repositories/usuarioRepository.js"
 import { Usuario } from "../models/entities/usuario.js"
+import { isValidObjectId } from "mongoose"
 
 export class AlojamientoService {
     constructor(alojamientoRepository, usuarioRepository) {
@@ -24,10 +25,15 @@ export class AlojamientoService {
     }
 
     async findById(id) {
+        if(!isValidObjectId(id)) {
+            throw new CastError(`¡El ID: ${id} no es válido!`)
+        }
+
         const alojamiento = await this.alojamientoRepository.findById(id)
         if(!alojamiento) {
             throw new NotFoundError(`¡El Alojamiento con ID:${id} no existe!`)
         }
+
         const alojamientoDTO = this.toDTO(alojamiento)
         return alojamientoDTO
     }
