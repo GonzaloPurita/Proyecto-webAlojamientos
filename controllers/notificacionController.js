@@ -16,11 +16,18 @@ export class NotificacionController {
         }
     }
 
+    findByUser = async (req,res) => {
+        const { userId } = req.params
+
+        if(!userId){ res.status(400).json }
+
+    }
+
     //Endpoint para obtener la lista de notificaciones sin leer de un usuario
-    //TODO: chequear errores y ver si hay que aplicar errores personalizados
+    //TODO: chequear errores y ver si hay que aplicar errores personalizados/ todavia no funciona
     findUnreadByUser = async (req,res) => {
         try {
-            const userId = req.params.userId;
+            const {userId} = req.params
             console.log("usurario recibido:", userId)
             if(!userId){
                 return res.status(400).json({error: "ID de usuario requerido"})

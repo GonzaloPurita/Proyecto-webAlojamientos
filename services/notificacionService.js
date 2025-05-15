@@ -1,5 +1,6 @@
 import {Notificacion} from "../models/entities/notificaciones/notificacion.js"
 import { Usuario } from "../models/entities/usuario.js";
+import mongoose from "mongoose";
 
 export class NotificacionService {
 
@@ -31,6 +32,7 @@ export class NotificacionService {
 
     //TODO: chequear paginado 
     async findUnreadByUser(userId) {
+        
         const notificacionesSinLeer = await this.notificacionRepository.findUnreadByUser(userId)
         return this.mapTODTO(notificacionesSinLeer)
         

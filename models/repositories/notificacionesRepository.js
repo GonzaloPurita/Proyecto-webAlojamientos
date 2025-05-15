@@ -5,6 +5,8 @@ import { Notificacion } from "../entities/notificaciones/notificacion.js"
 import { Usuario } from "../entities/usuario.js"
 import { TipodeUsuario } from "../entities/enums/tipoDeUsuario.js"
 import { NotificacionModel } from "../schemas/notificacionSchema.js"
+import mongoose from "mongoose"
+
 
 
 export class NotificacionRepository {
@@ -32,17 +34,14 @@ export class NotificacionRepository {
 
     //TODO: hay que hacer un paginado de notificaciones. 
     async findUnreadByUser(userId) {
-        //const data = await JSON.parse(fs.readFileSync(NotificacionRepository.notificacionPath, 'utf-8')) --> Reemplazo por findAll
-        const data = await this.findAll()
-        return data.filter(data => data.isRead == false && data.usuario.UserId == userId)      
-        
+        const data = await this.model.find({usuario: userId , leida: false})
+        return data            
     }
 
     //TODO: hay que hacer un paginado de notificaciones. 
     async findReadByUser(userId){
-        //const data = await JSON.parse(fs.readFileSync(NotificacionRepository.notificacionPath, 'utf-8')) --> Reemplazo por findAll
-        const data = await this.findAll()
-        return data.filter(data => data.isRead == true && data.usuario.UserId == userId)
+        const data = await this.model.find({usuario: userId, leida: true})
+        return data        
     }
 
     async save(notificacion){
