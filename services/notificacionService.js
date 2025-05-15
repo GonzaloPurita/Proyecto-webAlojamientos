@@ -32,6 +32,12 @@ export class NotificacionService {
         return this.toDTO(notificacionCreada);
     }
 
+    async update(id,notificacion){
+        notificacion.id = id;
+        const notificacionActualizada = await this.notificacionRepository.save(notificacion)
+        return this.toDTO(notificacionActualizada)
+    }
+
     async markAsRead(id){
         const respuesta = await this.notificacionRepository.markAsRead(id)
         return respuesta
@@ -40,7 +46,8 @@ export class NotificacionService {
     toDTO(notificacion){
         return {
             id: notificacion.id,
-            mensaje: notificacion.mensaje
+            mensaje: notificacion.mensaje,
+            leida: notificacion.leida
         }
     }
 }

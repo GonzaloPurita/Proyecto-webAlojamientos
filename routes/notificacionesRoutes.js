@@ -21,16 +21,16 @@ export default function notificacionesRoutes(getController) {
     }
     )
 
-    //TODO: endpoint marcar notificacion como leida
-    router.put("/notificaciones/:id/leida",(req,res) => {
-        getController(NotificacionController).markAsRead(req,res)
-     }
-    )
-
-    //TODO: endpoint para crear una notificacion
+   //endpoint para crear una notificacion
     router.post("/notificaciones",(req,res) => {
         getController(NotificacionController).create(req,res)
     })
+
+    //endpoint marcar notificacion como leida
+    router.put("/notificaciones/:id/leida",(req,res) => {
+        getController(NotificacionController).update(req,res)
+     }
+    )
 
     return router
 }
