@@ -13,14 +13,21 @@ export class NotificacionRepository {
         this.model = NotificacionModel;
     }
 
-    static notificacionPath = path.join("data","alojamientos.json")
-
     async findAll(){
         return this.model.find().populate('usuario')
     }
 
-    async findById(id){
-        return this.model.findById(id).populate('usuario')     
+    async count() {
+        const notificaciones = await this.model.find()
+        return notificaciones.length
+    }
+
+    async findByPage(pageNum,limitNum){
+        const notificaciones = await this.findAll()
+
+        const offset = (pageNum - 1) * limitNum
+
+        return notificaciones.slice(offset,offset + limitNum)
     }
 
     //TODO: hay que hacer un paginado de notificaciones. 
@@ -43,13 +50,6 @@ export class NotificacionRepository {
         return nueva
     }
 
-    async markAsRead(id){
-        const data = await this.findById(id)
-        data.isRead = true
-        //TODO:actualizar base de datos o archivos json
-        return "Noticia leida"
-    }
-
     async save(notificacion){
         const query = notificacion.id ? {_id: notificacion.id} : {_id: new this.model()._id}
         return await this.model.findOneAndUpdate(
@@ -58,34 +58,9 @@ export class NotificacionRepository {
             {new:true,runValidators:true,upsert: true}
         )
     }
+   
 
-    
-
-    // FUNCIONES TDTO de notificaciones
-    // TODO: verificar si son necesarias
-    toDTONotificaciones(notificaciones){
-        return notificaciones.map(this.toDTONotificacion)
-    }
-
-    toDTONotificacion(notificacion){
-        return {
-            id: notificacion.id,
-            mensaje: notificacion.mensaje,
-            UserId: notificacion.UserId,
-            isRead: notificacion.isRead
-        }
-    }
-  
+     
 }
 
-// FUNCIONES MAP
 
-function mapToNotificaciones(datas){
-    return datas.forEach(data => mapToNotificacion(data) );
-}
-
-function mapToNotificacion(data){
-    const usuario = new Usuario(data.usuario.nombre,data.usuario.email,TipodeUsuario.ANFITRION,data.usuario.UserId)
-    const notificacion = new Notificacion(data.id,data.mensaje,usuario,data.isRead)
-    return notificacion
-}

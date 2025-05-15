@@ -7,11 +7,8 @@ export class NotificacionController {
     
     findAll= async (req,res) => {
         try {
-            const userId = req.params.userId
-            if(!userId){
-                res.status(400).json({error: "Error, userId requerido"})
-            }
-            const notificaciones = await this.notificacionService.findAll(req,res)
+            const parametros = req.query
+            const notificaciones = await this.notificacionService.findAll(parametros)
             res.json(notificaciones)
         }
         catch (err){
@@ -64,7 +61,7 @@ export class NotificacionController {
         }
     }
 
-       //endpoint para agregar un notificacion 
+    //endpoint para agregar un notificacion 
     async create(req,res){
         try {
             const nueva = await this.notificacionService.create(req.body)
@@ -85,23 +82,7 @@ export class NotificacionController {
             res.status(500).json({error: mensaje})
         }
     }
-
-    markAsRead = async (req,res) => {
-        try {
-            const {id} = req.params.id
-            if(!id){
-              res.status(400).json({error: "Error, id de notificacion requerido"})
-            }
-            const respuesta = await this.notificacionService.markAsRead(id)
-
-            res.json({mensaje: respuesta})
-                        
-        }
-        catch (err){
-            res.status(500).json({error: "Error interno del servidor", message: err.message})
-        }
-    }
-    
+     
      
 }
 

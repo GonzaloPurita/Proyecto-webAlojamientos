@@ -6,7 +6,7 @@ const PATH_NOTIFICACION = "/notificaciones"
 export default function notificacionesRoutes(getController) {
     const router = express.Router()
 
-    router.get("/notificaciones/:userId", (req,res) => { // --> modifica para que la ruta se solo para un usuario
+    router.get("/notificaciones", (req,res) => { 
         getController(NotificacionController).findAll(req,res);
     } )
     
@@ -21,12 +21,10 @@ export default function notificacionesRoutes(getController) {
     }
     )
 
-   //endpoint para crear una notificacion
-    router.post("/notificaciones",(req,res) => {
+   router.post("/notificaciones",(req,res) => {
         getController(NotificacionController).create(req,res)
     })
 
-    //endpoint marcar notificacion como leida
     router.put("/notificaciones/:id/leida",(req,res) => {
         getController(NotificacionController).update(req,res)
      }

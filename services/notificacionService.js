@@ -7,9 +7,26 @@ export class NotificacionService {
         this.notificacionRepository = notificacionRepository
     }
 
-    async findAll(req,res){
-        const notificaciones = await this.notificacionRepository.findAll()
-        return this.mapTODTO(notificaciones)
+    async findAll(reqQuery){
+        const { page, limit } = reqQuery
+        
+        const pageNum = Math.max(Number(page), 1)
+        const limitNum = Math.min(Math.max(Number(limit),1),100)
+
+        let data = await this.notificacionRepository.findByPage(pageNum,limitNum,)
+
+        const total = await this.notificacionRepository.count()
+        const total_pages = Math.ceil(total/limitNum)
+
+        const notificaciones = this.mapTODTO(data)
+
+        return {
+            page: pageNum,
+            per_page: limitNum,
+            total: total,
+            total_pages: total_pages,
+            data: data
+        }
     }
 
     //TODO: chequear paginado 
@@ -38,40 +55,16 @@ export class NotificacionService {
         return this.toDTO(notificacionActualizada)
     }
 
-    async markAsRead(id){
-        const respuesta = await this.notificacionRepository.markAsRead(id)
-        return respuesta
-    }
-
-    toDTO(notificacion){
+   toDTO(notificacion){
         return {
-            id: notificacion.id,
             mensaje: notificacion.mensaje,
             leida: notificacion.leida
         }
     }
-}
 
-   
-
-
-
-    //FUNCTIONS To Data Transfer Objects
-
-    function ntoDTO(notificacion){
-        return {
-            id: notificacion.id,
-            mensaje: notificacion.mensaje,
-            isRead: notificacion.isRead,
-            UserId: notificacion.usuario.UserId
-            //TODO: verificar como devolver el usuario. devolver usuario completo, solo nombre, o algo mas?
-        }
+    mapTODTO(notificaciones){
+        return notificaciones.map(notificacion => this.toDTO(notificacion))
     }
-
-   function nmapTODTO(notificaciones){
-     return notificaciones.map(notificacion => this.toDTO(notificacion))
-   }
-    
-
+}
 
 export default NotificacionService
