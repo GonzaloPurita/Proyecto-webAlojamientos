@@ -4,9 +4,13 @@ export class NotificacionController {
         this.notificacionService = notificacionService
     }
 
-    //TODO: el findeAll todavia no funciona
+    
     findAll= async (req,res) => {
         try {
+            const userId = req.params.userId
+            if(!userId){
+                res.status(400).json({error: "Error, userId requerido"})
+            }
             const notificaciones = await this.notificacionService.findAll(req,res)
             res.json(notificaciones)
         }
@@ -61,8 +65,33 @@ export class NotificacionController {
     }
 
     //TODO: Endpoint para marcar una notificación como leída
+    markAsRead = async (req,res) => {
+        try {
+            const {id} = req.params.id
+            if(!id){
+              res.status(400).json({error: "Error, id de notificacion requerido"})
+            }
+            const respuesta = await this.notificacionService.markAsRead(id)
+
+            res.json({mensaje: respuesta})
+                        
+        }
+        catch (err){
+            res.status(500).json({error: "Error interno del servidor", message: err.message})
+        }
+    }
     
-    //TODO: habria que hacer un endpoint para agregar un notificacion 
+    //endpoint para agregar un notificacion 
+    async create(req,res){
+        try {
+            const nueva = await this.notificacionService.create(req.body)
+            res.status(201).json(nueva)
+        }
+        catch (err){
+            res.status(500).json({error: "Error interno del sevidor", message: err.message})
+        }
+    }
+    
 
     //TODO: habria que hacer un endpoint para modificar una notificacion
     

@@ -25,26 +25,46 @@ export class NotificacionService {
         return this.mapTODTO(notificacionesLeidas)
     }
 
-    //FUNCTIONS To Data Transfer Objects
+    async create(notificacion){
+        const {mensaje, usuario} = notificacion
+        const nuevaNotificacion = new Notificacion(mensaje,usuario)
+        const notificacionCreada = await this.notificacionRepository.save(nuevaNotificacion)
+        return this.toDTO(notificacionCreada);
+    }
+
+    async markAsRead(id){
+        const respuesta = await this.notificacionRepository.markAsRead(id)
+        return respuesta
+    }
 
     toDTO(notificacion){
+        return {
+            id: notificacion.id,
+            mensaje: notificacion.mensaje
+        }
+    }
+}
+
+   
+
+
+
+    //FUNCTIONS To Data Transfer Objects
+
+    function ntoDTO(notificacion){
         return {
             id: notificacion.id,
             mensaje: notificacion.mensaje,
             isRead: notificacion.isRead,
             UserId: notificacion.usuario.UserId
-            //TODO: verificar si
+            //TODO: verificar como devolver el usuario. devolver usuario completo, solo nombre, o algo mas?
         }
-
     }
 
-   mapTODTO(notificaciones){
+   function nmapTODTO(notificaciones){
      return notificaciones.map(notificacion => this.toDTO(notificacion))
    }
-
     
 
-    
-}
 
 export default NotificacionService

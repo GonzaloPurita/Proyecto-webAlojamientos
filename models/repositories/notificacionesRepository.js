@@ -4,17 +4,23 @@ import path from "node:path"
 import { Notificacion } from "../entities/notificaciones/notificacion.js"
 import { Usuario } from "../entities/usuario.js"
 import { TipodeUsuario } from "../entities/enums/tipoDeUsuario.js"
+import { NotificacionModel } from "../schemas/notificacionSchema.js"
+
 
 export class NotificacionRepository {
+
+    constructor(){
+        this.model = NotificacionModel;
+    }
+
     static notificacionPath = path.join("data","alojamientos.json")
 
-
-    
     async findAll(){
-        //const data = await fs.promises.readFile(NotificacionRepository.notificacionPath,"utf-8");
-        const data =await JSON.parse(fs.readFileSync(NotificacionRepository.notificacionPath,'utf-8'))
-        return data
-        
+        return this.model.find().populate('usuario')
+    }
+
+    async findById(id){
+        return this.model.findById(id).populate('usuario')     
     }
 
     //TODO: hay que hacer un paginado de notificaciones. 
@@ -32,6 +38,29 @@ export class NotificacionRepository {
         return data.filter(data => data.isRead == true && data.usuario.UserId == userId)
     }
 
+    async save(notificacion){
+        
+        return nueva
+    }
+
+    async markAsRead(id){
+        const data = await this.findById(id)
+        data.isRead = true
+        //TODO:actualizar base de datos o archivos json
+        return "Noticia leida"
+    }
+
+    async save(notificacion){
+        const query = notificacion.id ? {_id: notificacion.id} : {_id: new this.model()._id}
+        return await this.model.findOneAndUpdate(
+            query,
+            notificacion,
+            {new:true,runValidators:true,upsert: true}
+        )
+    }
+
+    
+
     // FUNCIONES TDTO de notificaciones
     // TODO: verificar si son necesarias
     toDTONotificaciones(notificaciones){
@@ -46,5 +75,17 @@ export class NotificacionRepository {
             isRead: notificacion.isRead
         }
     }
-    
+  
+}
+
+// FUNCIONES MAP
+
+function mapToNotificaciones(datas){
+    return datas.forEach(data => mapToNotificacion(data) );
+}
+
+function mapToNotificacion(data){
+    const usuario = new Usuario(data.usuario.nombre,data.usuario.email,TipodeUsuario.ANFITRION,data.usuario.UserId)
+    const notificacion = new Notificacion(data.id,data.mensaje,usuario,data.isRead)
+    return notificacion
 }
