@@ -4,13 +4,11 @@ class Usuario {
     nombre
     email
     tipo
-    constructor (nombre, email, tipo) {
-        esNoNuloNiUndefined(this.constructor.name, nombre, email, tipo)
+    constructor (nombre, email) {
+        esNoNuloNiUndefined(this.constructor.name, nombre, email)
         esMailValido(email)
-        esValorDelEnum(TipoDeUsuario, tipo)
         this.nombre = nombre
         this.email = email 
-        this.tipo = tipo
     }
 
 }

@@ -3,21 +3,22 @@ export class UsuarioController {
         this.usuarioService = usuarioService
     }
 
-    findById = async (req, res) => {
-        const id = req.params.id
-        const usuario = await this.usuarioService.findById(id)
-        if(!usuario)
-            return res.status(404).json({error: `ID: ${id} no encontrado!`})
-        res.status(200).json(usuario)
+    findById = async (req, res, next) => {
+        try {
+            const id = req.params.id
+            const usuario = await this.usuarioService.findById(id)
+            res.status(200).json(usuario)
+        } catch(error) { 
+            next(error) 
+        } 
     }
 
-    create = async (req, res) => {
+    create = async (req, res, next) => {
         try {
             const usuario = this.usuarioService.create(req.body)
             res.status(201).json(usuario)
         } catch(error) {
-            console.log("Rompe en crear usuaro :V ahre")
-            //next(error)
+            next(error)
         }
     }
 }

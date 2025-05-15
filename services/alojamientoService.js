@@ -4,48 +4,51 @@ import { FiltroAlojamientos } from "../models/entities/alojamientos/filtroAlojam
 import { Direccion } from "../models/entities/lugares/direccion.js"
 import { Pais } from "../models/entities/lugares/pais.js"
 import { Ciudad } from "../models/entities/lugares/ciudad.js"
+import { NotFoundError, ValidationError } from "../errors/birbnbError.js"
+import { UsuarioRepository } from "../models/repositories/usuarioRepository.js"
+import { Usuario } from "../models/entities/usuario.js"
 
 export class AlojamientoService {
-    constructor(alojamientoRepository) {
+    constructor(alojamientoRepository, usuarioRepository) {
         this.alojamientoRepository = alojamientoRepository
+        this.usuarioRepository = usuarioRepository
     }
 
     async findAll(reqQuery) {
         const { page = 1, limit = 20, ...parametrosCriterios } = reqQuery
 
-        const numeroPaginas = Math.max(Number(page), 1)
-        const numeroLimiteDePags = Math.min(Math.max(Number(limit), 1), 20)
-        
-        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, page, limit)
-        
-        const totalAlojamientos = await this.alojamientoRepository.countAll()
-   
-        const totalPaginas = Math.ceil(totalAlojamientos / numeroLimiteDePags) // Calculamos la cantidad total de paginas
-        
-        const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
-        return {
-            pagina: numeroPaginas,
-            total_de_paginas: totalPaginas,
-            alojamientos_por_pagina: numeroLimiteDePags,
-            datos: alojamientosDTO
-        }
+        const numeroPaginas = this.obtenerMaximoNumero(page)
+        const numeroLimiteDePags = Math.min(this.obtenerMaximoNumero(limit), 20)
+        return await this.obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios)
     }
 
     async findById(id) {
         const alojamiento = await this.alojamientoRepository.findById(id)
-        return alojamiento ? this.toDTO(alojamiento) : null
+        if(!alojamiento) {
+            throw new NotFoundError(`¡El Alojamiento con ID:${id} no existe!`)
+        }
+        const alojamientoDTO = this.toDTO(alojamiento)
+        return alojamientoDTO
     }
 
     async create(alojamiento) {
-        const { nombre, usuarioId, direccion} = alojamiento
-        
+        const {nombre, anfitrionID, direccion} = alojamiento
+        if(!nombre || anfitrionID || direccion) {
+            throw new ValidationError("¡Faltan campos para crear un alojamiento!")
+        }
+
+        const anfitrion = this.usuarioRepository.findById(anfitrionID)
+        if(!anfitrion) {
+            throw new NotFoundError("¡Anfitrion no encontrado!")
+        }
+
+        const anfitrionAlojamiento = new Usuario(anfitrion.nombre, anfitrion.email)
         const paisAlojamiento = new Pais(direccion.ciudad.pais.nombre)
         const ciudadAlojamiento = new Ciudad(direccion.ciudad.nombre, paisAlojamiento)
         const direccionAlojamiento = new Direccion(direccion.calle, direccion.altura, ciudadAlojamiento)
-        const alojamientoNuevo = new Alojamiento(anfitrion, nombre, direccionAlojamiento)
+        const alojamientoNuevo = new Alojamiento(anfitrionAlojamiento, nombre, direccionAlojamiento)
         const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoNuevo)
         return this.toDTO(alojamientoGuardado)
-
     }
 
     // Convertimos el alojamiento como tal a Data Transfer Object
@@ -65,5 +68,27 @@ export class AlojamientoService {
             reservas: alojamiento.reservas,
             fotos: alojamiento.fotos
         }
+    }
+
+    async obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios) {
+        const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, page, limit)
+        const totalAlojamientos = await this.alojamientoRepository.countAll()
+        const totalPaginas = this.obtenerCantPags(totalAlojamientos, numeroLimiteDePags)  // Calculamos la cantidad total de paginas
+        
+        const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
+        return {
+            pagina: numeroPaginas,
+            total_de_paginas: totalPaginas,
+            alojamientos_por_pagina: numeroLimiteDePags,
+            datos: alojamientosDTO
+        }
+    }
+
+    obtenerMaximoNumero(numero) {
+        return Math.max(Number(numero), 1)
+    }
+
+    obtenerCantPags(totalAlojamientos, numeroLimiteDePags) {
+        return Math.ceil(totalAlojamientos / numeroLimiteDePags)
     }
 }

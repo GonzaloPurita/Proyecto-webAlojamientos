@@ -2,7 +2,7 @@ import dotenv from "dotenv";
 dotenv.config(); 
 
 import express from "express"
-import { Server } from "./server.js";
+import { Server } from "./server/server.js";
 
 // Importamos los Controllers
 import { AlojamientoController } from "./controllers/alojamientoController.js";
@@ -21,7 +21,7 @@ import { UsuarioService } from "./services/usuarioService.js";
 import routes from "./routes/routes.js";
 
 // Importamos Mongoose para conectar la base de datos
-import mongoose from "mongoose"
+import { MongoDBClient } from "./config/database.js";
 
 
 // Inicializacion
@@ -29,15 +29,8 @@ const app = express()
 const port = process.env.PORT || 3000
 const server = new Server(app, port)
 
-// Coneccion a la base de datos
-const uri = process.env.MONGODB_URI
-const nombreDB = process.env.DB_NAME
-
-async function connectToDB() {
-    await mongoose.connect(`${uri}/${nombreDB}`)
-    console.log("¡Conexión exitosa a la Base de Datos!")
-}
-connectToDB().catch(err => console.log(err))
+// Base de datos
+MongoDBClient.connectToDB()
 
 // Capas de Alojamiento
 const alojamientoRepository = new AlojamientoMongooseRepository()
