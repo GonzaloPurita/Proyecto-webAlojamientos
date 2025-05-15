@@ -31,9 +31,9 @@ class Reserva {
     actualizarEstado(nuevoEstado) {
         esValorDelEnum(EstadoReserva, nuevoEstado)
         this.estado = nuevoEstado
-        const notificacion = FactoryNotificacion.crearSegunReserva(this)
+        // TODO: Lo comento para que no de error el cambio de estado que no tiene alojamiento instanciado
+        const notificacion = 1 //FactoryNotificacion.crearSegunReserva(this)
         return notificacion
-        // ToDo: Flujo de notificacion prox. entrega !?
     }
 
     agregarCambiosDeEstado(cambioDeEstado) {

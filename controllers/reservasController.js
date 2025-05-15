@@ -16,12 +16,7 @@ export class ReservasController {
     }
     
     async create(req, res) { 
-        // if (typeof huespedId !== "string" || typeof alojamientoId !== "number" || !rangoFechas || typeof cantHuespedes !== "number") {  // que en el body le lleguen numero o strings
-        //   return res.status(400).json({ error: "Datos inválidos" });
-        // }
-        // SE VALIDA EN EL SCHEMA
         const nuevaReserva = await this.reservasService.create(req.body);
-
         res.status(201).json(nuevaReserva);
     }
 

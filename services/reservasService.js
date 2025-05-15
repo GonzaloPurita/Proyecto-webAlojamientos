@@ -1,9 +1,12 @@
 import { RangoFechas } from "../models/entities/rangoFechas.js";
 import { Reserva } from "../models/entities/reservas/reserva.js";
-import { toDTO, mapToDTO } from "../funcionesMAP.js";
+import { toDTO, mapToDTO, toReserva } from "../funcionesMAP.js";
 import { ConflictError } from "../models/excepciones/conflictError.js";
 import mongoose from "mongoose";
 import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
+import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
+import { Alojamiento } from "../models/entities/alojamiento.js";
+import { Usuario } from "../models/entities/usuario.js";
 
 export class ReservaService {
   constructor(reservasRepository, huespedesRepository, alojamientosRepository) {
@@ -58,7 +61,7 @@ export class ReservaService {
     const huesped = await this.huespedesRepository.findById(huespedId)
     const alojamiento = await this.alojamientosRepository.findById(alojamientoId) // me devuelve el alojamiento como de la clase Alojamiento
     
-    // TODO: Funcion aparte
+    // TODO: Funcion aparte desde aca
     // const dataRangoFecha = JSON.parse(rangoFechas);  // de json a objeto js pelados
     const fechaInicio = new Date(rangoFechas.fechaInicio);
     const fechaFin = new Date(rangoFechas.fechaFin);
@@ -76,6 +79,10 @@ export class ReservaService {
     nuevaReserva.estado = EstadoReserva.PENDIENTE
     nuevaReserva.cantHuespedes = cantHuespedes
     nuevaReserva.precioPorNoche = precioPorNoche
+
+    nuevaReserva.fechaAlta = new Date();
+    // TODO: hasta aca
+
     const reservGuardada = await this.reservasRepository.save(nuevaReserva)
     return toDTO(reservGuardada)
   }
@@ -101,7 +108,31 @@ export class ReservaService {
     if (reserva.estado == EstadoReserva.CANCELADA) {
       throw new ConflictError(`La reserva ya ha sido cancelada`);
     }
-    reserva.estado = EstadoReserva.CANCELADA
+
+    // TODO: Esto podría realizarse directo en la reserva?
+    // TODO: Esto podría hacerse en una función
+
+    const huespedId = reserva.huesped.id
+    const alojamientoId = reserva.huesped.id
+
+    const huespedDocument = await this.huespedesRepository.findById(huespedId)
+    const alojamientoDocument = await this.alojamientosRepository.findById(alojamientoId)
+
+    // const huesped = new Usuario(
+    //   huespedDocument.nombr
+    // )
+    // const alojamiento = new Alojamiento
+
+    const reservaInstancia =  await toReserva(reserva, huesped, alojamiento)
+    const notificacion = reservaInstancia.actualizarEstado(EstadoReserva.CANCELADA)
+    
+    const cambioEstado = new CambioEstadoReserva(
+      EstadoReserva.CANCELADA,
+      reserva,
+      reserva.huespedReservador
+    )
+    reservaInstancia.agregarCambiosDeEstado(cambioEstado)
+    reserva = toDTO(reservaInstancia)
     
     const reservaCancelada = await this.reservasRepository.save(reserva);
     return toDTO(reservaCancelada);
