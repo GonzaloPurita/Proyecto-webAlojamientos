@@ -4,7 +4,7 @@ export class NotificacionController {
         this.notificacionService = notificacionService
     }
 
-    
+    //TODO: hacer errores por separado
     findAll= async (req,res) => {
         try {
             const parametros = req.query
@@ -17,23 +17,36 @@ export class NotificacionController {
     }
 
     findByUser = async (req,res) => {
+
+        try{
         const { userId } = req.params
+        const {pageNum,limit} = req.query
 
-        if(!userId){ res.status(400).json }
+        if(!userId){ res.status(400).json({error: "userId requerido"}) }
 
+        const notificacionesUsuariro = await this.notificacionService.findAllByUser(userId,pageNum,limit)
+
+        res.json(notificacionesUsuariro)
+
+        }
+        catch(err){
+            res.status(500).json({error: err.message})
+        }
     }
 
-    //Endpoint para obtener la lista de notificaciones sin leer de un usuario
-    //TODO: chequear errores y ver si hay que aplicar errores personalizados/ todavia no funciona
+    //TODO: chequear errores y ver si hay que aplicar errores personalizados
     findUnreadByUser = async (req,res) => {
         try {
             const {userId} = req.params
+            const {pageNum, limit} = req.query
             console.log("usurario recibido:", userId)
             if(!userId){
                 return res.status(400).json({error: "ID de usuario requerido"})
             }
+            
+            //TODO: verificar que el numero de pagina existe
 
-            const notificaciones = await this.notificacionService.findUnreadByUser(userId);
+            const notificaciones = await this.notificacionService.findUnreadByUser(userId,pageNum,limit);
 
             if(!notificaciones.length){
                 return res.status(404).json({message:"No hay notificaciones sin leer"})
@@ -47,16 +60,18 @@ export class NotificacionController {
         }
     }
 
-    //Endpoint para obtener la lista de notificaciones leídas de un usuario
     //TODO: chequear errores y ver si hay que aplicar errores personalizados
     findReadByUser = async (req,res) => {
         try {
             const { userId } = req.params
+            const {pageNum, limit} = req.query
             if(!userId){
                 return res.status(400).json({erro:"ID de usuario requerido"})
             }
 
-            const notificacionesLeidas = await this.notificacionService.findReadByUser(userId)
+            //TODO: verificar que el numero de pagina existe
+
+            const notificacionesLeidas = await this.notificacionService.findReadByUser(userId,pageNum,limit)
             if(!notificacionesLeidas.length){
                 return res.status(404).json({message:"Este usuario no tiene notificaciones leidas"})
             }
@@ -68,7 +83,6 @@ export class NotificacionController {
         }
     }
 
-    //endpoint para agregar un notificacion 
     async create(req,res){
         try {
             const nueva = await this.notificacionService.create(req.body)

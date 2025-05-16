@@ -14,7 +14,7 @@ export class NotificacionService {
         const pageNum = Math.max(Number(page), 1)
         const limitNum = Math.min(Math.max(Number(limit),1),100)
 
-        let data = await this.notificacionRepository.findByPage(pageNum,limitNum,criterios)
+        let data = await this.notificacionRepository.findAllByPage(pageNum,limitNum,criterios)
 
         const total = await this.notificacionRepository.count()
         const total_pages = Math.ceil(total/limitNum)
@@ -30,17 +30,19 @@ export class NotificacionService {
         }
     }
 
-    //TODO: chequear paginado 
-    async findUnreadByUser(userId) {
-        
-        const notificacionesSinLeer = await this.notificacionRepository.findUnreadByUser(userId)
+    async findAllByUser(userId,pageNum,limit) {
+        const notificacionesDeUsuario = await this.notificacionRepository.findAllByUser(userId,pageNum,limit)
+        return this.mapTODTO(notificacionesDeUsuario)
+    }
+
+    async findUnreadByUser(userId,pageNum,limit) {
+        const notificacionesSinLeer = await this.notificacionRepository.findUnreadByUser(userId,pageNum,limit)
         return this.mapTODTO(notificacionesSinLeer)
         
     }   
 
-    //TODO: chequear paginado
-    async findReadByUser(userId){
-        const notificacionesLeidas = await this.notificacionRepository.findReadByUser(userId)
+    async findReadByUser(userId,pageNum,limit){
+        const notificacionesLeidas = await this.notificacionRepository.findReadByUser(userId,pageNum,limit)
         return this.mapTODTO(notificacionesLeidas)
     }
 

@@ -9,6 +9,10 @@ export default function notificacionesRoutes(getController) {
     router.get("/notificaciones", (req,res) => { 
         getController(NotificacionController).findAll(req,res);
     } )
+
+    router.get("/notificaciones/:userId", (req,res) => {
+        getController(NotificacionController).findByUser(req,res)
+    })
     
     router.get("/notificaciones/no-leidas/:userId",(req,res) =>{
         getController(NotificacionController).findUnreadByUser(req,res)

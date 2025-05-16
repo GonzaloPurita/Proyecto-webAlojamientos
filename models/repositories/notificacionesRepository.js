@@ -1,4 +1,3 @@
-//import fs from "node:fs/promises"
 import fs from "node:fs"
 import path from "node:path"
 import { Notificacion } from "../entities/notificaciones/notificacion.js"
@@ -24,7 +23,7 @@ export class NotificacionRepository {
         return notificaciones.length
     }
 
-    async findByPage(pageNum,limitNum){
+    async findAllByPage(pageNum,limitNum){
         const notificaciones = await this.findAll()
 
         const offset = (pageNum - 1) * limitNum
@@ -32,15 +31,22 @@ export class NotificacionRepository {
         return notificaciones.slice(offset,offset + limitNum)
     }
 
-    //TODO: hay que hacer un paginado de notificaciones. 
-    async findUnreadByUser(userId) {
-        const data = await this.model.find({usuario: userId , leida: false})
+    async findAllByUser(userId,page,limit){
+        const skip = variableSkip(page,limit)
+        const data = await this.model.find({usuario: userId}).skip(skip).limit(limit)
+        return data
+    }
+
+    
+    async findUnreadByUser(userId,page,limit) {
+        const skip = variableSkip(page,limit)
+        const data = await this.model.find({usuario: userId , leida: false}).skip(skip).limit(limit)
         return data            
     }
 
-    //TODO: hay que hacer un paginado de notificaciones. 
-    async findReadByUser(userId){
-        const data = await this.model.find({usuario: userId, leida: true})
+    async findReadByUser(userId,page,limit){
+        const skip = variableSkip(page,limit)
+        const data = await this.model.find({usuario: userId, leida: true}).skip(skip).limit(limit)
         return data        
     }
 
@@ -68,10 +74,13 @@ export class NotificacionRepository {
         await doc.save()
 
         return notificacion
-        
     }
    
     
+}
+
+function variableSkip(page,limit){
+    return (page-1) * limit
 }
 
 
