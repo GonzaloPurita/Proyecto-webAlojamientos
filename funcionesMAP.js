@@ -91,23 +91,70 @@ export function mapToDTO(reservas) {
   return reservas.map(toDTO);
 }
 
-export async function toReserva(reservaDTO, huesped, alojamiento) {
-  const { huespedId, alojamientoId, rangoFechas, cantHuespedOes, estado} = reservaDTO;
+export function toReserva(reservaModel) {
+  const rangoFechasClase = new RangoFechas(
+    new Date(reservaModel.rangoFechas.fechaInicio), 
+    new Date(reservaModel.rangoFechas.fechaFin)
+  );
 
-  const rangoFechasObj = {
-    fechaInicio: new Date(rangoFechas.fechaInicio),
-    fechaFin: new Date(rangoFechas.fechaFin),
-  };
-  const rangoFechasClase = new RangoFechas(rangoFechasObj.fechaInicio, rangoFechasObj.fechaFin);
+  const huesped = toUsuario(reservaModel.huespedReservador);
+  // TODO: Hardcodeado para prueba cancelacion
+  const alojamiento = alojamientoHardcodeado()
+
+  // const alojamiento = toAlojamiento(reservaModel.alojamiento);
 
   const reserva = new Reserva(huesped, alojamiento, rangoFechasClase)
-  reserva.cantHuespedes = cantHuespedes
-  reserva.estado = estado
-  reserva.huesped = huesped
-  reserva.alojamiento = alojamiento
+  reserva.cantHuespedes = reservaModel.cantHuespedes
+  reserva.estado = reservaModel.estado
   return reserva
 }
 
 export function mapToReserva(reservasDTO, huespedesRepository, alojamientosRepository) {
   return reservasDTO.map(async reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository))
+}
+
+function toUsuario(huespedDocument){
+  return new Usuario (
+    huespedDocument.nombre,
+    huespedDocument.email,
+    huespedDocument.tipo
+  )
+}
+
+function toAlojamiento(alojamientoDTO) {
+  const ciudad = new Ciudad(
+    alojamientoDTO.ciudad.nombre,
+    new Pais(alojamientoDTO.ciudad.pais.nombre)
+  );
+
+  const direccion = new Direccion(
+    alojamientoDTO.direccion.calle,
+    alojamientoDTO.direccion.altura,
+    ciudad
+  );
+  
+  return new Alojamiento(
+    toUsuario(alojamientoDTO.anfitrion),
+    alojamientoDTO.nombre,
+    direccion,
+  );
+}
+
+function alojamientoHardcodeado(){
+  return new Alojamiento(
+    new Usuario (
+      "pepe",
+      "elAnfitrion@gmail.com",
+      "anfitrion"
+    ),
+    "alojamiento 1",
+    new Direccion(
+      "calle 1",
+      100,
+      new Ciudad(
+        "Bs As",
+        new Pais("Argentina")
+      )
+    )
+  )
 }

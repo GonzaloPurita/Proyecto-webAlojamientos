@@ -31,8 +31,7 @@ export class ReservasController {
     }
     
     async updateCancelacion(req, res) {
-        const reserva = await this.reservasService.findById(req.params.id);
-        const cancelada = await this.reservasService.updateCancelacion(req.params.id, reserva);
+        const cancelada = await this.reservasService.updateCancelacion(req.params.id);
         res.json(cancelada);
     }
 

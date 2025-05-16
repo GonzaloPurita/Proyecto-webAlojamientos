@@ -6,13 +6,16 @@ import { ReservaModel } from "../schemas/reservaSchema.js"
 
 export class ReservasRepository {
     constructor() {
-        this.model = ReservaModel;
+        this.model = ReservaModel; 
     }
 
     async findAll(parametrosCriterios) {
         const query = {};
         if (parametrosCriterios.cantLT) {
             query.cantHuespedes = { $lt: Number(parametrosCriterios.cantLT) };
+        }
+        else if(parametrosCriterios.huespedId) {
+            query.huespedReservador = { $eq: parametrosCriterios.huespedId };
         }
         return this.model.find(query).populate('huespedReservador');
     }
@@ -27,11 +30,11 @@ export class ReservasRepository {
         
         const offset = (pageNum - 1) * limitNum
         
-        return reservas.slice(offset, offset + limitNum) 
+        return reservas.slice(offset, offset + limitNum)
     }
 
     async findById(id) {
-        return await this.model.findById(id).populate('huespedReservador');
+        return this.model.findById(id).populate('huespedReservador');
     }
 
     async save(reserva) {  // le llega la reserva ya parseada a la clase reserva

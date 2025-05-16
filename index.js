@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 
 import { ReservasRepository } from "./models/repositories/reservasRepository.js";
+import { CambioEstadoReservaRepository} from "./models/repositories/cambioEstadoReservaRepository.js";
 import { ReservaService } from "./services/reservasService.js";
 import { ReservasController } from "./controllers/reservasController.js";
 import { AlojamientoRepository } from "./models/repositories/alojamientosRepository.js";
@@ -23,9 +24,10 @@ MongoDBClient.connect();
 
 const huespedesRepository = new HuespedesRepository()
 const alojamientosRepository = new AlojamientoRepository()
+const cambioEstadoReservaRepository = new CambioEstadoReservaRepository()
 
 const reservasRepository = new ReservasRepository()
-const reservasService = new ReservaService(reservasRepository, huespedesRepository, alojamientosRepository)
+const reservasService = new ReservaService(reservasRepository, huespedesRepository, alojamientosRepository, cambioEstadoReservaRepository)
 const reservasController = new ReservasController(reservasService)
 
 // Registro del controlador en el servidor

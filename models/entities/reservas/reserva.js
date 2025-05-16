@@ -12,9 +12,8 @@ class Reserva {
     cantHuespedes
     alojamiento
     rangoFechas
-    estado
+        
     precioPorNoche
-    cambiosDeEstados
     
     constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
         esNoNuloNiUndefined(this.constructor.name, huespedReservador, alojamiento, rangoFechas)
@@ -24,7 +23,6 @@ class Reserva {
         this.huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
         this.alojamiento = alojamiento
         this.rangoFechas = rangoFechas 
-        this.cambiosDeEstados = []
         // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
     }
     
@@ -32,11 +30,6 @@ class Reserva {
         esValorDelEnum(EstadoReserva, nuevoEstado)
         this.estado = nuevoEstado
         return nuevoEstado
-    }
-
-    agregarCambiosDeEstado(cambioDeEstado) {
-        esDeLaClase(CambioEstadoReserva, cambioDeEstado)
-        this.cambiosDeEstados.push(cambioDeEstado)
     }
 
     elEstadoEs(estado) {

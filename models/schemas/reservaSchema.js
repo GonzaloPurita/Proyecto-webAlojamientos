@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import { Reserva } from '../entities/reservas/reserva.js';
 import { RangoFechas } from '../entities/rangoFechas.js';
-import { EstadoReserva } from '../entities/enums/estadoReserva.js';
 
 const rangoFechasSchema = new mongoose.Schema({
     fechaInicio: {
@@ -49,11 +48,15 @@ const reservaSchema = new mongoose.Schema({
     fechaAlta: {
         type: Date,
         required: true,
-    },
+    }
 }, {
     timestamps: true,
     collection: 'reservas'
 });
 
-reservaSchema.loadClass(Reserva);
-export const ReservaModel = mongoose.model('Reserva', reservaSchema);
+reservaSchema.loadClass(Reserva); // Matchea con clase Reserva
+/* Devuelve un una instancia de la clase de Mongoose Document, que incluye los métodos de reserva, 
+   no es una instancia de reserva per se */
+
+// Se crea un modelo reserva que respete reservaSchema, representa una coleccion en la BD
+export const ReservaModel = mongoose.model('Reserva', reservaSchema);  
