@@ -5,3 +5,8 @@ export const queryNotificacionPageLimit = z.object({
     pageNum: z.string().regex(/^\d+$/,"pageNum debe ser un numero").nonempty("Numero de pagina requerido"),
     limit: z.string().regex(/^\d+$/,"limit debe ser un numero").nonempty("limite requerido")
 })
+
+export const queryBodyCreate = z.object({
+    mensaje: z.string().min(1,"el mensaje es requerido"),
+    usuario: z.string().length(24,"userId invalido").nonempty("userId requerido")
+})

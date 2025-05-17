@@ -1,5 +1,5 @@
 import { Usuario } from "../models/entities/usuario.js"
-import { queryNotificacionPageLimit } from "../validadores/notificacion.zod.js"
+import { queryBodyCreate, queryNotificacionPageLimit } from "../validadores/notificacion.zod.js"
 import { validarNumeroDePagina } from "../validadores/notificacionValidations.js"
 import { ZodError } from "zod"
 
@@ -109,11 +109,13 @@ export class NotificacionController {
 
     async create(req,res){
         try {
+            const query = queryBodyCreate.parse(req.body)
             const nueva = await this.notificacionService.create(req.body)
-            res.status(201).json({mensaje: "Notificacion creada con exito", nueva})
+            res.status(201).json({Estado: "Notificacion creada con exito", notificacion: nueva})
         }
         catch (err){
-            res.status(500).json({error: "Error interno del sevidor", message: err.message})
+            const errores = err.errors.map(e => e.message);
+            res.status(500).json({ error: "Error del servidor", mensaje: errores });
         }
     }
 
