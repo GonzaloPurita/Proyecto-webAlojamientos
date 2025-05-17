@@ -148,7 +148,7 @@ export class NotificacionController {
             return res.status(404).json({ message: "Notificación no encontrada" });
             }
 
-            res.json(estado: "notificacion modificada con exito", mensaje: notificacionLeida)
+            res.json({mensaje: notificacionLeida})
         }
         catch(err){
             res.status(500).json({error: "error interno del servidor", mensaje: err.message})

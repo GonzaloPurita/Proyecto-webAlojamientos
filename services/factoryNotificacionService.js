@@ -1,4 +1,4 @@
-import { Usuario } from "../models/entities/usuario"
+import { Usuario } from "../models/entities/usuario.js"
 
 export class FactoryNotificacionService{
     constructor(notificacionService){

@@ -66,7 +66,9 @@ export class NotificacionService {
 
    toDTO(notificacion){
         return {
+            fecha: notificacion.fechaAlta,
             mensaje: notificacion.mensaje,
+            usuario: notificacion.usuario,
             leida: notificacion.leida
         }
     }
