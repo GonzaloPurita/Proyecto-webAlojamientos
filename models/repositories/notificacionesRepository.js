@@ -75,6 +75,10 @@ export class NotificacionRepository {
 
         return notificacion
     }
+
+    async countAll(query){
+        return this.model.countDocuments(query)
+    }
    
     
 }

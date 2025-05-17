@@ -1,40 +1,53 @@
+import { Usuario } from "../models/entities/usuario.js"
+import { queryNotificacionPageLimit } from "../validadores/notificacion.zod.js"
+import { validarNumeroDePagina } from "../validadores/notificacionValidations.js"
+
 export class NotificacionController {
 
     constructor(notificacionService){
         this.notificacionService = notificacionService
     }
 
-    //TODO: hacer errores por separado
     findAll= async (req,res) => {
         try {
-            const parametros = req.query
-            const notificaciones = await this.notificacionService.findAll(parametros)
-            res.json(notificaciones)
+            const {pageNum, limit, ...criterios} = queryNotificacionPageLimit.parse(req.query)
+
+            const totalRegistros = await this.notificacionService.countAll(criterios)
+
+            const paginacion = validarNumeroDePagina(pageNum,limit,totalRegistros)
+
+            const notificaciones = await this.notificacionService.findAll(pageNum,limit)
+            res.json({paginacion, notificaciones})
         }
         catch (err){
-            res.status(500).json({error: "Error del servidor", mensaje: err.message})
+            res.status(500).json({error: "Error interno del servidor", mensaje: err.message})
         }
     }
 
     findByUser = async (req,res) => {
-
         try{
         const { userId } = req.params
         const {pageNum,limit} = req.query
 
         if(!userId){ res.status(400).json({error: "userId requerido"}) }
+        
+        const criterio = { usuario: userId }
+
+        const totalRegistros = await this.notificacionService.countAll(criterio)
+
+        const paginacion = validarNumeroDePagina(pageNum,limit,totalRegistros)
 
         const notificacionesUsuariro = await this.notificacionService.findAllByUser(userId,pageNum,limit)
 
-        res.json(notificacionesUsuariro)
+        res.json({paginacion: paginacion, notificaciones: notificacionesUsuariro})
 
         }
         catch(err){
-            res.status(500).json({error: err.message})
+            res.status(500).json({error: "error interno del servidor", mensaje: err.message})
         }
     }
 
-    //TODO: chequear errores y ver si hay que aplicar errores personalizados
+    
     findUnreadByUser = async (req,res) => {
         try {
             const {userId} = req.params
@@ -100,7 +113,7 @@ export class NotificacionController {
             res.status(200).json(notificacionModificada)
         }
         catch (err){
-            res.status(500).json({error: mensaje})
+            res.status(500).json({error: "error interno del servidor", mensaje: err.message})
         }
     }
 
@@ -121,7 +134,7 @@ export class NotificacionController {
             res.json(notificacionLeida)
         }
         catch(err){
-            res.status(500).json({error: err.message})
+            res.status(500).json({error: "error interno del servidor", mensaje: err.message})
         }
     }
      
