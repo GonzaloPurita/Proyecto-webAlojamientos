@@ -19,6 +19,7 @@ import {MongoDBClient} from "./config/database.js"
 import routes from "./routes/routes.js"
 
 import mongoose from "mongoose"
+import { FactoryNotificacionService } from "./services/factoryNotificacionService.js";
 
 
 const app = express()
@@ -34,6 +35,7 @@ const healthController = new HealthController();
 const notificacionRepository = new NotificacionRepository();
 const notificacionService = new NotificacionService(notificacionRepository);
 const notificaionController = new NotificacionController(notificacionService);
+const factoryNotificacionService = new FactoryNotificacionService(notificacionService)
 
 
 //usuarios
@@ -42,9 +44,10 @@ const usuarioService = new UsuarioService(usuarioRepository)
 const usuarioController = new UsuarioController(usuarioService)
 
 // Registro del controlador en el servidor
-server.setController(HealthController, healthController);
+server.setController(HealthController, healthController)
 server.setController(NotificacionController, notificaionController)
 server.setController(UsuarioController,usuarioController)
+server.setController(FactoryNotificacionService,factoryNotificacionService)
 
 // Configuración de rutas y lanzamiento
 routes.forEach(route => server.addRoute(route))
