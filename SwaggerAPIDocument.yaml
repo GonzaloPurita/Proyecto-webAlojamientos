@@ -1,0 +1,223 @@
+openapi: 3.0.4
+info:
+  title: Swagger Birbnb - OpenAPI 3.0
+  description: |-
+    Este es un sistema de ejemplo de reservas llamado Birbnb, basado en la especificación OpenAPI 3.0.
+    Podés conocer más sobre Swagger y el ecosistema OpenAPI en https://swagger.io.
+    Birbnb surge como respuesta a la creciente demanda de alojamientos no convencionales, como departamentos, cabañas y casas particulares, ofreciendo una solución moderna e intuitiva para gestionar reservas de forma eficiente.
+    
+    El objetivo es permitir que los propietarios registren y administren sus inmuebles, mientras que los usuarios puedan buscar, visualizar y reservar alojamientos de forma sencilla y segura.
+  version: 0.0.0
+externalDocs:
+  description: Conocer más sobre el proyecto
+  url: https://docs.google.com/document/d/1K0WJdOpcng4Jy-1PgIMz7CTtACT4HPSiiFB3IuM3l3o/edit?tab=t.0
+
+tags:
+  - name: reservas
+    description: Todo sobre las reservas
+  - name: alojamiento
+    description: Todo sobre los alojamientos
+  - name: notificaciones
+    description: Descubre el funcionamiento de nuestras notificaciones
+
+paths:
+  /reservas:
+    get:
+      tags:
+        - reservas
+      summary: Obtener todas las reservas
+      description: Devuelve una lista de todas las reservas registradas
+      responses:
+        '200':
+          description: Lista de reservas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReservaResponse'
+        '500':
+          description: Error interno del servidor
+    post:
+      tags:
+        - reservas
+      summary: Crear una nueva reserva
+      requestBody:
+        $ref: '#/components/requestBodies/ReservaBody'
+      responses:
+        '200':
+          description: Reserva creada exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReservaResponse'
+        '400':
+          description: Error de validación
+        '500':
+          description: Error interno del servidor
+  /reservas/{idReserva}:
+    get:
+        tags:
+          - reservas
+        summary: Encontrar reserva por id
+        description: Devuelve una única reserva
+        parameters:
+          - name: idReserva
+            in: path
+            description: id de la reserva a retornar
+            required: true
+            schema:
+              type: string
+        responses:
+          '200':
+            description: Reserva encontrada
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ReservaResponse'
+          '400':
+            description: Invalid ID supplied
+          '404':
+            description: Pet not found
+          default:
+            description: Unexpected error
+    put:
+      tags:
+        - reservas
+      summary: Modificar una reserva
+      description: Modificar una reserva por Id.
+      parameters:
+        - name: idReserva
+          in: path
+          description: id de la reserva a retornar
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/ReservaBody'
+      responses:
+        '200':
+          description: Reserva creada exitosamente
+        '400':
+          description: ID invalida
+        '404':
+          description: Reserva no encontrada
+        '422':
+          description: Excepcion de validacion
+        default:
+          description: Error inesperado
+    patch:
+      tags:
+        - reservas
+      summary: Cancelar una reserva
+      description: Cancelar una reserva por Id.
+      parameters:
+        - name: idReserva
+          in: path
+          description: id de la reserva a cancelar
+          required: true
+          schema:
+            type: string
+      requestBody:
+        $ref: '#/components/requestBodies/ReservaBody'
+      responses:
+        '200':
+          description: Reserva cancelada exitosamente
+        '400':
+          description: ID invalida
+        '404':
+          description: Reserva no encontrada
+        '422':
+          description: Excepcion de validacion
+        default:
+          description: Error inesperado
+components:
+  schemas:
+    ReservaRequest:
+      type: object
+      required:
+        - huespedId
+        - alojamientoId
+        - rangoFechas
+        - cantHuespedes
+        - precioPorNoche
+      properties:
+        huespedId:
+          type: string
+          description: ObjectId del huésped que realiza la reserva
+          example: "68269ad2ba96c68da9ba4599"
+        alojamientoId:
+          type: integer
+          example: 5
+        rangoFechas:
+          type: object
+          properties:
+            fechaInicio:
+              type: string
+              format: date-time
+              example: "2025-05-03T10:00:00.000Z"
+            fechaFin:
+              type: string
+              format: date-time
+              example: "2025-06-03T10:00:00.000Z"
+        cantHuespedes:
+          type: integer
+          example: 3
+        precioPorNoche:
+          type: number
+          format: float
+          example: 50
+    ReservaResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "6826a47fba96c68da9ba45a2"
+        huesped:
+          $ref: '#/components/schemas/Huesped'
+        rangoFechas:
+          type: object
+          properties:
+            fechaInicio:
+              type: string
+              format: date-time
+              example: "2025-05-03T10:00:00.000Z"
+            fechaFin:
+              type: string
+              format: date-time
+              example: "2025-06-03T10:00:00.000Z"
+        cantHuespedes:
+          type: integer
+          example: 3
+        estado:
+          type: string
+          example: "pendiente"
+        precioPorNoche:
+          type: number
+          format: float
+          example: 50
+        fechaAlta:
+          type: string
+          format: date-time
+          example: "2025-05-16T02:35:43.427Z"
+    Huesped:
+      type: object
+      properties:
+        nombre:
+          type: string
+          example: "Valen"
+        email:
+          type: string
+          format: email
+          example: "a@gmail.com"
+        tipo:
+          type: string
+          example: "huesped"
+  
+  requestBodies:
+    ReservaBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ReservaRequest'
