@@ -107,17 +107,18 @@ export class NotificacionController {
         }
     }
 
-    async create(req,res){
-        try {
-            const query = queryBodyCreate.parse(req.body)
-            const nueva = await this.notificacionService.create(req.body)
-            res.status(201).json({Estado: "Notificacion creada con exito", notificacion: nueva})
-        }
-        catch (err){
-            const errores = err.errors.map(e => e.message);
-            res.status(500).json({ error: "Error del servidor", mensaje: errores });
-        }
-    }
+    // Descontinuado porque se crean en base a una reserva
+    // async create(req,res){
+    //     try {
+    //         const query = queryBodyCreate.parse(req.body)
+    //         const nueva = await this.notificacionService.create(req.body)
+    //         res.status(201).json({Estado: "Notificacion creada con exito", notificacion: nueva})
+    //     }
+    //     catch (err){
+    //         const errores = err.errors.map(e => e.message);
+    //         res.status(500).json({ error: "Error del servidor", mensaje: errores });
+    //     }
+    // }
 
     
     update = async (req,res) => {

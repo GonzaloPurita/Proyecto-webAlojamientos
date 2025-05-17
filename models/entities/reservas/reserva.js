@@ -1,9 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum, sonDeLaClase } from "../../../validadores/validadores.js"
-import { Alojamiento } from "../alojamientos/alojamiento.js"
-import { FactoryNotificacion } from "../notificaciones/factoryNotificacion.js"
-import { RangoFechas } from "../rangoFechas.js"
-import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
-import { Usuario } from "../usuario.js"
+import { esNoNuloNiUndefined, esValorDelEnum } from "../../../validadores/validadores.js"
 import { EstadoReserva } from "../enums/estadoReserva.js"
 class Reserva {
     id
@@ -12,7 +7,6 @@ class Reserva {
     cantHuespedes
     alojamiento
     rangoFechas
-        
     precioPorNoche
     
     constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
@@ -53,13 +47,6 @@ class Reserva {
 
     idDeReservador() {
         return this.huespedReservador.id
-    }
-
-    motivoDeCancelacion() {
-        if(this.cambiosDeEstados.length === 0) 
-            return "no hay motivo" //TODO: Correccion - Hardcodeo de no hay motivo
-        else
-        return this.cambiosDeEstados[this.cambiosDeEstados.length - 1].motivo //no existe last() nativamente
     }
 
     fechaInicialEnArg() {

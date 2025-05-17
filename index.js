@@ -23,7 +23,6 @@ import { ReservaService } from "./services/reservasService.js";
 import {NotificacionService} from "./services/notificacionService.js"
 import { AlojamientoService } from "./services/alojamientoService.js"
 import { UsuarioService } from "./services/usuarioService.js";
-import { FactoryNotificacionService } from "./services/factoryNotificacionService.js";
 
 
 // Importamos las rutas
@@ -53,10 +52,9 @@ const usuarioRepository = new UsuarioRepository()
 
 // Capas de Service
 const usuarioService = new UsuarioService(usuarioRepository)
-const notificacionService = new NotificacionService(notificacionRepository);
-const factoryNotificacionService = new FactoryNotificacionService(notificacionService)
+const notificacionService = new NotificacionService(notificacionRepository)
 const alojamientoService = new AlojamientoService(alojamientoRepository, usuarioRepository)
-const reservasService = new ReservaService(reservasRepository, usuarioRepository, alojamientoRepository, cambioEstadoReservaRepository, alojamientoService)
+const reservasService = new ReservaService(reservasRepository, usuarioRepository, alojamientoRepository, cambioEstadoReservaRepository, alojamientoService, notificacionService)
 
 // Capas de Controller
 const alojamientoController = new AlojamientoController(alojamientoService)
@@ -71,7 +69,6 @@ server.setController(AlojamientoController, alojamientoController)
 server.setController(UsuarioController, usuarioController)
 server.setController(ReservasController, reservasController)
 server.setController(NotificacionController, notificaionController)
-server.setController(FactoryNotificacionService,factoryNotificacionService)
 
 // Configuración de rutas y lanzamiento
 routes.forEach(route => server.addRoute(route))

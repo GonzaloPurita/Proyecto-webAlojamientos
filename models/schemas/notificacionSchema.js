@@ -1,5 +1,4 @@
 import { Notificacion } from "../entities/notificaciones/notificacion.js";
-import { Usuario } from "../entities/usuario.js";
 
 import mongoose, { mongo, Mongoose, now } from "mongoose";
 
@@ -12,7 +11,7 @@ const notificacionSchema = new mongoose.Schema(
         },
         usuario: {
             type: mongoose.Schema.Types.ObjectId,
-            ref: Usuario,
+            ref: 'Usuario',
             required: true
         },
         fechaAlta: {

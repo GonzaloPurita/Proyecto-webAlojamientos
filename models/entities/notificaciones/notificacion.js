@@ -13,7 +13,6 @@ class Notificacion {
         esString(mensaje)
         this.mensaje = mensaje
         this.usuario = usuario
-        this.fechaAlta = new Date() //TODO: Las fechas se inicializan siempre como hoy?
         this.leida = false
     }
     

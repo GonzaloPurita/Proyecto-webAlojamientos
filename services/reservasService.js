@@ -7,12 +7,13 @@ import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoRes
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
 
 export class ReservaService {
-  constructor(reservasRepository, usuarioRepository, alojamientosRepository, cambioEstadoReservaRepository, alojamientosService) {
+  constructor(reservasRepository, usuarioRepository, alojamientosRepository, cambioEstadoReservaRepository, alojamientosService, notificacionService) {
     this.reservasRepository = reservasRepository
     this.usuarioRepository = usuarioRepository
     this.alojamientosRepository = alojamientosRepository
     this.cambioEstadoReservaRepository = cambioEstadoReservaRepository
     this.alojamientosService = alojamientosService
+    this.notificacionService = notificacionService
   }
 
   async findAll(reqQuery) { 
@@ -87,11 +88,11 @@ export class ReservaService {
     nuevaReserva.estado = EstadoReserva.PENDIENTE
     nuevaReserva.cantHuespedes = cantHuespedes
     nuevaReserva.precioPorNoche = precioPorNoche
-
     nuevaReserva.fechaAlta = new Date();
-
+    
     const reservaGuardada = await this.reservasRepository.save(nuevaReserva)
     await this.alojamientosService.agregarReserva(alojamiento.id,reservaGuardada)
+    this.notificacionService.create(nuevaReserva, alojamiento, huesped)
     return toDTO(reservaGuardada)
   }
 

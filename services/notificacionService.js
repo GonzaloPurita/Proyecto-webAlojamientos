@@ -1,6 +1,4 @@
-import {Notificacion} from "../models/entities/notificaciones/notificacion.js"
-import { Usuario } from "../models/entities/usuario.js";
-import mongoose from "mongoose";
+import { FactoryNotificacion } from "../models/entities/notificaciones/factoryNotificacion.js"
 
 export class NotificacionService {
 
@@ -38,10 +36,18 @@ export class NotificacionService {
         return this.mapTODTO(notificacionesLeidas)
     }
 
-    async create(notificacion){
-        const {mensaje, usuario} = notificacion
-        const nuevaNotificacion = new Notificacion(mensaje,usuario)
-        const notificacionCreada = await this.notificacionRepository.save(nuevaNotificacion)
+    // Descontinuado porque se crean en base a una reserva
+    // async create(notificacion){
+    //     const {mensaje, usuario} = notificacion
+    //     const nuevaNotificacion = new Notificacion(mensaje,usuario)
+    //     const notificacionCreada = await this.notificacionRepository.save(nuevaNotificacion)
+    //     return this.toDTO(notificacionCreada);
+    // }
+
+    async create(reserva, motivo){
+        const factory = new FactoryNotificacion()
+        const nueva = factory.crearNotificacionSegunReserva(reserva, motivo);
+        const notificacionCreada = await this.notificacionRepository.save(nueva)
         return this.toDTO(notificacionCreada);
     }
 
