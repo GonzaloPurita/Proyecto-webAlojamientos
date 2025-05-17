@@ -1,6 +1,7 @@
 import { Usuario } from "../models/entities/usuario.js"
 import { queryNotificacionPageLimit } from "../validadores/notificacion.zod.js"
 import { validarNumeroDePagina } from "../validadores/notificacionValidations.js"
+import { ZodError } from "zod"
 
 export class NotificacionController {
 
@@ -20,14 +21,15 @@ export class NotificacionController {
             res.json({paginacion, notificaciones})
         }
         catch (err){
-            res.status(500).json({error: "Error interno del servidor", mensaje: err.message})
+            const mensajes = err.errors.map(e => e.message);
+            res.status(500).json({error: "Error interno del servidor", mensajes: mensajes})
         }
     }
 
     findByUser = async (req,res) => {
         try{
         const { userId } = req.params
-        const {pageNum,limit} = req.query
+        const {pageNum,limit} = queryNotificacionPageLimit.parse(req.query)
 
         if(!userId){ res.status(400).json({error: "userId requerido"}) }
         
@@ -43,7 +45,8 @@ export class NotificacionController {
 
         }
         catch(err){
-            res.status(500).json({error: "error interno del servidor", mensaje: err.message})
+            const mensajes = err.errors.map(e => e.message);
+            res.status(500).json({error: "Error interno del servidor", mensajes: mensajes})
         }
     }
 
@@ -51,55 +54,63 @@ export class NotificacionController {
     findUnreadByUser = async (req,res) => {
         try {
             const {userId} = req.params
-            const {pageNum, limit} = req.query
+            const {pageNum, limit} = queryNotificacionPageLimit.parse(req.query)
             console.log("usurario recibido:", userId)
             if(!userId){
                 return res.status(400).json({error: "ID de usuario requerido"})
             }
+
+            const criterio = {usuario: userId, leida: false}
             
-            //TODO: verificar que el numero de pagina existe
+            const totalRegistros = await this.notificacionService.countAll(criterio)
+
+            const paginacion = validarNumeroDePagina(pageNum,limit,totalRegistros)
 
             const notificaciones = await this.notificacionService.findUnreadByUser(userId,pageNum,limit);
 
             if(!notificaciones.length){
-                return res.status(404).json({message:"No hay notificaciones sin leer"})
+                return res.status(404).json({message:"Este usuario no tiene notificaciones sin leer"})
             }
-            res.json(notificaciones)
-        } catch(error){
-            console.error(error)
-            res.status(500).json({error: "Error interno del servidor",
-                                  detalle: error.message  
-            })
+
+            res.json({paginacion,notificaciones})
+
+        } catch(err){
+            const mensajes = err.errors.map(e => e.message)
+            res.status(500).json({error: "Error interno del servidor", mensajes: mensajes})    
         }
     }
 
-    //TODO: chequear errores y ver si hay que aplicar errores personalizados
     findReadByUser = async (req,res) => {
         try {
             const { userId } = req.params
-            const {pageNum, limit} = req.query
+            const {pageNum, limit} = queryNotificacionPageLimit.parse(req.query)
             if(!userId){
                 return res.status(400).json({erro:"ID de usuario requerido"})
             }
 
-            //TODO: verificar que el numero de pagina existe
+            const criterio = {usuario: userId, leida: true}
+            
+            const totalRegistros = await this.notificacionService.countAll(criterio)
+
+            const paginacion = validarNumeroDePagina(pageNum,limit,totalRegistros)
 
             const notificacionesLeidas = await this.notificacionService.findReadByUser(userId,pageNum,limit)
             if(!notificacionesLeidas.length){
                 return res.status(404).json({message:"Este usuario no tiene notificaciones leidas"})
             }
             
-            res.json(notificacionesLeidas)
+            res.json({paginacion: paginacion,notificcaciones: notificacionesLeidas})
 
         } catch(err){
-            res.status(500).json({error:"Error interno del servidor", message: err.message})
+            const mensajes = err.errors.map(e => e.message)
+            res.status(500).json({error:"Error interno del servidor", message: mensajes})
         }
     }
 
     async create(req,res){
         try {
             const nueva = await this.notificacionService.create(req.body)
-            res.status(201).json(nueva)
+            res.status(201).json({mensaje: "Notificacion creada con exito", nueva})
         }
         catch (err){
             res.status(500).json({error: "Error interno del sevidor", message: err.message})

@@ -18,8 +18,8 @@ export class NotificacionRepository {
         return this.model.find().populate('usuario')
     }
 
-    async count() {
-        const notificaciones = await this.model.find()
+    async count(criterio) {
+        const notificaciones = await this.model.find(criterio)
         return notificaciones.length
     }
 

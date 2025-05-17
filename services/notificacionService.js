@@ -60,6 +60,10 @@ export class NotificacionService {
         return this.notificacionRepository.countAll(query)
     }
 
+    async count(criterio){
+        return this.notificacionRepository.count(criterio)
+    }
+
    toDTO(notificacion){
         return {
             mensaje: notificacion.mensaje,
