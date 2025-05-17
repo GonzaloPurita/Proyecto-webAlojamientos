@@ -15,6 +15,7 @@ export class CambioEstadoReservaRepository {
   async save(cambioEstado) { 
     const nuevoCambioEstado = new this.model(cambioEstado);
     const cambioEstadoGuardado = await nuevoCambioEstado.save();
-    return cambioEstadoGuardado;
+    //return cambioEstadoGuardado.populate("reserva").populate("usuario");
+    return this.model.findById(cambioEstadoGuardado._id).populate("reserva").populate("usuario");   
   }
 }

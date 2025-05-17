@@ -6,7 +6,7 @@ import { Caracteristica } from '../entities/enums/caracteristica.js';
 const alojamientoSchema = new mongoose.Schema({
     anfitrion: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'usuario'
+        ref: 'Usuario'
     },
     nombre: {
         type: String,
@@ -23,7 +23,12 @@ const alojamientoSchema = new mongoose.Schema({
     },
     moneda: {
         type: String,
-        enum: Object.values(Moneda) // Esto es un chiche de Mongoose que nos permite verificar si el String pertenezca al enum
+        enum: Object.values(Moneda), // Esto es un chiche de Mongoose que nos permite verificar si el String pertenezca al enum
+        validate: {
+            validator: function(unaMoneda) {
+                return Object.values(Moneda).includes(unaMoneda)
+            }, message: 'La moneda ingresada es inválida!'
+        }
     },
     horarioCheckIn: {
         type: String,
@@ -82,7 +87,13 @@ const alojamientoSchema = new mongoose.Schema({
     },
     caracteristicas: {
         type: [String],
-        enum: Object.values(Caracteristica)
+        enum: Object.values(Caracteristica),
+        validate: {
+            validator: function(unasCaracteristicas) {
+                return unasCaracteristicas.every(unaCaracteristica => Object.
+                                                    values(Caracteristica).includes(unaCaracteristica))
+            }, message: 'Una de las características es inválida!'
+        }
     },
     reservas: [{
         type: mongoose.Schema.Types.ObjectId,
@@ -112,4 +123,4 @@ const alojamientoSchema = new mongoose.Schema({
 alojamientoSchema.loadClass(Alojamiento)
 
 // Esta linea tiene el objetivo de crear el modelo que relaciona a MongoDB con alojamiento, creando así, una coleccion llamada 'alojamientos'. MongoDB pluraliza el nombre automaticamente
-export const alojamientoModel = mongoose.model('alojamiento', alojamientoSchema)
+export const alojamientoModel = mongoose.model('Alojamiento', alojamientoSchema)

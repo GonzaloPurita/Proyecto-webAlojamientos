@@ -1,3 +1,4 @@
+import { BirBnBError, ValidationError } from "../errors/birbnbError.js"
 import dotenv from "dotenv";
 dotenv.config(); 
 
@@ -11,7 +12,6 @@ export const errorHandler = (err, req, res, next) => {
     res.status(err.statusCode).json({
       status: err.status,   // tipo de error: 'error' o 'fail'--> error para '5xx' y fail para '4xx'
       error: err,           // todo el error completo, todo lo particular de cada error personalizado
-      message: err.message, // mensaje que explica qué pasó
       stack: err.stack      // todo el trackeo del error
     })
   } else {
@@ -20,7 +20,7 @@ export const errorHandler = (err, req, res, next) => {
     if (err.isOperational) { 
       res.status(err.statusCode).json({
         status: err.status,
-        message: err.message
+        message: err.message 
       })
     } else {
       // Si es un error inesperado (algo raro que no preveíamos)

@@ -15,7 +15,7 @@ export class UsuarioController {
 
     create = async (req, res, next) => {
         try {
-            const usuario = this.usuarioService.create(req.body)
+            const usuario = await this.usuarioService.create(req.body)
             res.status(201).json(usuario)
         } catch(error) {
             next(error)

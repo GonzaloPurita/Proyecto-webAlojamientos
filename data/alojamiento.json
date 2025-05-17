@@ -1,1 +1,0 @@
-[{"id": 5, "nombre": "Alojamiento 1", "anifitrion": { "nombre": "Anfitrión 1", "email": "anfitrion1@mail.com", "tipo": "ANFITRION" }, "direccion": { "calle": "Calle 1", "altura": "2022", "ciudad": { "nombre": "Ciudad 1", "pais": { "nombre": "Argentina" } } } }]

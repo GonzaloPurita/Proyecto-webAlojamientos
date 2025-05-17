@@ -1,12 +1,10 @@
 import { Reserva } from "./models/entities/reservas/reserva.js";
-import { Alojamiento } from "./models/entities/alojamiento.js";
+import { Alojamiento } from "./models/entities/alojamientos/alojamiento.js"
 import { Usuario } from "./models/entities/usuario.js";
 import { Direccion } from "./models/entities/lugares/direccion.js";
 import { Ciudad } from "./models/entities/lugares/ciudad.js";
 import { Pais } from "./models/entities/lugares/pais.js";
 import { RangoFechas } from "./models/entities/rangoFechas.js";
-import { HuespedesRepository } from "./models/repositories/huespedesRepository.js";
-import { AlojamientoRepository } from "./models/repositories/alojamientosRepository.js";
 
 // TO DTO posta
 
@@ -74,7 +72,7 @@ export function toDTO(reserva) {
       email: reserva.huespedReservador.email,
       tipo: reserva.huespedReservador.tipo,
     },
-    // alojamientoId: reserva.alojamiento.id,
+    alojamiento: reserva.alojamiento._id,
     rangoFechas: {
       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
@@ -99,7 +97,7 @@ export function toReserva(reservaModel) {
 
   const huesped = toUsuario(reservaModel.huespedReservador);
   // TODO: Hardcodeado para prueba cancelacion
-  const alojamiento = alojamientoHardcodeado()
+  // const alojamiento = alojamientoHardcodeado()
 
   // const alojamiento = toAlojamiento(reservaModel.alojamiento);
 
@@ -138,23 +136,4 @@ function toAlojamiento(alojamientoDTO) {
     alojamientoDTO.nombre,
     direccion,
   );
-}
-
-function alojamientoHardcodeado(){
-  return new Alojamiento(
-    new Usuario (
-      "pepe",
-      "elAnfitrion@gmail.com",
-      "anfitrion"
-    ),
-    "alojamiento 1",
-    new Direccion(
-      "calle 1",
-      100,
-      new Ciudad(
-        "Bs As",
-        new Pais("Argentina")
-      )
-    )
-  )
 }

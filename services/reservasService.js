@@ -2,19 +2,17 @@ import { RangoFechas } from "../models/entities/rangoFechas.js";
 import { Reserva } from "../models/entities/reservas/reserva.js";
 import { toDTO, mapToDTO, toReserva } from "../funcionesMAP.js";
 import { ConflictError } from "../models/excepciones/conflictError.js";
-import mongoose from "mongoose";
 import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
-import { Alojamiento } from "../models/entities/alojamiento.js";
-import { Usuario } from "../models/entities/usuario.js";
-import { Direccion } from "../models/entities/lugares/direccion.js";
+import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
 
 export class ReservaService {
-  constructor(reservasRepository, huespedesRepository, alojamientosRepository, cambioEstadoReservaRepository) {
+  constructor(reservasRepository, usuarioRepository, alojamientosRepository, cambioEstadoReservaRepository, alojamientosService) {
     this.reservasRepository = reservasRepository
-    this.huespedesRepository = huespedesRepository
+    this.usuarioRepository = usuarioRepository
     this.alojamientosRepository = alojamientosRepository
     this.cambioEstadoReservaRepository = cambioEstadoReservaRepository
+    this.alojamientosService = alojamientosService
   }
 
   async findAll(reqQuery) { 
@@ -25,7 +23,7 @@ export class ReservaService {
 
     let reservas = await this.reservasRepository.findByPage(pageNum, limitNum, parametrosCriterios)  // reservasRepository.findByPage devuelve una promesa
     //reservas = this.aplicarFiltrado(reservas, huespedId)
-    // reservas = await Promise.all(reservas)
+    //reservas = await Promise.all(reservas)
 
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
     const total_pages = Math.ceil(total / limitNum)  // total de paginas a mostrar
@@ -60,21 +58,30 @@ export class ReservaService {
       throw new ConflictError('La cantidad de huespedes no puede ser menor a 1');
     }
     
-    const huesped = await this.huespedesRepository.findById(huespedId)
-    const alojamiento = await this.alojamientosRepository.findById(alojamientoId) // me devuelve el alojamiento como de la clase Alojamiento
+    const huesped = await this.usuarioRepository.findById(huespedId)
+    
+    if(huesped.tipo != TipoDeUsuario.HUESPED) {
+      throw new ConflictError('Solo los huespedes pueden realizar reservas');
+    }
+
+    const alojamiento = await this.alojamientosRepository.findById(alojamientoId)
     
     // TODO: Funcion aparte desde aca
-    const fechaInicio = new Date(rangoFechas.fechaInicio);
+    const fechaInicio =  new Date(rangoFechas.fechaInicio);
     const fechaFin = new Date(rangoFechas.fechaFin);
     const nuevoRango = new RangoFechas(fechaInicio, fechaFin);
+
+    if (!alojamiento.precioPorNoche != precioPorNoche) {
+      throw new ConflictError(`El precio por noche de la reserva: ${precioPorNoche} , no puede ser distinto al del alojamiento: ${alojamiento.precioPorNoche}`);
+    }
 
     if (!alojamiento.estasDisponibleEn(nuevoRango)) {
         throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${rangoFechas.fechaInicio} - ${rangoFechas.fechaFin}`);
     }
     
-    // if (!alojamiento.puedenAlojarse(cantHuespedes)) {
-    //   throw new ConflictError(`No pueden alojarse ${cantHuespedes} en el alojamiento`);  // TODO: esto se va a romper porque alojamiento es un documento de mongoose
-    // }
+    if (!alojamiento.puedenAlojarse(cantHuespedes)) {
+      throw new ConflictError(`No pueden alojarse ${cantHuespedes} en el alojamiento`);
+    }
 
     const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
     nuevaReserva.estado = EstadoReserva.PENDIENTE
@@ -82,10 +89,10 @@ export class ReservaService {
     nuevaReserva.precioPorNoche = precioPorNoche
 
     nuevaReserva.fechaAlta = new Date();
-    // TODO: hasta aca
 
-    const reservGuardada = await this.reservasRepository.save(nuevaReserva)
-    return toDTO(reservGuardada)
+    const reservaGuardada = await this.reservasRepository.save(nuevaReserva)
+    await this.alojamientosService.agregarReserva(alojamiento.id,reservaGuardada)
+    return toDTO(reservaGuardada)
   }
 
   async delete(id) {
@@ -96,40 +103,41 @@ export class ReservaService {
   async update(id, reserva) {
     reserva.id = id; // Para que el save del repository diferencie entre PUT y POST (si es undefined)
     const reservaOriginal = await this.reservasRepository.findById(id);
+    const alojamiento = await this.alojamientosRepository.findById(reserva.alojamientoId);
 
     if(reserva.precioPorNoche != reservaOriginal.precioPorNoche){
         throw new ConflictError(`No es posible modificar el precio por noche`);
     }
-    
-    if(reserva.huespedId != reservaOriginal.huespedId){
+
+    if(reserva.huespedId != reservaOriginal.huespedReservador.id){
         throw new ConflictError(`No es posible modificar el huesped`);
     }
     
-    if(reserva.alojamientoId != reservaOriginal.alojamientoId){
+    if(reserva.alojamientoId != reservaOriginal.alojamiento.id){
         throw new ConflictError(`No es posible modificar el alojamiento`);
     }
+    if(reserva.cantHuespedes != reservaOriginal.cantHuespedes){
+      if (!alojamiento.puedenAlojarse(reserva.cantHuespedes)) {
+        throw new ConflictError(`No pueden alojarse ${reserva.cantHuespedes} en el alojamiento`);  // TODO: esto se va a romper porque alojamiento es un documento de mongoose
+      }
+    }
 
-    // if(reserva.cantHuespedes != reservaOriginal.cantHuespedes){
-    //   const alojamiento = await this.alojamientosRepository.findById(reserva.alojamientoId);
-    //   if (!alojamiento.puedenAlojarse(cantHuespedes)) {
-    //     throw new ConflictError(`No pueden alojarse ${cantHuespedes} en el alojamiento`);  // TODO: esto se va a romper porque alojamiento es un documento de mongoose
-    //   }
-    // }
-    
-    // if(reserva.rangoFechas.fechaInicio != reservaOriginal.rangoFechas.fechaInicio || reserva.rangoFechas.fechaFin != reservaOriginal.rangoFechas.fechaFin){
-    //   const alojamiento = await this.alojamientosRepository.findById(reserva.alojamientoId)
-    //   if (!alojamiento.estasDisponibleEn(reserva.rangoFechas)) {
-    //     throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${reserva.rangoFechas.fechaInicio} - ${reserva.rangoFechas.fechaFin}`);
-    //   }
-    // }
+  const rangoConsultado = new RangoFechas(new Date(reserva.rangoFechas.fechaInicio), new Date(reserva.rangoFechas.fechaFin))
+  if(reserva.rangoFechas.fechaInicio != reservaOriginal.rangoFechas.fechaInicio || reserva.rangoFechas.fechaFin != reservaOriginal.rangoFechas.fechaFin){
+    if (!alojamiento.estasDisponibleEn(rangoConsultado)) {
+      throw new ConflictError(`No pueden alojarse en el rango de fechas ${reserva.rangoFechas.fechaInicio} - ${reserva.rangoFechas.fechaFin}`);
+    }
+    if (reserva.rangoFechas.fechaInicio > reserva.rangoFechas.fechaFin){
+      throw new ConflictError(`Error de fechas, ultima fecha: ${reserva.rangoFechas.fechaFin} - primer fecha: ${reserva.rangoFechas.fechaInicio}`);
+    }
+  }
 
     const reservaActualizada = await this.reservasRepository.save(reserva);
     return toDTO(reservaActualizada);
   }
   
-  async updateCancelacion(id) {
+  async updateCancelacion(id) { //TODO: MOTIVO
     let reserva = await this.reservasRepository.findById(id);
-    reserva = toReserva(reserva); 
     
     if (reserva.rangoFechas.fechaInicio > Date.now()) {
       throw new ConflictError(`Las cancelaciones debian realizarse antes de iniciar la reserva: ${reserva.rangoFechas.fechaInicio}`);
@@ -146,7 +154,6 @@ export class ReservaService {
       reserva, 
       reserva.huespedReservador
     )
-
     const reservaCancelada = await this.reservasRepository.save(reserva);
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
     return toDTO(reservaCancelada);

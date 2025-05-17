@@ -7,7 +7,6 @@ export class HuespedesService {
     }
 
     async create(nombre, email, tipo) {  // ya vienen como objetos js
-
         const nuevoHuesped = new Usuario(nombre, email, tipo)
         const huespedGuardado = await this.huespedesRepository.save(nuevoHuesped)
         return toDTO(huespedGuardado)

@@ -23,3 +23,13 @@ export class UsuarioRepository {
     }
 
 }
+
+function mapToUsuario(dataObjects) {
+  return dataObjects.map(toUsuario)
+}
+
+function toUsuario(data) {
+  const huesped = new Usuario(data.nombre, data.email, data.tipo)
+  huesped.id = data.id
+  return huesped
+}

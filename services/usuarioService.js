@@ -21,11 +21,12 @@ export class UsuarioService {
     }
 
     toDTO(usuario) { 
-        return {
+        const usuarioDto = {
             id: usuario.id,
             nombre: usuario.nombre,
             email: usuario.email
         }
+        return usuarioDto
     }
 }
 

@@ -6,6 +6,7 @@ import { Reserva } from "../reservas/reserva.js";
 import { Foto } from "../foto.js"
 import { Usuario } from "../usuario.js"
 import { Direccion } from "../lugares/direccion.js"
+import {EstadoReserva} from "../enums/estadoReserva.js"
 
 class Alojamiento {
     anfitrion
@@ -24,18 +25,15 @@ class Alojamiento {
     constructor(anfitrion, nombre, direccion) { 
         esNoNuloNiUndefined(this.constructor.name, anfitrion, nombre, direccion) // This.constructor.name permite que se pueda saber el nombre de la clase antes de que rompa por un valor nulo
         esString(nombre)
-        // sonDeLaClase([anfitrion, direccion], [Usuario, Direccion]) 
         this.anfitrion = anfitrion
         this.nombre = nombre
         this.direccion = direccion
-
         this.caracteristicas = [] 
         this.reservas = []
         this.fotos = []
     }
 
     agregarReserva(reserva) {
-        esDeLaClase(Reserva, reserva)
         this.reservas.push(reserva)
     }
 
@@ -53,13 +51,16 @@ class Alojamiento {
         this.fotos.push(foto)
     }
 
-    #reservasEnPie() {
-        return this.reservas.filter(reserva => !reserva.elEstadoEs(EstadoReserva.CANCELADA))
+    reservasEnPie() {
+        const reservasEnPie = this.reservas.filter(reserva => !reserva.elEstadoEs(EstadoReserva.CANCELADA))
+        return reservasEnPie
     }
 
     estasDisponibleEn(rangoConsultado) {
-        esDeLaClase(Date, rangoConsultado)
-        return this.#reservasEnPie().every(reserva => !reserva.rangoFechas.coincideCon(rangoConsultado))
+        return this.reservasEnPie().every(reserva => {
+            const resultado = !reserva.rangoFechas.coincideCon(rangoConsultado)
+            return resultado
+        })
     }
     
     tuPrecioEstaDentroDe(valorMinimo, valorMaximo) {
@@ -74,7 +75,7 @@ class Alojamiento {
 
     puedenAlojarse(cantHuespedes) {
         esNumeroPositivo(cantHuespedes)
-        return cantHuespedes <= this.cantHuespedMax
+        return cantHuespedes <= this.cantHuespedes
     }
 
     nombreAnfitrion() {

@@ -1,18 +1,5 @@
 import dotenv from "dotenv";
 
-import { ReservasRepository } from "./models/repositories/reservasRepository.js";
-import { CambioEstadoReservaRepository} from "./models/repositories/cambioEstadoReservaRepository.js";
-import { ReservaService } from "./services/reservasService.js";
-import { ReservasController } from "./controllers/reservasController.js";
-import { AlojamientoRepository } from "./models/repositories/alojamientosRepository.js";
-import { HuespedesRepository } from "./models/repositories/huespedesRepository.js";
-import { HuespedesService } from "./services/huespedesService.js";
-import { HuespedesController } from "./controllers/huespedesController.js";
-import routes from "./routes/routes.js";
-import { MongoDBClient } from "./config/database.js";
-
-dotenv.config(); 
-
 import express from "express"
 import { Server } from "./server/server.js";
 
@@ -20,12 +7,16 @@ import { Server } from "./server/server.js";
 import { AlojamientoController } from "./controllers/alojamientoController.js";
 import { HealthController } from "./controllers/healthController.js";
 import { UsuarioController } from "./controllers/usuarioController.js";
+import { ReservasController } from "./controllers/reservasController.js";
 
 // Importamos los Repositories
+import { CambioEstadoReservaRepository} from "./models/repositories/cambioEstadoReservaRepository.js";
 import { AlojamientoMongooseRepository } from "./models/repositories/alojamientoMongooseRepository.js"
 import { UsuarioRepository } from "./models/repositories/usuarioRepository.js";
+import { ReservasRepository } from "./models/repositories/reservasRepository.js";
 
 // Importamos los Services
+import { ReservaService } from "./services/reservasService.js";
 import { AlojamientoService } from "./services/alojamientoService.js"
 import { UsuarioService } from "./services/usuarioService.js";
 
@@ -33,8 +24,9 @@ import { UsuarioService } from "./services/usuarioService.js";
 import routes from "./routes/routes.js";
 
 // Importamos Mongoose para conectar la base de datos
-import { MongoDBClient } from "./config/database.js";
+import MongoDBClient from "./config/database.js";
 
+dotenv.config(); 
 
 // Inicializacion
 const app = express()
@@ -42,25 +34,30 @@ const port = process.env.PORT || 3000
 const server = new Server(app, port)
 
 // Base de datos
-MongoDBClient.connectToDB()
+MongoDBClient.connect()
 
-
-// Capas de Usuario
-const usuarioRepository = new UsuarioRepository()
-const usuarioService = new UsuarioService(usuarioRepository)
-const usuarioController = new UsuarioController(usuarioService)
-
-// Capas de Alojamiento
+// Capas de Repository
 const alojamientoRepository = new AlojamientoMongooseRepository()
-const alojamientoService = new AlojamientoService(alojamientoRepository, usuarioRepository)
-const alojamientoController = new AlojamientoController(alojamientoService)
+const reservasRepository = new ReservasRepository()
+const cambioEstadoReservaRepository = new CambioEstadoReservaRepository()
+const usuarioRepository = new UsuarioRepository()
 
+// Capas de Service
+const usuarioService = new UsuarioService(usuarioRepository)
+const alojamientoService = new AlojamientoService(alojamientoRepository, usuarioRepository)
+const reservasService = new ReservaService(reservasRepository, usuarioRepository, alojamientoRepository, cambioEstadoReservaRepository, alojamientoService)
+
+// Capas de Controller
+const alojamientoController = new AlojamientoController(alojamientoService)
+const reservasController = new ReservasController(reservasService)
+const usuarioController = new UsuarioController(usuarioService)
 const healthController = new HealthController()
 
 // Registro de controladores para el servidor
 server.setController(HealthController, healthController)
 server.setController(AlojamientoController, alojamientoController)
 server.setController(UsuarioController, usuarioController)
+server.setController(ReservasController, reservasController)
 
 // Configuración de rutas y lanzamiento
 routes.forEach(route => server.addRoute(route))

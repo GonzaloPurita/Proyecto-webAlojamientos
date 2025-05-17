@@ -25,7 +25,7 @@ export class AlojamientoController {
 
     create = async(req, res, next) => {
         try{
-            const alojamiento = this.alojamientoService.create(req.body)
+            const alojamiento = await this.alojamientoService.create(req.body)
             res.status(201).json(alojamiento)
         } catch(error) {
             next(error)

@@ -1,4 +1,4 @@
-export class birbnbError extends Error {
+export class BirBnBError extends Error {
   constructor(message, statusCode) {
     super(message)
     this.statusCode = statusCode
@@ -7,28 +7,28 @@ export class birbnbError extends Error {
   }
 }
 
-export class ConflictError extends birbnbError {
-    constructor(message = 'Conflicto con el recurso existente') {  // se lanzara este mensaje por defecto si no se le pasa uno
+export class ConflictError extends BirBnBError {
+    constructor(message = 'Conflicto con el recurso existente') {  // se lanza este mensaje por defecto si no se le pasa uno
         super(message, 409)
         this.name = 'ConflictError'
     }
 }
 
-export class NotFoundError extends birbnbError {
+export class NotFoundError extends BirBnBError {
     constructor(message = 'Recurso no encontrado') { 
         super(message, 404)
         this.name = 'NotFoundError'
     }
 }
 
-export class ValidationError extends birbnbError {
+export class ValidationError extends BirBnBError {
     constructor(message = 'Datos de validación inválidos') { 
-        super(message)
+        super(message, 400)
         this.name = 'ValidationError'
     }
 }
 
-export class CastError extends birbnbError {
+export class CastError extends BirBnBError {
     constructor(message = 'Casteo inválido') {
         super(message, 400)
         this.name = 'CastError'

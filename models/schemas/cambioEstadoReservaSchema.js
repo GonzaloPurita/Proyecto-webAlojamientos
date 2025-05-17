@@ -14,7 +14,7 @@ const cambioEstadoReservaSchema = new mongoose.Schema({
     },
     usuario: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Huesped',
+        ref: 'Usuario',
         required: true
     },
     reserva: {
@@ -26,7 +26,10 @@ const cambioEstadoReservaSchema = new mongoose.Schema({
         type: String,
         required: false
     }
-}, { _id: false }); // No hace falta _id para cada cambio
+}, {
+    timestamps: true,
+    collection: 'cambioEstadoReserva'
+});
 
 
 cambioEstadoReservaSchema.loadClass(CambioEstadoReserva);

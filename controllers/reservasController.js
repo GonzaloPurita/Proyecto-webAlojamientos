@@ -15,7 +15,7 @@ export class ReservasController {
         res.json(reserva);
     }
     
-    async create(req, res) { 
+    async create(req, res) {
         const nuevaReserva = await this.reservasService.create(req.body);
         res.status(201).json(nuevaReserva);
     }
