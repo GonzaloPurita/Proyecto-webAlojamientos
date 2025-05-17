@@ -8,6 +8,10 @@ import { NotFoundError, ValidationError, CastError } from "../errors/birbnbError
 import { UsuarioRepository } from "../models/repositories/usuarioRepository.js"
 import { Usuario } from "../models/entities/usuario.js"
 import { isValidObjectId } from "mongoose"
+import { ReservasRepository } from "../models/repositories/reservaRepository.js"
+import { Foto } from "../models/entities/foto.js"
+import { AlojamientoBuilder } from "../models/builders/AlojamientoBuilder.js";
+
 
 export class AlojamientoService {
     constructor(alojamientoRepository, usuarioRepository) {
@@ -39,20 +43,42 @@ export class AlojamientoService {
     }
 
     async create(alojamiento) {
-        const {nombre, anfitrionID, direccion, otrosDatos} = alojamiento
+        const {nombre,
+            anfitrionID, 
+            direccion, 
+            descripcion, 
+            precioPorNoche, 
+            moneda, 
+            horarioCheckIn, 
+            horarioCheckOut, 
+            cantHuespedes, 
+            caracteristicas, 
+            fotos} = alojamiento
         if(!nombre || !anfitrionID || !direccion) {
             throw new ValidationError("¡Faltan campos para crear un alojamiento!")
         }
 
-        const anfitrion = this.usuarioRepository.findById(anfitrionID)
+        const anfitrion = await this.usuarioRepository.findById(anfitrionID)
         if(!anfitrion) {
             throw new NotFoundError("¡Anfitrion no encontrado!")
         }
 
         const paisAlojamiento = new Pais(direccion.ciudad.pais.nombre)
         const ciudadAlojamiento = new Ciudad(direccion.ciudad.nombre, paisAlojamiento)
-        const direccionAlojamiento = new Direccion(direccion.calle, direccion.altura, ciudadAlojamiento)
+        const direccionAlojamiento = new Direccion(direccion.calle, Number(direccion.altura), ciudadAlojamiento)
         const alojamientoNuevo = new Alojamiento(anfitrion, nombre, direccionAlojamiento)
+        // const reservas = await Promise.all(reservasIDs.map(rID => this.reservaRepository.findById(rID))) // ToDo: validacion
+        
+        const fotosAlojamiento = fotos.map(fotoData => new Foto(fotoData.descripcion, fotoData.path))  // ToDo: validacion
+        //alojamientoNuevo.agregarTodaReserva(reservas)
+        alojamientoNuevo.agregarTodaFoto(fotosAlojamiento)
+        alojamientoNuevo.agregarTodaCaracteristica(caracteristicas)
+        alojamientoNuevo.precioPorNoche = precioPorNoche
+        alojamientoNuevo.cantHuespedes = cantHuespedes
+        alojamientoNuevo.moneda = moneda
+        alojamientoNuevo.descripcion = descripcion
+        alojamientoNuevo.horarioCheckIn = horarioCheckIn
+        alojamientoNuevo.horarioCheckOut = horarioCheckOut
 
         const alojamientoGuardado = await this.alojamientoRepository.save(alojamientoNuevo)
         return this.toDTO(alojamientoGuardado)

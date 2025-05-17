@@ -16,7 +16,7 @@ class Alojamiento {
     horarioCheckIn
     horarioCheckOut
     direccion
-    cantHuespedMax
+    cantHuespedes
     caracteristicas
     reservas
     fotos
@@ -24,7 +24,7 @@ class Alojamiento {
     constructor(anfitrion, nombre, direccion) { 
         esNoNuloNiUndefined(this.constructor.name, anfitrion, nombre, direccion) // This.constructor.name permite que se pueda saber el nombre de la clase antes de que rompa por un valor nulo
         esString(nombre)
-        sonDeLaClase([anfitrion, direccion], [Usuario, Direccion]) 
+        // sonDeLaClase([anfitrion, direccion], [Usuario, Direccion]) 
         this.anfitrion = anfitrion
         this.nombre = nombre
         this.direccion = direccion
@@ -43,6 +43,10 @@ class Alojamiento {
         esValorDelEnum(Caracteristica, caracteristica)
         this.caracteristicas.push(caracteristica)
     } 
+
+    agregarTodaCaracteristica(caracteristicas){
+        caracteristicas.forEach(c => this.agregarCaracteristica(c))
+    }
 
     agregarFoto(foto) {
         esDeLaClase(Foto, foto)
@@ -81,6 +85,13 @@ class Alojamiento {
         return this.direccion.perteneceA(ubicacion)
     } // ToDo: no se termino de cerrar la idea
 
+    agregarTodaFoto(fotos) {
+        fotos.forEach(f => this.agregarFoto(f))
+    }
+
+    agregarTodaReserva(reservas){
+        reservas.forEach(r => this.agregarReserva(r))
+    }
 }
 
 export {Alojamiento}

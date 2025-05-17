@@ -4,9 +4,10 @@ class Foto {
     descripcion
     path
     
-    constructor (path) {
-        esNoNuloNiUndefined(this.constructor.name, path)
+    constructor (descripcion, path) {
+        esNoNuloNiUndefined(this.constructor.name, path, descripcion)
         esPathValido(this.constructor.name, path)
+        this.descripcion = descripcion
         this.path = path
     }
 }

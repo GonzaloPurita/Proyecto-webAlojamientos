@@ -32,14 +32,16 @@ const server = new Server(app, port)
 // Base de datos
 MongoDBClient.connectToDB()
 
-// Capas de Alojamiento
-const alojamientoRepository = new AlojamientoMongooseRepository()
-const alojamientoService = new AlojamientoService(alojamientoRepository)
-const alojamientoController = new AlojamientoController(alojamientoService)
 
+// Capas de Usuario
 const usuarioRepository = new UsuarioRepository()
 const usuarioService = new UsuarioService(usuarioRepository)
 const usuarioController = new UsuarioController(usuarioService)
+
+// Capas de Alojamiento
+const alojamientoRepository = new AlojamientoMongooseRepository()
+const alojamientoService = new AlojamientoService(alojamientoRepository, usuarioRepository)
+const alojamientoController = new AlojamientoController(alojamientoService)
 
 const healthController = new HealthController()
 

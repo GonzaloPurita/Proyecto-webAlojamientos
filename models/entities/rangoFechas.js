@@ -3,22 +3,16 @@ import { estaEntre, estaEntreEstricto } from '../utils/funciones.js'
 import '../utils/funciones.js'
 
 class RangoFechas {
-    #fechaInicio
-    #fechaFin
+    fechaInicio
+    fechaFin
     
     constructor(fechaInicio, fechaFin) {
         esNoNuloNiUndefined(this.constructor.name, fechaInicio, fechaFin)
         sonDeLaClase([fechaInicio, fechaFin], [Date, Date])
-        this.#fechaInicio = fechaInicio
-        this.#fechaFin = fechaFin
+        this.fechaInicio = fechaInicio
+        this.fechaFin = fechaFin
     }
-    
-    get fechaInicio() {
-        return this.#fechaInicio
-    }
-    get fechaFin() {
-        return this.#fechaFin
-    }
+
 
     coincideCon(otroRangoFechas) {
         esDeLaClase(RangoFechas, otroRangoFechas)
@@ -32,7 +26,7 @@ class RangoFechas {
     }
 
     fechaInicialArg() {
-        return this.#fechaInicio.toLocaleDateString('es-AR')
+        return this.fechaInicio.toLocaleDateString('es-AR')
     }
 
 

@@ -6,95 +6,69 @@ import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
 import { Usuario } from "../usuario.js"
 import { EstadoReserva } from "../enums/estadoReserva.js"
 class Reserva {
-    #fechaAlta
-    #huespedReservador
-    #cantHuespedes
-    #alojamiento
-    #rangoFechas
-    #estado
-    #precioPorNoche
-    #cambiosDeEstados
+    fechaAlta
+    huespedReservador
+    cantHuespedes
+    alojamiento
+    rangoFechas
+    estado
+    precioPorNoche
+    cambiosDeEstados
     
     constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
         esNoNuloNiUndefined(this.constructor.name, huespedReservador, alojamiento, rangoFechas)
         sonDeLaClase([huespedReservador, alojamiento, rangoFechas], [Usuario, Alojamiento, RangoFechas])  //TODO: les parece mejor asi o de forma individual? De esta forma cada vez que querramos agregar un nuevo atributo a la reserva tenemos que agregarlo en el constructor y en el validador de la clase
-        this.#fechaAlta = new Date()
-        this.#huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
-        this.#alojamiento = alojamiento
-        this.#rangoFechas = rangoFechas 
-        this.#cambiosDeEstados = []
+        this.fechaAlta = new Date()
+        this.huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
+        this.alojamiento = alojamiento
+        this.rangoFechas = rangoFechas 
+        this.cambiosDeEstados = []
         // Todo: la capa superior va a tener que llamar a actualizarEstado(EstadoReserva.PENDIENTE)
     }
     
     actualizarEstado(nuevoEstado) {
         esValorDelEnum(EstadoReserva, nuevoEstado)
-        this.#estado = nuevoEstado
+        this.estado = nuevoEstado
         const notificacion = FactoryNotificacion.crearSegunReserva(this)
         return notificacion
         // ToDo: Flujo de notificacion prox. entrega !?
     }
 
-    get huespedReservador() {
-        return this.#huespedReservador
-    }
-
-    get rangoFechas() {
-        return this.#rangoFechas
-    }
-
-    get estado() {
-        return this.#estado
-    }
-
-    get alojamiento() {
-        return this.#alojamiento
-    }
-
-    set cantHuespedes(cantHuespedes) {
-        esNumeroPositivo(cantHuespedes)
-        this.#cantHuespedes = cantHuespedes
-    }
-
-    set precioPorNoche(precioPorNoche) {
-        esNumeroPositivo(precioPorNoche)
-        this.#precioPorNoche = precioPorNoche
-    }
-
     agregarCambiosDeEstado(cambioDeEstado) {
         esDeLaClase(CambioEstadoReserva, cambioDeEstado)
-        this.#cambiosDeEstados.push(cambioDeEstado)
+        this.cambiosDeEstados.push(cambioDeEstado)
     }
 
     elEstadoEs(estado) {
         esValorDelEnum(EstadoReserva, estado)
-        return this.#estado == estado // Todo esto es un type check
+        return this.estado == estado // Todo esto es un type check
     }
 
     nombreDeAnfitrion() {
-        return this.#alojamiento.nombreAnfitrion()
+        return this.alojamiento.nombreAnfitrion()
     }
 
     nombreDeReservador() {
-        return this.#huespedReservador.nombre
+        return this.huespedReservador.nombre
     }
 
     nombreDeAlojamiento() {
-        return this.#alojamiento.nombre
+        return this.alojamiento.nombre
     }
 
     motivoDeCancelacion() {
-        if(this.#cambiosDeEstados.length === 0) 
+        if(this.cambiosDeEstados.length === 0) 
             return "no hay motivo" //TODO: Correccion - Hardcodeo de no hay motivo
         else
-        return this.#cambiosDeEstados[this.#cambiosDeEstados.length - 1].motivo //no existe last() nativamente
+        return this.cambiosDeEstados[this.cambiosDeEstados.length - 1].motivo //no existe last() nativamente
     }
 
     fechaInicialEnArg() {
-        return this.#rangoFechas.fechaInicialArg()
+        return this.rangoFechas.fechaInicialArg()
     }
 
     cantDiasEstadia() {
-        return this.#rangoFechas.cantDias()
+        return this.rangoFechas.cantDias()
     }
 
 }

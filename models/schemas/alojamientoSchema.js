@@ -75,7 +75,6 @@ const alojamientoSchema = new mongoose.Schema({
             }
         },
         required: true,
-        trim: true
     },
     cantHuespedes: {
         type: Number,
@@ -84,13 +83,12 @@ const alojamientoSchema = new mongoose.Schema({
     caracteristicas: {
         type: [String],
         enum: Object.values(Caracteristica)
-
     },
-    reservas: {
+    reservas: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Reserva'
-    },
-    fotos: {
+    }],
+    fotos: [{
         type: {
             descripcion: {
                 type: String,
@@ -103,7 +101,7 @@ const alojamientoSchema = new mongoose.Schema({
                 match: [/^.*\.(jpg|jpeg|png|webp)$/i, '¡El archivo debe ser una imagen válida!'] // Consideramos que 
             }
         }
-    }
+    }]
 }, {
     timestamps: true,
     collection: 'alojamientos'
