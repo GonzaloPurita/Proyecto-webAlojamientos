@@ -29,14 +29,12 @@ export default function notificacionesRoutes(getController) {
         getController(NotificacionController).create(req,res)
     })
 
-   //CAMBIO PARA QUE AHORA SEA PARA ACTUALIZAR GENERICAMENTE
-    router.put("/notificaciones/:id/actualizada",(req,res) => {
+   router.put("/notificaciones/:id/actualizada",(req,res) => {
         getController(NotificacionController).update(req,res)
      }
     )
 
-    //endpoint para marcar una notificacion como leida
-     router.put("/notificaciones/:id/leida", (req,res) => {
+    router.put("/notificaciones/:id/leida", (req,res) => {
         getController(NotificacionController).markAsRead(req,res)
     })
 

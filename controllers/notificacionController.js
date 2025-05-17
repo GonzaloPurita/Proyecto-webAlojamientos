@@ -122,8 +122,12 @@ export class NotificacionController {
     
     update = async (req,res) => {
         try {
+            const { id } = req.paramas.id
+            if(!id){
+                res.status(400).json({ error: "error, id requerido "})
+            }
             const notificacionModificada = await this.notificacionService.update(req.params.id,req.body)
-            res.status(200).json(notificacionModificada)
+            res.status(200).json({estado: "notificacion modificada con exito", mensaje: notificacionModificada})
         }
         catch (err){
             res.status(500).json({error: "error interno del servidor", mensaje: err.message})
@@ -144,7 +148,7 @@ export class NotificacionController {
             return res.status(404).json({ message: "Notificación no encontrada" });
             }
 
-            res.json(notificacionLeida)
+            res.json(estado: "notificacion modificada con exito", mensaje: notificacionLeida)
         }
         catch(err){
             res.status(500).json({error: "error interno del servidor", mensaje: err.message})
