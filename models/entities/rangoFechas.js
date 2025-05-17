@@ -1,4 +1,4 @@
-import { esDeLaClase, esNoNuloNiUndefined, sonDeLaClase } from '../../validadores/validadores.js'
+import { esDeLaClase, esNoNuloNiUndefined, sonDeLaClase} from '../../validadores/validadores.js'
 import { estaEntre, estaEntreEstricto } from '../utils/funciones.js'
 import '../utils/funciones.js'
 
@@ -8,12 +8,11 @@ class RangoFechas {
     
     constructor(fechaInicio, fechaFin) {
         esNoNuloNiUndefined(this.constructor.name, fechaInicio, fechaFin)
-        esDeLaClase(Date, fechaInicio)
-        esDeLaClase(Date, fechaFin)
         sonDeLaClase([fechaInicio, fechaFin], [Date, Date])
         this.fechaInicio = fechaInicio
         this.fechaFin = fechaFin
     }
+
 
     coincideCon(otroRangoFechas) {
         esDeLaClase(RangoFechas, otroRangoFechas)

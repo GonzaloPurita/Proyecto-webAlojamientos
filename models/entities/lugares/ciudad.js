@@ -1,16 +1,22 @@
 import { esDeLaClase, esNoNuloNiUndefined, esString } from "../../../validadores/validadores.js"
 import { Pais } from "./pais.js"
 class Ciudad {
-    #nombre
-    #pais
-    
-    constructor (nombre, pais) {
+    nombre
+    pais
+
+    constructor(nombre, pais) {
         esNoNuloNiUndefined(this.constructor.name, nombre, pais)
         esString(nombre)
         esDeLaClase(Pais, pais)
-        this.#nombre = nombre
-        this.#pais = pais
+        this.nombre = nombre
+        this.pais = pais
     }
+
+    perteneceAPais(pais) {
+        return this.pais == pais
+    }
+
+
 }
 
-export {Ciudad}
+export { Ciudad }

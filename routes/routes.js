@@ -1,9 +1,12 @@
-import reservasRoutes from "./reservasRoutes.js"
-import huespedesRoutes from "./huespedesRoutes.js"
+import healtCheckRoute from "./healthRoute.js"
+import alojamientoRoutes from "./alojamientoRoutes.js"
+import usuarioRoutes from "./usuarioRoutes.js"
 
 const routes = [
-    reservasRoutes,
-    huespedesRoutes
+    healtCheckRoute,
+    alojamientoRoutes,
+    usuarioRoutes
 ]
 
+// El default permite que se pueda importar sin el uso de llaves 
 export default routes

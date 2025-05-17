@@ -1,13 +1,14 @@
 import { esNoNuloNiUndefined, esPathValido } from "../../validadores/validadores.js"
 
 class Foto {
-    #descripcion
-    #path
+    descripcion
+    path
     
-    constructor (path) {
-        esNoNuloNiUndefined(this.constructor.name, path)
+    constructor (descripcion, path) {
+        esNoNuloNiUndefined(this.constructor.name, path, descripcion)
         esPathValido(this.constructor.name, path)
-        this.#path = path
+        this.descripcion = descripcion
+        this.path = path
     }
 }
 

@@ -1,5 +1,5 @@
 import { esDeLaClase, esNoNuloNiUndefined, esNumeroPositivo, esValorDelEnum, sonDeLaClase } from "../../../validadores/validadores.js"
-import { Alojamiento } from "../alojamiento.js"
+import { Alojamiento } from "../alojamientos/alojamiento.js"
 import { FactoryNotificacion } from "../notificaciones/factoryNotificacion.js"
 import { RangoFechas } from "../rangoFechas.js"
 import { CambioEstadoReserva } from "./cambioEstadoReserva.js"
@@ -35,13 +35,16 @@ class Reserva {
     elEstadoEs(estado) {
         esValorDelEnum(EstadoReserva, estado)
         return this.estado == estado // Todo esto es un type check
+        return this.estado == estado // Todo esto es un type check
     }
 
     nombreDeAnfitrion() {
         return this.alojamiento.nombreAnfitrion()
+        return this.alojamiento.nombreAnfitrion()
     }
 
     nombreDeReservador() {
+        return this.huespedReservador.nombre
         return this.huespedReservador.nombre
     }
 
@@ -59,16 +62,20 @@ class Reserva {
 
     motivoDeCancelacion() {
         if(this.cambiosDeEstados.length === 0) 
+        if(this.cambiosDeEstados.length === 0) 
             return "no hay motivo" //TODO: Correccion - Hardcodeo de no hay motivo
         else
+        return this.cambiosDeEstados[this.cambiosDeEstados.length - 1].motivo //no existe last() nativamente
         return this.cambiosDeEstados[this.cambiosDeEstados.length - 1].motivo //no existe last() nativamente
     }
 
     fechaInicialEnArg() {
         return this.rangoFechas.fechaInicialArg()
+        return this.rangoFechas.fechaInicialArg()
     }
 
     cantDiasEstadia() {
+        return this.rangoFechas.cantDias()
         return this.rangoFechas.cantDias()
     }
 
