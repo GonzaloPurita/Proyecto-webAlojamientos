@@ -1,5 +1,4 @@
 import { esNoNuloNiUndefined, esString } from "../../../validadores/validadores.js"
-
 class Pais {
     nombre
 
