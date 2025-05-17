@@ -30,7 +30,7 @@ import { FactoryNotificacionService } from "./services/factoryNotificacionServic
 import routes from "./routes/routes.js";
 
 // Importamos Mongoose para conectar la base de datos
-import MongoDBClient from "./config/database.js";
+import {MongoDBClient} from "./config/database.js";
 
 dotenv.config(); 
 

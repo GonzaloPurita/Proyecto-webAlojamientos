@@ -16,7 +16,7 @@ export class ReservaService {
   }
 
   async findAll(reqQuery) { 
-    const { page, limit, ...parametrosCriterios } = reqQuery  // el huespedId puede ser null o undefined, no hara ningun filtrado
+    const { page = 1, limit = 10, ...parametrosCriterios } = reqQuery  // el huespedId puede ser null o undefined, no hara ningun filtrado
 
     const pageNum = Math.max(Number(page), 1)
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
@@ -71,7 +71,7 @@ export class ReservaService {
     const fechaFin = new Date(rangoFechas.fechaFin);
     const nuevoRango = new RangoFechas(fechaInicio, fechaFin);
 
-    if (!alojamiento.precioPorNoche != precioPorNoche) {
+    if (alojamiento.precioPorNoche != precioPorNoche) {
       throw new ConflictError(`El precio por noche de la reserva: ${precioPorNoche} , no puede ser distinto al del alojamiento: ${alojamiento.precioPorNoche}`);
     }
 

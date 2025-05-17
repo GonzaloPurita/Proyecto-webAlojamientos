@@ -2,11 +2,9 @@ import fs from "node:fs"
 import path from "node:path"
 import { Notificacion } from "../entities/notificaciones/notificacion.js"
 import { Usuario } from "../entities/usuario.js"
-import { TipodeUsuario } from "../entities/enums/tipoDeUsuario.js"
+import { TipoDeUsuario } from "../entities/enums/tipoDeUsuario.js"
 import { NotificacionModel } from "../schemas/notificacionSchema.js"
 import mongoose from "mongoose"
-
-
 
 export class NotificacionRepository {
 
