@@ -92,7 +92,7 @@ export class ReservaService {
     
     const reservaGuardada = await this.reservasRepository.save(nuevaReserva)
     await this.alojamientosService.agregarReserva(alojamiento.id,reservaGuardada)
-    this.notificacionService.create(nuevaReserva, null)
+    this.notificacionService.create(nuevaReserva, {tipoAccion: EstadoReserva.PENDIENTE})
     return toDTO(reservaGuardada)
   }
 
@@ -137,8 +137,10 @@ export class ReservaService {
     return toDTO(reservaActualizada);
   }
   
-  async updateCancelacion(id, cuerpoCancelacion) {
-    const motivo = cuerpoCancelacion.motivo
+  async updateCancelacion(id, cuerpoCambioEstado) {
+    const motivo = cuerpoCambioEstado.motivo
+    const cuerpoNotificacion = {motivo: cuerpoCambioEstado.motivo, tipoAccion: EstadoReserva.CANCELADA}
+
     let reserva = await this.reservasRepository.findById(id);
     
     if (reserva.rangoFechas.fechaInicio < Date.now()) {
@@ -162,7 +164,55 @@ export class ReservaService {
 
     const reservaCancelada = await this.reservasRepository.save(reserva);
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
-    this.notificacionService.create(reservaCancelada, motivo)
+    this.notificacionService.create(reservaCancelada, cuerpoNotificacion)
+    return toDTO(reservaCancelada);
+  }
+
+  async updateConfirmacion(id) {
+    let reserva = await this.reservasRepository.findById(id);
+    const cuerpoNotificacion = {motivo: null, tipoAccion: EstadoReserva.CONFIRMADA}
+
+    if (reserva.estado == EstadoReserva.CONFIRMADA) {
+      throw new ConflictError(`La reserva ya ha sido confirmada`);
+    }
+
+    reserva.actualizarEstado(EstadoReserva.CONFIRMADA)
+    const cambioEstado = new CambioEstadoReserva(
+      new Date(),
+      EstadoReserva.CONFIRMADA,
+      reserva, 
+      reserva.huespedReservador
+    )
+
+    const reservaConfirmada = await this.reservasRepository.save(reserva);
+    const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
+    this.notificacionService.create(reservaConfirmada, cuerpoNotificacion)
+    return toDTO(reservaConfirmada);
+  }
+  
+  async updateRechazo(id, cuerpoCambioEstado) {
+    const motivo = cuerpoCambioEstado.motivo
+    let reserva = await this.reservasRepository.findById(id);
+    const cuerpoNotificacion = {motivo: cuerpoCambioEstado.motivo, tipoAccion: 'rechazada'}
+
+    if (reserva.estado == EstadoReserva.CANCELADA) {
+      throw new ConflictError(`La reserva ya ha sido cancelada`);
+    }
+
+    reserva.actualizarEstado(EstadoReserva.CANCELADA)
+    const cambioEstado = new CambioEstadoReserva(
+      new Date(),
+      EstadoReserva.CANCELADA,
+      reserva, 
+      reserva.huespedReservador
+    )
+    if(motivo != null){
+      cambioEstado.motivo = motivo
+    }
+
+    const reservaCancelada = await this.reservasRepository.save(reserva);
+    const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
+    this.notificacionService.create(reservaCancelada, cuerpoNotificacion)
     return toDTO(reservaCancelada);
   }
 }

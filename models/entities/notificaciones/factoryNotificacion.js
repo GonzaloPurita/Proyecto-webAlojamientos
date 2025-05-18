@@ -9,9 +9,12 @@ class FactoryNotificacion {
         this.plantillaMensajes = this.inicializarPlantillaMensajes();
     }
 
-    crearNotificacionSegunReserva(reserva, motivo) {
-        const receptor = this.calcularReceptor(reserva)
-        let mensaje = this.crearMensajeSegunEstadoReserva(reserva, motivo)
+    crearNotificacionSegunReserva(reserva, cuerpoNotificacion) {
+        let receptor = this.calcularReceptor(reserva)
+        if(cuerpoNotificacion.tipoAccion == 'rechazada'){
+            receptor = reserva.huespedReservador
+        }
+        let mensaje = this.crearMensajeSegunEstadoReserva(reserva, cuerpoNotificacion)
         const notificacion = new Notificacion(mensaje, receptor)
         notificacion.fechaAlta = new Date()
         return notificacion
@@ -22,26 +25,30 @@ class FactoryNotificacion {
         return receptor;
     }
 
-    crearMensajeSegunEstadoReserva(reserva, motivo) {
-        const estado = reserva.estado;
+    crearMensajeSegunEstadoReserva(reserva, cuerpoCambioEstado) {
+        let estado = reserva.estado;
+        if(cuerpoCambioEstado.tipoAccion == 'rechazada'){
+            estado = 'rechazada'
+        }
+        const plantilla = this.plantillaMensajes.mensajeSegunGestion[estado];
 
-        const plantilla = this.plantillaMensajes.reservasSegunEstado[estado];
 
-        if (!this.plantillaMensajes.reservasSegunEstado[estado]) {
+        if (!this.plantillaMensajes.mensajeSegunGestion[estado]) {
             throw new ConflictError(`Estado de reserva desconocido: ${estado}`);
         }
         
-        const variablesMensaje = this.crearVariablesMensajeEstadoReserva(reserva, motivo)
+        const variablesMensaje = this.crearVariablesMensajeEstadoReserva(reserva, cuerpoCambioEstado.motivo)
       
         return this.interpolarEnMensaje(plantilla, variablesMensaje);
     }
 
     inicializarPlantillaMensajes(){
         const mensajes = {
-            reservasSegunEstado: {
+            mensajeSegunGestion: {
                 [EstadoReserva.PENDIENTE]: "¡{nombre} realizó una reserva para el {fecha} de {dias} días en {alojamiento}!",
                 [EstadoReserva.CONFIRMADA]: "¡Tu reserva para el {fecha} en {alojamiento} fue confirmada!",
                 [EstadoReserva.CANCELADA]: "¡{nombre} canceló la reserva del {fecha} en {alojamiento} debido a: {motivo}!",
+                'rechazada': "¡Tu reserva para el {fecha} en {alojamiento} fue cancelada debido a: {motivo}!"
             }
         };
         return mensajes;
