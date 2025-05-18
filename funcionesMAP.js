@@ -5,6 +5,7 @@ import { Direccion } from "./models/entities/lugares/direccion.js";
 import { Ciudad } from "./models/entities/lugares/ciudad.js";
 import { Pais } from "./models/entities/lugares/pais.js";
 import { RangoFechas } from "./models/entities/rangoFechas.js";
+import { EstadoReserva } from "./models/entities/enums/estadoReserva.js";
 
 // TO DTO posta
 
@@ -76,7 +77,7 @@ export function mapToDTO(reservas) {
   return reservas.map(toDTO);
 }
 
-function toUsuario(huespedDocument){
+export function toUsuario(huespedDocument){
   return new Usuario (
     huespedDocument.nombre,
     huespedDocument.email,
@@ -84,10 +85,10 @@ function toUsuario(huespedDocument){
   )
 }
 
-function toAlojamiento(alojamientoDTO) {
+export function toAlojamiento(alojamientoDTO) {
   const ciudad = new Ciudad(
-    alojamientoDTO.ciudad.nombre,
-    new Pais(alojamientoDTO.ciudad.pais.nombre)
+    alojamientoDTO.direccion.ciudad.nombre,
+    new Pais(alojamientoDTO.direccion.ciudad.pais.nombre)
   );
 
   const direccion = new Direccion(
@@ -96,9 +97,39 @@ function toAlojamiento(alojamientoDTO) {
     ciudad
   );
   
-  return new Alojamiento(
+  const alojamiento = new Alojamiento(
     toUsuario(alojamientoDTO.anfitrion),
     alojamientoDTO.nombre,
     direccion,
   );
+
+  alojamiento.precioPorNoche = alojamientoDTO.precioPorNoche
+  alojamiento.cantHuespedes = alojamientoDTO.cantHuespedes
+  // alojamiento.moneda = alojamientoDTO.moneda
+  // alojamiento.descripcion = alojamientoDTO.descripcion
+  // alojamiento.horarioCheckIn = alojamientoDTO.horarioCheckIn
+  // alojamiento.horarioCheckOut = alojamientoDTO.horarioCheckOut
+  // alojamiento.caracteristicas = alojamientoDTO.caracteristicas
+  // alojamiento.reservas = alojamientoDTO.reservas.map(toReserva)
+  // alojamiento.fotos = alojamientoDTO.fotos
+  // alojamiento.anfitrion = toUsuario(alojamientoDTO.anfitrion)
+
+  return alojamiento
+}
+
+export function toReserva(reservaDTO) {
+  const reserva = new Reserva(
+    toUsuario(reservaDTO.huespedReservador),
+    toAlojamiento(reservaDTO.alojamiento),
+    new RangoFechas(
+      new Date(reservaDTO.rangoFechas.fechaInicio),
+      new Date(reservaDTO.rangoFechas.fechaFin)
+    )
+  )
+  reserva.cantHuespedes = reservaDTO.cantHuespedes
+  reserva.estado = EstadoReserva.PENDIENTE
+  reserva.precioPorNoche = reservaDTO.precioPorNoche
+  reserva.fechaAlta = new Date()
+
+  return reserva
 }

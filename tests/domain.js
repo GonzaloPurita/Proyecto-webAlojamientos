@@ -22,7 +22,9 @@ const rangoFechas6 = new RangoFechas(
     new Date("2025-06-25")
 )
 const reserva1 = new Reserva(huesped1, alojamientoPalermo, rangoFechas1)
-const reserva6 = new Reserva(huesped1, alojamientoPalermo, rangoFechas6)
+reserva1.actualizarEstado(EstadoReserva.PENDIENTE)
+const reserva2 = new Reserva(huesped1, alojamientoPalermo, rangoFechas6)
+reserva2.actualizarEstado(EstadoReserva.PENDIENTE)
 // ------------------------------------------------------------------------------
 
 // ---------------------------------  UNIVERSO 2 ---------------------------------

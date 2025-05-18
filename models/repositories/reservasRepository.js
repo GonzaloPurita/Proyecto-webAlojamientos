@@ -7,7 +7,7 @@ export class ReservasRepository {
 
     async findAll(parametrosCriterios) {
         const query = {};
-        if (parametrosCriterios.cantLT) {
+        if (parametrosCriterios.cantHuespedes) {
             query.cantHuespedes = { $lt: Number(parametrosCriterios.cantLT) };
         }
         else if(parametrosCriterios.huespedId) {
@@ -38,7 +38,7 @@ export class ReservasRepository {
             .populate('alojamiento');
     }
 
-    async save(reserva) {  // le llega la reserva ya parseada a la clase reserva
+    async save(reserva) {  // le llega la reserva ya parseada a una entidad con la logica de negocio
         if(reserva.id) {
             // PUT
             return this.model.findByIdAndUpdate(reserva.id, reserva, { new: true, runValidators: true })

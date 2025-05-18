@@ -16,17 +16,324 @@ tags:
   - name: reservas
     description: Todo sobre las reservas
   - name: alojamiento
-    description: Todo sobre los alojamientos
+    description: obten los alojamientos
   - name: notificaciones
     description: Descubre el funcionamiento de nuestras notificaciones
 
 paths:
+  /notificaciones:
+    get:
+      tags:
+        - notificaciones
+      parameters:
+      - name: page
+        in: query
+        description: indica en numero de la pagina a buscar
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 5
+      summary: Obtener todas las notificaciones
+      responses:
+        '200':
+          description: Lista de notificaciones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notificacion'
+    post:
+      tags:
+        - notificaciones
+      summary: Crear una notificación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notificacion'
+      responses:
+        '201':
+          description: Notificación creada correctamente
+
+  /notificaciones/{userId}:
+    get:
+      tags:
+        - notificaciones
+      summary: Obtener notificaciones por usuario
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de notificaciones del usuario
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notificacion'
+
+  /notificaciones/no-leidas/{userId}:
+    get:
+      tags:
+        - notificaciones
+      summary: Obtener notificaciones no leídas por usuario
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de notificaciones no leídas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notificacion'
+
+  /notificaciones/leidas/{userId}:
+    get:
+      tags:
+        - notificaciones
+      summary: Obtener notificaciones leídas por usuario
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Lista de notificaciones leídas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notificacion'
+
+  /notificaciones/{id}/actualizada:
+    put:
+      tags:
+        - notificaciones
+      summary: Actualizar una notificación
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Notificacion'
+      responses:
+        '200':
+          description: Notificación actualizada correctamente
+
+  /notificaciones/{id}/leida:
+    put:
+      tags:
+        - notificaciones
+      summary: Marcar una notificación como leída
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Notificación marcada como leída
+  /alojamientos:
+    get:
+      summary: Obtener todos los alojamientos
+      tags:
+        - alojamiento
+      parameters:
+      - name: page
+        in: query
+        description: indica en numero de la pagina a buscar
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 5
+      - name: limit
+        in: query
+        description: indica el limite de cada pagina
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 10
+      - name: ciudad
+        in: query
+        description: Filtrar por nombre de ciudad
+        required: false
+        schema:
+          type: string
+          example: "Buenos Aires"
+      - name: pais
+        in: query
+        description: Filtrar por nombre de pais
+        required: false
+        schema:
+          type: string
+          example: "Argentina"
+      - name: calle
+        in: query
+        description: Filtrar por nombre de calle
+        required: false
+        schema:
+          type: string
+          example: "Sarmiento"
+      - name: altura
+        in: query
+        description: Filtrar por numero de altura de calle
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 50
+      - name: latitud
+        in: query
+        description: Filtrar por latitud
+        required: false
+        schema:
+          type: number
+          example: 50
+      - name: longitud
+        in: query
+        description: Filtrar por longitud
+        required: false
+        schema:
+          type: number
+          example: 50
+      - name: precioMin
+        in: query
+        description: Precio mínimo por noche
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 50
+      - name: precioMax
+        in: query
+        description: Precio maximo por noche
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 200
+      - name: cantHuespedes
+        in: query
+        description: Cantidad maxima de huéspedes permitidos
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          example: 2
+      - name: caracteristicas
+        in: query
+        description: Filtra por caracteristica
+        schema:
+          type: string
+          example: "wifi"
+      responses:
+        '200':
+          description: Lista de alojamientos
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AlojamientoResponse'
+    post:
+      summary: Crear un nuevo alojamiento
+      tags:
+        - alojamiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AlojamientoRequest'
+      responses:
+        '201':
+          description: Alojamiento creado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlojamientoRequest'
+  /alojamientos/{id}:
+    get:
+      summary: Obtener alojamiento por ID
+      tags:
+        - alojamiento
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Detalles del alojamiento
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlojamientoResponse'
+        '404':
+          description: Alojamiento no encontrado
   /reservas:
     get:
       tags:
         - reservas
       summary: Obtener todas las reservas
       description: Devuelve una lista de todas las reservas registradas
+      parameters:
+        - name: page
+          in: query
+          description: Numero de página
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Limite por página
+          required: false
+          schema:
+            type: string
+        - name: huespedId
+          in: query
+          description: Huesped del que se busca el historial
+          required: false
+          schema:
+            type: string
+        - name: cantHuespedes
+          in: query
+          description: Reservas menores a esa cantidad
+          required: false
+          schema:
+            type: string
+        - name: alojamientoId
+          in: query
+          description: Reservas de ese alojamiento
+          required: false
+          schema:
+            type: number
       responses:
         '200':
           description: Lista de reservas
@@ -76,9 +383,11 @@ paths:
                 schema:
                   $ref: '#/components/schemas/ReservaResponse'
           '400':
-            description: Invalid ID supplied
+            description: ID inválida
           '404':
-            description: Pet not found
+            description: Reserva no encontrada
+          '409':
+            description: Conflicto
           default:
             description: Unexpected error
     put:
@@ -99,13 +408,14 @@ paths:
         '200':
           description: Reserva creada exitosamente
         '400':
-          description: ID invalida
+          description: ID inválida
         '404':
           description: Reserva no encontrada
-        '422':
-          description: Excepcion de validacion
+        '409':
+          description: Conflicto
         default:
           description: Error inesperado
+  /gestion/cancelacion/{idReserva}:
     patch:
       tags:
         - reservas
@@ -114,25 +424,244 @@ paths:
       parameters:
         - name: idReserva
           in: path
-          description: id de la reserva a cancelar
+          description: ID de la reserva a cancelar
           required: true
           schema:
             type: string
+  
       requestBody:
-        $ref: '#/components/requestBodies/ReservaBody'
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                motivo:
+                  type: string
+              required:
+                - motivo
       responses:
         '200':
-          description: Reserva cancelada exitosamente
+            description: Reserva encontrada
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/ReservaResponse'
         '400':
-          description: ID invalida
+          description: ID inválida
         '404':
           description: Reserva no encontrada
-        '422':
-          description: Excepcion de validacion
+        '409':
+          description: Conflicto
         default:
           description: Error inesperado
 components:
   schemas:
+    Notificacion:
+      type: object
+      required:
+        - mensaje
+        - usuario
+      properties:
+        _id:
+          type: string
+          example: "663e08463449a8a99f6b4891"
+        mensaje:
+          type: string
+          example: "Tu reserva fue confirmada"
+        usuario:
+          $ref: '#/components/schemas/Usuario'
+        fechaAlta:
+          type: string
+          format: date-time
+          example: "2025-05-01T14:30:00Z"
+        leida:
+          type: boolean
+          example: false
+        fechaLeida:
+          type: string
+          format: date-time
+          example: null
+
+    AlojamientoRequest:
+      type: object
+      required:
+        - anfitrion
+        - nombre
+        - direccion
+      properties:
+        anfitrion:
+          $ref: '#/components/schemas/Usuario'
+        nombre:
+          type: string
+          example: "casa de valen"
+        descripcion:
+          type: string
+          example: "una casa en palermo"
+        precioPorNoche:
+          type: number
+          minimum: 0
+          example: 50
+        moneda:
+          type: string
+          enum:
+            - DOLAR_USA
+            - PESO_ARS
+            - REALES
+          example: dolar_usa
+        horarioCheckIn:
+          type: string
+          example: "14:00"
+        horarioCheckOut:
+          type: string
+          example: "11:00"
+        direccion:
+          type: object
+          required:
+            - calle
+            - altura
+            - ciudad
+          properties:
+            calle:
+              type: string
+              example: "Camino del Lago"
+            altura:
+              type: string
+              example: 1324
+            ciudad:
+              type: object
+              required:
+                - nombre
+                - pais
+              properties:
+                nombre:
+                  type: string
+                  example: Marcos Paz
+                pais:
+                  type: object
+                  required:
+                    - nombre
+                  properties:
+                    nombre:
+                      type: string
+                      example: Argentina
+            latitud:
+              type: string
+              example: "-40.7627"
+            longitud:
+              type: string
+              example:  "-71.6453"
+        cantHuespedes:
+          type: integer
+          minimum: 0
+          example: 4
+        caracteristicas:
+          type: array
+          items:
+            type: string
+            enum:
+              - WIFI
+              - PISCINA
+              - MASCOTAS_PERMITIDAS
+              - ESTACIONAMIENTO
+            example: wifi, mascotas permitidas
+    AlojamientoResponse:
+      type: object
+      properties:
+        _id:
+          type: string
+          format: uuid
+          example: "507f1f77bcf86cd799439011"
+        anfitrion:
+          $ref: '#/components/schemas/Usuario'
+        nombre:
+          type: string
+          example: "Cabaña en el Bosque"
+        descripcion:
+          type: string
+          example: "Acogedora cabaña rodeada de naturaleza, perfecta para desconectarse."
+        precioPorNoche:
+          type: number
+          minimum: 0
+          example: 50
+        moneda:
+          type: string
+          enum:
+            - DOLAR_USA
+            - PESO_ARG
+            - REALES
+          example: dolar
+        horarioCheckIn:
+          type: string
+          example: "14:00"
+        horarioCheckOut:
+          type: string
+          example: "11:00"
+        direccion:
+          type: object
+          required:
+            - calle
+            - altura
+            - ciudad
+          properties:
+            calle:
+              type: string
+              example: "Camino del Lago"
+            altura:
+              type: string
+              example: "1234"
+            ciudad:
+              type: object
+              required:
+                - nombre
+                - pais
+              properties:
+                nombre:
+                  type: string
+                  example: "Villa La Angostura"
+                pais:
+                  type: object
+                  required:
+                    - nombre
+                  properties:
+                    nombre:
+                      type: string
+                      example: "Argentina"
+            latitud:
+              type: string
+              example: "-40.7627"
+            longitud:
+              type: string
+              example: "-71.6453"
+        cantHuespedes:
+          type: integer
+          minimum: 0
+          example: 4
+        caracteristicas:
+          type: array
+          items:
+            type: string
+            enum:
+              - WIFI
+              - PISCINA
+              - MASCOTAS_PERMITIDAS
+              - ESTACIONAMIENTO
+          example: ["wifi", "piscina"]
+        reservas:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReservaResponse'
+        fotos:
+          type: array
+          items: 
+            type: object
+            properties:
+              descripcion:
+                type: string
+                example: "Vista exterior de la cabaña"
+              path:
+                type: string
+                example: "/uploads/cabanas/cabana-1.jpg"
     ReservaRequest:
       type: object
       required:
@@ -174,7 +703,7 @@ components:
           type: string
           example: "6826a47fba96c68da9ba45a2"
         huesped:
-          $ref: '#/components/schemas/Huesped'
+          $ref: '#/components/schemas/Usuario'
         rangoFechas:
           type: object
           properties:
@@ -200,7 +729,7 @@ components:
           type: string
           format: date-time
           example: "2025-05-16T02:35:43.427Z"
-    Huesped:
+    Usuario:
       type: object
       properties:
         nombre:
