@@ -36,14 +36,6 @@ export class NotificacionService {
         return this.mapTODTO(notificacionesLeidas)
     }
 
-    // Descontinuado porque se crean en base a una reserva
-    // async create(notificacion){
-    //     const {mensaje, usuario} = notificacion
-    //     const nuevaNotificacion = new Notificacion(mensaje,usuario)
-    //     const notificacionCreada = await this.notificacionRepository.save(nuevaNotificacion)
-    //     return this.toDTO(notificacionCreada);
-    // }
-
     async create(reserva, cuerpoNotificacion){
         const factory = new FactoryNotificacion()
         const nueva = factory.crearNotificacionSegunReserva(reserva, cuerpoNotificacion);
