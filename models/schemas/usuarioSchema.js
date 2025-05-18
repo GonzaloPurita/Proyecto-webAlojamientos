@@ -21,10 +21,10 @@ const usuarioSchema = new mongoose.Schema({
         required: true
     }
 },
-    {
-        timestamp: true,
-        collection: 'usuarios'
-    })
+{
+    timestamp: true,
+    collection: 'usuarios'
+});
 
 usuarioSchema.loadClass(Usuario)
 

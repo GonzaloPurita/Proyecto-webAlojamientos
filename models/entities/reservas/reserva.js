@@ -1,4 +1,4 @@
-import { esNoNuloNiUndefined, esValorDelEnum } from "../../../validadores/validadores.js"
+import { esNoNuloNiUndefined, esValorDelEnum, verificarReservaYaCancelada } from "../../../validadores/validadores.js"
 import { EstadoReserva } from "../enums/estadoReserva.js"
 class Reserva {
     id
@@ -11,7 +11,6 @@ class Reserva {
     
     constructor(huespedReservador, alojamiento, rangoFechas) { //TODO: Correccion - Constructor
         esNoNuloNiUndefined(this.constructor.name, huespedReservador, alojamiento, rangoFechas)
-        this.fechaAlta = new Date()
         this.huespedReservador = huespedReservador //TODO: Correccion - Es Instancia usuario?
         this.alojamiento = alojamiento
         this.rangoFechas = rangoFechas 
@@ -19,6 +18,9 @@ class Reserva {
     }
     
     actualizarEstado(nuevoEstado) {
+        if(nuevoEstado == EstadoReserva.CANCELADA){
+            verificarReservaYaCancelada(this)
+        }
         esValorDelEnum(EstadoReserva, nuevoEstado)
         this.estado = nuevoEstado
         return nuevoEstado

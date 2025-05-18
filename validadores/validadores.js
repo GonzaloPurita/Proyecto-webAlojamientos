@@ -1,3 +1,5 @@
+import { EstadoReserva } from "../models/entities/enums/estadoReserva";
+
 export function esNumero(... numeros) { 
     if(!numeros.every(numero => typeof numero === 'number' && 
         !isNaN(numero) && isFinite(numero)))
@@ -75,4 +77,10 @@ export function esUnaUbicacion(ubicacion) {
     if(!ubicacion instanceof Direccion || !ubicacion instanceof Pais || !ubicacion instanceof Ciudad) 
         throw new Error(`El valor ingresado: "${ubicacion}" no es una ubicación válida`)
 
+}
+
+export function verificarReservaYaCancelada(reserva) {
+    if(reserva.estado == EstadoReserva.CANCELADA){
+        throw new Error("La reserva ya ha sido cancelada")
+    }
 }

@@ -51,19 +51,6 @@ export function mapToDTOReservaOutput(reservas) {
   return reservas.map(toDTOReservaOutput);
 }
 
-
-// FROM DTO
-
-/*export function toReserva(reservaDTO) {
-  // TODO
-}*/
-
-/*export function mapToReserva(reservasDTO) {
-  return reservasDTO.map(toReserva);
-}*/
-
-// MAP GENERICO
-
 export function toDTO(reserva) {
   const reservaDTO = {
     id: reserva._id,
@@ -87,28 +74,6 @@ export function toDTO(reserva) {
 
 export function mapToDTO(reservas) {
   return reservas.map(toDTO);
-}
-
-export function toReserva(reservaModel) {
-  const rangoFechasClase = new RangoFechas(
-    new Date(reservaModel.rangoFechas.fechaInicio), 
-    new Date(reservaModel.rangoFechas.fechaFin)
-  );
-
-  const huesped = toUsuario(reservaModel.huespedReservador);
-  // TODO: Hardcodeado para prueba cancelacion
-  // const alojamiento = alojamientoHardcodeado()
-
-  // const alojamiento = toAlojamiento(reservaModel.alojamiento);
-
-  const reserva = new Reserva(huesped, alojamiento, rangoFechasClase)
-  reserva.cantHuespedes = reservaModel.cantHuespedes
-  reserva.estado = reservaModel.estado
-  return reserva
-}
-
-export function mapToReserva(reservasDTO, huespedesRepository, alojamientosRepository) {
-  return reservasDTO.map(async reservaDTO => toReserva(reservaDTO, huespedesRepository, alojamientosRepository))
 }
 
 function toUsuario(huespedDocument){

@@ -1,5 +1,6 @@
 import { esDeLaClase, esNoNuloNiUndefined, sonDeLaClase} from '../../validadores/validadores.js'
 import { estaEntre, estaEntreEstricto } from '../utils/funciones.js'
+
 import '../utils/funciones.js'
 
 class RangoFechas {
@@ -23,7 +24,11 @@ class RangoFechas {
     }
 
     fechaInicialArg() {
-        return this.fechaInicio.toLocaleDateString('es-AR')
+        return new Date(
+            this.fechaInicio.getFullYear(),
+            this.fechaInicio.getMonth(),
+            this.fechaInicio.getDate() + 1
+        ).toLocaleDateString('es-AR');
     }
 
 
