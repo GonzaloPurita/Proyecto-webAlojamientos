@@ -1,4 +1,4 @@
-import { EstadoReserva } from "../models/entities/enums/estadoReserva";
+import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 
 export function esNumero(... numeros) { 
     if(!numeros.every(numero => typeof numero === 'number' && 

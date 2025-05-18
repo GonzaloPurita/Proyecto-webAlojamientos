@@ -7,7 +7,7 @@ export function validarReservaService({ huesped, alojamiento, nuevoRango, cantHu
     }
 
     if (!alojamiento) {
-      throw new ConflictError(`El alojamiento con id ${alojamiento._id} no existe`);
+      throw new ConflictError(`El alojamiento no existe`);
     }
 
     if(cantHuespedes <= 0) {

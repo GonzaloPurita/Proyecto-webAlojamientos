@@ -160,7 +160,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
-    this.notificacionService.create(reservaCancelada, DeviceMotionEvent)
+    this.notificacionService.create(reservaCancelada, motivo)
     return toDTO(reservaCancelada);
   }
 
