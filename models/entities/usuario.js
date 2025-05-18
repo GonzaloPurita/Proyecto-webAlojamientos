@@ -6,7 +6,7 @@ class Usuario {
     email
     tipo
     
-    constructor (nombre, email, tipo,id) {
+    constructor (nombre, email, tipo) {
         esNoNuloNiUndefined(this.constructor.name, nombre, email, tipo)
         //esMailValido(email)
         esValorDelEnum(TipoDeUsuario, tipo)
