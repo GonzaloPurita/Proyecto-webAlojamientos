@@ -54,7 +54,14 @@ const usuarioRepository = new UsuarioRepository()
 const usuarioService = new UsuarioService(usuarioRepository)
 const notificacionService = new NotificacionService(notificacionRepository)
 const alojamientoService = new AlojamientoService(alojamientoRepository, usuarioRepository)
-const reservasService = new ReservaService(reservasRepository, usuarioRepository, alojamientoRepository, cambioEstadoReservaRepository, alojamientoService, notificacionService)
+const reservasService = new ReservaService({
+    reservasRepository: reservasRepository,
+    usuarioRepository: usuarioRepository,
+    alojamientoRepository: alojamientoRepository,
+    cambioEstadoReservaRepository: cambioEstadoReservaRepository,
+    alojamientoService: alojamientoService,
+    notificacionService: notificacionService
+})
 
 // Capas de Controller
 const alojamientoController = new AlojamientoController(alojamientoService)

@@ -31,17 +31,17 @@ export class ReservasController {
     }
 
     async gestionarEstado(req, res) {
-        const { accion, id } = req.params;   
-        let reserva = null 
+        const { accion, id } = req.params;
+        let reserva = null;
         switch (accion) {
             case 'cancelacion':
-                reserva = await this.reservasService.updateCancelacion(id, req.body);
+                reserva = await this.reservasService.updateCancelacion(id, req.body.motivo);
                 return res.json(reserva)
             case 'confirmacion':
                 reserva = await this.reservasService.updateConfirmacion(id);
                 return res.json(reserva)
             case 'rechazo':
-                reserva = await this.reservasService.updateRechazo(id, req.body);
+                reserva = await this.reservasService.updateRechazo(id, req.body.motivo);
                 return res.json(reserva)
             default:
                 return res.status(400).json({ error: 'Acción inválida' });

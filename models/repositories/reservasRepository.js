@@ -51,7 +51,6 @@ export class ReservasRepository {
         }
         else {
             // POST
-            //reserva.huespedReservador = reserva.huespedReservador._id;
             const nuevaReserva = new this.model(reserva);
             const reservaGuardada = await nuevaReserva.save();
             return this.model.findById(reservaGuardada._id)

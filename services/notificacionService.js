@@ -36,9 +36,9 @@ export class NotificacionService {
         return this.mapTODTO(notificacionesLeidas)
     }
 
-    async create(reserva, cuerpoNotificacion){
+    async create(reserva, motivo, motivoCambioEstado){
         const factory = new FactoryNotificacion()
-        const nueva = factory.crearNotificacionSegunReserva(reserva, cuerpoNotificacion);
+        const nueva = factory.crearNotificacionSegunReserva(reserva, motivo, motivoCambioEstado);
         const notificacionCreada = await this.notificacionRepository.save(nueva)
         return this.toDTO(notificacionCreada);
     }

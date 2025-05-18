@@ -1,30 +1,28 @@
 import { RangoFechas } from "../models/entities/rangoFechas.js";
 import { Reserva } from "../models/entities/reservas/reserva.js";
-import { toDTO, mapToDTO, toReserva } from "../funcionesMAP.js";
+import { toDTO, mapToDTO } from "../funcionesMAP.js";
 import { ConflictError } from "../models/excepciones/conflictError.js";
 import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
-import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
+import { validarReservaService } from "../validadores/validadoresReserva.js";
+import { GestionNotificacion } from "../models/entities/enums/gestionNotificacion.js"
 
 export class ReservaService {
-  constructor(reservasRepository, usuarioRepository, alojamientosRepository, cambioEstadoReservaRepository, alojamientosService, notificacionService) {
-    this.reservasRepository = reservasRepository
-    this.usuarioRepository = usuarioRepository
-    this.alojamientosRepository = alojamientosRepository
-    this.cambioEstadoReservaRepository = cambioEstadoReservaRepository
-    this.alojamientosService = alojamientosService
-    this.notificacionService = notificacionService
+  constructor(constructorReservaService) {
+    this.reservasRepository = constructorReservaService.reservasRepository
+    this.usuarioRepository = constructorReservaService.usuarioRepository
+    this.alojamientoRepository = constructorReservaService.alojamientoRepository
+    this.cambioEstadoReservaRepository = constructorReservaService.cambioEstadoReservaRepository
+    this.alojamientoService = constructorReservaService.alojamientoService
+    this.notificacionService = constructorReservaService.notificacionService
   }
 
   async findAll(reqQuery) { 
-    const { page = 1, limit = 10, ...parametrosCriterios } = reqQuery  // el huespedId puede ser null o undefined, no hara ningun filtrado
-
+    const { page = 1, limit = 10, ...parametrosCriterios } = reqQuery
     const pageNum = Math.max(Number(page), 1)
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
 
-    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum, parametrosCriterios)  // reservasRepository.findByPage devuelve una promesa
-    //reservas = this.aplicarFiltrado(reservas, huespedId)
-    //reservas = await Promise.all(reservas)
+    let reservas = await this.reservasRepository.findByPage(pageNum, limitNum, parametrosCriterios) 
 
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
     const total_pages = Math.ceil(total / limitNum)  // total de paginas a mostrar
@@ -39,60 +37,43 @@ export class ReservaService {
     }
   }
 
-  aplicarFiltrado(reservas, huespedId) {
-    if(huespedId == null || huespedId == undefined) return reservas
-    const reservasFiltradas = reservas.filter(reserva => {
-      return reserva.huespedReservador.id == huespedId
-    })
-    return reservasFiltradas
-  }
-
   async findById(id) {
     const reserva = await this.reservasRepository.findById(id);
     return toDTO(reserva);
   }
 
-  async create(reserva) {  // reserva viene como DTO
+  async create(reserva) {
     const { huespedId, alojamientoId, rangoFechas, cantHuespedes, precioPorNoche } = reserva;   
     
-    if(cantHuespedes <= 0) {
-      throw new ConflictError('La cantidad de huespedes no puede ser menor a 1');
-    }
-    
+    // Busqueda de los objetos necesarios
     const huesped = await this.usuarioRepository.findById(huespedId)
+    const alojamiento = await this.alojamientoRepository.findById(alojamientoId)
     
-    if(huesped.tipo != TipoDeUsuario.HUESPED) {
-      throw new ConflictError('Solo los huespedes pueden realizar reservas');
-    }
+    // Creacion de la fecha
+    const nuevoRango = new RangoFechas(
+      new Date(rangoFechas.fechaInicio), 
+      new Date(rangoFechas.fechaFin)
+    );
 
-    const alojamiento = await this.alojamientosRepository.findById(alojamientoId)
-    
-    // TODO: Funcion aparte desde aca
-    const fechaInicio =  new Date(rangoFechas.fechaInicio);
-    const fechaFin = new Date(rangoFechas.fechaFin);
-    const nuevoRango = new RangoFechas(fechaInicio, fechaFin);
+    // Validacion de los objetos
+    validarReservaService({
+      huesped,
+      alojamiento,
+      nuevoRango,
+      cantHuespedes,
+      precioPorNoche
+    })
 
-    if (alojamiento.precioPorNoche != precioPorNoche) {
-      throw new ConflictError(`El precio por noche de la reserva: ${precioPorNoche} , no puede ser distinto al del alojamiento: ${alojamiento.precioPorNoche}`);
-    }
+    // Instanciacion de la reserva
+    const nuevaReserva = this.instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, precioPorNoche)
 
-    if (!alojamiento.estasDisponibleEn(nuevoRango)) {
-        throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${rangoFechas.fechaInicio} - ${rangoFechas.fechaFin}`);
-    }
-    
-    if (!alojamiento.puedenAlojarse(cantHuespedes)) {
-      throw new ConflictError(`No pueden alojarse ${cantHuespedes} en el alojamiento`);
-    }
-
-    const nuevaReserva = new Reserva(huesped, alojamiento, nuevoRango)
-    nuevaReserva.estado = EstadoReserva.PENDIENTE
-    nuevaReserva.cantHuespedes = cantHuespedes
-    nuevaReserva.precioPorNoche = precioPorNoche
-    nuevaReserva.fechaAlta = new Date();
-    
+    // Persistencia de la reserva
     const reservaGuardada = await this.reservasRepository.save(nuevaReserva)
-    await this.alojamientosService.agregarReserva(alojamiento.id,reservaGuardada)
-    this.notificacionService.create(nuevaReserva, {tipoAccion: EstadoReserva.PENDIENTE})
+    await this.alojamientoService.agregarReserva(alojamiento.id,reservaGuardada)
+
+    // Aviso al anfitrion
+    this.notificacionService.create(nuevaReserva, null, GestionNotificacion.PENDIENTE)
+
     return toDTO(reservaGuardada)
   }
 
@@ -103,9 +84,14 @@ export class ReservaService {
 
   async update(id, reserva) {
     reserva.id = id; // Para que el save del repository diferencie entre PUT y POST (si es undefined)
-    const reservaOriginal = await this.reservasRepository.findById(id);
-    const alojamiento = await this.alojamientosRepository.findById(reserva.alojamientoId);
 
+    // Busqueda de los objetos necesarios
+    const reservaOriginal = await this.reservasRepository.findById(id);
+    const alojamiento = await this.alojamientoRepository.findById(reserva.alojamientoId);
+
+    const rangoConsultado = new RangoFechas(new Date(reserva.rangoFechas.fechaInicio), new Date(reserva.rangoFechas.fechaFin))
+
+    // Validacion de los objetos
     if(reserva.precioPorNoche != reservaOriginal.precioPorNoche){
         throw new ConflictError(`No es posible modificar el precio por noche`);
     }
@@ -123,26 +109,25 @@ export class ReservaService {
       }
     }
 
-  const rangoConsultado = new RangoFechas(new Date(reserva.rangoFechas.fechaInicio), new Date(reserva.rangoFechas.fechaFin))
-  if(reserva.rangoFechas.fechaInicio != reservaOriginal.rangoFechas.fechaInicio || reserva.rangoFechas.fechaFin != reservaOriginal.rangoFechas.fechaFin){
-    if (!alojamiento.estasDisponibleEn(rangoConsultado)) {
-      throw new ConflictError(`No pueden alojarse en el rango de fechas ${reserva.rangoFechas.fechaInicio} - ${reserva.rangoFechas.fechaFin}`);
+    if(reserva.rangoFechas.fechaInicio != reservaOriginal.rangoFechas.fechaInicio || reserva.rangoFechas.fechaFin != reservaOriginal.rangoFechas.fechaFin){
+      if (!alojamiento.estasDisponibleEn(rangoConsultado)) {
+        throw new ConflictError(`No pueden alojarse en el rango de fechas ${reserva.rangoFechas.fechaInicio} - ${reserva.rangoFechas.fechaFin}`);
+      }
+      if (reserva.rangoFechas.fechaInicio > reserva.rangoFechas.fechaFin){
+        throw new ConflictError(`Error de fechas, ultima fecha: ${reserva.rangoFechas.fechaFin} - primer fecha: ${reserva.rangoFechas.fechaInicio}`);
+      }
     }
-    if (reserva.rangoFechas.fechaInicio > reserva.rangoFechas.fechaFin){
-      throw new ConflictError(`Error de fechas, ultima fecha: ${reserva.rangoFechas.fechaFin} - primer fecha: ${reserva.rangoFechas.fechaInicio}`);
-    }
-  }
 
+    // Actualizacion de la reserva
     const reservaActualizada = await this.reservasRepository.save(reserva);
     return toDTO(reservaActualizada);
   }
   
-  async updateCancelacion(id, cuerpoCambioEstado) {
-    const motivo = cuerpoCambioEstado.motivo
-    const cuerpoNotificacion = {motivo: cuerpoCambioEstado.motivo, tipoAccion: EstadoReserva.CANCELADA}
-
+  async updateCancelacion(id, motivo) {
+    // Busqueda de los objetos necesarios
     let reserva = await this.reservasRepository.findById(id);
     
+    // Validacion de los objetos
     if (reserva.rangoFechas.fechaInicio < Date.now()) {
       throw new ConflictError(`Las cancelaciones debian realizarse antes de iniciar la reserva: ${reserva.rangoFechas.fechaInicio}`);
     }
@@ -151,7 +136,10 @@ export class ReservaService {
       throw new ConflictError(`La reserva ya ha sido cancelada`);
     }
 
+    // Actualizacion de la reserva
     reserva.actualizarEstado(EstadoReserva.CANCELADA)
+
+    // Instanciacion del cambio de estado
     const cambioEstado = new CambioEstadoReserva(
       new Date(),
       EstadoReserva.CANCELADA,
@@ -162,21 +150,29 @@ export class ReservaService {
       cambioEstado.motivo = motivo
     }
 
+    // Persistencia de la reserva
     const reservaCancelada = await this.reservasRepository.save(reserva);
+
+    // Persistencia del cambio de estado
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
-    this.notificacionService.create(reservaCancelada, cuerpoNotificacion)
+
+    // Persistencia de la notificacion
+    this.notificacionService.create(reservaCancelada, motivo, GestionNotificacion.CANCELADA)
     return toDTO(reservaCancelada);
   }
 
   async updateConfirmacion(id) {
+    // Busqueda de los objetos necesarios
     let reserva = await this.reservasRepository.findById(id);
-    const cuerpoNotificacion = {motivo: null, tipoAccion: EstadoReserva.CONFIRMADA}
 
     if (reserva.estado == EstadoReserva.CONFIRMADA) {
       throw new ConflictError(`La reserva ya ha sido confirmada`);
     }
 
+    // Actualizacion de la reserva
     reserva.actualizarEstado(EstadoReserva.CONFIRMADA)
+
+    // Instanciacion del cambio de estado
     const cambioEstado = new CambioEstadoReserva(
       new Date(),
       EstadoReserva.CONFIRMADA,
@@ -184,22 +180,29 @@ export class ReservaService {
       reserva.huespedReservador
     )
 
+    // Persistencia de la reserva
     const reservaConfirmada = await this.reservasRepository.save(reserva);
+
+    // Persistencia del cambio de estado
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
-    this.notificacionService.create(reservaConfirmada, cuerpoNotificacion)
+
+    // Persistencia de la notificacion
+    this.notificacionService.create(reservaConfirmada, null, GestionNotificacion.CONFIRMADA)
     return toDTO(reservaConfirmada);
   }
   
-  async updateRechazo(id, cuerpoCambioEstado) {
-    const motivo = cuerpoCambioEstado.motivo
+  async updateRechazo(id, motivo) {
+    // Busqueda de los objetos necesarios
     let reserva = await this.reservasRepository.findById(id);
-    const cuerpoNotificacion = {motivo: cuerpoCambioEstado.motivo, tipoAccion: 'rechazada'}
 
     if (reserva.estado == EstadoReserva.CANCELADA) {
       throw new ConflictError(`La reserva ya ha sido cancelada`);
     }
 
+    // Actualizacion de la reserva
     reserva.actualizarEstado(EstadoReserva.CANCELADA)
+    
+    // Instanciacion del cambio de estado
     const cambioEstado = new CambioEstadoReserva(
       new Date(),
       EstadoReserva.CANCELADA,
@@ -210,12 +213,27 @@ export class ReservaService {
       cambioEstado.motivo = motivo
     }
 
+    // Persistencia de la reserva
     const reservaCancelada = await this.reservasRepository.save(reserva);
+
+    // Persistencia del cambio de estado
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
-    this.notificacionService.create(reservaCancelada, cuerpoNotificacion)
+    
+    // Persistencia de la notificacion
+    this.notificacionService.create(reservaCancelada, motivo, GestionNotificacion.RECHAZADA)
     return toDTO(reservaCancelada);
   }
+
+  instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, precioPorNoche) {
+    const reserva = new Reserva(huesped, alojamiento, nuevoRango)
+    reserva.estado = EstadoReserva.PENDIENTE
+    reserva.cantHuespedes = cantHuespedes
+    reserva.precioPorNoche = precioPorNoche
+    reserva.fechaAlta = new Date();
+    return reserva
+  }
 }
+
 
 
 
