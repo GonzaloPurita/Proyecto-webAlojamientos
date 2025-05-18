@@ -1,6 +1,5 @@
 import { ConflictError } from "../../excepciones/conflictError.js";
 import { EstadoReserva } from "../enums/estadoReserva.js"
-import { GestionNotificacion } from "../enums/gestionNotificacion.js";
 import { Notificacion } from "./notificacion.js"
 
 class FactoryNotificacion {
@@ -10,27 +9,27 @@ class FactoryNotificacion {
         this.plantillaMensajes = this.inicializarPlantillaMensajes();
     }
 
-    crearNotificacionSegunReserva(reserva, motivo, motivoCambioEstado) {
-        let receptor = this.calcularReceptor(reserva, motivoCambioEstado)
-        let mensaje = this.crearMensajeCambioEstado(reserva, motivo, motivoCambioEstado)
+    crearNotificacionSegunReserva(reserva, motivo) {
+        let receptor = this.calcularReceptor(reserva)
+        let mensaje = this.crearMensajeCambioEstado(reserva, motivo)
         const notificacion = new Notificacion(mensaje, receptor)
         notificacion.fechaAlta = new Date()
         return notificacion
     }
     
-    calcularReceptor(reserva, gestionNotificacion) {
-        if(gestionNotificacion == GestionNotificacion.RECHAZADA){
+    calcularReceptor(reserva) {
+        if(reserva.estado == EstadoReserva.RECHAZADA){
             return reserva.huespedReservador
         }
         const receptor = reserva.estado == EstadoReserva.CONFIRMADA ? reserva.huespedReservador : reserva.alojamiento.anfitrion
         return receptor;
     }
 
-    crearMensajeCambioEstado(reserva, motivo, gestionNotificacion) {
-        const plantilla = this.plantillaMensajes.mensajeSegunGestion[gestionNotificacion];
+    crearMensajeCambioEstado(reserva, motivo) {
+        const plantilla = this.plantillaMensajes.mensajeSegunEstado[reserva.estado];
 
-        if (!this.plantillaMensajes.mensajeSegunGestion[gestionNotificacion]) {
-            throw new ConflictError(`Estado de reserva desconocido: ${gestionNotificacion}`);
+        if (!this.plantillaMensajes.mensajeSegunEstado[reserva.estado]) {
+            throw new ConflictError(`Estado de reserva desconocido: ${reserva.estado}`);
         }
         
         const variablesMensaje = this.crearVariablesMensajeEstadoReserva(reserva, motivo)
@@ -40,11 +39,11 @@ class FactoryNotificacion {
 
     inicializarPlantillaMensajes(){
         const mensajes = {
-            mensajeSegunGestion: {
-                [GestionNotificacion.PENDIENTE]: "¡{nombre} realizó una reserva para el {fecha} de {dias} días en {alojamiento}!",
-                [GestionNotificacion.CONFIRMADA]: "¡Tu reserva para el {fecha} en {alojamiento} fue confirmada!",
-                [GestionNotificacion.CANCELADA]: "¡{nombre} canceló la reserva del {fecha} en {alojamiento} debido a: {motivo}!",
-                [GestionNotificacion.RECHAZADA]: "{nombre}, tu reserva para el {fecha} en {alojamiento} fue cancelada debido a: {motivo}"
+            mensajeSegunEstado: {
+                [EstadoReserva.PENDIENTE]: "¡{nombre} realizó una reserva para el {fecha} de {dias} días en {alojamiento}!",
+                [EstadoReserva.CONFIRMADA]: "¡Tu reserva para el {fecha} en {alojamiento} fue confirmada!",
+                [EstadoReserva.CANCELADA]: "¡{nombre} canceló la reserva del {fecha} en {alojamiento} debido a: {motivo}!",
+                [EstadoReserva.RECHAZADA]: "{nombre}, tu reserva para el {fecha} en {alojamiento} fue cancelada debido a: {motivo}"
             }
         };
         return mensajes;

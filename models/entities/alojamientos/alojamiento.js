@@ -52,7 +52,7 @@ class Alojamiento {
     }
 
     reservasEnPie() {
-        const reservasEnPie = this.reservas.filter(reserva => !reserva.elEstadoEs(EstadoReserva.CANCELADA))
+        const reservasEnPie = this.reservas.filter(reserva => !reserva.elEstadoEs(EstadoReserva.CANCELADA) && !reserva.elEstadoEs(EstadoReserva.RECHAZADA))
         return reservasEnPie
     }
 

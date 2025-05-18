@@ -7,7 +7,6 @@ import { Alojamiento } from "../../models/entities/alojamientos/alojamiento.js";
 import { RangoFechas } from "../../models/entities/rangoFechas.js";
 import { EstadoReserva } from "../../models/entities/enums/estadoReserva.js";
 import { FactoryNotificacion } from "../../models/entities/notificaciones/factoryNotificacion.js";
-import { GestionNotificacion } from "../../models/entities/enums/gestionNotificacion.js";
 import { TipoDeUsuario } from "../../models/entities/enums/tipoDeUsuario.js";
 import { describe, expect, jest, test } from "@jest/globals"
 
@@ -28,7 +27,7 @@ describe("Tests Reservas", () => {
     const reserva1 = new Reserva(huesped1, alojamientoPalermo, rangoFechas1);
     reserva1.actualizarEstado(EstadoReserva.PENDIENTE);
 
-        const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, null, GestionNotificacion.PENDIENTE)
+        const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, null)
 
     expect(
         notificacion.mensaje
@@ -43,7 +42,7 @@ describe("Tests Reservas", () => {
     const reserva1 = new Reserva(huesped1, alojamientoPalermo, rangoFechas1);
     reserva1.actualizarEstado(EstadoReserva.CONFIRMADA);
 
-    const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, null, GestionNotificacion.CONFIRMADA)
+    const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, null)
 
     expect(
         notificacion.mensaje
@@ -54,11 +53,11 @@ describe("Tests Reservas", () => {
     ).toBe(huesped1)
   });
   
-  test("Si la reserva está en estado CANCELADA debido a un rechazo se crea una notificacion para el huesped", () => {
+  test("Si la reserva está en estado RECHAZADA se crea una notificacion para el huesped", () => {
     const reserva1 = new Reserva(huesped1, alojamientoPalermo, rangoFechas1);
-    reserva1.actualizarEstado(EstadoReserva.CANCELADA);
+    reserva1.actualizarEstado(EstadoReserva.RECHAZADA);
     
-    const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, "Reparaciones en alojamiento", GestionNotificacion.RECHAZADA)
+    const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, "Reparaciones en alojamiento")
 
     expect(
         notificacion.mensaje
@@ -73,7 +72,7 @@ describe("Tests Reservas", () => {
    const reserva1 = new Reserva(huesped1, alojamientoPalermo, rangoFechas1);
     reserva1.actualizarEstado(EstadoReserva.CANCELADA);
     
-    const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, "Problemas personales", GestionNotificacion.CANCELADA)
+    const notificacion = factoryNotificacion.crearNotificacionSegunReserva(reserva1, "Problemas personales")
     
     expect(
         notificacion.mensaje

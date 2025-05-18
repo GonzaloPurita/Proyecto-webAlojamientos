@@ -1,5 +1,5 @@
 import { ReservaService } from "../../services/reservasService.js"
-import { mapToDTO } from "../../funcionesMAP.js"
+import { mapToDTO, toDTO } from "../../funcionesMAP.js"
 import { describe, expect, jest, test } from "@jest/globals"
 
 // jest.mock("../../funcionesMAP.js", () => ({
@@ -22,7 +22,7 @@ import { describe, expect, jest, test } from "@jest/globals"
 //   })))
 // }))
 
-const mockReservasRepository = { findByPage: jest.fn(), countAll: jest.fn()}
+const mockReservasRepository = { findByPage: jest.fn(), countAll: jest.fn(), findById: jest.fn()}
 const mockUsuarioRepository = { findById: jest.fn() }
 const mockAlojamientoRepository = { findById: jest.fn() }
 const mockCambioEstadoReservaRepository = { save: jest.fn() }
@@ -164,25 +164,14 @@ describe("Metodo findAll() ReservaService", () => {
     //     return toDTO(reserva);
     // }
     test("devolver reserva con ID", async () => {
-    const queryCantHuespedes = 3
-    const reservasFiltradas = mockReservas.filter(r => r.cantHuespedes < queryCantHuespedes)
-    mockReservasRepository.findByPage.mockResolvedValue(reservasFiltradas)
-    mockReservasRepository.countAll.mockResolvedValue(reservasFiltradas.length)
+    const idBuscado = "664a1b2c3d4e5f6789012345"
+    const reservasById = mockReservas.find(r => r._id == idBuscado)
+    mockReservasRepository.findById.mockResolvedValue(reservasById)
 
-    const pageNumber = 1
-    const limitNumber = 5
-    const queryParams = { page: pageNumber, limit: limitNumber, cantLT: queryCantHuespedes }
-    const { page, limit, ...filtros } = queryParams
+    const result = await reservaService.findById(idBuscado)
 
-    const result = await reservaService.findAll(queryParams)
-
-    expect(mockReservasRepository.findByPage).toHaveBeenCalledWith(page, limit, filtros)
-    expect(mockReservasRepository.countAll).toHaveBeenCalled()
-    expect(result.data).toEqual(mapToDTO(reservasFiltradas))
-    expect(result.page).toBe(page)
-    expect(result.per_page).toBe(limit)
-    expect(result.total).toBe(1)
-    expect(result.total_pages).toBe(1)
+    expect(mockReservasRepository.findById).toHaveBeenCalled()
+    expect(result).toEqual(toDTO(reservasById))
   })
 })
 

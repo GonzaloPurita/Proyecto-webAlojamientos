@@ -5,7 +5,6 @@ import { ConflictError } from "../models/excepciones/conflictError.js";
 import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
 import { validarReservaService } from "../validadores/validadoresReserva.js";
-import { GestionNotificacion } from "../models/entities/enums/gestionNotificacion.js"
 
 export class ReservaService {
   constructor(constructorReservaService) {
@@ -72,7 +71,7 @@ export class ReservaService {
     await this.alojamientoService.agregarReserva(alojamiento.id,reservaGuardada)
 
     // Aviso al anfitrion
-    this.notificacionService.create(nuevaReserva, null, GestionNotificacion.PENDIENTE)
+    this.notificacionService.create(nuevaReserva, null)
 
     return toDTO(reservaGuardada)
   }
@@ -135,6 +134,10 @@ export class ReservaService {
     if (reserva.estado == EstadoReserva.CANCELADA) {
       throw new ConflictError(`La reserva ya ha sido cancelada`);
     }
+    
+    if (reserva.estado == EstadoReserva.CANCELADA || reserva.estado == EstadoReserva.RECHAZADA) {
+      throw new ConflictError(`La reserva ya ha sido ${reserva.estado}`);
+    }
 
     // Actualizacion de la reserva
     reserva.actualizarEstado(EstadoReserva.CANCELADA)
@@ -157,7 +160,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
-    this.notificacionService.create(reservaCancelada, motivo, GestionNotificacion.CANCELADA)
+    this.notificacionService.create(reservaCancelada, DeviceMotionEvent)
     return toDTO(reservaCancelada);
   }
 
@@ -167,6 +170,10 @@ export class ReservaService {
 
     if (reserva.estado == EstadoReserva.CONFIRMADA) {
       throw new ConflictError(`La reserva ya ha sido confirmada`);
+    }
+
+    if (reserva.estado == EstadoReserva.CANCELADA || reserva.estado == EstadoReserva.RECHAZADA) {
+      throw new ConflictError(`La reserva ya ha sido ${reserva.estado}`);
     }
 
     // Actualizacion de la reserva
@@ -187,7 +194,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
-    this.notificacionService.create(reservaConfirmada, null, GestionNotificacion.CONFIRMADA)
+    this.notificacionService.create(reservaConfirmada, null)
     return toDTO(reservaConfirmada);
   }
   
@@ -199,13 +206,17 @@ export class ReservaService {
       throw new ConflictError(`La reserva ya ha sido cancelada`);
     }
 
+    if (reserva.estado == EstadoReserva.RECHAZADA) {
+      throw new ConflictError(`La reserva ya ha sido rechazada`);
+    }
+
     // Actualizacion de la reserva
-    reserva.actualizarEstado(EstadoReserva.CANCELADA)
+    reserva.actualizarEstado(EstadoReserva.RECHAZADA)
     
     // Instanciacion del cambio de estado
     const cambioEstado = new CambioEstadoReserva(
       new Date(),
-      EstadoReserva.CANCELADA,
+      EstadoReserva.RECHAZADA,
       reserva, 
       reserva.huespedReservador
     )
@@ -220,7 +231,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
     
     // Persistencia de la notificacion
-    this.notificacionService.create(reservaCancelada, motivo, GestionNotificacion.RECHAZADA)
+    this.notificacionService.create(reservaCancelada, motivo)
     return toDTO(reservaCancelada);
   }
 
