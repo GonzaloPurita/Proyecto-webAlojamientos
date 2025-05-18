@@ -49,15 +49,14 @@ export default function reservasRoutes(getController) {
     }
   }
   );
-
-  router.patch("/cancelacion/:id", async (req, res, next) => {
+  
+  router.patch("/gestion/:accion/:id", async (req, res, next) => {
     try {
-      await getController(ReservasController).updateCancelacion(req, res)
+      await getController(ReservasController).gestionarEstado(req, res);
     } catch (err) {
-      next(err)
+      next(err);
     }
-  }
-  );
+  });
 
   router.use(errorHandler);
 

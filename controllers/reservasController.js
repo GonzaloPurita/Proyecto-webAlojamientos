@@ -29,10 +29,18 @@ export class ReservasController {
         const actualizado = await this.reservasService.update(req.params.id, req.body);
         res.json(actualizado);
     }
-    
-    async updateCancelacion(req, res) {
-        const cancelada = await this.reservasService.updateCancelacion(req.params.id);
-        res.json(cancelada);
-    }
 
+    async gestionarEstado(req, res) {
+        const { accion, id } = req.params;    
+        switch (accion) {
+            case 'cancelacion':
+            return this.reservasService.updateCancelacion(id, req.body);
+            case 'aceptacion':
+            return this.reservasService.updateAceptacion(id);
+            case 'rechazo':
+            return this.reservasService.updateRechazo(idy);
+            default:
+            return res.status(400).json({ error: 'Acción inválida' });
+        }
+    }
 }

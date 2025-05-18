@@ -92,7 +92,7 @@ export class ReservaService {
     
     const reservaGuardada = await this.reservasRepository.save(nuevaReserva)
     await this.alojamientosService.agregarReserva(alojamiento.id,reservaGuardada)
-    this.notificacionService.create(nuevaReserva, alojamiento, huesped)
+    this.notificacionService.create(nuevaReserva, null)
     return toDTO(reservaGuardada)
   }
 
@@ -137,10 +137,11 @@ export class ReservaService {
     return toDTO(reservaActualizada);
   }
   
-  async updateCancelacion(id) { //TODO: MOTIVO
+  async updateCancelacion(id, cuerpoCancelacion) {
+    const motivo = cuerpoCancelacion.motivo
     let reserva = await this.reservasRepository.findById(id);
     
-    if (reserva.rangoFechas.fechaInicio > Date.now()) {
+    if (reserva.rangoFechas.fechaInicio < Date.now()) {
       throw new ConflictError(`Las cancelaciones debian realizarse antes de iniciar la reserva: ${reserva.rangoFechas.fechaInicio}`);
     }
 
@@ -155,8 +156,13 @@ export class ReservaService {
       reserva, 
       reserva.huespedReservador
     )
+    if(motivo != null){
+      cambioEstado.motivo = motivo
+    }
+
     const reservaCancelada = await this.reservasRepository.save(reserva);
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
+    this.notificacionService.create(reservaCancelada, motivo)
     return toDTO(reservaCancelada);
   }
 }
