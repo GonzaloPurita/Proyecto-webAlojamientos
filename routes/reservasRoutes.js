@@ -1,6 +1,6 @@
 import { ReservasController } from "../controllers/reservasController.js";
 import express from 'express';
-import { errorHandler } from "../middleware/errorHandler.js";
+import { errorHandler } from "../middlewares/errorHandler.js";
 
 export default function reservasRoutes(getController) {
   const router = express.Router()

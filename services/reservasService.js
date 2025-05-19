@@ -1,12 +1,12 @@
 import { RangoFechas } from "../models/entities/rangoFechas.js";
 import { Reserva } from "../models/entities/reservas/reserva.js";
 import { toDTO, mapToDTO } from "../funcionesMAP.js";
-import { ConflictError } from "../models/excepciones/conflictError.js";
 import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
 import { validarReservaService } from "../validadores/validadoresReserva.js";
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
-import { BirBnBError, NotFoundError, ValidationError } from "../errors/birbnbError.js";
+import { BirBnBError, NotFoundError, ValidationError, ConflictError, CastError } from "../errors/birbnbError.js";
+import { mongoose } from "mongoose";
 
 export class ReservaService {
   constructor(constructorReservaService) {
@@ -24,7 +24,9 @@ export class ReservaService {
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
 
     let reservas = await this.reservasRepository.findByPage(pageNum, limitNum, parametrosCriterios) 
-
+    if(reservas.length == 0) {
+      throw new NotFoundError("¡Reservas no encontradas!")
+    }
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
     const total_pages = Math.ceil(total / limitNum)  // total de paginas a mostrar
     
@@ -46,8 +48,15 @@ export class ReservaService {
 
   async create(reserva) {
     const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;   
-    
     // Busqueda de los objetos necesarios
+    if(!mongoose.isValidObjectId(huespedId)) {
+      throw new CastError(`¡El ID: ${huespedId} no es válido!`)
+    }
+
+    if(!mongoose.isValidObjectId(alojamientoId)) {
+      throw new CastError(`¡El ID: ${alojamientoId} no es válido!`)
+    }
+
     const huesped = await this.usuarioRepository.findById(huespedId)
     validarEncontrado(huesped, "huesped", huespedId)
     
@@ -254,7 +263,7 @@ export class ReservaService {
 }
 
 function validarEncontrado(objeto, nombreObjeto, id) {
-  if (!objeto){
+  if (!objeto) {
     throw new NotFoundError(`No se encontró ${nombreObjeto} con id ${id}`)
   }
 }

@@ -72,9 +72,12 @@ export class AlojamientoService {
 
     async obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios) {
         const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, numeroPaginas, numeroLimiteDePags)
+        if(alojamientos.length == 0) {
+            throw new NotFoundError("¡Alojamientos no encontrados!")
+        }
+        
         const totalAlojamientos = await this.alojamientoRepository.countAll()
         const totalPaginas = this.obtenerCantPags(totalAlojamientos, numeroLimiteDePags)  // Calculamos la cantidad total de paginas
-        
         const alojamientosDTO = alojamientos.map(alojamiento => this.toDTO(alojamiento))
         return {
             pagina: numeroPaginas,
