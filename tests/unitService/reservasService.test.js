@@ -18,33 +18,6 @@ import { describe, expect, jest, test } from "@jest/globals"
 import { EstadoReserva } from "../../models/entities/enums/estadoReserva.js";
 import { Notificacion } from "../../models/entities/notificaciones/notificacion.js";
 
-// --------------------------------- DOMINIO TESTS GESTION RESERVAS --------------------------------
-  const inicializarVariables = () => {
-      const huesped1 = new Usuario("Pepe Argento", "pepito@gmail.com", TipoDeUsuario.HUESPED)
-      const anfitrion1 = new Usuario("Ricardo Fort", "elgeneral@gmail.com", TipoDeUsuario.ANFITRION)
-      const argentina = new Pais("Argentina")
-      const buenosAires = new Ciudad("Buenos Aires", argentina)
-      const direccion1 = new Direccion("Av. Livertador", 225, buenosAires)
-      const alojamientoPalermo = new Alojamiento(anfitrion1, "Depto Palermo City", direccion1)
-      const rangoFechas1 = new RangoFechas(
-          new Date("2100-05-10"),
-          new Date("2101-05-19")
-      ) 
-      const reserva1 = new Reserva(huesped1, alojamientoPalermo, rangoFechas1)
-      reserva1.actualizarEstado(EstadoReserva.PENDIENTE)
-      const notificacion1 = new Notificacion("problemas personales", anfitrion1)
-    return {
-      huesped: huesped1,
-      anfitrion: anfitrion1,
-      alojamiento: alojamientoPalermo,
-      reserva: reserva1,
-      notificacion: notificacion1
-    }
-  }
-  
-// --------------------------------- DOMINIO TESTS GESTION RESERVAS --------------------------------
-
-
 const mockReservasRepository = { findByPage: jest.fn(), countAll: jest.fn(), findById: jest.fn(), save: jest.fn(), deleteById: jest.fn() }
 const mockUsuarioRepository = { findById: jest.fn() }
 const mockAlojamientoRepository = { findById: jest.fn() }
@@ -78,14 +51,6 @@ const mockHuespedes = [{
     tipo: TipoDeUsuario.HUESPED, // O el valor correspondiente de tu enum TipoDeUsuario
     createdAt: new Date("2025-05-01T10:00:00Z"),
     updatedAt: new Date("2025-05-01T10:00:00Z")
-    },
-    {
-      _id: "664a1b2c3d4e5f6789012222",
-      nombre: "María López",
-      email: "maria.lopez@email.com",
-      tipo: TipoDeUsuario.HUESPED,
-      createdAt: new Date("2025-05-02T09:30:00Z"),
-      updatedAt: new Date("2025-05-02T09:30:00Z")
     }]
 
     // Plantilla de Alojamiento
@@ -369,7 +334,7 @@ describe("Metodos ReservaService", () => {
 
   test("actualizar reserva lanza error si se modifica el ID del huesped", async () => {
     const nuevaReserva = {
-      huespedId: mockHuespedes[1]._id,
+      huespedId: mockHuespedes[0]._id,
       alojamientoId: mockAlojamientos[0]._id,
       rangoFechas: {
         fechaInicio: "2025-07-01T00:00:00Z",
@@ -381,7 +346,7 @@ describe("Metodos ReservaService", () => {
 
     const reservaModificada = {
       ...nuevaReserva,
-      huespedReservador: mockHuespedes[1],
+      huespedReservador: mockHuespedes[0],
       alojamiento: mockAlojamientos[0]
     }
 
@@ -401,53 +366,75 @@ describe("Metodos ReservaService", () => {
   test("cancelar reserva con ID", async () => {
     const idBuscado = "664a1b2c3d4e5f6789011111"
     const motivo = "problemas personales"
+    const reservaACancelar = {
+      huespedId: mockHuespedes[0]._id,
+      alojamientoId: mockAlojamientos[0]._id,
+      rangoFechas: {
+        fechaInicio: new Date("2125-07-01"),
+        fechaFin: new Date("2125-07-10")
+      },
+      estado: EstadoReserva.PENDIENTE,
+      cantHuespedes: 4,
+      precioPorNoche: 100,
+      actualizarEstado:  jest.fn(function(estado) {
+        this.estado = estado
+      }),
+      huespedReservador: mockHuespedes[0]
+    }
 
-    const {
-      huesped,
-      anfitrion,
-      alojamiento,
-      reserva,
-      notificacion
-    } = inicializarVariables()
+    mockReservasRepository.findById.mockResolvedValue(reservaACancelar)
+    reservaACancelar.alojamiento = mockAlojamientos[0]
 
-    reserva.fechaAlta = new Date ()
-    mockReservasRepository.findById.mockResolvedValue(reserva)
-    mockReservasRepository.save.mockResolvedValue(reserva)
+    reservaACancelar.fechaAlta = new Date ()
+
+    mockReservasRepository.save.mockResolvedValue(reservaACancelar)
+
     mockCambioEstadoReservaRepository.save.mockResolvedValue(
       new CambioEstadoReserva(
         new Date(),
         EstadoReserva.CANCELADA,
-        reserva, 
-        reserva.huespedReservador
+        reservaACancelar, 
+        reservaACancelar.huespedReservador
       )
     )
-    mockNotificacionService.create.mockResolvedValue(true)
+
+    mockNotificacionService.create.mockResolvedValue(true, motivo)
 
     const result = await reservaService.updateCancelacion(idBuscado,motivo)
-    expect(result).toEqual(toDTO(reserva))
+    expect(result).toEqual(toDTO(reservaACancelar))
   })
 
   test("confirmacion reserva con ID", async () => {
     const idBuscado = "664a1b2c3d4e5f6789011111"
     const motivo = "problemas personales"
+    const reservaAConfirmar = {
+      huespedId: mockHuespedes[0]._id,
+      alojamientoId: mockAlojamientos[0]._id,
+      rangoFechas: {
+        fechaInicio: new Date("2125-07-01"),
+        fechaFin: new Date("2125-07-10")
+      },
+      estado: EstadoReserva.PENDIENTE,
+      cantHuespedes: 4,
+      precioPorNoche: 100,
+      actualizarEstado:  jest.fn(function(estado) {
+        this.estado = estado
+      }),
+      huespedReservador: mockHuespedes[0]
+    }
 
-    const {
-      huesped,
-      anfitrion,
-      alojamiento,
-      reserva,
-      notificacion
-    } = inicializarVariables()
+    reservaAConfirmar.fechaAlta = new Date ()
+    mockReservasRepository.findById.mockResolvedValue(reservaAConfirmar)
+    reservaAConfirmar.alojamiento = mockAlojamientos[0]
 
-    reserva.fechaAlta = new Date ()
-    mockReservasRepository.findById.mockResolvedValue(reserva)
-    mockReservasRepository.save.mockResolvedValue(reserva)
+    mockReservasRepository.save.mockResolvedValue(reservaAConfirmar)
+
     mockCambioEstadoReservaRepository.save.mockResolvedValue(
       new CambioEstadoReserva(
         new Date(),
         EstadoReserva.CONFIRMADA,
-        reserva, 
-        reserva.huespedReservador
+        reservaAConfirmar, 
+        reservaAConfirmar.huespedReservador
       )
     )
     mockNotificacionService.create.mockResolvedValue(true)
@@ -455,30 +442,40 @@ describe("Metodos ReservaService", () => {
     const result = await reservaService.updateConfirmacion(idBuscado,motivo)
 
     expect(mockReservasRepository.findById).toHaveBeenCalled()
-    expect(result).toEqual(toDTO(reserva))
+    expect(result).toEqual(toDTO(reservaAConfirmar))
   })
 
   test("rechazo reserva con ID", async () => {
     const idBuscado = "664a1b2c3d4e5f6789011111"
     const motivo = "problemas personales"
+    const reservaARechazar = {
+      huespedId: mockHuespedes[0]._id,
+      alojamientoId: mockAlojamientos[0]._id,
+      rangoFechas: {
+        fechaInicio: new Date("2125-07-01"),
+        fechaFin: new Date("2125-07-10")
+      },
+      estado: EstadoReserva.PENDIENTE,
+      cantHuespedes: 4,
+      precioPorNoche: 100,
+      actualizarEstado:  jest.fn(function(estado) {
+        this.estado = estado
+      }),
+      huespedReservador: mockHuespedes[0]
+    }
 
-    const {
-      huesped,
-      anfitrion,
-      alojamiento,
-      reserva,
-      notificacion
-    } = inicializarVariables()
+    reservaARechazar.fechaAlta = new Date ()
+    mockReservasRepository.findById.mockResolvedValue(reservaARechazar)
+    reservaARechazar.alojamiento = mockAlojamientos[0]
 
-    reserva.fechaAlta = new Date ()
-    mockReservasRepository.findById.mockResolvedValue(reserva)
-    mockReservasRepository.save.mockResolvedValue(reserva)
+    mockReservasRepository.save.mockResolvedValue(reservaARechazar)
+
     mockCambioEstadoReservaRepository.save.mockResolvedValue(
       new CambioEstadoReserva(
         new Date(),
         EstadoReserva.RECHAZADA,
-        reserva, 
-        reserva.huespedReservador
+        reservaARechazar, 
+        reservaARechazar.huespedReservador
       )
     )
     mockNotificacionService.create.mockResolvedValue(true)
@@ -486,7 +483,7 @@ describe("Metodos ReservaService", () => {
     const result = await reservaService.updateConfirmacion(idBuscado,motivo)
 
     expect(mockReservasRepository.findById).toHaveBeenCalled()
-    expect(result).toEqual(toDTO(reserva))
+    expect(result).toEqual(toDTO(reservaARechazar))
   })
 })
 

@@ -38,6 +38,7 @@ export class ReservaService {
 
   async findById(id) {
     const reserva = await this.reservasRepository.findById(id);
+    validarEncontrado(reserva, "reserva", id)
     return toDTO(reserva);
   }
 
@@ -46,8 +47,11 @@ export class ReservaService {
     
     // Busqueda de los objetos necesarios
     const huesped = await this.usuarioRepository.findById(huespedId)
-    const alojamiento = await this.alojamientoRepository.findById(alojamientoId)
+    validarEncontrado(huesped, "huesped", huespedId)
     
+    const alojamiento = await this.alojamientoRepository.findById(alojamientoId)
+    validarEncontrado(alojamiento, "alojamiento", alojamientoId)
+
     // Creacion de la fecha
     const nuevoRango = new RangoFechas(
       new Date(rangoFechas.fechaInicio), 
@@ -55,9 +59,10 @@ export class ReservaService {
     );
 
     // Validacion de los objetos
+    validarCantHuespedesPositiva(cantHuespedes)
+    validarTipoHuesped(huesped)
+    
     validarReservaService({
-      huesped,
-      alojamiento,
       nuevoRango,
       cantHuespedes
     })
@@ -85,7 +90,10 @@ export class ReservaService {
 
     // Busqueda de los objetos necesarios
     const reservaOriginal = await this.reservasRepository.findById(id);
+    validarEncontrado(reservaOriginal, "reserva", id)
+
     const alojamiento = await this.alojamientoRepository.findById(reserva.alojamientoId);
+    validarEncontrado(alojamiento, "alojamiento", reserva.alojamientoId)
 
     const rangoConsultado = new RangoFechas(new Date(reserva.rangoFechas.fechaInicio), new Date(reserva.rangoFechas.fechaFin))
 
@@ -166,6 +174,7 @@ export class ReservaService {
   async updateConfirmacion(id) {
     // Busqueda de los objetos necesarios
     let reserva = await this.reservasRepository.findById(id);
+    validarEncontrado(reserva, "reserva", id)
 
     if (reserva.estado == EstadoReserva.CONFIRMADA) {
       throw new ConflictError(`La reserva ya ha sido confirmada`);
@@ -200,6 +209,7 @@ export class ReservaService {
   async updateRechazo(id, motivo) {
     // Busqueda de los objetos necesarios
     let reserva = await this.reservasRepository.findById(id);
+    validarEncontrado(reserva, "reserva", id)
 
     if (reserva.estado == EstadoReserva.CANCELADA) {
       throw new ConflictError(`La reserva ya ha sido cancelada`);
@@ -244,7 +254,11 @@ export class ReservaService {
   }
 }
 
-
+function validarEncontrado(objeto, nombreObjeto, id) {
+  if (!objeto){
+    throw new NotFoundError(`No se encontró ${nombreObjeto} con id ${id}`)
+  }
+}
 
 
 

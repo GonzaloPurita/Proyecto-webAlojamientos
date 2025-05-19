@@ -34,3 +34,10 @@ export class CastError extends BirBnBError {
         this.name = 'CastError'
     }
 }
+
+export class BadRequestError extends BirBnBError {
+    constructor(message = 'request invalida') {
+        super(message, 400)
+        this.name = 'BadRequestError'
+    }
+}

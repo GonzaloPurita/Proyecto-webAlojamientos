@@ -2,13 +2,6 @@ import { ConflictError } from "../errors/birbnbError.js";
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
 
 export function validarReservaService({ huesped, alojamiento, nuevoRango, cantHuespedes }) {
-    if (!huesped) {
-      throw new ConflictError(`El huesped con id ${huesped._id} no existe`);
-    }
-
-    if (!alojamiento) {
-      throw new ConflictError(`El alojamiento no existe`);
-    }
 
     if(cantHuespedes <= 0) {
       throw new ConflictError('La cantidad de huespedes no puede ser menor a 1');

@@ -25,10 +25,6 @@ export default function notificacionesRoutes(getController) {
     }
     )
 
-   router.post("/notificaciones",(req,res) => {
-        getController(NotificacionController).create(req,res)
-    })
-
    router.put("/notificaciones/:id/actualizada",(req,res) => {
         getController(NotificacionController).update(req,res)
      }

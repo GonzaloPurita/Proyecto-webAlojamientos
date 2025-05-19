@@ -45,8 +45,8 @@ export class NotificacionController {
 
         }
         catch(err){
-            const mensajes = err.errors.map(e => e.message);
-            res.status(500).json({error: "Error interno del servidor", mensajes: mensajes})
+            const mensajes = err.message;
+            res.status(500).json({error: `Error interno del servidor, mensajes: ${mensajes}`})
         }
     }
 

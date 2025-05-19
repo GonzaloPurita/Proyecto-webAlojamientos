@@ -1,3 +1,5 @@
+import { BadRequestError } from "../../errors/birbnbError.js"
+
 export default class QueryFilterFactory {
     constructor(filtros = {}) {
         this.filtros = filtros
@@ -7,8 +9,9 @@ export default class QueryFilterFactory {
     crear() {
         this.agregarFiltrosDireccion()
         this.agregarFiltrosPrecio()
-        this.añadirFiltroEstandares()
+        this.agregarFiltroEstandares()
         this.agregarFiltrosCoordenadas()
+        this.validarQueryParams()
         return this.query
     }
 
@@ -34,7 +37,7 @@ export default class QueryFilterFactory {
         }
     }
 
-    añadirFiltroEstandares() {
+    agregarFiltroEstandares() {
         const { cantHuespedes, caracteristicas } = this.filtros
 
         if (cantHuespedes) this.query.cantHuespedes = Number(cantHuespedes)
@@ -48,5 +51,11 @@ export default class QueryFilterFactory {
             this.query["direccion.latitud"] = latitud
             this.query["direccion.longitud"] = longitud
         }
+    }
+
+    validarQueryParams() {
+        if(Object.keys(this.query).length != Object.keys(this.filtros).length) {
+            throw new BadRequestError("¡Query Param inválido!")
+        } 
     }
 }
