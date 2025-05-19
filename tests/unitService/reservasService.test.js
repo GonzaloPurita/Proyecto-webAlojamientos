@@ -78,6 +78,14 @@ const mockHuespedes = [{
     tipo: TipoDeUsuario.HUESPED, // O el valor correspondiente de tu enum TipoDeUsuario
     createdAt: new Date("2025-05-01T10:00:00Z"),
     updatedAt: new Date("2025-05-01T10:00:00Z")
+    },
+    {
+      _id: "664a1b2c3d4e5f6789012222",
+      nombre: "María López",
+      email: "maria.lopez@email.com",
+      tipo: TipoDeUsuario.HUESPED,
+      createdAt: new Date("2025-05-02T09:30:00Z"),
+      updatedAt: new Date("2025-05-02T09:30:00Z")
     }]
 
     // Plantilla de Alojamiento
