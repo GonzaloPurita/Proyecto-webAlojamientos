@@ -7,7 +7,8 @@ const usuarioSchema = new mongoose.Schema({
     nombre: {
         type: String,
         required: true,
-        trim: true
+        trim: true,
+        minlength: 2
     },
     email: {
         type: String,
