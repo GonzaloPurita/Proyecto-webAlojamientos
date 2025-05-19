@@ -65,6 +65,7 @@ export class ReservaService {
     validarTipo(huesped, "realizar reservas", TipoDeUsuario.HUESPED)
     validarDisponibilidad(alojamiento, nuevoRango)
     validarPuedenAlojarse(alojamiento, cantHuespedes)
+    validarFechasCoherentes(nuevoRango)
 
     // Instanciacion de la reserva
     const nuevaReserva = this.instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, alojamiento.precioPorNoche)
@@ -283,7 +284,10 @@ function validarPuedenAlojarse(alojamiento, cantHuespedes) {
   }
 }
 
-
-  
+function validarFechasCoherentes(nuevoRango) {
+  if(nuevoRango.fechaInicio > nuevoRango.fechaFin){
+    throw new ValidationError(`Error de fechas, ultima fecha: ${nuevoRango.fechaFin} - primer fecha: ${nuevoRango.fechaInicio}`);
+  }
+}
 
   

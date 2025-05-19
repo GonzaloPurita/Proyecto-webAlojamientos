@@ -20,5 +20,12 @@ export function errorHandler(err, req, res, next) {
         return
     }
 
+    // if (err instanceof mongoose.Error.ValidationError) {
+    //     // Podés devolver todos los mensajes de error de los campos
+    //     const errores = Object.values(err.errors).map(e => e.message);
+    //     res.status(400).json({ error: errores });
+    //     return
+    // }
+
     res.status(500).json({"error": err.stack})
 }
