@@ -513,6 +513,74 @@ paths:
           description: Conflicto
         default:
           description: Error inesperado
+  /gestion/rechazo/{idReserva}:
+      patch:
+        tags:
+          - reservas
+        summary: Rechazar una reserva
+        description: Rechazar una reserva por Id.
+        parameters:
+          - name: idReserva
+            in: path
+            description: ID de la reserva a rechazar
+            required: true
+            schema:
+              type: string
+    
+        requestBody:
+          required: true
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  motivo:
+                    type: string
+                required:
+                  - motivo
+        responses:
+          '200':
+              description: Reserva encontrada
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/ReservaResponse'
+          '400':
+            description: ID inválida
+          '404':
+            description: Reserva no encontrada
+          '409':
+            description: Conflicto
+          default:
+            description: Error inesperado
+  /gestion/confirmacion/{idReserva}:
+      patch:
+        tags:
+          - reservas
+        summary: Confirmar una reserva
+        description: Confirmar una reserva por Id.
+        parameters:
+          - name: idReserva
+            in: path
+            description: ID de la reserva a confirmar
+            required: true
+            schema:
+              type: string
+        responses:
+          '200':
+              description: Reserva encontrada
+              content:
+                application/json:
+                  schema:
+                    $ref: '#/components/schemas/ReservaResponse'
+          '400':
+            description: ID inválida
+          '404':
+            description: Reserva no encontrada
+          '409':
+            description: Conflicto
+          default:
+            description: Error inesperado
 components:
   schemas:
     NotificacionResponse:
