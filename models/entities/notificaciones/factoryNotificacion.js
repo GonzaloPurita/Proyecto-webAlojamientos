@@ -43,7 +43,7 @@ class FactoryNotificacion {
                 [EstadoReserva.PENDIENTE]: "¡{nombre} realizó una reserva para el {fecha} de {dias} días en {alojamiento}!",
                 [EstadoReserva.CONFIRMADA]: "¡Tu reserva para el {fecha} en {alojamiento} fue confirmada!",
                 [EstadoReserva.CANCELADA]: "¡{nombre} canceló la reserva del {fecha} en {alojamiento} debido a: {motivo}!",
-                [EstadoReserva.RECHAZADA]: "{nombre}, tu reserva para el {fecha} en {alojamiento} fue cancelada debido a: {motivo}"
+                [EstadoReserva.RECHAZADA]: "{nombre}, tu reserva para el {fecha} en {alojamiento} fue rechazada debido a: {motivo}"
             }
         };
         return mensajes;

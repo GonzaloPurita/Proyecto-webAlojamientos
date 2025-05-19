@@ -5,6 +5,8 @@ import { ConflictError } from "../models/excepciones/conflictError.js";
 import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
 import { CambioEstadoReserva } from "../models/entities/reservas/cambioEstadoReserva.js";
 import { validarReservaService } from "../validadores/validadoresReserva.js";
+import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
+import { BirBnBError, NotFoundError, ValidationError } from "../errors/birbnbError.js";
 
 export class ReservaService {
   constructor(constructorReservaService) {
@@ -60,12 +62,9 @@ export class ReservaService {
 
     // Validacion de los objetos
     validarCantHuespedesPositiva(cantHuespedes)
-    validarTipoHuesped(huesped)
-    
-    validarReservaService({
-      nuevoRango,
-      cantHuespedes
-    })
+    validarTipo(huesped, "realizar reservas", TipoDeUsuario.HUESPED)
+    validarDisponibilidad(alojamiento, nuevoRango)
+    validarPuedenAlojarse(alojamiento, cantHuespedes)
 
     // Instanciacion de la reserva
     const nuevaReserva = this.instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, alojamiento.precioPorNoche)
@@ -111,7 +110,7 @@ export class ReservaService {
     }
     if(reserva.cantHuespedes != reservaOriginal.cantHuespedes){
       if (!alojamiento.puedenAlojarse(reserva.cantHuespedes)) {
-        throw new ConflictError(`No pueden alojarse ${reserva.cantHuespedes} en el alojamiento`);  // TODO: esto se va a romper porque alojamiento es un documento de mongoose
+        throw new ConflictError(`No pueden alojarse ${reserva.cantHuespedes} en el alojamiento`);
       }
     }
 
@@ -260,7 +259,29 @@ function validarEncontrado(objeto, nombreObjeto, id) {
   }
 }
 
+function validarCantHuespedesPositiva(cantHuespedes) {
+  if(cantHuespedes <= 0){
+    throw new ValidationError("La cantidad de huespedes no puede ser menor a 1")
+  }
+}
 
+function validarTipo(usuario, accion, tipo) {
+  if(usuario.tipo != tipo){
+    throw new ValidationError(`Solo un ${tipo} puede ${accion}`)
+  }
+}
+
+function validarDisponibilidad(alojamiento, nuevoRango) {
+  if(!alojamiento.estasDisponibleEn(nuevoRango)){
+    throw new ValidationError(`El alojamiento no está disponible en el rango de fechas: ${nuevoRango.fechaInicio} - ${nuevoRango.fechaFin}`);
+  }
+}
+
+function validarPuedenAlojarse(alojamiento, cantHuespedes) {
+  if(!alojamiento.puedenAlojarse(cantHuespedes)){
+    throw new ValidationError(`No pueden alojarse ${cantHuespedes} en el alojamiento`)
+  }
+}
 
 
   
