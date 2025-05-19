@@ -6,6 +6,12 @@ Utilizaremos el siguiente GitHub Flow:
     <img src="/public/gitflow.png" alt="Git Flow Diagram" width=100%>
 </div>
 
+# ¿Cómo probar nuestro aplicativo?
+
+- Clonar el respositorio a su computadora
+- Ubicar el repositorio y a continucación ejecutar en la temrinal el comando: `npm install` , esto instalará las dependencias necesarias para ejecutar el proyecto
+- ¡Ya está listo para probar el aplicativo! Ingrese en la terminal `node .\index.js` y el proyecto comenzará a correr en el puerto 3000 por defecto.
+
 # Flujo de trabajo (Git Flow)
 
 - Existirá una rama principal llamada **main**, que siempre debe contener código limpio y listo para ser entregado a un potencial cliente.
