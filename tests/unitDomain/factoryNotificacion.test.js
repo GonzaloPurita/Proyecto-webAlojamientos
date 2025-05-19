@@ -61,7 +61,7 @@ describe("Tests Reservas", () => {
 
     expect(
         notificacion.mensaje
-    ).toBe("Valentin, tu reserva para el 18/5/2025 en Alojamiento Palermo fue cancelada debido a: Reparaciones en alojamiento");
+    ).toBe("Valentin, tu reserva para el 18/5/2025 en Alojamiento Palermo fue rechazada debido a: Reparaciones en alojamiento");
 
     expect(
         notificacion.usuario

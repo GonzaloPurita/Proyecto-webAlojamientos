@@ -51,6 +51,14 @@ const mockHuespedes = [{
     tipo: TipoDeUsuario.HUESPED, // O el valor correspondiente de tu enum TipoDeUsuario
     createdAt: new Date("2025-05-01T10:00:00Z"),
     updatedAt: new Date("2025-05-01T10:00:00Z")
+    },
+    {
+      _id: "664a1b2c3d4e5f6789012222",
+      nombre: "María López",
+      email: "maria.lopez@email.com",
+      tipo: TipoDeUsuario.HUESPED,
+      createdAt: new Date("2025-05-02T09:30:00Z"),
+      updatedAt: new Date("2025-05-02T09:30:00Z")
     }]
 
     // Plantilla de Alojamiento
@@ -243,10 +251,10 @@ describe("Metodos ReservaService", () => {
       huespedReservador: mockHuespedes[0]._id,
       alojamiento: mockAlojamientos[0]._id,
       rangoFechas: {
-        fechaInicio: "2025-06-02T00:00:00Z",
+        fechaInicio: "2025-06-02T00:00:00Z", // inválido
         fechaFin: "2025-07-10T00:00:00Z"
       },
-      cantHuespedes: 2, // inválido
+      cantHuespedes: 2,
       precioPorNoche: 100
     };
 
@@ -334,7 +342,7 @@ describe("Metodos ReservaService", () => {
 
   test("actualizar reserva lanza error si se modifica el ID del huesped", async () => {
     const nuevaReserva = {
-      huespedId: mockHuespedes[0]._id,
+      huespedId: mockHuespedes[1]._id,
       alojamientoId: mockAlojamientos[0]._id,
       rangoFechas: {
         fechaInicio: "2025-07-01T00:00:00Z",
@@ -346,7 +354,7 @@ describe("Metodos ReservaService", () => {
 
     const reservaModificada = {
       ...nuevaReserva,
-      huespedReservador: mockHuespedes[0],
+      huespedReservador: mockHuespedes[1],
       alojamiento: mockAlojamientos[0]
     }
 
