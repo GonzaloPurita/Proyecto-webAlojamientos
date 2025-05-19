@@ -1,10 +1,10 @@
-export default class QueryFilterBuilder {
+export default class QueryFilterFactory {
     constructor(filtros = {}) {
         this.filtros = filtros
         this.query = {}
     }
 
-    build() {
+    crear() {
         this.agregarFiltrosDireccion()
         this.agregarFiltrosPrecio()
         this.añadirFiltroEstandares()

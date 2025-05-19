@@ -42,7 +42,7 @@ export class ReservaService {
   }
 
   async create(reserva) {
-    const { huespedId, alojamientoId, rangoFechas, cantHuespedes, precioPorNoche } = reserva;   
+    const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;   
     
     // Busqueda de los objetos necesarios
     const huesped = await this.usuarioRepository.findById(huespedId)
@@ -59,12 +59,11 @@ export class ReservaService {
       huesped,
       alojamiento,
       nuevoRango,
-      cantHuespedes,
-      precioPorNoche
+      cantHuespedes
     })
 
     // Instanciacion de la reserva
-    const nuevaReserva = this.instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, precioPorNoche)
+    const nuevaReserva = this.instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, alojamiento.precioPorNoche)
 
     // Persistencia de la reserva
     const reservaGuardada = await this.reservasRepository.save(nuevaReserva)

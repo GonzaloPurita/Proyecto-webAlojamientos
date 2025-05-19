@@ -1,7 +1,7 @@
 import { ConflictError } from "../errors/birbnbError.js";
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
 
-export function validarReservaService({ huesped, alojamiento, nuevoRango, cantHuespedes, precioPorNoche }) {
+export function validarReservaService({ huesped, alojamiento, nuevoRango, cantHuespedes }) {
     if (!huesped) {
       throw new ConflictError(`El huesped con id ${huesped._id} no existe`);
     }
@@ -16,10 +16,6 @@ export function validarReservaService({ huesped, alojamiento, nuevoRango, cantHu
 
     if(huesped.tipo != TipoDeUsuario.HUESPED) {
       throw new ConflictError('Solo los huespedes pueden realizar reservas');
-    }
-    
-    if (alojamiento.precioPorNoche != precioPorNoche) {
-      throw new ConflictError(`El precio por noche de la reserva: ${precioPorNoche} , no puede ser distinto al del alojamiento: ${alojamiento.precioPorNoche}`);
     }
 
     if (!alojamiento.estasDisponibleEn(nuevoRango)) {

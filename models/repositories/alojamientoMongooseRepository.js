@@ -1,5 +1,5 @@
 import { alojamientoModel } from "../schemas/alojamientoSchema.js";
-import QueryParamsBuilder from "../utils/queryParamsBuilder.js"
+import QueryFilterFactory from "../utils/queryParamsFactory.js"
 
 export class AlojamientoMongooseRepository {
   constructor() {
@@ -7,7 +7,7 @@ export class AlojamientoMongooseRepository {
   }
 
   async findAll(filtros = {}, pageNum = 0, limit = 20) {
-    const query = new QueryParamsBuilder(filtros).build()// El query es para transformar los filtros en valores "legibles" (planos) para mongoose
+    const query = new QueryFilterFactory(filtros).crear()// El query es para transformar los filtros en valores "legibles" (planos) para mongoose
     const offset = (pageNum - 1) * limit;
 
     return await this.model
