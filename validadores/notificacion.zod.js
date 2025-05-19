@@ -2,8 +2,8 @@ import { z } from "zod"
 import { Usuario } from "../models/entities/usuario.js"
 
 export const queryNotificacionPageLimit = z.object({
-    pageNum: z.string().regex(/^\d+$/,"pageNum debe ser un numero").nonempty("Numero de pagina requerido"),
-    limit: z.string().regex(/^\d+$/,"limit debe ser un numero").nonempty("limite requerido")
+    pageNum: z.string().regex(/^\d+$/,"pageNum debe ser un numero").optional().transform((val) => parseInt(val ?? '1')),
+    limit: z.string().regex(/^\d+$/,"limit debe ser un numero").optional().transform((val) => parseInt(val ?? '1'))
 })
 
 export const queryBodyCreate = z.object({

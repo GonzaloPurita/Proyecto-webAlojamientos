@@ -25,12 +25,12 @@ export default function notificacionesRoutes(getController) {
     }
     )
 
-   router.put("/notificaciones/:id/actualizada",(req,res) => {
+   router.put("/notificaciones/:id",(req,res) => {
         getController(NotificacionController).update(req,res)
      }
     )
 
-    router.put("/notificaciones/:id/leida", (req,res) => {
+    router.patch("/notificaciones/:id", (req,res) => {
         getController(NotificacionController).markAsRead(req,res)
     })
 
