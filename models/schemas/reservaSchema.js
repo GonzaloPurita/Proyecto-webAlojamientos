@@ -9,13 +9,7 @@ const rangoFechasSchema = new mongoose.Schema({
     },
     fechaFin: {
         type: Date,
-        required: true,
-        validate: {
-            validator: function(value) {  // value == fechaFin
-                return value > this.fechaInicio;
-            },
-            message: 'La fecha de fin debe ser posterior a la fecha de inicio.'
-        }
+        required: true
     }
 });
 
@@ -44,7 +38,7 @@ const reservaSchema = new mongoose.Schema({
         type: String,
         trim: true,
         required: true,
-        enum: ['pendiente', 'confirmada', 'cancelada']
+        enum: ['pendiente', 'confirmada', 'cancelada', 'rechazada']
     },
     precioPorNoche: {
         type: Number,
@@ -54,12 +48,6 @@ const reservaSchema = new mongoose.Schema({
     fechaAlta: {
         type: Date,
         required: true,
-        validate: {
-            validator: function(value) {
-                return value <= new Date();
-            },
-            message: 'La fecha de alta no puede ser futura.'
-        }
     }
 }, {
     timestamps: true,

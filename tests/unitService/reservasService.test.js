@@ -98,7 +98,7 @@ const mockHuespedes = [{
 
     // Plantilla de Reserva
     const mockReservas = [{
-    _id: "664a1b2c3d4e5f6789012345",
+    _id: "682a49b21783e54a67a5925b",
     huespedReservador: mockHuespedes[0],
     alojamiento: mockAlojamientos[0],
     rangoFechas: {

@@ -49,13 +49,13 @@ export class ReservaService {
   async create(reserva) {
     const { huespedId, alojamientoId, rangoFechas, cantHuespedes } = reserva;   
     // Busqueda de los objetos necesarios
-    if(!mongoose.isValidObjectId(huespedId)) {
-      throw new CastError(`¡El ID: ${huespedId} no es válido!`)
-    }
+    // if(!mongoose.isValidObjectId(huespedId)) {
+    //   throw new CastError(`¡El ID: ${huespedId} no es válido!`)
+    // }
 
-    if(!mongoose.isValidObjectId(alojamientoId)) {
-      throw new CastError(`¡El ID: ${alojamientoId} no es válido!`)
-    }
+    // if(!mongoose.isValidObjectId(alojamientoId)) {
+    //   throw new CastError(`¡El ID: ${alojamientoId} no es válido!`)
+    // }
 
     const huesped = await this.usuarioRepository.findById(huespedId)
     validarEncontrado(huesped, "huesped", huespedId)
@@ -74,6 +74,7 @@ export class ReservaService {
     validarTipo(huesped, "realizar reservas", TipoDeUsuario.HUESPED)
     validarDisponibilidad(alojamiento, nuevoRango)
     validarPuedenAlojarse(alojamiento, cantHuespedes)
+    validarFechasCoherentes(nuevoRango)
 
     // Instanciacion de la reserva
     const nuevaReserva = this.instanciarNuevaReserva(huesped, alojamiento, nuevoRango, cantHuespedes, alojamiento.precioPorNoche)
@@ -292,7 +293,9 @@ function validarPuedenAlojarse(alojamiento, cantHuespedes) {
   }
 }
 
-
-  
-
+function validarFechasCoherentes(nuevoRango) {
+  if(nuevoRango.fechaInicio > nuevoRango.fechaFin){
+    throw new ValidationError(`Error de fechas, ultima fecha: ${nuevoRango.fechaFin} - primer fecha: ${nuevoRango.fechaInicio}`);
+  }
+}
   

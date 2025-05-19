@@ -242,14 +242,14 @@ const alojamientosUnoYDosPaginados =
 ]}
 
 const anfitrionFacu =
-{   "_id" : "12345",
+{   "_id" : "682a49b21783e54a67a5925b",
     "nombre" : "facu",
     "email" : "facundo@gmail.com",
     "tipo" : "anfitrion"
 }
 
 const huespedmati = 
-{   "_id" : "12345",
+{   "_id" : "682a49b21783e54a67a5925b",
     "nombre" : "mati",
     "email" : "mati@gmail.com",
     "tipo" : "huesped"
@@ -257,7 +257,7 @@ const huespedmati =
 
 const alojamientoRequestAnfitrion =
 {
-    "anfitrion": "12345",
+    "anfitrion": "682a49b21783e54a67a5925b",
     "nombre": "casa de leo",
     "descripcion": "Acogedora cabaña rodeada de naturaleza, perfecta para desconectarse.",
     "precioPorNoche": 200,
@@ -335,7 +335,7 @@ const alojamientoEsperado =
 const alojamientoRequestPrecioNegativo =
 {
     "id": "682a7b6f8b7c48596a76edd5",
-    "anfitrion": "12345",
+    "anfitrion": "682a49b21783e54a67a5925b",
     "nombre": "casa de leo",
     "descripcion": "Acogedora cabaña rodeada de naturaleza, perfecta para desconectarse.",
     "precioPorNoche": -200,
@@ -569,7 +569,7 @@ test('Un huesped no debe poder crear un alojamiento', async() => {
     
     // Act & Assert
     expect(alojamientoService.create(alojamientoRequestAnfitrion)).rejects.toThrow(ConflictError) // El rejects es rechazar la promesa, no rechazar el throw de error
-    expect(mockUsuarioRepository.findById).toHaveBeenCalledWith("12345")
+    expect(mockUsuarioRepository.findById).toHaveBeenCalledWith("682a49b21783e54a67a5925b")
 })
 
 test('Un precio por noche negativo no debe dejar crear un alojamiento', async() => {
@@ -582,7 +582,7 @@ test('Un precio por noche negativo no debe dejar crear un alojamiento', async() 
     
     // Act & Assert
     expect(alojamientoService.create(alojamientoRequestPrecioNegativo)).rejects.toThrow(ConflictError) // El rejects es rechazar la promesa, no rechazar el throw de error
-    expect(mockUsuarioRepository.findById).toHaveBeenCalledWith("12345")
+    expect(mockUsuarioRepository.findById).toHaveBeenCalledWith("682a49b21783e54a67a5925b")
 })
 
 test('Un anfitrion debe poder crear un alojamiento', async() => {
@@ -599,7 +599,7 @@ test('Un anfitrion debe poder crear un alojamiento', async() => {
     const alojamientoCreado = await alojamientoService.create(alojamientoRequestAnfitrion)
 
     // Assert
-    expect(mockUsuarioRepository.findById).toHaveBeenCalledWith("12345")
+    expect(mockUsuarioRepository.findById).toHaveBeenCalledWith("682a49b21783e54a67a5925b")
     expect(alojamientoCreado).toEqual(alojamientoEsperado)
 })
 
