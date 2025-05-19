@@ -8,12 +8,12 @@ export class ReservasRepository {
     async findAll(parametrosCriterios) {
         const query = {};
         if (parametrosCriterios.cantHuespedes) {
-            query.cantHuespedes = { $lt: Number(parametrosCriterios.cantLT) };
+            query.cantHuespedes = { $lt: Number(parametrosCriterios.cantHuespedes) };
         }
-        else if(parametrosCriterios.huespedId) {
+        if(parametrosCriterios.huespedId) {
             query.huespedReservador = { $eq: parametrosCriterios.huespedId };
         }
-        else if(parametrosCriterios.alojamientoId) {
+        if(parametrosCriterios.alojamientoId) {
             query.alojamientoId = { $eq: parametrosCriterios.alojamientoId };
         }
         return this.model.find(query).populate('huespedReservador').populate('alojamiento');
