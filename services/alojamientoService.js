@@ -3,7 +3,7 @@ import { Direccion } from "../models/entities/lugares/direccion.js"
 import { Pais } from "../models/entities/lugares/pais.js"
 import { Ciudad } from "../models/entities/lugares/ciudad.js"
 import { NotFoundError, ValidationError, CastError, ConflictError } from "../errors/birbnbError.js"
-import { isValidObjectId } from "mongoose"
+import mongoose from "mongoose"
 import { Foto } from "../models/entities/foto.js"
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js"
 import { Moneda } from "../models/entities/enums/moneda.js"
@@ -25,7 +25,7 @@ export class AlojamientoService {
     }
 
     async findById(id) {
-        if(!isValidObjectId(id)) {
+        if(!mongoose.isValidObjectId(id)) {
             throw new CastError(`¡El ID: ${id} no es válido!`)
         }
 
@@ -90,7 +90,8 @@ export class AlojamientoService {
             throw new NotFoundError(`El ID:${alojamientoId} no pertenece a ningún alojamiento!`)
         }
         alojamiento.agregarReserva(reserva)
-        this.alojamientoRepository.save(alojamiento)
+        const alojamientoConReserva = await this.alojamientoRepository.save(alojamiento)
+        return alojamientoConReserva
     }
 
     obtenerMaximoNumero(numero) {

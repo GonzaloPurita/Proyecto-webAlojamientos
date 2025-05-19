@@ -112,7 +112,6 @@ export function toAlojamiento(alojamientoDTO) {
   // alojamiento.caracteristicas = alojamientoDTO.caracteristicas
   // alojamiento.reservas = alojamientoDTO.reservas.map(toReserva)
   // alojamiento.fotos = alojamientoDTO.fotos
-  // alojamiento.anfitrion = toUsuario(alojamientoDTO.anfitrion)
 
   return alojamiento
 }

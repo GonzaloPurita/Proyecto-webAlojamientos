@@ -1,4 +1,5 @@
 import { Usuario } from "../models/entities/usuario.js"
+import mongoose from "mongoose"
 
 export class UsuarioService {
     constructor(usuarioRepository) {
@@ -6,7 +7,7 @@ export class UsuarioService {
     }
 
     async findById(id) {
-        if(!isValidObjectId(id)) {
+        if(!mongoose.isValidObjectId(id)) {
             throw new CastError(`¡El ID: ${id} no es válido!`)
         }
         const usuario = await this.usuarioRepository.findById(id)

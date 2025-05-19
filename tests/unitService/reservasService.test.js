@@ -18,27 +18,6 @@ import { describe, expect, jest, test } from "@jest/globals"
 import { EstadoReserva } from "../../models/entities/enums/estadoReserva.js";
 import { Notificacion } from "../../models/entities/notificaciones/notificacion.js";
 
-
-// jest.mock("../../funcionesMAP.js", () => ({
-//   mapToDTO: jest.fn((reservas) => reservas.map(reserva => ({
-//     id: reserva._id,
-//     huesped: {
-//       nombre: reserva.huespedReservador.nombre,
-//       email: reserva.huespedReservador.email,
-//       tipo: reserva.huespedReservador.tipo,
-//     },
-//     alojamiento: reserva.alojamiento._id,
-//     rangoFechas: {
-//       fechaInicio: reserva.rangoFechas.fechaInicio.toISOString(),
-//       fechaFin: reserva.rangoFechas.fechaFin.toISOString(),
-//     },
-//     cantHuespedes: reserva.cantHuespedes,
-//     estado: reserva.estado,
-//     precioPorNoche: reserva.precioPorNoche,
-//     fechaAlta: reserva.fechaAlta.toISOString()
-//   })))
-// }))
-
 // --------------------------------- DOMINIO TESTS GESTION RESERVAS --------------------------------
   const inicializarVariables = () => {
       const huesped1 = new Usuario("Pepe Argento", "pepito@gmail.com", TipoDeUsuario.HUESPED)
@@ -169,18 +148,7 @@ const mockHuespedes = [{
     }
     ]
 
-    // function coincideCon(otroRangoFechas) {
-    //     return this.fechaInicio <= otroRangoFechas.fechaFin && otroRangoFechas.fechaInicio <= this.fechaFin
-    // }
-
     mockAlojamientos[0].reservas = [mockReservas[0], mockReservas[1]]
-  //   mockAlojamientos[0].estasDisponibleEn = jest.fn((rangoConsultado) => {
-  //     // Simula reservasEnPie() devolviendo las reservas actuales
-  //     return mockAlojamientos[0].reservas.every(reserva => {
-  //     // Simula el método coincideCon
-  //     return !coincideCon(reserva.rangoFechas, rangoConsultado);
-  //     });
-  // });
 
 describe("Metodos ReservaService", () => {
     beforeEach(() => {
@@ -211,7 +179,7 @@ describe("Metodos ReservaService", () => {
 
     const pageNumber = 1
     const limitNumber = 5
-    const queryParams = { page: pageNumber, limit: limitNumber, cantLT: queryCantHuespedes }
+    const queryParams = { page: pageNumber, limit: limitNumber, cantHuespedes: queryCantHuespedes }
     const { page, limit, ...filtros } = queryParams
 
     const result = await reservaService.findAll(queryParams)
@@ -238,8 +206,8 @@ describe("Metodos ReservaService", () => {
 
   test("crear reserva", async () => {
     const nuevaReserva = {
-      huespedReservador: mockHuespedes[0],
-      alojamiento: mockAlojamientos[0],
+      huespedReservador: mockHuespedes[0]._id,
+      alojamiento: mockAlojamientos[0]._id,
       rangoFechas: {
         fechaInicio: "2025-07-01T00:00:00Z",
         fechaFin: "2025-07-10T00:00:00Z"
@@ -248,9 +216,15 @@ describe("Metodos ReservaService", () => {
       precioPorNoche: 100
     }
 
+    const reservaModificada = {
+      ...nuevaReserva,
+      huespedReservador: mockHuespedes[0],
+      alojamiento: mockAlojamientos[0]
+    }
+
     const huespedDevuelto = toUsuario(mockHuespedes[0])
     const alojamientoDevuelto = toAlojamiento(mockAlojamientos[0])
-    const reservaGuardada = toReserva(nuevaReserva)
+    const reservaGuardada = toReserva(reservaModificada)
     
     mockUsuarioRepository.findById.mockResolvedValue(huespedDevuelto)
     mockAlojamientoRepository.findById.mockResolvedValue(alojamientoDevuelto)
@@ -268,15 +242,15 @@ describe("Metodos ReservaService", () => {
     expect(result).toEqual(toDTO(reservaGuardada))
   })
 
-  test("crear reserva lanza error si la cantidad de huespedes es menor o igual a 0", async () => {
+  test("crear reserva lanza error si la cantidad de huespedes es mayor a la capacidad del alojamiento", async () => {
     const nuevaReserva = {
-      huespedReservador: mockHuespedes[0],
-      alojamiento: mockAlojamientos[0],
+      huespedReservador: mockHuespedes[0]._id,
+      alojamiento: mockAlojamientos[0]._id,
       rangoFechas: {
         fechaInicio: "2025-07-01T00:00:00Z",
         fechaFin: "2025-07-10T00:00:00Z"
       },
-      cantHuespedes: 0, // inválido
+      cantHuespedes: 20, // inválido
       precioPorNoche: 100
     };
 
@@ -288,13 +262,42 @@ describe("Metodos ReservaService", () => {
 
     await expect(reservaService.create(nuevaReserva))
       .rejects
-      .toThrow('La cantidad de huespedes no puede ser menor a 1');
+      .toThrow(`No pueden alojarse ${nuevaReserva.cantHuespedes} en el alojamiento`);
+  });
+
+  test("crear reserva lanza error la fecha seleccionada coincide con la de otra reserva en el mismo alojamiento", async () => {
+    const nuevaReserva = {
+      huespedReservador: mockHuespedes[0]._id,
+      alojamiento: mockAlojamientos[0]._id,
+      rangoFechas: {
+        fechaInicio: "2025-06-02T00:00:00Z",
+        fechaFin: "2025-07-10T00:00:00Z"
+      },
+      cantHuespedes: 2, // inválido
+      precioPorNoche: 100
+    };
+
+    const rangoFechasMostrar = new RangoFechas(
+      new Date(nuevaReserva.rangoFechas.fechaInicio),
+      new Date(nuevaReserva.rangoFechas.fechaFin)
+    )
+
+    const huespedDevuelto = toUsuario(mockHuespedes[0]);
+    const alojamientoDevuelto = toAlojamiento(mockAlojamientos[0]);
+    alojamientoDevuelto.reservas = [toReserva(mockReservas[0]), toReserva(mockReservas[1])]
+
+    mockUsuarioRepository.findById.mockResolvedValue(huespedDevuelto);
+    mockAlojamientoRepository.findById.mockResolvedValue(alojamientoDevuelto);
+
+    await expect(reservaService.create(nuevaReserva))
+      .rejects
+      .toThrow(`El alojamiento no está disponible en el rango de fechas: ${rangoFechasMostrar.fechaInicio} - ${rangoFechasMostrar.fechaFin}`);
   });
 
   test("actualizar reserva correctamente", async () => {
     const nuevaReserva = {
-      huespedReservador: mockHuespedes[0],
-      alojamiento: mockAlojamientos[0],
+      huespedReservador: mockHuespedes[0]._id,
+      alojamiento: mockAlojamientos[0]._id,
       rangoFechas: {
         fechaInicio: "2025-07-01T00:00:00Z",
         fechaFin: "2025-07-10T00:00:00Z"
@@ -303,12 +306,18 @@ describe("Metodos ReservaService", () => {
       precioPorNoche: 100
     }
 
-    const alojamiento = toAlojamiento(nuevaReserva.alojamiento)
+    const reservaModificada = {
+      ...nuevaReserva,
+      huespedReservador: mockHuespedes[0],
+      alojamiento: mockAlojamientos[0]
+    }
+
+    const alojamiento = toAlojamiento(reservaModificada.alojamiento)
     const reservaOriginal = toReserva(mockReservas[0])
 
     mockReservasRepository.findById.mockResolvedValue(reservaOriginal)
     mockAlojamientoRepository.findById.mockResolvedValue(alojamiento)
-    const reservaGuardada = toReserva(nuevaReserva)
+    const reservaGuardada = toReserva(reservaModificada)
     mockReservasRepository.save.mockResolvedValue(reservaGuardada)
 
     const result = await reservaService.update(reservaOriginal._id, nuevaReserva)
@@ -321,8 +330,8 @@ describe("Metodos ReservaService", () => {
 
   test("actualizar reserva lanza error si se modifica el precio por noche", async () => {
     const nuevaReserva = {
-      huespedReservador: mockHuespedes[0],
-      alojamiento: mockAlojamientos[0],
+      huespedId: mockHuespedes[0]._id,
+      alojamientoId: mockAlojamientos[0]._id,
       rangoFechas: {
         fechaInicio: "2025-07-01T00:00:00Z",
         fechaFin: "2025-07-10T00:00:00Z"
@@ -331,17 +340,54 @@ describe("Metodos ReservaService", () => {
       precioPorNoche: 200
     }
 
-    const alojamiento = toAlojamiento(nuevaReserva.alojamiento)
+    const reservaModificada = {
+      ...nuevaReserva,
+      huespedReservador: mockHuespedes[0],
+      alojamiento: mockAlojamientos[0]
+    }
+
+    const alojamiento = toAlojamiento(reservaModificada.alojamiento)
     const reservaOriginal = toReserva(mockReservas[0])
 
     mockReservasRepository.findById.mockResolvedValue(reservaOriginal)
     mockAlojamientoRepository.findById.mockResolvedValue(alojamiento)
-    const reservaGuardada = toReserva(nuevaReserva)
+    const reservaGuardada = toReserva(reservaModificada)
     mockReservasRepository.save.mockResolvedValue(reservaGuardada)
 
     await expect(reservaService.update(reservaOriginal._id, nuevaReserva))
       .rejects
-      .toThrow("No es posible modificar el precio por noche");
+      .toThrow(`No es posible modificar el precio por noche`);
+  });
+
+  test("actualizar reserva lanza error si se modifica el ID del huesped", async () => {
+    const nuevaReserva = {
+      huespedId: mockHuespedes[1]._id,
+      alojamientoId: mockAlojamientos[0]._id,
+      rangoFechas: {
+        fechaInicio: "2025-07-01T00:00:00Z",
+        fechaFin: "2025-07-10T00:00:00Z"
+      },
+      cantHuespedes: 4,
+      precioPorNoche: 100
+    }
+
+    const reservaModificada = {
+      ...nuevaReserva,
+      huespedReservador: mockHuespedes[1],
+      alojamiento: mockAlojamientos[0]
+    }
+
+    const alojamiento = toAlojamiento(reservaModificada.alojamiento)
+    const reservaOriginal = toReserva(mockReservas[0])
+
+    mockReservasRepository.findById.mockResolvedValue(reservaOriginal)
+    mockAlojamientoRepository.findById.mockResolvedValue(alojamiento)
+    const reservaGuardada = toReserva(reservaModificada)
+    mockReservasRepository.save.mockResolvedValue(reservaGuardada)
+
+    await expect(reservaService.update(reservaOriginal._id, nuevaReserva))
+      .rejects
+      .toThrow(`No es posible modificar el huesped`);
   });
 
   test("cancelar reserva con ID", async () => {

@@ -23,7 +23,7 @@ export function validarReservaService({ huesped, alojamiento, nuevoRango, cantHu
     }
 
     if (!alojamiento.estasDisponibleEn(nuevoRango)) {
-        throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${rangoFechas.fechaInicio} - ${rangoFechas.fechaFin}`);
+        throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${nuevoRango.fechaInicio} - ${nuevoRango.fechaFin}`);
     }
     
     if (!alojamiento.puedenAlojarse(cantHuespedes)) {
