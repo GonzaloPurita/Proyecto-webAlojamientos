@@ -26,7 +26,7 @@ paths:
       tags:
         - notificaciones
       parameters:
-      - name: page
+      - name: pageNum
         in: query
         description: indica en numero de la pagina a buscar
         required: false
@@ -34,6 +34,16 @@ paths:
           type: number
           minimum: 0
           example: 5
+          default: 1
+      - name: limit
+        in: query
+        description: indica en numero de la pagina a buscar
+        required: false
+        schema:
+          type: number
+          minimum: 0
+          example: 5
+          default: 1
       summary: Obtener todas las notificaciones
       responses:
         '200':
@@ -62,13 +72,29 @@ paths:
     get:
       tags:
         - notificaciones
-      summary: Obtener notificaciones por usuario
+      summary: Obtener todas las notificaciones para un usuario
+      description: Obtner todas las notificaciones de un usuario 
       parameters:
         - name: userId
           in: path
           required: true
           schema:
             type: string
+            example: 68253f68c551e8f0370bc7fe
+        - name: pageNum
+          in: query
+          required: false
+          schema:
+            type: number
+            example: 5
+            default: 1 
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: number
+            example: 5
+            default: 1 
       responses:
         '200':
           description: Lista de notificaciones del usuario
@@ -84,12 +110,28 @@ paths:
       tags:
         - notificaciones
       summary: Obtener notificaciones no leídas por usuario
+      description: obtener todas las notificaciones sin leer de un usuario determinado
       parameters:
         - name: userId
           in: path
           required: true
           schema:
             type: string
+            example: 68253f68c551e8f0370bc7fe
+        - name: pageNum
+          in: query
+          required: false
+          schema:
+            type: number
+            example: 5
+            default: 1 
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: number
+            example: 5
+            default: 1 
       responses:
         '200':
           description: Lista de notificaciones no leídas
@@ -105,12 +147,28 @@ paths:
       tags:
         - notificaciones
       summary: Obtener notificaciones leídas por usuario
+      description: Obtener todas las notificaciones leidas por un usuario especifico
       parameters:
         - name: userId
           in: path
           required: true
           schema:
             type: string
+            example: 68253f68c551e8f0370bc7fe
+        - name: pageNum
+          in: query
+          required: false
+          schema:
+            type: number
+            example: 5
+            default: 1 
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: number
+            example: 5
+            default: 1 
       responses:
         '200':
           description: Lista de notificaciones leídas
@@ -121,7 +179,7 @@ paths:
                 items:
                   $ref: '#/components/schemas/NotificacionResponse'
 
-  /notificaciones/{id}/actualizada:
+  /notificaciones/{id}:
     put:
       tags:
         - notificaciones
@@ -142,8 +200,8 @@ paths:
         '200':
           description: Notificación actualizada correctamente
 
-  /notificaciones/{id}/leida:
-    put:
+  /notificaciones/{id}/:
+    patch:
       tags:
         - notificaciones
       summary: Marcar una notificación como leída

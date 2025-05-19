@@ -1,5 +1,5 @@
 import { Usuario } from "../models/entities/usuario.js"
-import { queryBodyCreate, queryNotificacionPageLimit } from "../validadores/notificacion.zod.js"
+import { queryBodyCreate, queryNotificacionPageLimit, queryUserIdValido } from "../validadores/notificacion.zod.js"
 import { validarNumeroDePagina } from "../validadores/notificacionValidations.js"
 import { ZodError } from "zod"
 
@@ -28,7 +28,7 @@ export class NotificacionController {
 
     findByUser = async (req,res) => {
         try{
-        const { userId } = req.params
+        const { userId } = queryUserIdValido.parse(req.params)
         const {pageNum,limit} = queryNotificacionPageLimit.parse(req.query)
 
         if(!userId){ res.status(400).json({error: "userId requerido"}) }
@@ -53,7 +53,7 @@ export class NotificacionController {
     
     findUnreadByUser = async (req,res) => {
         try {
-            const {userId} = req.params
+            const {userId} = queryUserIdValido.parse(req.params)
             const {pageNum, limit} = queryNotificacionPageLimit.parse(req.query)
             console.log("usurario recibido:", userId)
             if(!userId){
@@ -75,14 +75,13 @@ export class NotificacionController {
             res.json({paginacion,notificaciones})
 
         } catch(err){
-            const mensajes = err.errors.map(e => e.message)
-            res.status(500).json({error: "Error interno del servidor", mensajes: mensajes})    
+            res.status(500).json({error: "Error interno del servidor", mensajes: err.message})    
         }
     }
 
     findReadByUser = async (req,res) => {
         try {
-            const { userId } = req.params
+            const { userId } = queryUserIdValido.parse(req.params)
             const {pageNum, limit} = queryNotificacionPageLimit.parse(req.query)
             if(!userId){
                 return res.status(400).json({erro:"ID de usuario requerido"})
@@ -102,8 +101,7 @@ export class NotificacionController {
             res.json({paginacion: paginacion,notificcaciones: notificacionesLeidas})
 
         } catch(err){
-            const mensajes = err.errors.map(e => e.message)
-            res.status(500).json({error:"Error interno del servidor", message: mensajes})
+            res.status(500).json({error:"Error interno del servidor", message: err.message})
         }
     }
     
@@ -114,7 +112,7 @@ export class NotificacionController {
                 res.status(400).json({ error: "error, id requerido "})
             }
             const notificacionModificada = await this.notificacionService.update(req.params.id,req.body)
-            res.status(200).json({estado: "notificacion modificada con exito", mensaje: notificacionModificada})
+            res.status(200).json({estado: "Notificación actualizada correctamente", mensaje: notificacionModificada})
         }
         catch (err){
             res.status(500).json({error: "error interno del servidor", mensaje: err.message})
