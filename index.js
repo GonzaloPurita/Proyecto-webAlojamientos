@@ -24,6 +24,7 @@ import {NotificacionService} from "./services/notificacionService.js"
 import { AlojamientoService } from "./services/alojamientoService.js"
 import { UsuarioService } from "./services/usuarioService.js";
 
+import { errorHandler } from "./middlewares/errorHandler.js";
 
 // Importamos las rutas
 import routes from "./routes/routes.js";
@@ -37,8 +38,6 @@ dotenv.config();
 const app = express()
 const port = process.env.PORT || 3000
 const server = new Server(app, port)
-
-MongoDBClient.connect();
 
 // Base de datos
 MongoDBClient.connect()
@@ -80,4 +79,5 @@ server.setController(NotificacionController, notificaionController)
 // Configuración de rutas y lanzamiento
 routes.forEach(route => server.addRoute(route))
 server.configureRoutes();
+app.use(errorHandler)
 server.launch();

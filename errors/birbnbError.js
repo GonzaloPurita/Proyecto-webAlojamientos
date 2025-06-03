@@ -4,6 +4,7 @@ export class BirBnBError extends Error {
     this.statusCode = statusCode
     this.status = `${statusCode}`.startsWith('4') ? 'fail' : 'error'
     this.isOperational = true // Es en producción, es decir, para el usuario.
+    Error.captureStackTrace(this, this.constructor) // <- esto
   }
 }
 

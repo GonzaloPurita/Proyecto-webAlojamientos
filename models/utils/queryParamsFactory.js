@@ -11,7 +11,7 @@ export default class QueryFilterFactory {
         this.agregarFiltrosPrecio()
         this.agregarFiltroEstandares()
         this.agregarFiltrosCoordenadas()
-        this.validarQueryParams()
+        //this.validarQueryParams()
         return this.query
     }
 
