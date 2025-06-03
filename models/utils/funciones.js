@@ -21,5 +21,12 @@ function remover(item, lista) {
     }
 }
 
+function containsAll(arrayGrande, arrayChico) {
+    return arrayChico.every(elemento => arrayGrande.includes(elemento))
+} 
 
-export {estaEntre, estaEntreEstricto, estadoAString, remover};
+function filtrarSegun(criterio) {
+    
+}
+
+export {estaEntre, estaEntreEstricto, estadoAString, remover, containsAll};

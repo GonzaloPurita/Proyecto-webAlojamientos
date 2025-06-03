@@ -1,5 +1,9 @@
-export function esNumero(numero) { 
-    return typeof numero == 'number'
+import { EstadoReserva } from "../models/entities/enums/estadoReserva.js";
+
+export function esNumero(... numeros) { 
+    if(!numeros.every(numero => typeof numero === 'number' && 
+        !isNaN(numero) && isFinite(numero)))
+        throw new Error("El valor ingresado no es un número")
 }
 
 export function esValorDelEnum(tipoEnum, valor) {
@@ -35,10 +39,10 @@ export function esMailValido(mail) { // El test lo que hace es aplicarle la regl
         throw new Error("El mail ingresado es inválido")
 }
 
-export function esNumeroPositivo(numero) { 
-    esNumero(numero)
-    if(numero <= 0) // ToDo: verificar la igualdad
-        throw new Error("El número ingresado debe ser mayor a 0")
+export function esNumeroPositivo(... numeros) { 
+    esNumero(... numeros)
+    if(!numeros.every(numero => numero > 0)) 
+        throw new Error("El valor ingresado no es un número positivo")
 }
 
 export function esNoNuloNiUndefined(tipoClase, ... valores) { 
@@ -56,12 +60,27 @@ export function esPathValido(tipoClase, path) {
 }
 
 export function latitudValida(latitud) {
+    esNumero(latitud)
     if (latitud < -90 || latitud > 90) {
         throw new Error(`La latitud ingresada '${latitud}' es inválida!`)
     }
 }
+
 export function longitudValida(longitud) {
+    esNumero(longitud)
     if (longitud < -180 || longitud > 180) {
         throw new Error(`La longitud ingresada '${longitud}' es inválida!`)
+    }
+}
+
+export function esUnaUbicacion(ubicacion) {
+    if(!ubicacion instanceof Direccion || !ubicacion instanceof Pais || !ubicacion instanceof Ciudad) 
+        throw new Error(`El valor ingresado: "${ubicacion}" no es una ubicación válida`)
+
+}
+
+export function verificarReservaYaCancelada(reserva) {
+    if(reserva.estado == EstadoReserva.CANCELADA){
+        throw new Error("La reserva ya ha sido cancelada")
     }
 }

@@ -1,7 +1,8 @@
 const EstadoReserva = {
     PENDIENTE: 'pendiente',
     CONFIRMADA: 'confirmada',
-    CANCELADA: 'cancelada'
+    CANCELADA: 'cancelada',
+    RECHAZADA: 'rechazada'
 }
 Object.freeze(EstadoReserva)
 

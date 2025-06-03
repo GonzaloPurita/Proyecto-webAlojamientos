@@ -1,29 +1,19 @@
-import { esDeLaClase, esNoNuloNiUndefined } from '../../validadores/validadores.js'
+import { esDeLaClase, esNoNuloNiUndefined, sonDeLaClase} from '../../validadores/validadores.js'
 import { estaEntre, estaEntreEstricto } from '../utils/funciones.js'
+
 import '../utils/funciones.js'
 
 class RangoFechas {
-    #fechaInicio
-    #fechaFin
+    fechaInicio
+    fechaFin
     
     constructor(fechaInicio, fechaFin) {
         esNoNuloNiUndefined(this.constructor.name, fechaInicio, fechaFin)
-        esDeLaClase(Date, fechaInicio)
-        esDeLaClase(Date, fechaFin)
-        sonDeLaClase([fechaInicio, fechaFin], [Date, Date])
-        this.#fechaInicio = fechaInicio
-        this.#fechaFin = fechaFin
-    }
-    
-    get fechaInicio() {
-        return this.#fechaInicio
-    }
-    get fechaFin() {
-        return this.#fechaFin
+        this.fechaInicio = fechaInicio
+        this.fechaFin = fechaFin
     }
 
     coincideCon(otroRangoFechas) {
-        esDeLaClase(RangoFechas, otroRangoFechas)
         return this.fechaInicio <= otroRangoFechas.fechaFin && otroRangoFechas.fechaInicio <= this.fechaFin
     }
     
@@ -34,7 +24,11 @@ class RangoFechas {
     }
 
     fechaInicialArg() {
-        return this.#fechaInicio.toLocaleDateString('es-AR')
+        return new Date(
+            this.fechaInicio.getFullYear(),
+            this.fechaInicio.getMonth(),
+            this.fechaInicio.getDate() + 1
+        ).toLocaleDateString('es-AR');
     }
 
 

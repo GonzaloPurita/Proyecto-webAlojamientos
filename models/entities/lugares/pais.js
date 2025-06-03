@@ -1,12 +1,11 @@
-import { esNoNuloNiUndefined } from "../../../validadores/validadores"
-
+import { esNoNuloNiUndefined, esString } from "../../../validadores/validadores.js"
 class Pais {
-    #nombre
-    
+    nombre
+
     constructor(nombre) {
         esNoNuloNiUndefined(this.constructor.name, nombre)
         esString(nombre)
-        this.#nombre = nombre
+        this.nombre = nombre
     }
 }
-export {Pais}
+export { Pais }
