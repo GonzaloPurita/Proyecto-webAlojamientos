@@ -1,0 +1,21 @@
+/* AccommodationCarouselHorizontal.css */
+.accommodations-carousel {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.accommodations-carousel h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.ant-carousel .slick-slide {
+  display: flex !important;
+  justify-content: center;
+}
+
+.ant-carousel .slick-dots {
+  bottom: -30px;
+}

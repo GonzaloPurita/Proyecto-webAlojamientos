@@ -2,7 +2,7 @@ import './App.css'
 import { Route, Routes } from 'react-router'
 import { BrowserRouter } from 'react-router'
 import HomeScreen from "./components/homeScreen/HomeScreen.jsx"
-import AccomodationSearch from "./components/accommodationSearch/AccomodationSearch.jsx"
+import AccomodationSearchScreen from "./components/accommodationSearchScreen/AccomodationSearchScreen.jsx"
 import Bookings from "./components/bookings/Bookings.jsx"
 import MyAccomodations from "./components/myAccomodations/MyAccomodations.jsx"
 import Layout from "./components/layout/Layout.jsx"
@@ -13,11 +13,11 @@ function App() {
         <Routes>
           <Route path='/' element={<Layout />}>
             <Route index element={<HomeScreen />} />
-            <Route path='/accomodationSearch' element={<AccomodationSearch />} />
+            <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
             {/*<Route path='/accomodationSearch/title/booking'/>*/}
             {/* TODO: Implementar ruta dinamica para alojamiento */}
             {/* <Route path='/accomodation/:title' element={<HomeScreen />}/> */}
-            <Route path='/myAccomodations' element={<MyAccomodations />} />
+            <Route path='/myAccommodations' element={<MyAccomodations />} />
             <Route path='/bookings' element={<Bookings />} />
           </Route>
         </Routes>

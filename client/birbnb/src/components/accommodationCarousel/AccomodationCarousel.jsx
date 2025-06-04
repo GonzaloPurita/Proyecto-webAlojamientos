@@ -372,7 +372,7 @@ function AccommodationCarousel() {
     return (
       <div className="accommodations-carousel">
         <h2>Destinos populares</h2>
-        <Carousel draggable arrows >
+        <Carousel autoplay autoplaySpeed={6000} draggable arrows>
           {slides.map((grupo, index) => (
             <div key={index}>
               <Row gutter={16} justify="center">

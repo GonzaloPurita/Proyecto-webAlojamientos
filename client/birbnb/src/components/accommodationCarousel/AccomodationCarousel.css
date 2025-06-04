@@ -8,3 +8,12 @@
 .accommodations-carousel h2 {
     font-family: var(--letra);
 }
+
+.slick-arrow { /* afecta el botón contenedor de la flecha */
+  color: var(--grisOscuro) !important;
+}
+
+.slick-arrow:before { /* afecta el ícono de la flecha */
+  color: var(--grisOscuro) !important;
+  font-size: 100px;
+}
