@@ -7,7 +7,9 @@
 
 .image {
   width: 80%;
-  height: auto;
+  height: 85%;
   object-fit: cover;
   border-radius: 10px;
+  margin: 30px 30px;
+  margin-bottom: 0px;
 }

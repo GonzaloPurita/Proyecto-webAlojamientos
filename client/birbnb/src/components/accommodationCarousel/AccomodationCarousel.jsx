@@ -371,7 +371,7 @@ for (let i = 0; i < alojamientos.length; i += 4) {
 function AccommodationCarousel() {
     return (
       <div className="accommodations-carousel">
-        <h2>Alojamientos que podrían interesarte ...</h2>
+        <h2>Destinos populares</h2>
         <Carousel draggable arrows >
           {slides.map((grupo, index) => (
             <div key={index}>

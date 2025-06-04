@@ -4,7 +4,7 @@
     display: flex;
     gap: 0px;
     flex-direction: column;
-    height: 450px;
+    height: 550px;
     width: 300px;
 }
 
@@ -18,9 +18,11 @@
 }
 
 .accommodation-card-price {
-    font-family: var(--letra);
-    font-size: 20px;
-    margin-left: 218px;
+  font-family: var(--letra);
+  font-size: 20px;
+  text-align: right;
+  margin-right: 25px;
+  margin-top: auto;
 }
 
 .accommodation-card-name {
