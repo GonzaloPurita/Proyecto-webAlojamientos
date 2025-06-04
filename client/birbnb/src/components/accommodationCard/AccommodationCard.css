@@ -1,15 +1,18 @@
 .accommodation-card {
-    border: 1px solid var(--grisOscuro);
-    border-radius: 15px;
-    display: flex;
-    gap: 0px;
-    flex-direction: column;
-    height: 550px;
-    width: 300px;
+  position: relative;
+  border: 1px solid var(--gris);
+  border-radius: 15px;
+  display: flex;
+  gap: 0px;
+  flex-direction: column;
+  height: 600px;
+  width: 300px;
+  padding: 10px
 }
 
 .accommodation-card-location {
-    font-family: var(--letra);
+  font-family: var(--letra);
+  width: 250px
 }
 
 .accommodation-card-location span {
@@ -19,29 +22,44 @@
 
 .accommodation-card-price {
   font-family: var(--letra);
-  font-size: 20px;
+  font-size: 25px;
   text-align: right;
   margin-right: 25px;
   margin-top: auto;
+
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
 }
 
 .accommodation-card-name {
   font-family: var(--letra);
-  font-size: 18px;
-  margin-bottom: 2px;
-  margin-top: 10px;
-  margin-left: 30px;
+  font-size: 25px;
   gap: 0;
+  white-space: nowrap;
+  overflow: hidden;         
+  text-overflow: ellipsis; 
+  margin: 0 
+}
+
+.accommodation-card-name-container{
+  width: 250px;
+  padding: 0px 25px;
+  margin-bottom: 10px;
 }
 
 .accommodation-card h5 {
   font-family: var(--letra);
-  font-size: 15px;
+  font-size: 20px;
+  font-weight:normal;
   color: var(--grisOscuro);
   margin-bottom: 2px;
   margin-top: 3px;
   margin-left: 12px;
   gap: 0;
+  white-space: nowrap;
+  overflow: hidden;         
+  text-overflow: ellipsis;  
 }
 
 
