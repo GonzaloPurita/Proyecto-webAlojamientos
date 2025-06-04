@@ -1,0 +1,9 @@
+.characteristic {
+    font-family: var(--letra);
+    font-size: 18px;
+}
+
+.characteristic span {
+  margin-right: 7px;;
+}
+

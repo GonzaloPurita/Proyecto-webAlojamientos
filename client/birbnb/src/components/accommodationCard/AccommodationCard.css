@@ -1,0 +1,32 @@
+.accommodation-card {
+    border: 1px solid var(--grisOscuro);
+    border-radius: 15px;
+    display: flex;
+    gap: 0px;
+    flex-direction: column;
+    height: 450px;
+    width: 300px;
+}
+
+.accommodation-card-location {
+    font-family: var(--letra);
+}
+
+.accommodation-card-location span {
+    margin-right: 6px;
+    margin-left: 1.5px;
+}
+
+.accommodation-card-price {
+    font-family: var(--letra);
+    font-size: 15px;
+}
+
+.accommodation-card h4,
+.accommodation-card h5,
+.accommodation-card-characteristics {
+  margin: 0;
+  gap: 0;
+}
+
+

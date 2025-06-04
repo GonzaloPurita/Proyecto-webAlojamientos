@@ -1,7 +1,9 @@
 import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
 import AccommodationCharasteristics from '../accommodationCharacteristics/AccommodationCharasteristics.jsx';
+import { FaMapMarkerAlt } from "react-icons/fa"
+import "./AccommodationCard.css"
 
-function AccommodationCard({alojamiento}) {
+function AccommodationCard({ alojamiento }) {
     const {
         nombre,
         descripcion,
@@ -13,16 +15,15 @@ function AccommodationCard({alojamiento}) {
     } = alojamiento;
 
     return (
-        <>
-            <AccomodationImage foto={fotos[0]}/>
-            <h4>{nombre}</h4>   
-            <div>
-                < i class='bx  bx-location-alt-2'></i>
-                <h5>{direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
+        <section className="accommodation-card">
+            <AccomodationImage foto={fotos[0]} />
+            <h4>{nombre}</h4>
+            <div className="accommodation-card-location">
+                <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
             </div>
             <AccommodationCharasteristics caracteristicas={caracteristicas} />
-            <h4>{precioPorNoche}</h4>  
-        </> 
+            <h4 className="accommodation-card-price">${precioPorNoche}</h4>
+        </section>
     )
 }
 export default AccommodationCard

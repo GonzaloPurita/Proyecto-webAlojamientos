@@ -1,8 +1,11 @@
-function AccommodationImage({mainPath}) {
+import "./AccommodationImage.css"
+
+function AccommodationImage({ foto }) {
+    const { path, descripcion } = foto
     return (
-        <>
-            <img src={mainPath} alt="foto del alojamiento" />
-        </>
+        <div className="image-container">
+            <img className="image" src={path} alt={descripcion} />
+        </div>
     )
 }
 

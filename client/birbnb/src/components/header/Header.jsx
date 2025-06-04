@@ -1,24 +1,20 @@
+import "./Header.css"
 import { Link } from 'react-router-dom';
 
 function Header() {
     return (
-        <>
-            <img src="/LOGO.png" alt="Logo de birbnb"
-            width="120"
-            height="40" />
+        <div className="header-container">
+            <img className="logo" src="/LOGO.svg" alt="Logo de birbnb"/>
             <nav>
-                <ul>
-                    <li><Link href="/">PublicarAlojamiento</Link></li>
-                    {/* <li><Link href="/">Ayuda</Link></li>
-                    <li><Link href="/">Notificaciones</Link></li> */}
-                    <li><Link href="/bookings">Mis reservas</Link></li>
-                    <li><Link href="/myAccomodations">Mis alojamientos</Link></li>
-                    {/* <li><Link href="/">Iniciar Sesión</Link></li> */}
-                    <li><Link href="/"><i class='bx  bx-bell'></i> </Link></li>
-                </ul>
-                
+                <ul className="header-list">
+                    <li className="header-list-element"><Link to="/">Publicar Alojamiento</Link></li>
+                    <li className="header-list-element"><Link href="/">Ayuda</Link></li>
+                    <li className="header-list-element"><Link to="/bookings">Mis reservas</Link></li>
+                    <li className="header-list-element"><Link href="/">Iniciar Sesión</Link></li>
+                    <li className="header-list-element"><Link to="/"><i class='bx  bx-bell'></i> </Link></li>
+                </ul>          
             </nav>
-        </>
+        </div>
     )
 }
 

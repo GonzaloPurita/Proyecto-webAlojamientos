@@ -1,0 +1,13 @@
+.image-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10 px;
+}
+
+.image {
+  width: 80%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+}

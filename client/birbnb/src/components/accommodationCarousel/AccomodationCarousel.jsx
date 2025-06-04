@@ -39,7 +39,7 @@ const alojamientoPrueba1 =
     "fotos": [
         {
             "descripcion": "foto de leo",
-            "path": "/uploads/cabanas/cabana-1.jpg",
+            "path": "/imagenes de alojamiento/alojamiento.png",
             "_id": "682a49b21783e54a67a5925b"
         },
         {
@@ -107,7 +107,7 @@ const alojamientoPrueba2 =
     "fotos": [
         {
             "descripcion": "Vista exterior de la cabaña",
-            "path": "/uploads/cabanas/cabana-1.jpg",
+            "path": "/imagenes de alojamiento/alojamiento.png",
             "_id": "682a501cf70551b2f9498b9d"
         },
         {
@@ -151,7 +151,7 @@ const alojamientoPrueba3 = {
   "fotos": [
     {
       "descripcion": "Vista al lago",
-      "path": "/uploads/casas/casa-lago-1.jpg",
+      "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01a11783e54a67a5930a"
     }
   ]
@@ -190,7 +190,7 @@ const alojamientoPrueba4 = {
   "fotos": [
     {
       "descripcion": "Domo en el bosque",
-      "path": "/uploads/domos/domo-1.jpg",
+      "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01b11783e54a67a5930a"
     }
   ]
@@ -229,7 +229,7 @@ const alojamientoPrueba5 = {
   "fotos": [
     {
       "descripcion": "Viñedos al atardecer",
-      "path": "/uploads/casas/casa-mendoza-1.jpg",
+      "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01c11783e54a67a5930a"
     }
   ]
@@ -268,7 +268,7 @@ const alojamientoPrueba6 = {
   "fotos": [
     {
       "descripcion": "Tiny house desde el exterior",
-      "path": "/uploads/tiny/tiny-1.jpg",
+      "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01d11783e54a67a5930a"
     }
   ]
@@ -307,7 +307,7 @@ const alojamientoPrueba7 = {
   "fotos": [
     {
       "descripcion": "Tienda glamping en la montaña",
-      "path": "/uploads/glamping/glamp-1.jpg",
+      "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01e11783e54a67a5930a"
     }
   ]
@@ -346,7 +346,7 @@ const alojamientoPrueba8 = {
   "fotos": [
     {
       "descripcion": "Refugio con vista nevada",
-      "path": "/uploads/refugios/refugio-1.jpg",
+      "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01f11783e54a67a5930a"
     }
   ]
@@ -370,7 +370,7 @@ for (let i = 0; i < alojamientos.length; i += 4) {
 function AccommodationCarousel() {
     return (
       <div>
-        <Carousel autoplay draggable arrows>
+        <Carousel draggable arrows >
           {slides.map((grupo, index) => (
             <div key={index}>
               <Row gutter={16} justify="center">

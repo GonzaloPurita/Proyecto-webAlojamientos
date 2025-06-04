@@ -1,0 +1,47 @@
+:root {
+    --azul-oscuro:#003580;
+    --celeste:#009FE3;
+    --amarillo:#FEBA02;
+    --verdeOscuro:#006600;
+    --gris:#979797;
+    --grisOscuro:#555555;
+    --blanco:#F2F6FA;
+    --letra:'Albert Sans', sans-serif;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    background-color: var(--azul-oscuro);
+    height: 80px;
+    margin: 0;
+}
+
+.header-list-element{
+    color: var(--blanco);
+    margin: 0px 80px;
+    white-space: nowrap;
+}
+
+a {
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+.header-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    list-style-type: none;
+    color: var(--blanco);
+
+}
+
+.logo{
+    color: var(--blanco);
+    height: 60%;
+    margin-left: 65px;
+}
