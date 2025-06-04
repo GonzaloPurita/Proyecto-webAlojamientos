@@ -1,0 +1,9 @@
+.accommodations-carousel {
+    margin-top: 100px;
+    margin-bottom: 100px;
+    margin-left: 55px;
+}
+
+.accommodations-carousel h2 {
+    font-family: var(--letra);
+}

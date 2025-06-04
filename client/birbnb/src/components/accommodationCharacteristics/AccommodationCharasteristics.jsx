@@ -4,42 +4,25 @@ import "./AccommodationCharasteristics.css"
 function AccommodationCharasteristics({ caracteristicas }) {
 
     return (
-        <>
-            {caracteristicas.map((caracteristica) => (
-                caracteristicaToDiv(caracteristica)
+        <div className="accommodation-card-characteristics">
+            {caracteristicas.map((caracteristica, index) => (
+            <div key={index} className="characteristic">
+                {caracteristicaToDiv(caracteristica)}
+            </div>
             ))}
-        </>
+        </div>
     )
 }
 
 function caracteristicaToDiv(caracteristica) {
-    if (caracteristica == 'wifi')
-        return (
-            <div className="characteristic">
-                <h6> <span> <FaWifi/> </span> Wifi</h6>
-            </div>
-        )
-    if (caracteristica == "estacionamiento") {
-        return (
-            <div className="characteristic" >
-                <h6> <span> <FaCar/> </span> Estacionamiento</h6>
-            </div>
-        )
-    }
-    if (caracteristica == 'mascotas permitidas') {
-        return (
-            <div className="characteristic">
-                <h6> <span> <FaPaw/> </span> Mascotas Permitidas</h6>
-            </div>
-        )
-    }
-    if (caracteristica == 'piscina') {
-        return (
-            <div className="characteristic">
-                <h6> <span> <FaSwimmingPool/> </span> Piscina</h6>
-            </div>
-        )
-    }
+  if (caracteristica == 'wifi')
+    return <h6> <span><FaWifi/> </span> Wifi</h6>;
+  if (caracteristica == 'estacionamiento')
+    return <h6> <span><FaCar/> </span> Estacionamiento</h6>;
+  if (caracteristica == 'mascotas permitidas')
+    return <h6> <span><FaPaw/></span> Mascotas Permitidas</h6>;
+  if (caracteristica == 'piscina')
+    return <h6> <span> <FaSwimmingPool/> </span> Piscina</h6>;
 }
 
 export default AccommodationCharasteristics

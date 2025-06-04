@@ -19,13 +19,6 @@ function Footer() {
                     </ul> 
                 </div>
             </div>
-            <div class="info-extra">
-                <ul>
-                    <li>prueba 1</li>
-                    <li>prueba 2</li>
-                    <li>prueba 3</li>
-                </ul>
-            </div>
         </>
     )
 }

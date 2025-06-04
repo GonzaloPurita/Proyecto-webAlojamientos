@@ -1,5 +1,6 @@
 import { Carousel, Row, Col } from 'antd';
 import AccomodationCard from '../accommodationCard/AccommodationCard.jsx'
+import "./AccomodationCarousel.css"
 
 const alojamientoPrueba1 = 
 {
@@ -369,7 +370,8 @@ for (let i = 0; i < alojamientos.length; i += 4) {
 
 function AccommodationCarousel() {
     return (
-      <div>
+      <div className="accommodations-carousel">
+        <h2>Alojamientos que podrían interesarte ...</h2>
         <Carousel draggable arrows >
           {slides.map((grupo, index) => (
             <div key={index}>

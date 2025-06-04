@@ -5,7 +5,7 @@
   background-color: var(--blanco);
   border-radius: 10px;
   padding: 8px 12px;
-  margin-top: 1%;
+  margin-top: 6%;
 }
 
 .filtered-search-element {
@@ -14,7 +14,7 @@
   background-color: white;
   border: 1px solid #ccc;
   border-radius: 8px;
-  padding: 0 12px;
+  padding: 0 14px;
   height: 40px;
 }
 

@@ -1,6 +1,6 @@
 import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
 import AccommodationCharasteristics from '../accommodationCharacteristics/AccommodationCharasteristics.jsx';
-import { FaMapMarkerAlt } from "react-icons/fa"
+import { FaMapMarkerAlt, FaHome } from "react-icons/fa"
 import "./AccommodationCard.css"
 
 function AccommodationCard({ alojamiento }) {
@@ -17,7 +17,7 @@ function AccommodationCard({ alojamiento }) {
     return (
         <section className="accommodation-card">
             <AccomodationImage foto={fotos[0]} />
-            <h4>{nombre}</h4>
+            <h4 className="accommodation-card-name">{nombre}</h4>
             <div className="accommodation-card-location">
                 <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
             </div>

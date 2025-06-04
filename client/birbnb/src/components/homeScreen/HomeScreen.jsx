@@ -12,7 +12,7 @@ function HomeScreen() {
         {/* Destinos populares */}
         <AccomodationCarousel/> 
         {/* Escapadas de fin de semana */}
-        {/* <AccomodationCarousel/>  */}
+        <AccomodationCarousel/>
       </div>
     </>
   )
