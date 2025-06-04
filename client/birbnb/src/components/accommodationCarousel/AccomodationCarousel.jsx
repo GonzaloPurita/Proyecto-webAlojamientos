@@ -374,10 +374,10 @@ function AccommodationCarousel() {
         <h2>Destinos populares</h2>
         <Carousel autoplay autoplaySpeed={6000} draggable arrows>
           {slides.map((grupo, index) => (
-            <div key={index}>
-              <Row gutter={16} justify="center">
+            <div key={index} className="accommodations-group">
+              <Row gutter={16} justify="center" align="stretch">
                 {grupo.map((alojamiento, idx) => (
-                  <Col key={idx} span={6}>
+                  <Col key={idx} span={6} style={{ display: 'flex' }}>
                     <AccomodationCard alojamiento={alojamiento} />
                   </Col>
                 ))}
@@ -388,8 +388,5 @@ function AccommodationCarousel() {
       </div>
   )
 }
-
-
-
 
 export default AccommodationCarousel

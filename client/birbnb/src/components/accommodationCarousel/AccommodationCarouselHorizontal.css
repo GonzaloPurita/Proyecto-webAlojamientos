@@ -1,21 +1,29 @@
 /* AccommodationCarouselHorizontal.css */
-.accommodations-carousel {
-  padding: 2rem;
-  max-width: 1200px;
-  margin: auto;
+.accommodations-carouselHorizontal {
+  padding-left: 2%;
+  padding-right: 2%;
 }
 
-.accommodations-carousel h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1.5rem;
-  text-align: left;
-}
-
-.ant-carousel .slick-slide {
+.accommodations-carouselHorizontal .ant-carousel .slick-slide {
   display: flex !important;
-  justify-content: center;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  height: auto !important;
 }
 
-.ant-carousel .slick-dots {
+.accommodations-carouselHorizontal .ant-carousel .slick-dots {
   bottom: -30px;
+}
+
+.accommodationHorizontal-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;  /* Que las cards se estiren horizontalmente */
+  gap: 16px;
+  border: 1px solid var(--grisOscuro);
+  padding: 20px;
+  width: 200%;
+  border-radius: 10px;
+  background-color: white;
+  overflow-x: auto;
 }

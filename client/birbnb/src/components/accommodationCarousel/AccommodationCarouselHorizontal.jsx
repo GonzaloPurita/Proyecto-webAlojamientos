@@ -1,6 +1,6 @@
 import { Carousel, Row, Col } from 'antd';
-import AccomodationCard from '../accommodationCard/AccommodationCard.jsx'
-import "./AccommodationCarouselHorizontal.css"
+import AccomodationCardHorizontal from '../accommodationCard/AccommodationCardHorizontal.jsx';
+import "./AccommodationCarouselHorizontal.css";
 
 const alojamientoPrueba1 = 
 {
@@ -370,26 +370,22 @@ for (let i = 0; i < alojamientos.length; i += 4) {
 
 function AccommodationCarouselHorizontal() {
     return (
-      <div className="accommodations-carousel">
-        <h2>Destinos populares</h2>
-        <Carousel arrows>
+      <div className="accommodations-carouselHorizontal">
+        <Carousel>
           {slides.map((grupo, index) => (
             <div key={index}>
-              <Row gutter={16} justify="center">
+              <div className="accommodationHorizontal-column">
                 {grupo.map((alojamiento, idx) => (
-                  <Col key={idx} span={6}>
-                    <AccomodationCard alojamiento={alojamiento} />
-                  </Col>
+                  <div key={idx} className="accommodation-item">
+                    <AccomodationCardHorizontal alojamiento={alojamiento} />
+                  </div>
                 ))}
-              </Row>
+              </div>
             </div>
           ))}
         </Carousel>
       </div>
   )
 }
-
-
-
 
 export default AccommodationCarouselHorizontal

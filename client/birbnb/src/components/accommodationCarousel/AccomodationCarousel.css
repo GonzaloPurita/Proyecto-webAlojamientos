@@ -1,19 +1,46 @@
 .accommodations-carousel {
-    margin-top: 50px;
-    margin-bottom: 50px;
-    margin-left: 30px;
-    padding: 50px 12%;
+    margin: 50px auto;
+    width: 90%;
+    align-items: center;
 }
 
 .accommodations-carousel h2 {
     font-family: var(--letra);
 }
 
-.slick-arrow { /* afecta el botón contenedor de la flecha */
-  color: var(--grisOscuro) !important;
+.accommodations-group {
+  margin-bottom: 40px;
 }
 
-.slick-arrow:before { /* afecta el ícono de la flecha */
-  color: var(--grisOscuro) !important;
-  font-size: 100px;
+.accommodations-carousel .ant-row {
+  flex-wrap: wrap;
+  justify-content: center;
 }
+
+.accommodations-carousel .slick-slide {
+  padding: 0 10px; /* Espaciado entre tarjetas */
+  box-sizing: border-box;
+}
+
+.accommodations-carousel .slick-list {
+  margin: 0 -10px; /* Compensa el padding interno */
+}
+
+.accommodations-carousel .slick-arrow {
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  background-color: var(--azul-oscuro) !important;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Estilo para flechas prev y next */
+.accommodations-carousel .slick-prev {
+  left: -50px !important;
+}
+
+.accommodations-carousel .slick-next {
+  right: -50px !important;
+}
+

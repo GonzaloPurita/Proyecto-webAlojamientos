@@ -8,13 +8,11 @@ function HomeScreen() {
   return (
     <>
       <div className="home-screen">
-        <HomeSearch />
-        <div>
+          <HomeSearch />
           {/* Destinos populares */}
           <AccomodationCarousel />
           {/* Escapadas de fin de semana */}
           <AccomodationCarousel />
-        </div>
       </div>
     </>
   );
