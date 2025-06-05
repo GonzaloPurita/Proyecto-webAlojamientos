@@ -22,6 +22,9 @@ function AccommodationCardHorizontal({ alojamiento }) {
             <div className="accommodation-cardHorizontal-info">
                 <div className="accommodation-cardHorizontal-name-container">
                     <h4 className="accommodation-cardHorizontal-name">{nombre}</h4>
+                    <h5 className="accommodation-cardHorizontal-cantHuespedes-text">
+                        <span> <FaHome /> </span> {cantHuespedes} Huespedes
+                    </h5>
                 </div>
                 <div className="accommodation-cardHorizontal-details">
                     <div className="accommodation-cardHorizontal-location">

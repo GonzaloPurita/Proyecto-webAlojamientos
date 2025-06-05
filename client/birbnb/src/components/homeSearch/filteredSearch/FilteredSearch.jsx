@@ -3,10 +3,18 @@ import { InputNumber } from 'antd';
 import { Input } from 'antd';
 import './FilteredSearch.css'
 import { FaMapMarkerAlt  , FaCalendarDay, FaMale } from "react-icons/fa";
+import { useNavigate } from 'react-router-dom';
 
 function FilteredSearch() {
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    navigate('/accommodationSearch');
+  };
+
   return (
-      <form action="" className = 'filtered-search-container'>
+      <form action="" className = 'filtered-search-container' onSubmit={handleSubmit}>
 
           <div className="filtered-search-element">
             <FaMapMarkerAlt  className="fa-icons"/>
