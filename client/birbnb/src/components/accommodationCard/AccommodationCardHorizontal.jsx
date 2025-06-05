@@ -1,5 +1,4 @@
 import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
-import AccommodationCharasteristics from '../accommodationCharacteristics/AccommodationCharasteristics.jsx';
 import { FaMapMarkerAlt, FaHome } from "react-icons/fa"
 import "./AccommodationCardHorizontal.css"
 
@@ -12,6 +11,7 @@ function AccommodationCardHorizontal({ alojamiento }) {
         direccion,
         fotos,
         caracteristicas,
+        cantHuespedes,
     } = alojamiento;
 
     return (

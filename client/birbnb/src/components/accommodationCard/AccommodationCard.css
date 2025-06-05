@@ -4,8 +4,8 @@
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  height: 110%; /* era 600px */
-  width: 350px;
+  height: 500px; /* era 600px era 110% */
+  width: 300px;
   box-sizing: border-box;
 }
 
@@ -60,6 +60,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis; 
+  justify-self: center;
   margin: 0;
 }
 

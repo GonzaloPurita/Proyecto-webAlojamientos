@@ -8,15 +8,12 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   background-color: white;
   flex-shrink: 0;
-  
 }
 
 .accommodation-cardHorizontal-location {
   font-family: var(--letra);
   width: 70%;
-  height: 30%;
-  margin: 0px;
-  margin-top: 17%;
+  height: 30px;
 }
 
 .accommodation-cardHorizontal-location span {
@@ -27,7 +24,7 @@
 
 .accommodation-cardHorizontal h5 {
   font-family: var(--letra);
-  font-size: 20px;
+  font-size: 15px;
   font-weight: normal;
   color: var(--grisOscuro);
   margin-bottom: 2px;
@@ -57,12 +54,12 @@
   gap: 0;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis; 
+  text-overflow: ellipsis;
   margin: 0;
 }
 
 .accommodation-cardHorizontal-name-container {
-    width: 250px;
+    width: 500px;
     text-align: left;
     padding-bottom: 0%;
     margin: 0px;
@@ -97,7 +94,7 @@
   flex-direction: column;       
   align-items: flex-end;     
   padding-right: 20px;          
-  padding-bottom: 10px;        
+  padding-bottom: 5px;        
 }
 
 .accommodation-cardHorizontal-price {
