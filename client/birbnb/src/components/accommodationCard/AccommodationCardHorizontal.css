@@ -1,19 +1,22 @@
 .accommodation-cardHorizontal {
   display: flex;
   flex-direction: row;
-  width: 300px;  /* Ajustá esto para que entren 4 en la fila */
-  height: 150px;
+  width: 100%;
+  height: 180px;
   border: 1px solid var(--gris);
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   background-color: white;
   flex-shrink: 0;
+  
 }
 
 .accommodation-cardHorizontal-location {
   font-family: var(--letra);
-  width: 250px;
-  margin-top: 0px;
+  width: 70%;
+  height: 30%;
+  margin: 0px;
+  margin-top: 17%;
 }
 
 .accommodation-cardHorizontal-location span {
@@ -29,7 +32,7 @@
   color: var(--grisOscuro);
   margin-bottom: 2px;
   margin-top: 3px;
-  margin-left: 12px;
+  margin-left: 0px;
   padding-top: 0%;
   gap: 0;
   white-space: nowrap;
@@ -41,11 +44,13 @@
   font-family: var(--letra);
   font-size: 25px;
   text-align: right;
-  margin-right: 25px;
-  margin-top: auto;
+  /*margin-top: 0px;*/
 }
 
 .accommodation-cardHorizontal-name {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
   font-family: var(--letra);
   color: var(--azul-oscuro);
   font-size: 22px;
@@ -56,12 +61,11 @@
   margin: 0;
 }
 
-.accommodation-cardHorizontal-name-container{
-  width: 250px;
-  text-align: left;
-  margin-left: 7%;
-  padding-bottom: 0%;
-  margin-bottom: 0px;
+.accommodation-cardHorizontal-name-container {
+    width: 250px;
+    text-align: left;
+    padding-bottom: 0%;
+    margin: 0px;
 }
 
 .accommodation-cardHorizontal img {
@@ -75,5 +79,47 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 10px;
-  flex: 1; /* ocupa el resto del espacio */
+  flex: 1
+}
+
+.accomodation-image-containerHorizontal {
+  padding: 2% 0 2% 2%;
+  width: 25%;
+}
+
+.accommodation-cardHorizontal-name h4{
+  color: red;
+  margin: 0;
+}
+
+.accommodation-cardHorizontal-availability {
+  display: flex;
+  flex-direction: column;       
+  align-items: flex-end;     
+  padding-right: 20px;          
+  padding-bottom: 10px;        
+}
+
+.accommodation-cardHorizontal-price {
+  font-size: 25px;
+  margin: 0;
+  margin-bottom: 8px;           /* espacio entre el precio y el botón */
+}
+
+.accommodation-cardHorizontal-button {
+  padding: 6px 12px;
+  background-color: var(--azul-oscuro);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  height: 30px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.accommodation-cardHorizontal-details {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: end;
 }

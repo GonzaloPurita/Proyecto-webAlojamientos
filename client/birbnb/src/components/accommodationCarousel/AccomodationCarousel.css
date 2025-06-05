@@ -1,11 +1,13 @@
 .accommodations-carousel {
     margin: 50px auto;
-    width: 90%;
+    width: 1000px;
     align-items: center;
+    gap: 10000px;
 }
 
 .accommodations-carousel h2 {
     font-family: var(--letra);
+    margin-left: 10%;
 }
 
 .accommodations-group {
@@ -28,19 +30,25 @@
 
 .accommodations-carousel .slick-arrow {
   z-index: 2;
-  width: 40px;
-  height: 40px;
+  width: 20px;
+  height: 20px;
   background-color: var(--azul-oscuro) !important;
   border-radius: 50%;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px  var(--azul-oscuro);
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-/* Estilo para flechas prev y next */
 .accommodations-carousel .slick-prev {
-  left: -50px !important;
+  left: 40px !important;
 }
 
 .accommodations-carousel .slick-next {
-  right: -50px !important;
+  right: 40px !important;
 }
+
+.accommodations-carousel .slick-arrow:hover {
+  background-color: #1890ff;
+  transform: translateY(-50%) scale(1.3);
+}
+
 

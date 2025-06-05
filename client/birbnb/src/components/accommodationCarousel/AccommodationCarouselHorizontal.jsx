@@ -373,7 +373,7 @@ function AccommodationCarouselHorizontal() {
       <div className="accommodations-carouselHorizontal">
         <Carousel>
           {slides.map((grupo, index) => (
-            <div key={index}>
+            <div className="accomodationHorizontal-column-container" key={index}>
               <div className="accommodationHorizontal-column">
                 {grupo.map((alojamiento, idx) => (
                   <div key={idx} className="accommodation-item">

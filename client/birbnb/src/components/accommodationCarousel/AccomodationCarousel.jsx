@@ -2,6 +2,7 @@ import { Carousel, Row, Col } from 'antd';
 import AccomodationCard from '../accommodationCard/AccommodationCard.jsx'
 import "./AccomodationCarousel.css"
 
+
 const alojamientoPrueba1 = 
 {
     "id": "682a49b21783e54a67a59257",
@@ -372,12 +373,12 @@ function AccommodationCarousel() {
     return (
       <div className="accommodations-carousel">
         <h2>Destinos populares</h2>
-        <Carousel autoplay autoplaySpeed={6000} draggable arrows>
+        <Carousel arrows={true}>
           {slides.map((grupo, index) => (
             <div key={index} className="accommodations-group">
-              <Row gutter={16} justify="center" align="stretch">
+              <Row gutter={5} justify="center" align="stretch">
                 {grupo.map((alojamiento, idx) => (
-                  <Col key={idx} span={6} style={{ display: 'flex' }}>
+                  <Col key={idx} span={5} style={{ display: 'flex' }}>
                     <AccomodationCard alojamiento={alojamiento} />
                   </Col>
                 ))}

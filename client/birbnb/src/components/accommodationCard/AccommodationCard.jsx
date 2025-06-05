@@ -16,7 +16,9 @@ function AccommodationCard({ alojamiento }) {
 
     return (
         <section className="accommodation-card">
-            <AccomodationImage foto={fotos[0]} />
+            <div className="accommodation-image-container">
+                <AccomodationImage foto={fotos[0]} />
+            </div>
             <div className="accommodation-card-name-container">
                 <h4 className="accommodation-card-name">{nombre}</h4>
             </div>

@@ -16,15 +16,23 @@ function AccommodationCardHorizontal({ alojamiento }) {
 
     return (
         <section className="accommodation-cardHorizontal">
-            <AccomodationImage foto={fotos[0]} />
+            <div className="accomodation-image-containerHorizontal">
+                <AccomodationImage foto={fotos[0]} />
+            </div>
             <div className="accommodation-cardHorizontal-info">
                 <div className="accommodation-cardHorizontal-name-container">
                     <h4 className="accommodation-cardHorizontal-name">{nombre}</h4>
                 </div>
-                <div className="accommodation-cardHorizontal-location">
-                    <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
+                <div className="accommodation-cardHorizontal-details">
+                    <div className="accommodation-cardHorizontal-location">
+                        <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
+                    </div>
+                    <div className="accommodation-cardHorizontal-availability">
+                        <h4 className="accommodation-cardHorizontal-price">${precioPorNoche}</h4>
+                        <button className="accommodation-cardHorizontal-button">Ver disponibilidad</button>
+                    </div>
                 </div>
-                <h4 className="accommodation-cardHorizontal-price">${precioPorNoche}</h4>
+                
             </div>
         </section>
     )

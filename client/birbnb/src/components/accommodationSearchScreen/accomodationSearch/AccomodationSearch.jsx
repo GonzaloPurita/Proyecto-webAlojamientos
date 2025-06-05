@@ -1,4 +1,4 @@
-import "./AccomodationSearch.css";
+ import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
 import PopularFilters from "./popularFilters/popularFilters.jsx"
 import { Pagination } from "antd";
@@ -14,7 +14,7 @@ function AccomodationSearch() {
           <div>
             <h4>Tu presupuesto (por noche)</h4>
             <h5>$220.000 - $600.000 +</h5>
-            <Slider
+            <Slider className="accommodation-search-price-slider"
               range
               draggableTrack
               defaultValue={[100, 400]}
@@ -29,10 +29,10 @@ function AccomodationSearch() {
             <PopularFilters/>
           </div>
           <hr className="division-filter-line" />
-          <div>
-            <h4>Ubicacion</h4>
-            <Input></Input>
-            <Input></Input>
+          <div className="ubicacion-input-container">
+            <h4>Ubicación</h4>
+            <Input placeholder="-51.745560" className="ubicacion-input" />
+            <Input placeholder="-58.746309" className="ubicacion-input" />
           </div>
         </aside>
         <div className="accomodation-search-results-container">
@@ -41,8 +41,8 @@ function AccomodationSearch() {
             <span class="text">Ordenar por: Favoritos para grupos</span>
             <span class="dropdown-icon">⮟</span>
           </div>
-          <h4>Mas de 300...</h4>
-          <div>
+          <h4 className="search-results-quantity">Más de 300...</h4>
+          <div className="accomodation-pagination-container">
             <AccommodationCarouselHorizontal/>
             <Pagination/>
           </div>
