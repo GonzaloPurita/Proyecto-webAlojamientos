@@ -1,0 +1,7 @@
+.division-line {
+  border: none;
+  height: 1px;
+  width: 1250px;
+  background-color: var(--gris);
+  margin: 20px 0;
+}

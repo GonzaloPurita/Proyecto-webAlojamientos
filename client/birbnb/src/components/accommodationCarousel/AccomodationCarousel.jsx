@@ -1,17 +1,17 @@
 import { Carousel, Row, Col } from 'antd';
 import AccomodationCard from '../accommodationCard/AccommodationCard.jsx'
 import "./AccomodationCarousel.css"
-import alojamientos from '../mocks/alojamientos.js';
+import alojamientos from '../../mocks/alojamientos.js';
 
 const slides = [];
 for (let i = 0; i < alojamientos.length; i += 4) {
   slides.push(alojamientos.slice(i, i + 4));
 }
 
-function AccommodationCarousel() {
+function AccommodationCarousel({title}) {
     return (
       <div className="accommodations-carousel">
-        <h2>Destinos populares</h2>
+        <h2>{title}</h2>
         <Carousel arrows={true}>
           {slides.map((grupo, index) => (
             <div key={index} className="accommodations-group">

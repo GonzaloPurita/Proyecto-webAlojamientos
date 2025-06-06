@@ -1,7 +1,7 @@
 import { Carousel } from 'antd';
 import AccomodationCardHorizontal from '../accommodationCard/AccommodationCardHorizontal.jsx';
 import "./AccommodationCarouselHorizontal.css";
-import alojamientos from '../mocks/alojamientos.js';
+import alojamientos from '../../mocks/alojamientos.js';
 
 const slides = [];
 for (let i = 0; i < alojamientos.length; i += 4) {

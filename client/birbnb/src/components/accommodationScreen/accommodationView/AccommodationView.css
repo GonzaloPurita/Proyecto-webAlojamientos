@@ -1,0 +1,33 @@
+.accommodation-screen {
+  font-family: var(--letra);
+  padding: 32px;
+}
+
+.accommodation-main {
+  display: flex;
+  flex-direction: row;
+  justify-content: center !important;
+  gap: 32px;
+  margin-bottom: 20px;
+  margin: 50px auto;
+  width: 1650px;
+}
+
+.description {
+  margin-top: 16px;
+}
+
+.btn-reservar {
+  background-color: var(--azul-oscuro);
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.charasteristics-box h4 {
+  font-family: var(--letra);
+  color: var(gris)
+}

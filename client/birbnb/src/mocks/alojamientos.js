@@ -41,7 +41,7 @@ const alojamientoPrueba1 =
         },
         {
             "descripcion": "Interior con chimenea",
-            "path": "/uploads/cabanas/cabana-2.jpg",
+            "path": "/imagenes de alojamiento/alojamiento.png",
             "_id": "682a49b21783e54a67a5925c"
         }
     ]
@@ -225,7 +225,32 @@ const alojamientoPrueba5 = {
   "reservas": [],
   "fotos": [
     {
-      "descripcion": "Viñedos al atardecer",
+      "descripcion": "Viñedos al atardecer1",
+      "path": "/imagenes de alojamiento/alojamiento.png",
+      "_id": "683b01c11783e54a67a5930a"
+    },
+    {
+      "descripcion": "Viñedos al atardecer2",
+      "path": "/imagenes de alojamiento/alojamiento.png",
+      "_id": "683b01c11783e54a67a5930a"
+    },
+    {
+      "descripcion": "Viñedos al atardecer3",
+      "path": "/imagenes de alojamiento/alojamiento.png",
+      "_id": "683b01c11783e54a67a5930a"
+    },
+    {
+      "descripcion": "Viñedos al atardecer4",
+      "path": "/imagenes de alojamiento/alojamiento.png",
+      "_id": "683b01c11783e54a67a5930a"
+    },
+    {
+      "descripcion": "Viñedos al atardecer5",
+      "path": "/imagenes de alojamiento/alojamiento.png",
+      "_id": "683b01c11783e54a67a5930a"
+    },
+    {
+      "descripcion": "Viñedos al atardecer6",
       "path": "/imagenes de alojamiento/alojamiento.png",
       "_id": "683b01c11783e54a67a5930a"
     }
