@@ -4,7 +4,7 @@ import PopularFilters from "./popularFilters/popularFilters.jsx"
 import { Pagination } from "antd";
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
 
-function AccomodationSearch(alojamientos) {
+function AccomodationSearch({alojamientos}) {
   return (
     <>
       <div className="accomodation-search-container">

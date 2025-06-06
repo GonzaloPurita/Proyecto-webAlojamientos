@@ -7,6 +7,15 @@
     font-family: sans-serif;
 }
 
+.notifications-list{
+    max-height: 95%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right:10px ;
+}
+
 .sidebar{
     background-color: #002f6c;
     width: 70px;
@@ -46,12 +55,5 @@
     margin-bottom: 20px;
 }
 
-.notifications-list{
-    max-height: 95%;
-    overflow: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding-right:10px ;
-}
+
 

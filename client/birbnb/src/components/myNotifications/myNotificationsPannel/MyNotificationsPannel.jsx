@@ -5,9 +5,9 @@ function MyNotificationPannel(){
     return(
         <div className="notifications-layout">
             <aside className="sidebar">
-                    <div className="icon"></div>
-                    <div className="icon"></div>
-                    <div className="icon"></div>
+                    <div className="icon">📩</div>
+                    <div className="icon">✅</div>
+                    <div className="icon">🔕</div>
             </aside>
 
             <div className="pannel-container">

@@ -12,6 +12,7 @@ function AccomodationSearchScreen() {
       const findData = async () => {
         try {
           const alojamientosData = await getAllAccommodations()
+          console.log("Alojamientos pantalla")
           setAlojamientos(alojamientosData)
         } catch (err) {
           console.error(err); //TODO: Error jandler?
@@ -22,7 +23,7 @@ function AccomodationSearchScreen() {
 
       findData();
     }, []);
-
+    
   return (
     <div className="accomodation-search-screen">
       <AccommodationSearchBar/>

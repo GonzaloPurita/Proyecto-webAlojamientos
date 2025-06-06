@@ -2,11 +2,13 @@ import { Carousel } from 'antd';
 import AccomodationCardHorizontal from '../accommodationCard/AccommodationCardHorizontal.jsx';
 import "./AccommodationCarouselHorizontal.css";
 
-function AccommodationCarouselHorizontal(alojamientos) {
+function AccommodationCarouselHorizontal({alojamientos}) {
   const slides = [];
   for (let i = 0; i < alojamientos.length; i += 4) {
     slides.push(alojamientos.slice(i, i + 4));
   }
+  console.log("DEBUG alojamientos")
+  console.log(alojamientos)
   return (
       <div className="accommodations-carouselHorizontal">
         <Carousel>

@@ -1,5 +1,4 @@
 import "./MyNotificationCard.css"
-
 function MyNotificationCard(){
     return(
     <div className="notificacion-card">
