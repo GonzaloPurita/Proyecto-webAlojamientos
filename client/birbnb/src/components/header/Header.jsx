@@ -11,7 +11,7 @@ function Header() {
                     <li className="header-list-element"><Link href="/">Ayuda</Link></li>
                     <li className="header-list-element"><Link to="/bookings">Mis reservas</Link></li>
                     <li className="header-list-element"><Link href="/">Iniciar Sesión</Link></li>
-                    <li className="header-list-element"><Link to="/"><i class='bx  bx-bell'></i> </Link></li>
+                    <li className="header-list-element"><Link to="/"><i className='bx  bx-bell'></i> </Link></li>
                 </ul>          
             </nav>
         </div>

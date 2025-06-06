@@ -7,6 +7,7 @@ import MyAccomodations from "./components/myAccomodations/MyAccomodations.jsx"
 import Layout from "./components/layout/Layout.jsx"
 import AccomodationScreen from "./components/accommodationScreen/AccommodationScreen.jsx"
 import BookingScreen from './components/bookingScreen/BookingScreen.jsx'
+import MyNotifications from './components/myNotifications/MyNotifications.jsx'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path='/accommodation' element={<AccomodationScreen />} />  {/*/:id*/}
           <Route path='/myAccommodations' element={<MyAccomodations />} />
           <Route path='/booking' element={<BookingScreen />} />
+          <Route path='/notifications' element={<MyNotifications />} />
           {/*<Route path='/myBookings' element={<Bookings />} />*/}
         </Route>
       </Routes>

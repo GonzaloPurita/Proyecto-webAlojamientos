@@ -1,3 +1,6 @@
+import "./MyNotifications.css"
+import MyNotificationPannel from "./myNotificationsPannel/MyNotificationsPannel";
+
 function MyNotifications(){
     return(
         <div>
@@ -6,8 +9,10 @@ function MyNotifications(){
             </div>
             <hr />
             <div className="notification-pannel">
-
+                <MyNotificationPannel/>
             </div>
         </div>
     );
 }
+
+export default MyNotifications

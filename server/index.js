@@ -32,12 +32,25 @@ import routes from "./routes/routes.js";
 // Importamos Mongoose para conectar la base de datos
 import {MongoDBClient} from "./config/database.js";
 
+// Importamos CORS
+import cors from "cors"
+
 dotenv.config(); 
 
 // Inicializacion
 const app = express()
+
+// CORS principal
+app.use(cors({
+    origin: '*',
+    methods: '*',
+    allowedHeaders: '*'
+}));
+
 const port = process.env.PORT || 3000
+
 const server = new Server(app, port)
+
 
 // Base de datos
 MongoDBClient.connect()

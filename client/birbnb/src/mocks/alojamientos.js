@@ -374,14 +374,14 @@ const alojamientoPrueba8 = {
   ]
 };
 
-const alojamientos = []
-alojamientos.push(alojamientoPrueba1);
-alojamientos.push(alojamientoPrueba2);
-alojamientos.push(alojamientoPrueba3);
-alojamientos.push(alojamientoPrueba4);
-alojamientos.push(alojamientoPrueba5);
-alojamientos.push(alojamientoPrueba6);
-alojamientos.push(alojamientoPrueba7);
-alojamientos.push(alojamientoPrueba8);
+const alojamientosMocks = []
+alojamientosMocks.push(alojamientoPrueba1);
+alojamientosMocks.push(alojamientoPrueba2);
+alojamientosMocks.push(alojamientoPrueba3);
+alojamientosMocks.push(alojamientoPrueba4);
+alojamientosMocks.push(alojamientoPrueba5);
+alojamientosMocks.push(alojamientoPrueba6);
+alojamientosMocks.push(alojamientoPrueba7);
+alojamientosMocks.push(alojamientoPrueba8);
 
-export default alojamientos;
+export default alojamientosMocks;

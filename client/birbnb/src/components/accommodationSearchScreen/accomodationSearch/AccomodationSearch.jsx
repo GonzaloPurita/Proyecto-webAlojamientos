@@ -4,7 +4,7 @@ import PopularFilters from "./popularFilters/popularFilters.jsx"
 import { Pagination } from "antd";
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
 
-function AccomodationSearch() {
+function AccomodationSearch(alojamientos) {
   return (
     <>
       <div className="accomodation-search-container">
@@ -36,14 +36,14 @@ function AccomodationSearch() {
           </div>
         </aside>
         <div className="accomodation-search-results-container">
-          <div class="sort-button">
-            <span class="icon">⬍</span>
-            <span class="text">Ordenar por: Favoritos para grupos</span>
-            <span class="dropdown-icon">⮟</span>
+          <div className="sort-button">
+            <span className="icon">⬍</span>
+            <span className="text">Ordenar por: Favoritos para grupos</span>
+            <span className="dropdown-icon">⮟</span>
           </div>
           <h4 className="search-results-quantity">Más de 300...</h4>
           <div className="accomodation-pagination-container">
-            <AccommodationCarouselHorizontal/>
+            <AccommodationCarouselHorizontal alojamientos={alojamientos}/>
             <Pagination/>
           </div>
         </div>
