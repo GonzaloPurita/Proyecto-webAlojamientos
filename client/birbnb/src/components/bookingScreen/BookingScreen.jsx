@@ -4,35 +4,33 @@ import AccommodationCard from "../accommodationCard/AccommodationCard";
 import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css"
 import UserData from "./userData/UserData.jsx";
+import PasosReserva from "./pasosReserva/PasosReserva.jsx";
 
 function BookingScreen() {
   const alojamiento = alojamientos[0]
   const usuario1 = usuario
   return (
     <div>
-      <ul>
-        <li>Tu selección</li>
-        <li>Tus datos</li>
-        <li>Terminar reserva</li>
-      </ul>
+      <PasosReserva />
       <hr className="division-line" />
-      <div>
-        <div>
+      <div className="booking-main-container">
+        <div className="booking-accommodationCard-container">
           <AccommodationCard alojamiento={alojamiento} />
-          <div>
-            <FaUser />
-            <div>
-              <p><strong>Has iniciado sesión</strong></p>
-              <p>{usuario1.email}</p>
-            </div>
-            <UserData/>
-            <div>
-              <h3>Tu hora de llegada</h3>
-              <p>Tu habitación estará lista para el check-in a las <strong>16:00</strong></p>
-            </div>
-            <button>Reservar</button>
-          </div>
         </div>
+        <div className="booking-userData-container">
+          <FaUser />
+          <div>
+            <p><strong>Has iniciado sesión</strong></p>
+            <p>{usuario1.email}</p>
+          </div>
+          <UserData/>
+          <div>
+            <h3>Tu hora de llegada</h3>
+            <p>Tu habitación estará lista para el check-in a las <strong>16:00</strong></p>
+          </div>
+          <button>Reservar</button>
+        </div>
+        
       </div>
     </div>
   );
