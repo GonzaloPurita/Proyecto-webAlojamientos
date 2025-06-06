@@ -17,18 +17,22 @@ function BookingScreen() {
         <div className="booking-accommodationCard-container">
           <AccommodationCard alojamiento={alojamiento} />
         </div>
-        <div className="booking-userData-container">
-          <FaUser />
-          <div>
-            <p><strong>Has iniciado sesión</strong></p>
-            <p>{usuario1.email}</p>
+        <div className="booking-info-container">
+          <div className="booking-userData-container">
+            <FaUser color="skyblue"/>
+            <div>
+              <p><strong>Has iniciado sesión</strong></p>
+              <p>{usuario1.email}</p>
+            </div>
           </div>
-          <UserData/>
-          <div>
-            <h3>Tu hora de llegada</h3>
-            <p>Tu habitación estará lista para el check-in a las <strong>16:00</strong></p>
+            <UserData/>
+          <div className="usuario-llegada-container">
+            <div>
+              <h3>Tu hora de llegada</h3>
+              <p>Tu habitación estará lista para el check-in a las <strong>16:00</strong></p>
+            </div>
           </div>
-          <button>Reservar</button>
+          <button className="boton-reserva">Reservar</button>
         </div>
         
       </div>

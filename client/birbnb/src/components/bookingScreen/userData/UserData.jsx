@@ -1,10 +1,13 @@
-
+import './UserData.css';
 
 function UserData() {
     return (
-        <div>
+        <div className="usuario-data">
             <h3>Introduce tus datos</h3>
-            <p>¡Ya casi estás! Solo tienes que rellenar los campos marcados con *</p>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <div className="circulo">✔</div>
+                <p>¡Ya casi estás! Solo tienes que rellenar los campos marcados con <span>*</span></p>
+            </div>
             <div style={{ display: "flex", gap: "1rem" }}>
                 <div>
                     <label>Nombre</label>

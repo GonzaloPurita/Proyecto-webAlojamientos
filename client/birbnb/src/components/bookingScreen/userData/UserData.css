@@ -1,0 +1,43 @@
+.usuario-data {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border: 1px solid var(--gris);
+  border-radius: 8px;
+  background: var(--blanco);
+  width: 930px;
+  height: 500px;
+  padding-left: 10px;
+}
+
+.usuario-data h3 {
+  font-family: var(--letra);
+  font-size: 20px;
+  margin-bottom: 0px;
+}
+
+.usuario-data p {
+  font-family: var(--letra);
+  color: var(--verdeOscuro);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.usuario-data p span {
+  color: var(--rojo);
+}
+
+.circulo {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--verdeOscuro);
+  color: var(--verdeOscuro);
+  background: var(--blanco);
+}
