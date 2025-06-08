@@ -16,15 +16,8 @@ function AccomodationSearch({alojamientos, filtradoPor}) {
   */
 
   const filtrar = (filtro) => {
-    // Traigo mis filtros
-    let filtrosAux = filtros
-    
-    // Agrego o modifico el atributo del filtro a agregar como atributo de mis filtros
-    for(let f in filtro) {
-      filtrosAux[f] = filtro[f]
-    }
-    
-    // Actualizo mis filtros
+    // Guardo en filtrosAux las propiedades de mis filtros actuales y las propiedades del filtro a agregar
+    let filtrosAux = { ...filtros, ...filtro };
 
     setFiltros(filtrosAux)
     filtradoPor(filtrosAux)

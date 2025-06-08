@@ -18,7 +18,7 @@ function FilteredSearch({ filtradoPor }) {
     filtradoPor({  // le mando los filtros al servicio, o no si no hay filtros
       // destino: destino || null,
       // fechas: fechas.length ? fechas : null,
-      cantHuespedes: cantHuespedes || null,
+      cantHuespedes: cantHuespedes,
     });
 
     navigate('/accommodationSearch');

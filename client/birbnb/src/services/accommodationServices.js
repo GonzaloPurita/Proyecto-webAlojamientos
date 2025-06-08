@@ -27,14 +27,15 @@ function createQueryParams(filtros) {
                     let j = 0
                     for(let caracteristica = 0; caracteristica<filtros[filtro].length; caracteristica++) {
                         if(j!==0) {
-                            queryParams += "&";
+                            queryParams += "&"
                         }
-                        queryParams += ("caracteristicas" + "=" + filtros[filtro][caracteristica]);
+                        queryParams += ("caracteristicas" + "=" + filtros[filtro][caracteristica])
                         j++
+                        i++
                     }
                 }
                 else {
-                    queryParams += (filtro + "=" + filtros[filtro]);
+                    queryParams += (filtro + "=" + filtros[filtro])
                     i++
                 }
             }

@@ -17,7 +17,6 @@ function Filter({titulo, agregarFiltro}) {
           type="checkbox"
           checked={checked}
           onChange = {handleChange}
-          //onChange = {(e) => setChecked(e.target.checked)}
         />
         <span className="checkbox-display">
           {iconConverter(titulo)}

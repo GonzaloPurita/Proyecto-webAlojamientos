@@ -19,17 +19,19 @@ function AccomodationSearchScreen() {
 
     const filtradoPor = (filtrosParametro) => {
       // Traigo mis filtros
-      let filtrosAux = { ...filtros} // Nuevo puntero copia de mis filtros
+      console.log("Filtros actuales: ", filtros);
+      let filtrosAux = { ...filtros} // Nuevo puntero copia de mis filtros (copia de los filtros actuales)
       
-      // Agrego o modifico el atributo del filtro a agregar como atributo de mis filtros
-      for(let filtro in filtrosParametro) {
-        filtrosAux[filtro] = filtrosParametro[filtro]
+      // agrego los filtros que vienen como parametro a mis filtros, recorriendo
+      // Si el filtro es null no lo agrego
+      for(let propiedad in filtrosParametro) {
+        filtrosAux[propiedad] = filtrosParametro[propiedad]
       }
       
-      // Actualizo mis filtros
       setFiltros(filtrosAux)
     }
     
+    // ejecuta cada vez que se actualizan los filtros
     useEffect(() => {
       const findData = async () => {
         try {
