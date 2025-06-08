@@ -37,10 +37,10 @@ const PopularFilters = ({ filtrar }) => {
 
   return (
       <div className="filters">
-        <Filter titulo="Wifi" agregarFiltro={agregarFiltro}></Filter>
-        <Filter titulo="Piscina" agregarFiltro={agregarFiltro}></Filter>
-        <Filter titulo="Mascotas Permitidas" agregarFiltro={agregarFiltro}></Filter>
-        <Filter titulo="Estacionamiento" agregarFiltro={agregarFiltro}></Filter>
+        <Filter titulo="Wifi" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
+        <Filter titulo="Piscina" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
+        <Filter titulo="Mascotas Permitidas" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
+        <Filter titulo="Estacionamiento" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
     </div>
   )
 }

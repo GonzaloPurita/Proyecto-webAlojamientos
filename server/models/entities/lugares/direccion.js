@@ -16,6 +16,13 @@ class Direccion {
         this.ciudad = ciudad
     }
 
+    set latitud(unaLatitud) {
+        this.latitud = unaLatitud
+    }
+
+    set longitud(unaLongitud) {
+        this.longitud = unaLongitud
+    }
 
     estaEnDireccion(unaCalle, unaAltura) {
         return this.calle == unaCalle && this.altura == unaAltura

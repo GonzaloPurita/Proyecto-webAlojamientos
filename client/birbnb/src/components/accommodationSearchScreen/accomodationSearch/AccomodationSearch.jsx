@@ -4,16 +4,19 @@ import PopularFilters from "./popularFilters/PopularFilters.jsx";
 import { Pagination } from "antd";
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { useState } from "react";
+import { Spinner } from "react-bootstrap";
 
-function AccomodationSearch({alojamientos, filtradoPor}) {
+function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoading, AlojamientosConPrecios}) {
   const [filtros, setFiltros] = useState({
-    caracteristicas: null
-  });
-  /* Representación de filtros
-    filtros = {
-      caracteristicas: null || ["wifi", "estacionamiento"]
+    caracteristicas: null,
+    ubicacion: {
+      latitud: null,
+      longitud: null
     }
-  */
+  });
+
+  const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche
+  const precioMaximo = AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche
 
   const filtrar = (filtro) => {
     // Guardo en filtrosAux las propiedades de mis filtros actuales y las propiedades del filtro a agregar
@@ -23,23 +26,47 @@ function AccomodationSearch({alojamientos, filtradoPor}) {
     filtradoPor(filtrosAux)
   }  
 
+  const handleChangeLatitud = (event) => {
+    let ubiAGuardar = {
+      latitud: event.target.value,
+      longitud: filtros.ubicacion.longitud
+    }
+    filtrar({ubicacion: ubiAGuardar})
+  }
+  
+  const handleChangeLongitud = (event) => {
+    let ubiAGuardar = {
+      latitud: filtros.ubicacion.latitud,
+      longitud: event.target.value
+    }
+    filtrar({ubicacion: ubiAGuardar})
+  }
+
+  const handleChangeSlider = (event) => {
+    filtrar({rangoPrecios: event})
+  }
+
+
   return (
     <>
       <div className="accomodation-search-container">
         <aside className="filters-container">
           <h3>Filtrar por</h3>
           <hr className="division-filter-line" />
-          <div>
             <h4>Tu presupuesto (por noche)</h4>
-            <h5>$220.000 - $600.000 +</h5>
-            <Slider className="accommodation-search-price-slider"
-              range
-              draggableTrack
-              defaultValue={[100, 400]}
-              min={0}
-              max={1000}
-              step={10}
-            />
+            <h5>${precioMinimo} - ${precioMaximo} +</h5>
+          <div className="slider-container">
+            <div className="slider-input-container">
+              <Slider className="accommodation-search-price-slider"
+                range
+                draggableTrack
+                defaultValue={[precioMinimo, precioMaximo]}
+                min={0}
+                max={1000}
+                step={10}
+                onChange={handleChangeSlider}
+              />
+            </div>
           </div>
           <hr className="division-filter-line" />
           <div>
@@ -49,8 +76,8 @@ function AccomodationSearch({alojamientos, filtradoPor}) {
           <hr className="division-filter-line" />
           <div className="ubicacion-input-container">
             <h4>Ubicación</h4>
-            <Input placeholder="-51.745560" className="ubicacion-input" />
-            <Input placeholder="-58.746309" className="ubicacion-input" />
+            <Input placeholder="-51.745560" className="ubicacion-input" onChange = {handleChangeLatitud}/>
+            <Input placeholder="-58.746309" className="ubicacion-input" onChange = {handleChangeLongitud}/>
           </div>
         </aside>
         <div className="accomodation-search-results-container">
@@ -59,9 +86,15 @@ function AccomodationSearch({alojamientos, filtradoPor}) {
             <span className="text">Ordenar por: Favoritos para grupos</span>
             <span className="dropdown-icon">⮟</span>
           </div>
-          <h4 className="search-results-quantity">Más de 300...</h4>
+          <h4 className="search-results-quantity">{cantAlojamientos} alojamientos encontrados...</h4>
           <div className="accomodation-pagination-container">
-            <AccommodationCarouselHorizontal alojamientos={alojamientos}/>
+            {isLoading ? ( // cuando está cargando muestra un spinner
+              <div><Spinner /></div>
+            ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
+              <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
+            ) : (
+              <AccommodationCarouselHorizontal alojamientos={alojamientos}/>
+            )}
             <Pagination/>
           </div>
         </div>

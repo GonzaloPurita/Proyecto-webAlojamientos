@@ -32,8 +32,8 @@ export default class QueryFilterFactory {
 
         if (precio_lt || precio_gt) {
             this.query.precioPorNoche = {}
-            if (precio_lt) this.query.precioPorNoche.$lt = Number(precio_lt)
-            if (precio_gt) this.query.precioPorNoche.$gt = Number(precio_gt)
+            if (precio_lt) this.query.precioPorNoche.$lte = Number(precio_lt)
+            if (precio_gt) this.query.precioPorNoche.$gte = Number(precio_gt)
         }
     }
 

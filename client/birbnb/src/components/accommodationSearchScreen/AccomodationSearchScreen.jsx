@@ -4,10 +4,14 @@ import { getAllAccommodations } from "../../services/accommodationServices.js";
 import "./AccomodationSearchScreen.css";
 import { useEffect, useState } from "react";
 import alojamientosMocks from "../../mocks/alojamientos.js";
+import { Spinner } from "react-bootstrap";
 
 function AccomodationSearchScreen() {
     const[alojamientos, setAlojamientos] = useState([]);
     const[filtros, setFiltros] = useState(null);
+    const [isLoading, setIsLoading] = useState(false);
+    
+
     /*
     filtros {
       ubicacion: "sdaddsa"
@@ -19,7 +23,6 @@ function AccomodationSearchScreen() {
 
     const filtradoPor = (filtrosParametro) => {
       // Traigo mis filtros
-      console.log("Filtros actuales: ", filtros);
       let filtrosAux = { ...filtros} // Nuevo puntero copia de mis filtros (copia de los filtros actuales)
       
       // agrego los filtros que vienen como parametro a mis filtros, recorriendo
@@ -28,19 +31,55 @@ function AccomodationSearchScreen() {
         filtrosAux[propiedad] = filtrosParametro[propiedad]
       }
       
+      console.log("Enviando filtros")
+      console.log(filtrosAux)
       setFiltros(filtrosAux)
     }
     
+    const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
+      alojamientoConMenorPrecio: null,
+      alojamientoConMayorPrecio: null
+    });
+    const [preciosCargados, setPreciosCargados] = useState(false);
+
+    useEffect(() => {
+      const findDataToShow = async () => {
+        try {
+          const alojamientosData = await getAllAccommodations()
+          const alojamientoConMenorPrecio = alojamientosData.reduce((alojamientoConMenorPrecio, alojamiento) => {
+            return alojamiento.precioPorNoche < alojamientoConMenorPrecio.precioPorNoche ? alojamiento : alojamientoConMenorPrecio;
+          })
+          const alojamientoConMayorPrecio = alojamientosData.reduce((alojamientoConMayorPrecio, alojamiento) => {
+            return alojamiento.precioPorNoche > alojamientoConMayorPrecio.precioPorNoche ? alojamiento : alojamientoConMayorPrecio;
+          })
+          setAlojamientosConPrecios({
+            alojamientoConMenorPrecio,
+            alojamientoConMayorPrecio
+          })
+        } catch (err) {
+          console.error(err); //TODO: Error handler?
+        }
+        finally {
+          setPreciosCargados(true);
+        }
+      }
+      
+      findDataToShow();
+    }, []);
+    
+    const [cantAlojamientos, setCantAlojamientos] = useState(0);
     // ejecuta cada vez que se actualizan los filtros
     useEffect(() => {
       const findData = async () => {
+        setIsLoading(true);
         try {
           const alojamientosData = await getAllAccommodations(filtros)
+          setCantAlojamientos(alojamientosData.length)
           setAlojamientos(alojamientosData)
         } catch (err) {
           console.error(err); //TODO: Error handler?
         } finally {
-          console.log("Spinner"); //TODO: Spinner
+          setIsLoading(false);
         }
       }
 
@@ -49,8 +88,22 @@ function AccomodationSearchScreen() {
     
   return (
     <div className="accomodation-search-screen">
-      <AccommodationSearchBar filtradoPor={filtradoPor}/>
-      <AccomodationSearch alojamientos={alojamientos} filtradoPor={filtradoPor}/> 
+      {!preciosCargados ? (
+      <div style={{ display: "flex", justifyContent: "center", marginTop: "2rem" }}>
+        <Spinner />
+      </div>
+    ) : (
+      <>
+        <AccommodationSearchBar filtradoPor={filtradoPor}/>
+          <AccomodationSearch
+            alojamientos={alojamientos}
+            filtradoPor={filtradoPor}
+            cantAlojamientos={cantAlojamientos}
+            isLoading={isLoading}
+            AlojamientosConPrecios={AlojamientosConPrecios}
+          />
+        </>
+      )}
     </div>
   );
 }

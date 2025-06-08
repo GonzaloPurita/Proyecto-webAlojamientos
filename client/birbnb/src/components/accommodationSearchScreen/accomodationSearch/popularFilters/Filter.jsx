@@ -2,7 +2,7 @@ import "./Filter.css"
 import { FaSwimmingPool, FaPaw, FaCar, FaWifi } from "react-icons/fa"
 import { useState } from "react";
 
-function Filter({titulo, agregarFiltro}) {
+function Filter({titulo, agregarFiltro, filtrosPopulares}) {
   const [checked, setChecked] = useState(false);
 
   const handleChange = (event) => {
@@ -23,7 +23,10 @@ function Filter({titulo, agregarFiltro}) {
         </span>
         <span className="label-text">{titulo}</span>
       </label>
-      <h5>0</h5>
+      {checked ? 
+        <h5>1</h5> : 
+        <h5>0</h5>
+      }
     </div>
   )
 }

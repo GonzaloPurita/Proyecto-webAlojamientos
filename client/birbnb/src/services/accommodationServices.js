@@ -1,15 +1,17 @@
 import axios from 'axios'
 import alojamientos from '../mocks/alojamientos.js'
 
-export const getAllAccommodations = async(filtros) => { // 
+export const getAllAccommodations = async(filtros) => {
     let queryParams = createQueryParams(filtros)
     const ruta = `http://localhost:3000/alojamientos` + queryParams
+    console.log("Llamando al back con ruta")
+    console.log(ruta)
     try {
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
     } catch (error) {
         console.error('Error al obtener los alojamientos', error)
-        return alojamientos
+        return []
     }
 }
 
@@ -23,6 +25,7 @@ function createQueryParams(filtros) {
                 if(i!==0) {
                     queryParams += "&";
                 }
+                
                 if(filtro === "caracteristicas") {
                     let j = 0
                     for(let caracteristica = 0; caracteristica<filtros[filtro].length; caracteristica++) {
@@ -30,6 +33,34 @@ function createQueryParams(filtros) {
                             queryParams += "&"
                         }
                         queryParams += ("caracteristicas" + "=" + filtros[filtro][caracteristica])
+                        j++
+                        i++
+                    }
+                }
+                else if(filtro === "ubicacion") {
+                    if(filtros[filtro].latitud !== null || filtros[filtro].longitud !== null) {
+                        console.log("Entré")
+                        let j = 0
+                        for(let coordenada in filtros[filtro]) {
+                            if(filtros[filtro][coordenada] !== null && filtros[filtro][coordenada] !== "") {
+                                if(j!==0) {
+                                    queryParams += "&"
+                                }
+                                queryParams += (coordenada + "=" + filtros[filtro][coordenada])
+                                j++
+                                i++
+                            }
+                        }
+                    }
+                }
+                else if(filtro === "rangoPrecios") {
+                    let j = 0
+                    for(let precio = 0; precio<filtros[filtro].length; precio++) {
+                        if(j!==0) {
+                            queryParams += "&"
+                        }
+                        if(precio === 0) queryParams += ("precio_gt" + "=" + filtros[filtro][precio])
+                        if(precio === 1) queryParams += ("precio_lt" + "=" + filtros[filtro][precio])
                         j++
                         i++
                     }

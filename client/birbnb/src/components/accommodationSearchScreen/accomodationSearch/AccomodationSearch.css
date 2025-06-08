@@ -134,3 +134,16 @@
   color: var(--grisOscuro);
   font-size: 16px !important;
 }
+
+.slider-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slider-input-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 90%
+}

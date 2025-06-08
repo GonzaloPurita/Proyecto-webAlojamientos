@@ -13,11 +13,10 @@ function FilteredSearch({ filtradoPor }) {
   const [cantHuespedes, setHuespedes] = useState(null);
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-
+    e.preventDefault()
     filtradoPor({  // le mando los filtros al servicio, o no si no hay filtros
-      // destino: destino || null,
-      // fechas: fechas.length ? fechas : null,
+      // destino: destino || null, LO DEJO COMENTADO PORQUE HAY QUE DEFINIR EL PARSEO DEL INPUT A UN PAIS, CIUDAD, DIRECCION
+      // fechas: fechas.map(f => f.$d), LO DEJO ASÍ COMENTADO PORQUE NO ESTÁ IMPLEMENTADO EN EL BACK, CON DESCOMENTARLO DEBERÍA ANDAR CUANDO ESTÉ IMPLEMENTADO
       cantHuespedes: cantHuespedes,
     });
 

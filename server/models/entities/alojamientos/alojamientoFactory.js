@@ -37,12 +37,14 @@ export class AlojamientoFactory {
     const ciudadAlojamiento = new Ciudad(
       direccion.ciudad.nombre,
       paisAlojamiento
-    );
+    )
     const direccionAlojamiento = new Direccion(
       direccion.calle,
       Number(direccion.altura),
       ciudadAlojamiento
-    );
+    )
+    direccionAlojamiento.latitud = direccion.latitud
+    direccionAlojamiento.longitud = direccion.longitud
     return direccionAlojamiento;
   }
 
