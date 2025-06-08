@@ -7,8 +7,6 @@ function AccommodationCarouselHorizontal({alojamientos}) {
   for (let i = 0; i < alojamientos.length; i += 4) {
     slides.push(alojamientos.slice(i, i + 4));
   }
-  console.log("DEBUG alojamientos")
-  console.log(alojamientos)
   return (
       <div className="accommodations-carouselHorizontal">
         <Carousel>

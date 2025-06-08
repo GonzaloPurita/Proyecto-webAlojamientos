@@ -1,12 +1,12 @@
 import FilteredSearch from "../homeSearch/filteredSearch/FilteredSearch";
 import "./AccommodationSearchBar.css"
 
-function AccommodationSearchBar() {
+function AccommodationSearchBar({filtradoPor}) {
   return (
     <div className="accomodation-search-screen">
       <div className="filtered-search-component">
         <div className="filtered-search">
-          <FilteredSearch />
+          <FilteredSearch filtradoPor={filtradoPor}/>
         </div>
       </div>
       <hr className="division-line" />

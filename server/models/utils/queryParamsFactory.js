@@ -41,7 +41,8 @@ export default class QueryFilterFactory {
         const { cantHuespedes, caracteristicas } = this.filtros
 
         if (cantHuespedes) this.query.cantHuespedes = Number(cantHuespedes)
-        if (caracteristicas) this.query.caracteristicas = caracteristicas
+        if(Array.isArray(caracteristicas)) this.query.caracteristicas = { $all: caracteristicas}
+        if(typeof caracteristicas == "string") this.query.caracteristicas = caracteristicas
     }
 
     agregarFiltrosCoordenadas() {

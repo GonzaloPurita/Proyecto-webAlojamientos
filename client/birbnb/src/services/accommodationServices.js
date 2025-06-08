@@ -1,12 +1,46 @@
 import axios from 'axios'
 import alojamientos from '../mocks/alojamientos.js'
 
-export const getAllAccommodations = async() => {
+export const getAllAccommodations = async(filtros) => { // 
+    let queryParams = createQueryParams(filtros)
+    const ruta = `http://localhost:3000/alojamientos` + queryParams
     try {
-        const response = await axios.get(`http://localhost:3000/alojamientos`)
-        return response.data // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
+        const response = await axios.get(ruta)
+        return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
     } catch (error) {
         console.error('Error al obtener los alojamientos', error)
         return alojamientos
     }
 }
+
+function createQueryParams(filtros) {
+    let queryParams = ""
+    if(filtros !== null) {
+        queryParams = "?";
+        let i = 0
+        for(let filtro in filtros) {
+            if(filtros[filtro] !== null) {
+                if(i!==0) {
+                    queryParams += "&";
+                }
+                if(filtro === "caracteristicas") {
+                    let j = 0
+                    for(let caracteristica = 0; caracteristica<filtros[filtro].length; caracteristica++) {
+                        if(j!==0) {
+                            queryParams += "&";
+                        }
+                        queryParams += ("caracteristicas" + "=" + filtros[filtro][caracteristica]);
+                        j++
+                    }
+                }
+                else {
+                    queryParams += (filtro + "=" + filtros[filtro]);
+                    i++
+                }
+            }
+        }   
+    }
+    if(queryParams === "?") return ""
+    return queryParams
+}
+

@@ -1,12 +1,23 @@
 import "./Filter.css"
 import { FaSwimmingPool, FaPaw, FaCar, FaWifi } from "react-icons/fa"
+import { useState } from "react";
 
-function Filter({titulo}) {
+function Filter({titulo, agregarFiltro}) {
+  const [checked, setChecked] = useState(false);
+
+  const handleChange = (event) => {
+    setChecked(event.target.checked)
+    agregarFiltro(titulo.toLowerCase(), event.target.checked)
+  };
+
   return (
      <div className="filter-characteristic">
       <label className="custom-checkbox">
         <input
           type="checkbox"
+          checked={checked}
+          onChange = {handleChange}
+          //onChange = {(e) => setChecked(e.target.checked)}
         />
         <span className="checkbox-display">
           {iconConverter(titulo)}

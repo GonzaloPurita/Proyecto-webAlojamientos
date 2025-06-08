@@ -1,10 +1,35 @@
  import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
-import PopularFilters from "./popularFilters/popularFilters.jsx"
+import PopularFilters from "./popularFilters/PopularFilters.jsx";
 import { Pagination } from "antd";
-import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
+import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
+import { useState } from "react";
 
-function AccomodationSearch({alojamientos}) {
+function AccomodationSearch({alojamientos, filtradoPor}) {
+  const [filtros, setFiltros] = useState({
+    caracteristicas: null
+  });
+  /* Representación de filtros
+    filtros = {
+      caracteristicas: null || ["wifi", "estacionamiento"]
+    }
+  */
+
+  const filtrar = (filtro) => {
+    // Traigo mis filtros
+    let filtrosAux = filtros
+    
+    // Agrego o modifico el atributo del filtro a agregar como atributo de mis filtros
+    for(let f in filtro) {
+      filtrosAux[f] = filtro[f]
+    }
+    
+    // Actualizo mis filtros
+
+    setFiltros(filtrosAux)
+    filtradoPor(filtrosAux)
+  }  
+
   return (
     <>
       <div className="accomodation-search-container">
@@ -26,7 +51,7 @@ function AccomodationSearch({alojamientos}) {
           <hr className="division-filter-line" />
           <div>
             <h4>Filtros Populares</h4>
-            <PopularFilters/>
+            <PopularFilters filtrar={filtrar} />
           </div>
           <hr className="division-filter-line" />
           <div className="ubicacion-input-container">

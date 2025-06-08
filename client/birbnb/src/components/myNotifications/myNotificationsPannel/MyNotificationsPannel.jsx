@@ -20,7 +20,7 @@ function MyNotificationPannel(){
                     <MyNotificationCard/>
                     <MyNotificationCard/>
                     <MyNotificationCard/>
-                </div>                
+                </div>
             </div>
         </div>
     );
