@@ -30,9 +30,6 @@ function AccomodationSearchScreen() {
       for(let propiedad in filtrosParametro) {
         filtrosAux[propiedad] = filtrosParametro[propiedad]
       }
-      
-      console.log("Enviando filtros")
-      console.log(filtrosAux)
       setFiltros(filtrosAux)
     }
     
@@ -86,7 +83,7 @@ function AccomodationSearchScreen() {
       findData();
     }, [filtros]);
     
-  return (
+  return ( // antes de retornar la vista, esperamos con un spinner a que se carguen los datos de findDataToShow
     <div className="accomodation-search-screen">
       {!preciosCargados ? (
       <div style={{ display: "flex", justifyContent: "center", marginTop: "2rem" }}>
