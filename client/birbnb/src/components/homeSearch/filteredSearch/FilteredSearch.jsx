@@ -5,31 +5,61 @@ import './FilteredSearch.css'
 import { FaMapMarkerAlt, FaCalendarDay, FaMale } from "react-icons/fa"
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
+import findLocationByMapBox from "../../../services/mapBoxService.js"
+import { SearchBox } from '@mapbox/search-js-react';
 
 function FilteredSearch({ filtradoPor }) {
   const navigate = useNavigate();
-  const [destino, setDestino] = useState('');
+  const [ubicacion, setUbicacion] = useState('');
   const [fechas, setFechas] = useState([]);
   const [cantHuespedes, setHuespedes] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault()
+
     filtradoPor({  // le mando los filtros al servicio, o no si no hay filtros
-      // destino: destino || null, LO DEJO COMENTADO PORQUE HAY QUE DEFINIR EL PARSEO DEL INPUT A UN PAIS, CIUDAD, DIRECCION
-      fechas: fechas? fechas.map(f => f.toISOString()) : null,
+      ubicacion: ubicacion ? ubicacion : null,
+      fechas: fechas ? fechas.map(f => f.toISOString()) : null,
       cantHuespedes: cantHuespedes,
     })
     navigate('/accommodationSearch');
   }
 
+  const handleUbicacionOnChange = (res) => {
+    const lugar = res
+
+    const nuevaCiudad = lugar.features[0]?.properties?.context?.place?.name ?? null;
+    const nuevaCalle = lugar.features[0]?.properties?.context?.street?.name ?? null;
+    const nuevaAltura = lugar.features[0]?.properties?.context?.address?.address_number ?? null;
+
+  const nuevaUbi = {
+    pais: lugar.features[0]?.properties?.context?.country?.name ?? null,
+    ciudad: nuevaCiudad,
+    calle: nuevaCalle,
+    altura: nuevaAltura
+  };
+
+    if (lugar) {
+      setUbicacion(nuevaUbi);
+    }
+  }
+
   return (
     <form action="" className='filtered-search-container' onSubmit={handleSubmit}>
 
-      <div className="filtered-search-element">
-        <FaMapMarkerAlt className="fa-icons" />
-        <Input placeholder="Argentina, Buenos Aires "
-          value={destino}
-          onChange={(e) => setDestino(e.target.value)}
+      <div className="filtered-search-locationBox">
+        {/*<FaMapMarkerAlt className="fa-icons" />*/}
+        <SearchBox
+          theme={{
+            variables: {
+              borderRadius: '8px',
+              minWidth: '20px'
+            }
+          }}
+          placeholder='Ubicación'
+          accessToken='pk.eyJ1Ijoib3NvZWYiLCJhIjoiY21icGZuOTY4MDRibzJrcTQ0dzZjY2FrZyJ9.EP9fmcdY71yIew2yVbw3Jw'
+          value={ubicacion.name}
+          onRetrieve={(res) => {handleUbicacionOnChange(res)}}
         />
       </div>
 
@@ -38,7 +68,7 @@ function FilteredSearch({ filtradoPor }) {
         <DatePicker.RangePicker placeholder={["Desde", "Hasta"]} suffixIcon={null}
           value={fechas}
           onChange={(values) => setFechas(values)}
-            />
+        />
       </div>
 
       <div className="filtered-search-element">

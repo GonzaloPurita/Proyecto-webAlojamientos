@@ -9,10 +9,10 @@ function Header() {
                 <ul className="header-list">
                     <li className="header-list-element"><Link to="/">Publicar Alojamiento</Link></li>
                     <li className="header-list-element"><Link href="/">Ayuda</Link></li>
-                    <li className="header-list-element"><Link to="/bookings">Mis reservas</Link></li>
+                    <li className="header-list-element"><Link to="/booking">Mis reservas</Link></li>
                     <li className="header-list-element"><Link href="/">Iniciar Sesión</Link></li>
-                    <li className="header-list-element"><Link to="/"><i className='bx  bx-bell'></i> </Link></li>
-                </ul>          
+                    <li className="header-list-element"><Link to="/notifications"><i className='bx  bx-bell'></i> </Link></li>
+                </ul>       
             </nav>
         </div>
     )

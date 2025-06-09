@@ -10,34 +10,23 @@ function AccomodationSearchScreen() {
     const[alojamientos, setAlojamientos] = useState([]);
     const[filtros, setFiltros] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
-    
-
-    /*
-    filtros {
-      ubicacion: "sdaddsa"
-      cantHuespedes: "10"
-      fechaInicio
-      fechaFin
-    }
-    */
+    const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
+      alojamientoConMenorPrecio: null,
+      alojamientoConMayorPrecio: null
+    });
+    const [preciosCargados, setPreciosCargados] = useState(false);
 
     const filtradoPor = (filtrosParametro) => {
-      // Traigo mis filtros
-      let filtrosAux = { ...filtros} // Nuevo puntero copia de mis filtros (copia de los filtros actuales)
-      
-      // agrego los filtros que vienen como parametro a mis filtros, recorriendo
-      // Si el filtro es null no lo agrego
+
+      let filtrosAux = { ...filtros} // copia de los filtros actuales
+      // agrego los filtros que vienen como parametro a mis filtros, recorriendolos
+      // Si el filtro es null no se agrega
       for(let propiedad in filtrosParametro) {
         filtrosAux[propiedad] = filtrosParametro[propiedad]
       }
       setFiltros(filtrosAux)
     }
     
-    const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
-      alojamientoConMenorPrecio: null,
-      alojamientoConMayorPrecio: null
-    });
-    const [preciosCargados, setPreciosCargados] = useState(false);
 
     useEffect(() => {
       const findDataToShow = async () => {
@@ -54,7 +43,7 @@ function AccomodationSearchScreen() {
             alojamientoConMayorPrecio
           })
         } catch (err) {
-          console.error(err); //TODO: Error handler?
+          console.error(err); //TODO: Error handler
         }
         finally {
           setPreciosCargados(true);
@@ -62,7 +51,7 @@ function AccomodationSearchScreen() {
       }
       
       findDataToShow();
-    }, []);
+    }, []); // se ejecuta una sola vez cuando el componente se monta
     
     const [cantAlojamientos, setCantAlojamientos] = useState(0);
     // ejecuta cada vez que se actualizan los filtros
@@ -74,7 +63,7 @@ function AccomodationSearchScreen() {
           setCantAlojamientos(alojamientosData.length)
           setAlojamientos(alojamientosData)
         } catch (err) {
-          console.error(err); //TODO: Error handler?
+          console.error(err); //TODO: Error handler
         } finally {
           setIsLoading(false);
         }
@@ -91,7 +80,10 @@ function AccomodationSearchScreen() {
       </div>
     ) : (
       <>
-        <AccommodationSearchBar filtradoPor={filtradoPor}/>
+        <div className="accomodation-search-bar-container">
+          <AccommodationSearchBar filtradoPor={filtradoPor}/>
+        </div>
+        <div className="contenedor-accomodation-search">
           <AccomodationSearch
             alojamientos={alojamientos}
             filtradoPor={filtradoPor}
@@ -99,6 +91,7 @@ function AccomodationSearchScreen() {
             isLoading={isLoading}
             AlojamientosConPrecios={AlojamientosConPrecios}
           />
+        </div>
         </>
       )}
     </div>

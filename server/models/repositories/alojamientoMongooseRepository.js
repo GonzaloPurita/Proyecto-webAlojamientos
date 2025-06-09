@@ -15,7 +15,6 @@ async findAll(filtros = {}, pageNum = 0, limit = 20) {
     //se agrega la paginacion
     etapas.push({ $skip: offset });
     etapas.push({ $limit: limit });
-
     const alojamientos = await this.model.aggregate(etapas); //aggregate agarra un array de etapas y realiza la operacion de cada una
 
     return alojamientos;

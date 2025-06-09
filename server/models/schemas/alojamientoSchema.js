@@ -108,8 +108,8 @@ const alojamientoSchema = new mongoose.Schema({
             path: {
                 type: String,
                 trim: true,
-                required: true,
-                match: [/^.*\.(jpg|jpeg|png|webp)$/i, '¡El archivo debe ser una imagen válida!'] // Consideramos que 
+                required: true//,
+                //match: [/^.*\.(jpg|jpeg|png|webp)$/i, '¡El archivo debe ser una imagen válida!'] // Consideramos que 
             }
         }
     }]

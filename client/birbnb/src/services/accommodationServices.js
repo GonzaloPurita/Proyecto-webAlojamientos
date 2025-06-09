@@ -2,6 +2,12 @@ import axios from 'axios'
 import alojamientos from '../mocks/alojamientos.js'
 
 export const getAllAccommodations = async (filtros) => {
+    /* ubicacion = {
+      calle:
+      altura:
+      ciudad:
+      pais:
+    } */
     let queryParams = createQueryParams(filtros)
     const ruta = `http://localhost:3000/alojamientos` + queryParams
     console.log("Llamando al back con ruta")
@@ -37,9 +43,8 @@ function createQueryParams(filtros) {
                         i++
                     }
                 }
-                else if (filtro === "ubicacion") {
+                else if (filtro === "coordenadas") {
                     if (filtros[filtro].latitud !== null || filtros[filtro].longitud !== null) {
-                        console.log("Entré")
                         let j = 0
                         for (let coordenada in filtros[filtro]) {
                             if (filtros[filtro][coordenada] !== null && filtros[filtro][coordenada] !== "") {
@@ -75,6 +80,27 @@ function createQueryParams(filtros) {
                         if (rangoFechas === 1) queryParams += ("fechaFin" + "=" + filtros[filtro][rangoFechas])
                         j++
                         i++
+                    }
+                }
+                    /* ubicacion = {
+                        calle:
+                        altura:
+                        ciudad:
+                        pais:
+                    } */
+                else if (filtro === "ubicacion") {
+                    if (filtros[filtro].pais !== null) {
+                        let j = 0
+                        for (let atributoUbicacion in filtros[filtro]) {
+                            if (filtros[filtro][atributoUbicacion] !== null && filtros[filtro][atributoUbicacion] !== "") {
+                                if (j !== 0) {
+                                    queryParams += "&"
+                                }
+                                queryParams += (atributoUbicacion + "=" + filtros[filtro][atributoUbicacion])
+                                j++
+                                i++
+                            }
+                        }
                     }
                 }
 

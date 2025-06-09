@@ -80,6 +80,8 @@
 }
 
 .accomodation-image-containerHorizontal {
+  display: flex;
+  align-items: center;
   padding: 2% 0 2% 2%;
   width: 25%;
 }

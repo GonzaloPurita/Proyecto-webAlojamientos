@@ -47,3 +47,10 @@
 .fa-icons{
     color: var(--gris);
 }
+
+.filtered-search-locationBox {
+  width: 350px;
+  height: 48px;
+  margin-top: 10px;
+  
+}

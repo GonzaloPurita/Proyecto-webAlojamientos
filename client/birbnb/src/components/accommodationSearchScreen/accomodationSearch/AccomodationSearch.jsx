@@ -9,7 +9,7 @@ import { Spinner } from "react-bootstrap";
 function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoading, AlojamientosConPrecios }) {
   const [filtros, setFiltros] = useState({
     caracteristicas: null,
-    ubicacion: {
+    coordenadas: {
       latitud: null,
       longitud: null
     }
@@ -24,7 +24,6 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
   useEffect(() => {
     setCurrentPage(1); // se vuelve a la primera pagina cuando aplicamos nuevos filtros
   }, [alojamientos]);
-
 
 
   const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche
@@ -42,23 +41,22 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
   const handleChangeLatitud = (event) => {
     let ubiAGuardar = {
       latitud: event.target.value,
-      longitud: filtros.ubicacion.longitud
+      longitud: filtros.coordenadas.longitud
     }
-    filtrar({ ubicacion: ubiAGuardar })
+    filtrar({ coordenadas: ubiAGuardar })
   }
 
   const handleChangeLongitud = (event) => {
     let ubiAGuardar = {
-      latitud: filtros.ubicacion.latitud,
+      latitud: filtros.coordenadas.latitud,
       longitud: event.target.value
     }
-    filtrar({ ubicacion: ubiAGuardar })
+    filtrar({ coordenadas: ubiAGuardar })
   }
 
   const handleChangeSlider = (event) => {
     filtrar({ rangoPrecios: event })
   }
-
 
   return (
     <>
@@ -73,7 +71,7 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
               <Slider className="accommodation-search-price-slider"
                 range
                 draggableTrack
-                defaultValue={[{ precioMinimo }, { precioMaximo }]}
+                defaultValue={[precioMinimo, precioMaximo]}
                 min={precioMinimo}
                 max={precioMaximo}
                 step={10}
@@ -105,7 +103,7 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
               <div><Spinner /></div>
             ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
               <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
-            ) : (
+            ) : ( // sino muestra los alojamientos encontrados
               <AccommodationCarouselHorizontal alojamientos={alojamientosPagina} />
             )}
             <Pagination

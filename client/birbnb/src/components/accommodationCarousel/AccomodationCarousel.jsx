@@ -26,7 +26,7 @@ function AccommodationCarousel({title}) {
   return (
     <div className="accommodations-carousel">
       <h2>{title}</h2>
-      <Carousel arrows={true}>
+      <Carousel arrows={true} autoplay={true} autoplaySpeed={3000}> {/* preguntar por que avanzar cada vez mas rapido el carousel */}
         {slides.map((grupo, index) => (
           <div key={index} className="accommodations-group">
             <Row gutter={5} justify="center" align="stretch">

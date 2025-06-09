@@ -6,7 +6,7 @@ class Foto {
     
     constructor (descripcion, path) {
         esNoNuloNiUndefined(this.constructor.name, path, descripcion)
-        esPathValido(this.constructor.name, path)
+        //esPathValido(this.constructor.name, path)
         this.descripcion = descripcion
         this.path = path
     }
