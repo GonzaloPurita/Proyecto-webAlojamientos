@@ -1,7 +1,7 @@
 import axios from 'axios'
 import alojamientos from '../mocks/alojamientos.js'
 
-export const getAllAccommodations = async(filtros) => {
+export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
     const ruta = `http://localhost:3000/alojamientos` + queryParams
     console.log("Llamando al back con ruta")
@@ -16,20 +16,21 @@ export const getAllAccommodations = async(filtros) => {
 }
 
 function createQueryParams(filtros) {
+    //console.log("me llegan estos parametros: "+  Object.keys(filtros))
     let queryParams = ""
-    if(filtros !== null) {
+    if (filtros !== null) {
         queryParams = "?";
         let i = 0
-        for(let filtro in filtros) {
-            if(filtros[filtro] !== null) {
-                if(i!==0) {
+        for (let filtro in filtros) {
+            if (filtros[filtro] !== null) {
+                if (i !== 0) {
                     queryParams += "&";
                 }
-                
-                if(filtro === "caracteristicas") {
+
+                if (filtro === "caracteristicas") {
                     let j = 0
-                    for(let caracteristica = 0; caracteristica<filtros[filtro].length; caracteristica++) {
-                        if(j!==0) {
+                    for (let caracteristica = 0; caracteristica < filtros[filtro].length; caracteristica++) {
+                        if (j !== 0) {
                             queryParams += "&"
                         }
                         queryParams += ("caracteristicas" + "=" + filtros[filtro][caracteristica])
@@ -37,13 +38,13 @@ function createQueryParams(filtros) {
                         i++
                     }
                 }
-                else if(filtro === "ubicacion") {
-                    if(filtros[filtro].latitud !== null || filtros[filtro].longitud !== null) {
+                else if (filtro === "ubicacion") {
+                    if (filtros[filtro].latitud !== null || filtros[filtro].longitud !== null) {
                         console.log("Entré")
                         let j = 0
-                        for(let coordenada in filtros[filtro]) {
-                            if(filtros[filtro][coordenada] !== null && filtros[filtro][coordenada] !== "") {
-                                if(j!==0) {
+                        for (let coordenada in filtros[filtro]) {
+                            if (filtros[filtro][coordenada] !== null && filtros[filtro][coordenada] !== "") {
+                                if (j !== 0) {
                                     queryParams += "&"
                                 }
                                 queryParams += (coordenada + "=" + filtros[filtro][coordenada])
@@ -53,26 +54,38 @@ function createQueryParams(filtros) {
                         }
                     }
                 }
-                else if(filtro === "rangoPrecios") {
+                else if (filtro === "rangoPrecios") {
                     let j = 0
-                    for(let precio = 0; precio<filtros[filtro].length; precio++) {
-                        if(j!==0) {
+                    for (let precio = 0; precio < filtros[filtro].length; precio++) {
+                        if (j !== 0) {
                             queryParams += "&"
                         }
-                        if(precio === 0) queryParams += ("precio_gt" + "=" + filtros[filtro][precio])
-                        if(precio === 1) queryParams += ("precio_lt" + "=" + filtros[filtro][precio])
+                        if (precio === 0) queryParams += ("precio_gt" + "=" + filtros[filtro][precio])
+                        if (precio === 1) queryParams += ("precio_lt" + "=" + filtros[filtro][precio])
                         j++
                         i++
                     }
                 }
+                else if (filtro === "fechas") {
+                    let j = 0
+                    for (let rangoFechas = 0; rangoFechas < filtros[filtro].length; rangoFechas++) {
+                        if (j !== 0) {
+                            queryParams += "&"
+                        }
+                        if (rangoFechas === 0) queryParams += ("fechaInicio" + "=" + filtros[filtro][rangoFechas])
+                        if (rangoFechas === 1) queryParams += ("fechaFin" + "=" + filtros[filtro][rangoFechas])
+                        j++
+                        i++
+                    }
+                }
+
                 else {
                     queryParams += (filtro + "=" + filtros[filtro])
                     i++
                 }
             }
-        }   
+        }
     }
-    if(queryParams === "?") return ""
+    if (queryParams === "?") return ""
     return queryParams
 }
-

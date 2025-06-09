@@ -1,21 +1,25 @@
 import { alojamientoModel } from "../schemas/alojamientoSchema.js";
 import QueryFilterFactory from "../utils/queryParamsFactory.js"
+import {RangoFechas} from "../entities/rangoFechas.js"
 
 export class AlojamientoMongooseRepository {
   constructor() {
     this.model = alojamientoModel;
   }
 
-  async findAll(filtros = {}, pageNum = 0, limit = 20) {
-    const query = new QueryFilterFactory(filtros).crear()// El query es para transformar los filtros en valores "legibles" (planos) para mongoose
+async findAll(filtros = {}, pageNum = 0, limit = 20) {
+    const etapas = new QueryFilterFactory(filtros).crear(); // se crean los etapas para filtrar
+
     const offset = (pageNum - 1) * limit;
 
-    return await this.model
-      .find(query)
-      .skip(offset)
-      .limit(limit)
-      .populate("reservas").populate("anfitrion");
-  }
+    //se agrega la paginacion
+    etapas.push({ $skip: offset });
+    etapas.push({ $limit: limit });
+
+    const alojamientos = await this.model.aggregate(etapas); //aggregate agarra un array de etapas y realiza la operacion de cada una
+
+    return alojamientos;
+}
 
   async findById(id) {
     const alojamiento = await this.model.findById(id).populate("reservas").populate("anfitrion");

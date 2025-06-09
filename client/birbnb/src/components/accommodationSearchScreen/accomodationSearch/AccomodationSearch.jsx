@@ -60,9 +60,9 @@ function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoad
               <Slider className="accommodation-search-price-slider"
                 range
                 draggableTrack
-                defaultValue={[precioMinimo, precioMaximo]}
-                min={0}
-                max={1000}
+                defaultValue={[{precioMinimo}, {precioMaximo}]}
+                min={precioMinimo}
+                max={precioMaximo}
                 step={10}
                 onChange={handleChangeSlider}
               />
