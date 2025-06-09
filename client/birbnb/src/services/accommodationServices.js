@@ -16,7 +16,6 @@ export const getAllAccommodations = async (filtros) => {
 }
 
 function createQueryParams(filtros) {
-    //console.log("me llegan estos parametros: "+  Object.keys(filtros))
     let queryParams = ""
     if (filtros !== null) {
         queryParams = "?";
