@@ -1,12 +1,12 @@
- import "./AccomodationSearch.css";
+import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
 import PopularFilters from "./popularFilters/PopularFilters.jsx";
 import { Pagination } from "antd";
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Spinner } from "react-bootstrap";
 
-function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoading, AlojamientosConPrecios}) {
+function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoading, AlojamientosConPrecios }) {
   const [filtros, setFiltros] = useState({
     caracteristicas: null,
     ubicacion: {
@@ -15,8 +15,21 @@ function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoad
     }
   });
 
+  //logica para el paginado
+  const [currentPage, setCurrentPage] = useState(1);
+  const alojamientosPorPagina = 4;
+  const indexInicio = (currentPage - 1) * alojamientosPorPagina;
+  const indexFin = indexInicio + alojamientosPorPagina;
+  const alojamientosPagina = alojamientos.slice(indexInicio, indexFin);
+  useEffect(() => {
+    setCurrentPage(1); // se vuelve a la primera pagina cuando aplicamos nuevos filtros
+  }, [alojamientos]);
+
+
+
   const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche
   const precioMaximo = AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche
+
 
   const filtrar = (filtro) => {
     // Guardo en filtrosAux las propiedades de mis filtros actuales y las propiedades del filtro a agregar
@@ -24,26 +37,26 @@ function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoad
 
     setFiltros(filtrosAux)
     filtradoPor(filtrosAux)
-  }  
+  }
 
   const handleChangeLatitud = (event) => {
     let ubiAGuardar = {
       latitud: event.target.value,
       longitud: filtros.ubicacion.longitud
     }
-    filtrar({ubicacion: ubiAGuardar})
+    filtrar({ ubicacion: ubiAGuardar })
   }
-  
+
   const handleChangeLongitud = (event) => {
     let ubiAGuardar = {
       latitud: filtros.ubicacion.latitud,
       longitud: event.target.value
     }
-    filtrar({ubicacion: ubiAGuardar})
+    filtrar({ ubicacion: ubiAGuardar })
   }
 
   const handleChangeSlider = (event) => {
-    filtrar({rangoPrecios: event})
+    filtrar({ rangoPrecios: event })
   }
 
 
@@ -53,14 +66,14 @@ function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoad
         <aside className="filters-container">
           <h3>Filtrar por</h3>
           <hr className="division-filter-line" />
-            <h4>Tu presupuesto (por noche)</h4>
-            <h5>${precioMinimo} - ${precioMaximo} +</h5>
+          <h4>Tu presupuesto (por noche)</h4>
+          <h5>${precioMinimo} - ${precioMaximo} +</h5>
           <div className="slider-container">
             <div className="slider-input-container">
               <Slider className="accommodation-search-price-slider"
                 range
                 draggableTrack
-                defaultValue={[{precioMinimo}, {precioMaximo}]}
+                defaultValue={[{ precioMinimo }, { precioMaximo }]}
                 min={precioMinimo}
                 max={precioMaximo}
                 step={10}
@@ -76,8 +89,8 @@ function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoad
           <hr className="division-filter-line" />
           <div className="ubicacion-input-container">
             <h4>Ubicación</h4>
-            <Input placeholder="-51.745560" className="ubicacion-input" onChange = {handleChangeLatitud}/>
-            <Input placeholder="-58.746309" className="ubicacion-input" onChange = {handleChangeLongitud}/>
+            <Input placeholder="-51.745560" className="ubicacion-input" onChange={handleChangeLatitud} />
+            <Input placeholder="-58.746309" className="ubicacion-input" onChange={handleChangeLongitud} />
           </div>
         </aside>
         <div className="accomodation-search-results-container">
@@ -93,9 +106,14 @@ function AccomodationSearch({alojamientos, filtradoPor, cantAlojamientos, isLoad
             ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
               <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
             ) : (
-              <AccommodationCarouselHorizontal alojamientos={alojamientos}/>
+              <AccommodationCarouselHorizontal alojamientos={alojamientosPagina} />
             )}
-            <Pagination/>
+            <Pagination
+              current={currentPage}
+              pageSize={alojamientosPorPagina}
+              total={alojamientos.length}
+              onChange={(page) => setCurrentPage(page)}
+            />
           </div>
         </div>
       </div>
