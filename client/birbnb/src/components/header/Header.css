@@ -1,0 +1,82 @@
+:root {
+    --azul-oscuro:#003580;
+    --celeste:#009FE3;
+    --amarillo:#FEBA02;
+    --verdeOscuro:#006600;
+    --gris:#979797;
+    --grisOscuro:#555555;
+    --blanco:#F2F6FA;
+    --negro: #000000;
+    --rojo: #FF0000;
+    --letra:'Albert Sans', sans-serif;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    background-color: var(--azul-oscuro);
+    height: 80px;
+    margin: 0;
+}
+
+.header-list-element{
+    color: var(--blanco);
+    margin: 0px 80px;
+    white-space: nowrap;
+}
+
+a {
+    text-decoration: none;
+    color: var(--blanco);
+}
+
+.header-list {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    list-style-type: none;
+    color: var(--blanco);
+
+}
+
+.logo{
+    color: var(--blanco);
+    height: 60%;
+    margin-left: 65px;
+}
+
+.user-dropdown {
+  position: relative;
+}
+
+.user-email {
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 8px;
+  z-index: 1000;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+.dropdown-menu button:hover {
+  background-color: #f0f0f0;
+}
