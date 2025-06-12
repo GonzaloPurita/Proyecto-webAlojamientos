@@ -1,4 +1,4 @@
-import "./PopularFilters.css"
+import "./popularFilters.css"
 import Filter from "./Filter.jsx"
 import { useState } from "react";
 

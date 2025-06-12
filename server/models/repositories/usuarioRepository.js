@@ -9,17 +9,29 @@ export class UsuarioRepository {
         return await this.model.findById(id)
     }
 
+    async findByEmail(email) {
+        return await this.model.findOne({ email: email }).select('+password');
+    }
+
     async save(usuario) {
-        const query = usuario.id ? {_id: usuario.id} : {_id: new this.model()._id}
+        const query = usuario.id ? { _id: usuario.id } : { _id: new this.model()._id };
+
+        const data = {
+            nombre: usuario.nombre,
+            email: usuario.email,
+            tipo: usuario.tipo,
+            password: usuario.password //TODO: Asegurarse que venga hasheada desde el service
+        };
+
         return await this.model.findOneAndUpdate(
-            query, // Trae el id nuevo o a buscar
-            usuario,
+            query,
+            data,
             {
-                new: true, // Hace que devuelva el objeto actualizado o nuevo
-                runValidators: true, // Hace que corra las validaciones del Schema
-                upsert: true // UPdate + inSERT => Actualiza si existe, crea si no existe
+                new: true,
+                runValidators: true,
+                upsert: true
             }
-        )
+        );
     }
 
 }
@@ -31,5 +43,6 @@ function mapToUsuario(dataObjects) {
 function toUsuario(data) {
   const huesped = new Usuario(data.nombre, data.email, data.tipo)
   huesped.id = data.id
+  huesped.password = data.password;
   return huesped
 }
