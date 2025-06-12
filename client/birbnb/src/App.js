@@ -8,11 +8,16 @@ import Layout from "./components/layout/Layout.jsx"
 import AccomodationScreen from "./components/accommodationScreen/AccommodationScreen.jsx"
 import BookingScreen from './components/bookingScreen/BookingScreen.jsx'
 import MyNotifications from './components/myNotifications/MyNotifications.jsx'
+import AuthView from './components/auth/AuthView.jsx'
+
+import RegisterView from './components/registerView/RegisterView.jsx'
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+         <Route path='/auth/login' element={<AuthView />} />
+         <Route path='/auth/register' element={<RegisterView />} />
         <Route path='/' element={<Layout />}>
           <Route index element={<HomeScreen />} />
           <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
@@ -22,6 +27,8 @@ function App() {
           <Route path='/myAccommodations' element={<MyAccomodations />} />
           <Route path='/booking' element={<BookingScreen />} />
           <Route path='/notifications' element={<MyNotifications />} />
+          
+         
           {/*<Route path='/myBookings' element={<Bookings />} />*/}
         </Route>
       </Routes>

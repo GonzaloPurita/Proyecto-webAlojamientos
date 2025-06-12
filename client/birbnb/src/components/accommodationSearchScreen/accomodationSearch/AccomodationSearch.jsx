@@ -1,6 +1,6 @@
 import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
-import PopularFilters from "./popularFilters/PopularFilters.jsx";
+import PopularFilters from "./popularFilters/popularFilters.jsx";
 import { Pagination } from "antd";
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { useState, useEffect } from "react";
