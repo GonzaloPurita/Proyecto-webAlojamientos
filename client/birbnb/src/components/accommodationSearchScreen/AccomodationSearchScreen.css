@@ -1,0 +1,15 @@
+.accomodation-search-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contenedor-accomodation-search{
+    position: relative;
+    z-index: 1;
+}
+
+.accomodation-search-bar-container{
+    position: relative;
+    z-index: 10;
+}

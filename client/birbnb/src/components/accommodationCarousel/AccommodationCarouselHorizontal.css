@@ -1,0 +1,29 @@
+/* AccommodationCarouselHorizontal.css */
+.accommodations-carouselHorizontal {
+  padding-left: 2%;
+  padding-right: 2%;
+}
+
+.accommodations-carouselHorizontal .ant-carousel .slick-slide {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  height: auto !important;
+}
+
+.accommodations-carouselHorizontal .ant-carousel .slick-dots {
+  bottom: -30px;
+}
+
+.accommodations-carouselHorizontal .ant-carousel .slick-slide > div {
+  width: 100%;
+}
+
+.accommodation-item {
+  margin-bottom: 20px;
+}
+
+.accomodationHorizontal-column-container {
+  width: 100%;
+  margin-bottom: 2px;
+}

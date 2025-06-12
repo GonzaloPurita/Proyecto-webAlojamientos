@@ -1,0 +1,75 @@
+.accommodation-card {
+  position: relative;
+  border: 1px solid var(--gris);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  height: 500px; /* era 600px era 110% */
+  width: 300px;
+  box-sizing: border-box;
+}
+
+.accommodation-image-container{
+  width: 70%;
+  align-self: center;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 5px;
+}
+
+.accommodation-card-location {
+  font-family: var(--letra);
+  width: 250px;
+  margin-top: 0px;
+}
+
+.accommodation-card-location span {
+  margin-right: 6px;
+  margin-left: 12px;
+  font-size: 14px;
+}
+
+.accommodation-card h5 {
+  font-family: var(--letra);
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--grisOscuro);
+  margin-bottom: 2px;
+  margin-top: 3px;
+  margin-left: 12px;
+  padding-top: 0%;
+  gap: 0;
+  white-space: nowrap;
+  overflow: hidden;         
+  text-overflow: ellipsis;  
+}
+
+.accommodation-card-price {
+  font-family: var(--letra);
+  font-size: 25px;
+  text-align: right;
+  margin-right: 25px;
+  margin-top: auto;
+}
+
+.accommodation-card-name {
+  font-family: var(--letra);
+  color: var(--azul-oscuro);
+  font-size: 22px;
+  gap: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; 
+  justify-self: center;
+  margin: 0;
+}
+
+.accommodation-card-name-container{
+  width: 250px;
+  text-align: left;
+  margin-left: 7%;
+  padding-bottom: 0%;
+  margin-bottom: 0px;
+}
+
+
