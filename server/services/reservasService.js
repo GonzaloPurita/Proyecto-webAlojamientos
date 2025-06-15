@@ -24,8 +24,9 @@ export class ReservaService {
     const limitNum = Math.min(Math.max(Number(limit), 1), 100)
 
     let reservas = await this.reservasRepository.findByPage(pageNum, limitNum, parametrosCriterios) 
+    reservas = reservas || []
     if(reservas.length == 0) {
-      throw new NotFoundError("¡Reservas no encontradas!")
+      return null
     }
     const total = await this.reservasRepository.countAll()  // total de reservas en la base de datos
     const total_pages = Math.ceil(total / limitNum)  // total de paginas a mostrar
@@ -42,6 +43,9 @@ export class ReservaService {
 
   async findById(id) {
     const reserva = await this.reservasRepository.findById(id);
+    if(!reserva) {
+      return null
+    }
     validarEncontrado(reserva, "reserva", id)
     return toDTO(reserva);
   }

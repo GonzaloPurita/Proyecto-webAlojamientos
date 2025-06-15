@@ -9,6 +9,8 @@
     --negro: #000000;
     --rojo: #FF0000;
     --letra:'Albert Sans', sans-serif;
+    --mediaQuerieTablet: 1100px;
+    --mediaQuerieCelular: 480px;
 }
 
 .header-container {

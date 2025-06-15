@@ -1,16 +1,16 @@
-import alojamientos from "../../mocks/alojamientos";
+import alojamientos from "../../mocks/alojamientos.js";
 import usuario from "../../mocks/usuarios.js";
-import AccommodationCard from "../accommodationCard/AccommodationCard";
+import AccommodationCard from "../../components/accommodationCard/AccommodationCard.jsx";
 import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css"
-import UserData from "./userData/UserData.jsx";
-import PasosReserva from "./pasosReserva/PasosReserva.jsx";
+import UserData from "../../components/userData/UserData.jsx";
+import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
 
 function BookingScreen() {
   const alojamiento = alojamientos[0]
   const usuario1 = usuario
   return (
-    <div>
+    <div className="booking-screen-container">
       <PasosReserva />
       <hr className="division-line" />
       <div className="booking-main-container">
@@ -32,7 +32,6 @@ function BookingScreen() {
               <p>Tu habitación estará lista para el check-in a las <strong>16:00</strong></p>
             </div>
           </div>
-          <button className="boton-reserva">Reservar</button>
         </div>
         
       </div>
@@ -41,3 +40,4 @@ function BookingScreen() {
 }
 
 export default BookingScreen
+

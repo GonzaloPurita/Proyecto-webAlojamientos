@@ -17,7 +17,6 @@ function AccomodationSearchScreen() {
     const [preciosCargados, setPreciosCargados] = useState(false);
 
     const filtradoPor = (filtrosParametro) => {
-
       let filtrosAux = { ...filtros} // copia de los filtros actuales
       // agrego los filtros que vienen como parametro a mis filtros, recorriendolos
       // Si el filtro es null no se agrega
@@ -27,11 +26,12 @@ function AccomodationSearchScreen() {
       setFiltros(filtrosAux)
     }
     
-
+    const [totalDeAlojamientos, setTotalDeAlojamientos] = useState(0);
     useEffect(() => {
       const findDataToShow = async () => {
         try {
           const alojamientosData = await getAllAccommodations()
+          setTotalDeAlojamientos(alojamientosData.length)
           const alojamientoConMenorPrecio = alojamientosData.reduce((alojamientoConMenorPrecio, alojamiento) => {
             return alojamiento.precioPorNoche < alojamientoConMenorPrecio.precioPorNoche ? alojamiento : alojamientoConMenorPrecio;
           })
@@ -85,11 +85,8 @@ function AccomodationSearchScreen() {
         </div>
         <div className="contenedor-accomodation-search">
           <AccomodationSearch
-            alojamientos={alojamientos}
-            filtradoPor={filtradoPor}
-            cantAlojamientos={cantAlojamientos}
-            isLoading={isLoading}
             AlojamientosConPrecios={AlojamientosConPrecios}
+            totalDeAlojamientos={totalDeAlojamientos}
           />
         </div>
         </>

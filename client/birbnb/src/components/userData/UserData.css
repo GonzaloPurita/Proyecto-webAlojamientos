@@ -1,0 +1,124 @@
+.usuario-data {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  border: 1px solid var(--gris);
+  border-radius: 8px;
+  background: var(--blanco);
+  width: 100%;
+  height: 500px;
+  padding-left: 10px;
+  font-family: var(--letra);
+}
+
+.intro-ingresoDato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.intro-ingresoDato h3 {
+  font-size: 20px;
+  margin-bottom: 0px;
+}
+
+.intro-ingresoDato p {
+  color: var(--verdeOscuro);
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.usuario-data p span {
+  color: var(--rojo);
+}
+
+.circulo {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--verdeOscuro);
+  color: var(--verdeOscuro);
+  background: var(--blanco);
+}
+
+.ingreso-datos-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 95%;
+  height: 40%;
+  padding-left: 10px;
+}
+
+.data-nombreYapellido {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  width: 100%;
+  margin-bottom: 5%;
+  font-size: 20px;
+}
+
+.data-nombre,
+.data-apellido {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 45%
+}
+
+.data-nombre {
+  margin-right: 5%;
+}
+
+.data-nombre input,
+.data-apellido input {
+  width: 100%;
+  padding: 5px;
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+  font-family: var(--letra);
+}
+
+.input-error {
+  border: 2px solid var(--rojo) !important;
+}
+
+.data-nombre label,
+.data-apellido label,
+.data-email label {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.data-email {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  font-size: 20px;
+  width: 100%;
+}
+
+.data-email input {
+  width: 80%;
+  padding: 5px;
+  border: 1px solid var(--gris);
+  border-radius: 4px;
+  font-family: var(--letra);
+}
+
+.data-email p {
+  font-size: 15px;
+  margin-top: 4px;
+  color: var(--gris-oscuro);
+}

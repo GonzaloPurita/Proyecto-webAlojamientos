@@ -5,8 +5,9 @@ import { Pagination } from "antd";
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { useState, useEffect } from "react";
 import { Spinner } from "react-bootstrap";
+import { getAllAccommodations } from "../../../services/accommodationServices.js";
 
-function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoading, AlojamientosConPrecios }) {
+function AccomodationSearch({ AlojamientosConPrecios, totalDeAlojamientos }) {
   const [filtros, setFiltros] = useState({
     caracteristicas: null,
     coordenadas: {
@@ -18,13 +19,26 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
   //logica para el paginado
   const [currentPage, setCurrentPage] = useState(1);
   const alojamientosPorPagina = 4;
-  const indexInicio = (currentPage - 1) * alojamientosPorPagina;
-  const indexFin = indexInicio + alojamientosPorPagina;
-  const alojamientosPagina = alojamientos.slice(indexInicio, indexFin);
-  useEffect(() => {
-    setCurrentPage(1); // se vuelve a la primera pagina cuando aplicamos nuevos filtros
-  }, [alojamientos]);
+  const [alojamientos, setAlojamientos] = useState([]);
+  const [cantAlojamientos, setCantAlojamientos] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
 
+  useEffect(() => {
+    const fetchAlojamientos = async () => {
+      setIsLoading(true);
+      const filtrosConPaginado = {page: currentPage, limit: alojamientosPorPagina, ...filtros };
+      const response = await getAllAccommodations(filtrosConPaginado);
+      
+      setAlojamientos(response || []); // Asegúrate que tu back responde { data, total }
+      setCantAlojamientos(response.length || 0);
+      setIsLoading(false);
+    };
+    fetchAlojamientos();
+  }, [filtros, currentPage]);
+
+  useEffect(() => {
+    setCurrentPage(1); // Vuelve a la primera página cuando cambian los filtros
+  }, [filtros]);
 
   const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche
   const precioMaximo = AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche
@@ -35,7 +49,7 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
     let filtrosAux = { ...filtros, ...filtro };
 
     setFiltros(filtrosAux)
-    filtradoPor(filtrosAux)
+    //filtradoPor(filtrosAux)
   }
 
   const handleChangeLatitud = (event) => {
@@ -104,12 +118,12 @@ function AccomodationSearch({ alojamientos, filtradoPor, cantAlojamientos, isLoa
             ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
               <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
             ) : ( // sino muestra los alojamientos encontrados
-              <AccommodationCarouselHorizontal alojamientos={alojamientosPagina} />
+              <AccommodationCarouselHorizontal alojamientos={alojamientos} />
             )}
             <Pagination
               current={currentPage}
               pageSize={alojamientosPorPagina}
-              total={alojamientos.length}
+              total={totalDeAlojamientos}
               onChange={(page) => setCurrentPage(page)}
             />
           </div>

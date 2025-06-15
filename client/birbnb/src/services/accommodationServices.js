@@ -2,12 +2,6 @@ import axios from 'axios'
 import alojamientos from '../mocks/alojamientos.js'
 
 export const getAllAccommodations = async (filtros) => {
-    /* ubicacion = {
-      calle:
-      altura:
-      ciudad:
-      pais:
-    } */
     let queryParams = createQueryParams(filtros)
     const ruta = `http://localhost:3000/alojamientos` + queryParams
     console.log("Llamando al back con ruta")
@@ -82,12 +76,6 @@ function createQueryParams(filtros) {
                         i++
                     }
                 }
-                    /* ubicacion = {
-                        calle:
-                        altura:
-                        ciudad:
-                        pais:
-                    } */
                 else if (filtro === "ubicacion") {
                     if (filtros[filtro].pais !== null) {
                         let j = 0

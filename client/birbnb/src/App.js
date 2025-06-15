@@ -5,8 +5,8 @@ import HomeScreen from "./components/homeScreen/HomeScreen.jsx"
 import AccomodationSearchScreen from "./components/accommodationSearchScreen/AccomodationSearchScreen.jsx"
 import MyAccomodations from "./components/myAccomodations/MyAccomodations.jsx"
 import Layout from "./components/layout/Layout.jsx"
-import AccomodationScreen from "./components/accommodationScreen/AccommodationScreen.jsx"
-import BookingScreen from './components/bookingScreen/BookingScreen.jsx'
+import AccomodationScreen from "./screens/accommodationScreen/AccommodationScreen.jsx"
+import BookingScreen from './screens/bookingScreen/BookingScreen.jsx'
 import MyNotifications from './components/myNotifications/MyNotifications.jsx'
 import AuthView from './components/auth/AuthView.jsx'
 
