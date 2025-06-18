@@ -18,7 +18,7 @@ function PaginacionCarouselHorizontal({ currentPage, setCurrentPage, total, limi
       <span style={{ margin: "0 12px" }}>
         Página {currentPage} de {totalPages}
       </span>
-      <button onClick={handleNext} disabled={currentPage === totalPages}>
+      <button onClick={handleNext} disabled={currentPage === totalPages || totalPages === 0}>
         Siguiente →
       </button>
     </div>
