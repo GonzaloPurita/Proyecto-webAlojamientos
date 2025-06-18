@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 import { Spinner } from "react-bootstrap";
 import { getAllAccommodations } from "../../../services/accommodationServices.js";
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
-
+import PaginacionCarouselHorizontal from "./PaginacionCarouselHorizontal.jsx";
 
 function AccomodationSearch({ AlojamientosConPrecios }) {
   const {
@@ -110,12 +110,19 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
             <AccommodationCarouselHorizontal alojamientos={alojamientos} />
           )}
 
-          <Pagination
+          <PaginacionCarouselHorizontal
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            total={totalDeAlojamientos}
+            limit={4}
+          />
+
+          {/* <Pagination
             current={currentPage}
             pageSize={4} // muy harcodeado (cambiarlo)
             total={totalDeAlojamientos}
             onChange={(page) => setCurrentPage(page)}
-            />
+            /> */}
         </div>
       </div>
     </div>

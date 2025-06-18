@@ -13,20 +13,21 @@ export const FiltrosProvider = ({ children }) => {
   const [totalDeAlojamientos, setTotalDeAlojamientos] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
-  const fetchAlojamientos = async (filtrosExtra = {}) => {
+  const fetchAlojamientos = async (/*filtrosExtra = {}*/) => {
     setIsLoading(true);
 
     const filtrosCompletos = {
       ...filtros,
-      ...filtrosExtra,
+      //...filtrosExtra,
       page: currentPage,
       limit
     };
 
     try {
-      const data = await getAllAccommodations(filtrosCompletos);
-      setAlojamientos(data);
-      setTotalDeAlojamientos(data.length);
+      const alojamientosConPagindo = await getAllAccommodations(filtrosCompletos);
+      setAlojamientos(alojamientosConPagindo);
+      const alojamientosSinPagindo = await getAllAccommodations({ ...filtros});
+      setTotalDeAlojamientos(alojamientosSinPagindo.length);
     } catch (err) {
       console.error("Error al obtener alojamientos:", err);
     } finally {
