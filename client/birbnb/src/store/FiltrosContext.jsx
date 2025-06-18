@@ -13,12 +13,11 @@ export const FiltrosProvider = ({ children }) => {
   const [totalDeAlojamientos, setTotalDeAlojamientos] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
 
-  const fetchAlojamientos = async (/*filtrosExtra = {}*/) => {
+  const fetchAlojamientos = async () => {
     setIsLoading(true);
 
     const filtrosCompletos = {
       ...filtros,
-      //...filtrosExtra,
       page: currentPage,
       limit
     };

@@ -17,20 +17,19 @@ function App() {
     <FiltrosProvider>
     <BrowserRouter>
       <Routes>
-         <Route path='/auth/login' element={<AuthView />} />
-         <Route path='/auth/register' element={<RegisterView />} />
+        <Route path='/auth/login' element={<AuthView />} />
+        <Route path='/auth/register' element={<RegisterView />} />
         <Route path='/' element={<Layout />}>
-          <Route index element={<HomeScreen />} />
-          <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
-          {/*<Route path='/accomodationSearch/title/booking'/>*/}
-          {/* TODO: Implementar ruta dinamica para alojamiento */}
-          <Route path='/accommodation' element={<AccomodationScreen />} />  {/*/:id*/}
-          <Route path='/myAccommodations' element={<MyAccomodations />} />
-          <Route path='/booking' element={<BookingScreen />} />
-          <Route path='/notifications' element={<MyNotifications />} />
-          
-         
-          {/*<Route path='/myBookings' element={<Bookings />} />*/}
+        <Route index element={<HomeScreen />} />
+        <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
+        {/*<Route path='/accomodationSearch/title/booking'/>*/}
+        {/* TODO: Implementar ruta dinamica para alojamiento */}
+        <Route path='/accommodation' element={<AccomodationScreen />} />  {/*/:id*/}
+        <Route path='/myAccommodations' element={<MyAccomodations />} />
+        <Route path='/booking' element={<BookingScreen />} />
+        <Route path='/notifications' element={<MyNotifications />} />
+        
+        {/*<Route path='/myBookings' element={<Bookings />} />*/}
         </Route>
       </Routes>
     </BrowserRouter>

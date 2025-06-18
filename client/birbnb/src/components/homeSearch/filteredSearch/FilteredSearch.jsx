@@ -1,6 +1,5 @@
 import { DatePicker } from 'antd'
 import { InputNumber } from 'antd'
-import { Input } from 'antd'
 import './FilteredSearch.css'
 import { FaMapMarkerAlt, FaCalendarDay, FaMale } from "react-icons/fa"
 import { useNavigate } from 'react-router-dom'
