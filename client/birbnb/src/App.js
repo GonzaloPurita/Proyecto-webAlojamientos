@@ -9,11 +9,12 @@ import AccomodationScreen from "./screens/accommodationScreen/AccommodationScree
 import BookingScreen from './screens/bookingScreen/BookingScreen.jsx'
 import MyNotifications from './components/myNotifications/MyNotifications.jsx'
 import AuthView from './components/auth/AuthView.jsx'
-
 import RegisterView from './components/registerView/RegisterView.jsx'
+import { FiltrosProvider } from "./store/FiltrosContext.jsx"
 
 function App() {
   return (
+    <FiltrosProvider>
     <BrowserRouter>
       <Routes>
          <Route path='/auth/login' element={<AuthView />} />
@@ -33,6 +34,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
+    </FiltrosProvider>
   )
 }
 

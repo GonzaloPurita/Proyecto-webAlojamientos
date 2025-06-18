@@ -3,28 +3,18 @@ import AccommodationSearchBar from "../accommodationSearchBar/AccommodationSearc
 import { getAllAccommodations } from "../../services/accommodationServices.js";
 import "./AccomodationSearchScreen.css";
 import { useEffect, useState } from "react";
-import alojamientosMocks from "../../mocks/alojamientos.js";
 import { Spinner } from "react-bootstrap";
+import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
 
 function AccomodationSearchScreen() {
+  const { filtros, filtradoPor } = useFiltrosContext();
     const[alojamientos, setAlojamientos] = useState([]);
-    const[filtros, setFiltros] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
       alojamientoConMenorPrecio: null,
       alojamientoConMayorPrecio: null
     });
     const [preciosCargados, setPreciosCargados] = useState(false);
-
-    const filtradoPor = (filtrosParametro) => {
-      let filtrosAux = { ...filtros} // copia de los filtros actuales
-      // agrego los filtros que vienen como parametro a mis filtros, recorriendolos
-      // Si el filtro es null no se agrega
-      for(let propiedad in filtrosParametro) {
-        filtrosAux[propiedad] = filtrosParametro[propiedad]
-      }
-      setFiltros(filtrosAux)
-    }
     
     const [totalDeAlojamientos, setTotalDeAlojamientos] = useState(0);
     useEffect(() => {
@@ -81,12 +71,12 @@ function AccomodationSearchScreen() {
     ) : (
       <>
         <div className="accomodation-search-bar-container">
-          <AccommodationSearchBar filtradoPor={filtradoPor}/>
+          <AccommodationSearchBar/>
         </div>
         <div className="contenedor-accomodation-search">
           <AccomodationSearch
             AlojamientosConPrecios={AlojamientosConPrecios}
-            totalDeAlojamientos={totalDeAlojamientos}
+            //totalDeAlojamientos={totalDeAlojamientos}
           />
         </div>
         </>

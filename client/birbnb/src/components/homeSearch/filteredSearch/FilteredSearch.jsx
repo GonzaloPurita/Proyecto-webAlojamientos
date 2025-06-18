@@ -7,8 +7,10 @@ import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import findLocationByMapBox from "../../../services/mapBoxService.js"
 import { SearchBox } from '@mapbox/search-js-react';
+import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 
-function FilteredSearch({ filtradoPor }) {
+function FilteredSearch() {
+  const { filtradoPor } = useFiltrosContext();
   const navigate = useNavigate();
   const [ubicacion, setUbicacion] = useState('');
   const [fechas, setFechas] = useState([]);
@@ -16,6 +18,7 @@ function FilteredSearch({ filtradoPor }) {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    console.log("Submit ejecutado")
 
     filtradoPor({  // le mando los filtros al servicio, o no si no hay filtros
       ubicacion: ubicacion ? ubicacion : null,
