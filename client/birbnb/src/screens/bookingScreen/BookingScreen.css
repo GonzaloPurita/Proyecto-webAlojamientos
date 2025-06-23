@@ -9,7 +9,7 @@
 .division-line {
   border: none;
   height: 1px;
-  width: 70%;
+  width: 70vw;
   background-color: var(--gris);
   margin: 10px auto 2% auto;
 }

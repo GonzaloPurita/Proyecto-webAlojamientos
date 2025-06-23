@@ -6,7 +6,7 @@
     background-repeat: no-repeat;
 
     height: 200px;
-    width: 1250px;
+    width: 70vw;
     
     display: flex;
     flex-direction: column;
@@ -16,13 +16,6 @@
     margin: 30px 0px;
 }
 
-.division-line {
-  border: none;
-  height: 1px;
-  width: 1250px;
-  background-color: var(--gris);
-  margin: 20px 0;
-}
 
 .filtered-search {
   position: absolute;
