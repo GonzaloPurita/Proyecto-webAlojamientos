@@ -114,13 +114,6 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
             total={totalDeAlojamientos}
             limit={4}
           />
-
-          {/* <Pagination
-            current={currentPage}
-            pageSize={4} // muy harcodeado (cambiarlo)
-            total={totalDeAlojamientos}
-            onChange={(page) => setCurrentPage(page)}
-            /> */}
         </div>
       </div>
     </div>

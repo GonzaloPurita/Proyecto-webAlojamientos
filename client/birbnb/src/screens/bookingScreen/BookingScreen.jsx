@@ -17,9 +17,6 @@ function BookingScreen() {
   useEffect(() => {
       async function fetchAlojamiento() {
           const data = await getAllAccommodations({ id: id });
-          console.log("Alojamiento data:", data);
-          console.log("id: ", id);
-          console.log("id posta: ", data.id);
           setAlojamiento(data);
       }
       fetchAlojamiento();

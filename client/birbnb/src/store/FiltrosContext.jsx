@@ -51,7 +51,7 @@ export const FiltrosProvider = ({ children }) => {
     setCurrentPage(1); // resetear página
   };
 
-  // Llamar automáticamente a la API si cambian filtros o página
+  // Llama automáticamente a la API si cambian filtros o página
   useEffect(() => {
     fetchAlojamientos();
   }, [filtros, currentPage]);
