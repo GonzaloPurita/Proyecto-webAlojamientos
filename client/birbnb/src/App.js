@@ -24,9 +24,9 @@ function App() {
         <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
         {/*<Route path='/accomodationSearch/title/booking'/>*/}
         {/* TODO: Implementar ruta dinamica para alojamiento */}
-        <Route path='/accommodation' element={<AccomodationScreen />} />  {/*/:id*/}
+        <Route path='/accommodation/:682a49b21783e54a67a59257' element={<AccomodationScreen />} />
         <Route path='/myAccommodations' element={<MyAccomodations />} />
-        <Route path='/booking' element={<BookingScreen />} />
+        <Route path='/booking/:682a49b21783e54a67a59257' element={<BookingScreen />} />
         <Route path='/notifications' element={<MyNotifications />} />
         
         {/*<Route path='/myBookings' element={<Bookings />} />*/}

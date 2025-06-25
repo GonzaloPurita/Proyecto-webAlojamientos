@@ -13,14 +13,14 @@ function UserData() {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target; // name es:  "nombre", "apellido", "email" || value es el valor del input
 
-    setFormData({
+    setFormData({ // mantiene actualizado el estado del formulario
       ...formData,
       [name]: value,
     });
 
-    // Sacar error si el campo se completa correctamente
+    // Sacar los errores si el campo se completa correctamente (mejora de UX)
     setErrors((prev) => ({
       ...prev,
       [name]: '',
@@ -28,10 +28,10 @@ function UserData() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    e.preventDefault(); // evita que se recargue la página al enviar el formulario
     const newErrors = {};
 
-    if (!formData.nombre.trim()) newErrors.nombre = 'required';
+    if (!formData.nombre.trim()) newErrors.nombre = 'required'; // trim() elimina espacios en blanco al inicio y al final
     if (!formData.apellido.trim()) newErrors.apellido = 'required';
     if (!formData.email.trim()) {
       newErrors.email = 'required';
@@ -41,7 +41,7 @@ function UserData() {
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) {
+    if (Object.keys(newErrors).length === 0) { // no hay errores
       console.log('Formulario enviado', formData);
     }
   };

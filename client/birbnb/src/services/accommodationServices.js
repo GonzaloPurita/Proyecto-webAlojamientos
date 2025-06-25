@@ -1,5 +1,4 @@
 import axios from 'axios'
-import alojamientos from '../mocks/alojamientos.js'
 
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
