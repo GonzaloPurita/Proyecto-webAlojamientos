@@ -1,5 +1,7 @@
 import './UserData.css';
 import { useState } from 'react';
+import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.jsx';
+import alojamientosMocks from '../../mocks/alojamientos.js';
 
 function UserData() {
   const [formData, setFormData] = useState({
@@ -9,6 +11,11 @@ function UserData() {
   });
 
   const [errors, setErrors] = useState({});
+  const { cargarAlojamientos, alojamientos, contextId } = useMisAlojamientosContext();
+  
+  console.log('UserData - contextId:', contextId);
+  console.log('UserData - alojamientos del contexto:', alojamientos);
+  console.log('UserData - cargarAlojamientos function:', cargarAlojamientos);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -42,7 +49,20 @@ function UserData() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) { // no hay errores
-      console.log('Formulario enviado', formData);
+      console.log('Formulario enviado ', formData)
+      
+      const alojamientoReservado = alojamientosMocks[0]
+
+      cargarAlojamientos(alojamientoReservado)
+      alert(`¡Reserva a confirmar ${formData.nombre}!`)
+      console.log('Alojamientos reservados:', alojamientos);
+      
+      // No se si es necesario resetear el formulario, pero lo hago por si acaso
+      setFormData({
+        nombre: '',
+        apellido: '',
+        email: '',
+      });
     }
   };
 
