@@ -1,12 +1,11 @@
 import "./MyAccommodations.css"
 import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
-import alojamientosMocks from "../../mocks/alojamientos.js"
-import { useMisReservasContext } from "../../store/MisReservasContext.jsx"
+import { useMisAlojamientosContext } from "../../store/MisAlojamientosContext.jsx"
 import { Spinner } from "react-bootstrap";
 import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodationSearch/PaginacionCarouselHorizontal.jsx";
 
 const MyAccommodations = () => {
-  const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos } = useMisReservasContext();
+  const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos } = useMisAlojamientosContext();
   
   const limit = 2;
   

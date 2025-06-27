@@ -12,10 +12,13 @@ import AuthView from './components/auth/AuthView.jsx'
 import RegisterView from './components/registerView/RegisterView.jsx'
 import { FiltrosProvider } from "./store/FiltrosContext.jsx"
 import { MisReservasProvider } from "./store/MisReservasContext.jsx"
+import { MisAlojamientosProvider } from "./store/MisAlojamientosContext.jsx"
+import MyReservations from './components/myReservations/MyReservations.jsx'
 
 function App() {
   return (
     <FiltrosProvider>
+      <MisAlojamientosProvider>
       <MisReservasProvider>
         <BrowserRouter>
           <Routes>
@@ -27,8 +30,9 @@ function App() {
             {/*<Route path='/accomodationSearch/title/booking'/>*/}
             {/* TODO: Implementar ruta dinamica para alojamiento */}
             <Route path='/accommodation/:682a49b21783e54a67a59257' element={<AccomodationScreen />} />
-            <Route path='/myAccommodations' element={<MyAccomodations />} />
             <Route path='/booking/:682a49b21783e54a67a59257' element={<BookingScreen />} />
+            <Route path='/myAccommodations' element={<MyAccomodations />} />
+            <Route path='/myReservations' element={<MyReservations />} />
             <Route path='/notifications' element={<MyNotifications />} />
             
             {/*<Route path='/myBookings' element={<Bookings />} />*/}
@@ -36,6 +40,7 @@ function App() {
           </Routes>
         </BrowserRouter>
       </MisReservasProvider>
+      </MisAlojamientosProvider>
     </FiltrosProvider>
   )
 }
