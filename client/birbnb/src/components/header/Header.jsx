@@ -2,10 +2,12 @@ import "./Header.css";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
+import { hasUnreadNoti } from "../../services/notificationService";
 
 function Header() {
   const [userEmail, setUserEmail] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
+  const [hasUnread,setHasUnread] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -20,6 +22,17 @@ function Header() {
       window.location.href = "/auth/login"; 
     };
 
+    const checkUnReadNotifications = async (userId) => {
+      try{
+        const data = await hasUnreadNoti(userId);
+        console.log("Esto es el data", data)
+        setHasUnread(data.hasUnreadNotifications)
+      }
+      catch(err){
+        console.log(err)
+      }
+    }
+
     try {
       const decoded = jwtDecode(token);
       const expirationTime = decoded.exp * 1000; 
@@ -31,6 +44,7 @@ function Header() {
       }
 
       setUserEmail(decoded.email || decoded.user || "Usuario");
+      checkUnReadNotifications(decoded.id);
 
       const timeLeft = expirationTime - currentTime;
 
@@ -92,7 +106,10 @@ function Header() {
           {userEmail && (
             <li className="header-list-element">
               <Link to="/notifications">
-                <i className="bx bx-bell"></i>
+                <div style={{ position: "relative", display: "inline-block" }}>
+                  <i className="bx bx-bell" style={{ fontSize: "24px" }}></i>
+                  {hasUnread && <span className="notification-badge"></span>}
+                </div>                
               </Link>
             </li>
           )}

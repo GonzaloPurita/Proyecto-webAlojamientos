@@ -28,8 +28,12 @@ function MyNotificationCard({notification}){
         </div>
         <div className="card-footer">
             <span>{formattedDate}</span>
-            {!isNew && <span className="new">NEW</span>}
-            {!isNew && <span className="dot">   </span>}
+            {!isNew && (
+                <div className="new-wrapper">
+                    <span className="dot"></span>
+                    <span className="new">NEW</span>
+                </div>
+            )}
         </div>
     </div>
 </div>

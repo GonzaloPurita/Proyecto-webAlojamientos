@@ -1,6 +1,6 @@
 import "./MyNotificationsPannel.css"
 import MyNotificationCard from "../myNotificationsCard/MyNotificationsCard";
-import { getNotifications, getRead, getUnRead } from "../../../services/notificationService";
+import { getNotifications, getRead, getUnRead, hasUnread } from "../../../services/notificationService";
 import { jwtDecode } from "jwt-decode";
 import { use, useEffect, useState } from "react";
 
