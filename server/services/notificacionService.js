@@ -62,7 +62,7 @@ export class NotificacionService {
         return this.notificacionRepository.count(criterio)
     }
 
-   toDTO(notificacion){
+    toDTO(notificacion){
         return {
             id: notificacion._id,
             fecha: notificacion.fechaAlta,

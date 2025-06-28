@@ -24,6 +24,11 @@ export default function notificacionesRoutes(getController) {
     }
     )
 
+    router.get("/usuario/:userId/unread-count",(req,res) =>{
+        getController(NotificacionController).hasUnRead(req,res)
+    }
+    )
+
    router.put("/notificaciones/:id",(req,res) => {
         getController(NotificacionController).update(req,res)
      }

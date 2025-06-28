@@ -140,8 +140,24 @@ export class NotificacionController {
             res.status(500).json({error: "error interno del servidor", mensaje: err.message})
         }
     }
-     
-     
+
+    hasUnRead = async (req,res) => {
+        try{
+            const { userId } = queryUserIdValido.parse(req.params)
+
+            const criterio = {usuario: userId, leida: false}
+
+            const data = await this.notificacionService.count(criterio)
+            
+            if(data == 0){
+                return res.status(200).json({hasUnRead:false})
+            }
+            return res.status(200).json({hasUnRead:true})
+        }
+        catch(err){
+            res.status(500).json({error: "error interno del servidor", mensaje: err.message})
+        }
+    }
 }
 
 export default NotificacionController
