@@ -54,7 +54,9 @@ function Header() {
 
   return (
     <div className="header-container">
-      <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
+      <Link to="/" className="logo-link">
+        <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
+      </Link>
       <nav>
         <ul className="header-list">
           <li className="header-list-element">

@@ -23,6 +23,24 @@
     margin: 0;
 }
 
+.logo {
+  cursor: pointer;
+  color: var(--blanco);
+  height: 3.3rem;
+  width: auto;
+  display: block;
+  z-index: 1000;
+  position: relative;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  z-index: 1001;
+  position: relative;
+}
+
 .header-list-element{
     color: var(--blanco);
     margin: 0px 80px;
@@ -42,12 +60,6 @@ a {
     list-style-type: none;
     color: var(--blanco);
 
-}
-
-.logo{
-    color: var(--blanco);
-    height: 60%;
-    margin-left: 65px;
 }
 
 .user-dropdown {
