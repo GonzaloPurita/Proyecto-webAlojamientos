@@ -29,7 +29,8 @@ export class NotificacionController {
     findByUser = async (req,res) => {
         try{
         const { userId } = queryUserIdValido.parse(req.params)
-        const {pageNum,limit} = queryNotificacionPageLimit.parse(req.query)
+        {/*const {pageNum,limit} = queryNotificacionPageLimit.parse(req.query)*/}
+        const {pageNum,limit} = req.query
 
         if(!userId){ res.status(400).json({error: "userId requerido"}) }
         
@@ -98,7 +99,7 @@ export class NotificacionController {
                 return res.status(404).json({message:"Este usuario no tiene notificaciones leidas"})
             }
             
-            res.json({paginacion: paginacion,notificcaciones: notificacionesLeidas})
+            res.json({paginacion: paginacion,notificaciones: notificacionesLeidas})
 
         } catch(err){
             res.status(500).json({error:"Error interno del servidor", message: err.message})

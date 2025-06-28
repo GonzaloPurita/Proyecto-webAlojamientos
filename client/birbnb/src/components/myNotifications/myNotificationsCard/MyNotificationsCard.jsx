@@ -1,5 +1,20 @@
 import "./MyNotificationCard.css"
-function MyNotificationCard(){
+function MyNotificationCard({notification}){
+
+    const message = notification.mensaje
+    const date = notification.fecha
+    const isNew = notification.leida
+
+    const formattedDate = new Date(date).toLocaleString('es-AR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false 
+    });
+
+
     return(
     <div className="notification-card">
     <div className="stripe"></div>
@@ -8,13 +23,13 @@ function MyNotificationCard(){
             <img src="https://via.placeholder.com/40" alt="logo" className="avatar" />
             <div>
                 <strong>Birbnb</strong>
-                <p>confirmacion de Reserva</p>
+                <p>{message}</p>
             </div>
         </div>
         <div className="card-footer">
-            <span>4 de junio de 2025</span>
-            <span className="new">NEW</span>
-            <span className="dot"></span>
+            <span>{formattedDate}</span>
+            {!isNew && <span className="new">NEW</span>}
+            {!isNew && <span className="dot">   </span>}
         </div>
     </div>
 </div>

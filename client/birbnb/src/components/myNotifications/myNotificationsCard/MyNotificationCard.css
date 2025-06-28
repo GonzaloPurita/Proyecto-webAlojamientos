@@ -1,5 +1,6 @@
 .notification-card {
   background-color: #d3d3d3;
+  border: 1px solid #888;
   border-radius: 10px;
   height: 20%;
   width: 90%;
