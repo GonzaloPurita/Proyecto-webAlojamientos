@@ -5,12 +5,7 @@ import { Spinner } from "react-bootstrap";
 import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodationSearch/PaginacionCarouselHorizontal.jsx";
 
 const MyAccommodations = () => {
-  const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos, contextId } = useMisAlojamientosContext();
-  
-  // Debug: Agreguemos logs para ver qué está pasando
-  console.log('MyAccommodations - contextId:', contextId);
-  console.log('MyAccommodations - alojamientos:', alojamientos);
-  console.log('MyAccommodations - totalDeAlojamientos:', totalDeAlojamientos);
+  const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos } = useMisAlojamientosContext();
   
   const limit = 2;
   

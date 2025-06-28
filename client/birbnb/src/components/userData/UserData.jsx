@@ -11,11 +11,7 @@ function UserData() {
   });
 
   const [errors, setErrors] = useState({});
-  const { cargarAlojamientos, alojamientos, contextId } = useMisAlojamientosContext();
-  
-  console.log('UserData - contextId:', contextId);
-  console.log('UserData - alojamientos del contexto:', alojamientos);
-  console.log('UserData - cargarAlojamientos function:', cargarAlojamientos);
+  const { cargarAlojamientos, alojamientos } = useMisAlojamientosContext();
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -55,7 +51,6 @@ function UserData() {
 
       cargarAlojamientos(alojamientoReservado)
       alert(`¡Reserva a confirmar ${formData.nombre}!`)
-      console.log('Alojamientos reservados:', alojamientos);
       
       // No se si es necesario resetear el formulario, pero lo hago por si acaso
       setFormData({
@@ -73,7 +68,7 @@ function UserData() {
       <div className="intro-ingresoDato">
         <div className="circulo">✔</div>
         <p>
-          ¡Ya casi estás! Solo tienes que rellenar los campos marcados con <span>*</span>
+          ¡Ya casi estás! Solo tienes que rellenar los campos marcados con
         </p>
       </div>
 
