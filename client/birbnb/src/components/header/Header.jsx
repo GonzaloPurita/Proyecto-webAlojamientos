@@ -64,7 +64,7 @@ function Header() {
             <Link to="/">Ayuda</Link>
           </li>
           <li className="header-list-element">
-            <Link to="/bookings">Mis reservas</Link>
+            <Link to="/myAccommodations">Mis reservas</Link>
           </li>
 
           {!userEmail ? (
