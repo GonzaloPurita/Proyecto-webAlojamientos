@@ -56,6 +56,11 @@ export const FiltrosProvider = ({ children }) => {
     fetchAlojamientos();
   }, [filtros, currentPage]);
 
+  const resetearFiltros = () => {
+    setFiltros({});
+    setCurrentPage(1);
+  };
+
   return (
     <FiltrosContext.Provider value={{
       filtros,
@@ -66,7 +71,8 @@ export const FiltrosProvider = ({ children }) => {
       setCurrentPage,
       totalDeAlojamientos,
       limit,
-      isLoading
+      isLoading,
+      resetearFiltros
     }}>
       {children}
     </FiltrosContext.Provider>

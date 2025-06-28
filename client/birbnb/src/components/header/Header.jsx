@@ -2,10 +2,12 @@ import "./Header.css";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
+import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
 
 function Header() {
   const [userEmail, setUserEmail] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
+  const { resetearFiltros } = useFiltrosContext();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -52,9 +54,13 @@ function Header() {
     window.location.reload();
   };
 
+  const handleLogoClick = () => {
+    resetearFiltros();
+  };
+
   return (
     <div className="header-container">
-      <Link to="/" className="logo-link">
+      <Link to="/" className="logo-link" onClick={handleLogoClick}>
         <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
       </Link>
       <nav>
