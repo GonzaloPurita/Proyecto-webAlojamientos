@@ -19,7 +19,7 @@ function AccommodationCardHorizontal({ alojamiento }) {
     const navigate = useNavigate();
 
     const handleDisponibilidad = () => {
-        navigate(`/accommodation/${id}`, { state: { alojamiento } });
+        navigate(`/accommodation/${id}`, { state: { alojamiento } }); // TODO: todavia no funciona redirigir al ID correcto porque los alojamientos de la BD no tienen ID
     };
 
     return (

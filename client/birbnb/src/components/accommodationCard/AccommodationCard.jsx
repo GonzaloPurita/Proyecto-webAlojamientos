@@ -1,25 +1,33 @@
 import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
 import AccommodationCharasteristics from '../accommodationCharacteristics/AccommodationCharasteristics.jsx';
 import { FaMapMarkerAlt, FaHome } from "react-icons/fa"
+import { useNavigate } from 'react-router-dom';
 import "./AccommodationCard.css"
 
 function AccommodationCard({ alojamiento }) {
+    const navigate = useNavigate();
+    
     const {
+        id,
         nombre,
         descripcion,
         precioPorNoche,
         moneda,
         direccion,
         fotos,
-        caracteristicas,
+        caracteristicas
     } = alojamiento;
+
+    const handleAccommodationClick = () => { // uso navigate porque no se si se va a necesitar usar algo del alojamiento en la otra pantalla (se le puede pasar el estado del alojamiento)
+        navigate(`/accommodation/${id}`);
+    };
 
     return (
         <section className="accommodation-card">
-            <div className="accommodation-image-container">
+            <div className="accommodation-image-container" onClick={handleAccommodationClick} style={{ cursor: 'pointer' }}>
                 <AccomodationImage foto={fotos[0]} />
             </div>
-            <div className="accommodation-card-name-container">
+            <div className="accommodation-card-name-container" onClick={handleAccommodationClick} style={{ cursor: 'pointer' }}>
                 <h4 className="accommodation-card-name">{nombre}</h4>
             </div>
             <div className="accommodation-card-location">
