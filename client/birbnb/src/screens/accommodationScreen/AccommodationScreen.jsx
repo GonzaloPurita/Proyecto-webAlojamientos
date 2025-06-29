@@ -8,7 +8,10 @@ function AccommodationScreen(){
 
   return (
     <div className="accommodation-screen">
-    <AccommodationSearchBar/>
+    <div className="accomodation-search-screen">
+      <div className="filtered-search-component"></div>
+      <hr className="division-line" />
+    </div>
     <AccommodationView id={id} />
     </div>
   )

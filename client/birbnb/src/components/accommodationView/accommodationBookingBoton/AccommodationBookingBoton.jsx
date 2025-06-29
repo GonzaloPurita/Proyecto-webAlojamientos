@@ -11,7 +11,8 @@ function AccommodationBookingBoton({ alojamiento }) {
     return (
         <div className="booking-card">
             <h4>USD$ {alojamiento.precioPorNoche}</h4>
-            {/* Input de fechas, huéspedes, botón "Reservar", etc. */}
+            <span><h5 style={{ color: 'red' }}>Aca va la fecha de Reserva y la cant de huespedes</h5></span>
+            <h5>Total:</h5>
             <button className="btn-reservar" onClick={handleReservar}>
                 Reservar
             </button>

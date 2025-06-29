@@ -2,8 +2,11 @@ import './UserData.css';
 import { useState } from 'react';
 import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.jsx';
 import alojamientosMocks from '../../mocks/alojamientos.js';
+import { useNavigate } from 'react-router-dom';
 
 function UserData() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     nombre: '',
     apellido: '',
@@ -58,6 +61,8 @@ function UserData() {
         apellido: '',
         email: '',
       });
+
+      navigate('/accommodationSearch')
     }
   };
 
