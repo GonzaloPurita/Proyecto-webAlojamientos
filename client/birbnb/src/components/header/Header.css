@@ -42,23 +42,24 @@
 }
 
 .header-list-element{
-    color: var(--blanco);
-    margin: 0px 80px;
-    white-space: nowrap;
+  color: var(--blanco);
+  margin: 0px 80px;
+  white-space: nowrap;
+  font-size: 18px;
 }
 
 a {
-    text-decoration: none;
-    color: var(--blanco);
+  text-decoration: none;
+  color: var(--blanco);
 }
 
 .header-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    list-style-type: none;
-    color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  list-style-type: none;
+  color: var(--blanco);
 
 }
 

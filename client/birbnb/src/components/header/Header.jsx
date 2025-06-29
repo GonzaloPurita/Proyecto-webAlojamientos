@@ -28,8 +28,6 @@ function Header() {
 
     try {
       const decoded = jwtDecode(token);
-      console.log("Header - Token decodificado:", decoded);
-      console.log("Header - Keys del token:", Object.keys(decoded));
       
       const expirationTime = decoded.exp * 1000; 
       const currentTime = Date.now();
@@ -77,10 +75,10 @@ function Header() {
       <nav>
         <ul className="header-list">
           <li className="header-list-element">
-            <Link to="/">Publicar Alojamiento</Link>
+            <Link to="/">🎉 Ofertas</Link>
           </li>
           <li className="header-list-element">
-            <Link to="/">Ayuda</Link>
+            <a href="#footer">Ayuda</a>
           </li>
           <li className="header-list-element">
             <Link to="/myAccommodations">Mis reservas</Link>

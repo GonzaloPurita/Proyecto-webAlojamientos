@@ -1,5 +1,4 @@
 import alojamientos from "../../mocks/alojamientos.js";
-import usuario from "../../mocks/usuarios.js";
 import AccommodationCard from "../../components/accommodationCard/AccommodationCard.jsx";
 import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css"
@@ -8,10 +7,13 @@ import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { getAllAccommodations } from '../../services/accommodationServices.js';
+import { jwtDecode } from "jwt-decode";
+import { Spinner } from "react-bootstrap";
 
 function BookingScreen() {
   const { id } = useParams();
   const [alojamiento, setAlojamiento] = useState(null); // REEMPLAZAR EL MOCK POR ESTO
+  const [usuario, setUsuario] = useState(null);
   const alojamientoMock = alojamientos[0];
 
   useEffect(() => {
@@ -22,7 +24,22 @@ function BookingScreen() {
       fetchAlojamiento();
   }, [id]);
 
-  const usuario1 = usuario
+  useEffect(() => {
+    // Obtener información del usuario desde el token JWT
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const decoded = jwtDecode(token);
+        setUsuario({
+          email: decoded.email,
+          nombre: decoded.nombre,
+          tipo: decoded.tipo
+        });
+      } catch (error) {
+        console.error("Error al decodificar el token:", error);
+      }
+    }
+  }, []);
   return (
     <div className="booking-screen-container">
       <PasosReserva />
@@ -36,7 +53,7 @@ function BookingScreen() {
             <FaUser color="skyblue"/>
             <div>
               <p><strong>Has iniciado sesión</strong></p>
-              <p>{usuario1.email}</p>
+              <p>{usuario ? usuario.nombre : <Spinner animation="border" size="sm" />}</p>
             </div>
           </div>
             <UserData/>
