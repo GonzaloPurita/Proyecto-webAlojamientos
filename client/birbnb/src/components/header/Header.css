@@ -94,3 +94,17 @@ a {
 .dropdown-menu button:hover {
   background-color: #f0f0f0;
 }
+
+.dropdown-menu a {
+  display: block;
+  text-decoration: none;
+  color: #333;
+  padding: 4px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #f0f0f0;
+}

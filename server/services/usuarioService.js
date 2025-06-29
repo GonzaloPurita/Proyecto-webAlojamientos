@@ -49,6 +49,7 @@ export class UsuarioService {
         const payload = {
             id: usuario.id,
             email: usuario.email,
+            nombre: usuario.nombre,
             tipo: usuario.tipo
         }
 
