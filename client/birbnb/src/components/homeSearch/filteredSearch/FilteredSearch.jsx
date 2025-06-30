@@ -27,12 +27,10 @@ function FilteredSearch() {
   }, []);
 
   const handleSubmit = (e) => {
-<<<<<<< HEAD
-    e.preventDefault();
-=======
+
     e.preventDefault()
     console.log("Submit ejecutado")
->>>>>>> E4-filtradoContext
+
 
     filtradoPor({
       ubicacion: ubicacion ? ubicacion : null,
