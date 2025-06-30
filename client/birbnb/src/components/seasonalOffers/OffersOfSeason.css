@@ -1,0 +1,18 @@
+.offers-container {
+    text-align: center;
+    padding: 50px;
+    background-color: var(--blanco);
+    min-height: 400px;
+}
+
+.offers-container h1 {
+    font-size: 24px;
+    color: var(--gris-oscuro);
+    margin-bottom: 20px;
+}
+
+.offers-container p {
+    font-size: 16px;
+    color: var(--gris);
+    margin: 10px 0;
+}

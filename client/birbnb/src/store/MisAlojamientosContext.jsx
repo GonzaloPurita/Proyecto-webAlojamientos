@@ -12,12 +12,10 @@ export const MisAlojamientosProvider = ({ children }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const totalDeAlojamientos = alojamientos.length;
 
-  const cargarAlojamientos = (alojamientoReservado) => {
-    console.log('MisAlojamientosContext - cargarAlojamientos llamado con:', alojamientoReservado);
+  const cargarAlojamientos = (alojamientoADecidir) => {
     setIsLoading(true);
     try {
-      // Agregar el nuevo alojamiento a la lista existente
-      setAlojamientos(alojamientosAnteriores => [...alojamientosAnteriores, alojamientoReservado]);
+      setAlojamientos(alojamientosAnteriores => [...alojamientosAnteriores, alojamientoADecidir]);
     } catch (error) {
       console.error("Error al cargar alojamiento:", error);
     } finally {

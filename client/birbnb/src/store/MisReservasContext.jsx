@@ -16,7 +16,6 @@ export const MisReservasProvider = ({ children }) => {
   const cargarAlojamientos = (alojamientoReservado) => {
     setIsLoading(true);
     try {
-      // Agregar el nuevo alojamiento a la lista existente
       setAlojamientos(alojamientosAnteriores => [...alojamientosAnteriores, alojamientoReservado]);
     } catch (error) {
       console.error("Error al cargar alojamiento:", error);

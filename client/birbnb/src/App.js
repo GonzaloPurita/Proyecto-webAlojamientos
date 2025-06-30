@@ -14,6 +14,7 @@ import { FiltrosProvider } from "./store/FiltrosContext.jsx"
 import { MisReservasProvider } from "./store/MisReservasContext.jsx"
 import { MisAlojamientosProvider } from "./store/MisAlojamientosContext.jsx"
 import MyReservations from './components/myReservations/MyReservations.jsx'
+import OffersOfSeason from './components/seasonalOffers/OffersOfSeason.jsx'
 
 function App() {
   return (
@@ -27,15 +28,12 @@ function App() {
               <Route path='/' element={<Layout />}>
               <Route index element={<HomeScreen />} />
               <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
-              {/*<Route path='/accomodationSearch/title/booking'/>*/}
-              {/* TODO: Implementar ruta dinamica para alojamiento */}
               <Route path='/accommodation/:682a49b21783e54a67a59257' element={<AccomodationScreen />} />
               <Route path='/booking/:682a49b21783e54a67a59257' element={<BookingScreen />} />
               <Route path='/myAccommodations' element={<MyAccommodations />} />
               <Route path='/myReservations' element={<MyReservations />} />
               <Route path='/notifications' element={<MyNotifications />} />
-              
-              {/*<Route path='/myBookings' element={<Bookings />} />*/}
+              <Route path='/seasonalOffers' element={<OffersOfSeason />} />
               </Route>
             </Routes>
           </BrowserRouter>

@@ -75,13 +75,13 @@ function Header() {
       <nav>
         <ul className="header-list">
           <li className="header-list-element">
-            <Link to="/">🎉 Ofertas</Link>
+            <Link to="/seasonalOffers">🎉 Ofertas</Link>
           </li>
           <li className="header-list-element">
             <a href="#footer">Ayuda</a>
           </li>
           <li className="header-list-element">
-            <Link to="/myAccommodations">Mis reservas</Link>
+            <Link to="/myReservations">Mis reservas</Link>
           </li>
 
           {!userEmail ? (
