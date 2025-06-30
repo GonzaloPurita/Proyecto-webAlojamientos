@@ -1,9 +1,11 @@
 import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
 import { FaMapMarkerAlt, FaHome } from "react-icons/fa"
 import "./AccommodationCardHorizontal.css"
+import { useNavigate } from 'react-router-dom'
 
 function AccommodationCardHorizontal({ alojamiento }) {
     const {
+        id,
         nombre,
         descripcion,
         precioPorNoche,
@@ -13,6 +15,12 @@ function AccommodationCardHorizontal({ alojamiento }) {
         caracteristicas,
         cantHuespedes,
     } = alojamiento;
+
+    const navigate = useNavigate();
+
+    const handleDisponibilidad = () => {
+        navigate(`/accommodation/${id}`, { state: { alojamiento } }); // TODO: todavia no funciona redirigir al ID correcto porque los alojamientos de la BD no tienen ID
+    };
 
     return (
         <section className="accommodation-cardHorizontal">
@@ -32,7 +40,7 @@ function AccommodationCardHorizontal({ alojamiento }) {
                     </div>
                     <div className="accommodation-cardHorizontal-availability">
                         <h4 className="accommodation-cardHorizontal-price">${precioPorNoche}</h4>
-                        <button className="accommodation-cardHorizontal-button">Ver disponibilidad</button>
+                        <button className="accommodation-cardHorizontal-button" onClick={handleDisponibilidad}>Ver disponibilidad</button>
                     </div>
                 </div>
                 

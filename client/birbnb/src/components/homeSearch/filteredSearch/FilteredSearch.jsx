@@ -1,14 +1,15 @@
 import { DatePicker } from 'antd'
 import { InputNumber } from 'antd'
-import { Input } from 'antd'
 import './FilteredSearch.css'
 import { FaMapMarkerAlt, FaCalendarDay, FaMale, FaSearch } from "react-icons/fa"
 import { useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import findLocationByMapBox from "../../../services/mapBoxService.js"
 import { SearchBox } from '@mapbox/search-js-react';
+import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 
-function FilteredSearch({ filtradoPor }) {
+function FilteredSearch() {
+  const { filtradoPor } = useFiltrosContext();
   const navigate = useNavigate();
   const [ubicacion, setUbicacion] = useState('');
   const [fechas, setFechas] = useState([]);
@@ -26,7 +27,12 @@ function FilteredSearch({ filtradoPor }) {
   }, []);
 
   const handleSubmit = (e) => {
+<<<<<<< HEAD
     e.preventDefault();
+=======
+    e.preventDefault()
+    console.log("Submit ejecutado")
+>>>>>>> E4-filtradoContext
 
     filtradoPor({
       ubicacion: ubicacion ? ubicacion : null,

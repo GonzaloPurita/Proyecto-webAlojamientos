@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 function Footer() {
     return (
         <>
-            <div className="footer-container">
+            <div id="footer" className="footer-container">
                 <div className="footer-button">
                     <button>
                         Registra tu alojamiento

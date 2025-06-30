@@ -2,10 +2,14 @@ import "./Header.css";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { jwtDecode } from "jwt-decode";
+import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
 
 function Header() {
   const [userEmail, setUserEmail] = useState(null);
+  const [userName, setUserName] = useState(null);
+  const [userType, setUserType] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
+  const { resetearFiltros } = useFiltrosContext();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -16,12 +20,15 @@ function Header() {
     const logoutDueToExpiration = () => {
       localStorage.removeItem("token");
       setUserEmail(null);
+      setUserName(null);
+      setUserType(null);
       alert("Tu sesión ha expirado. Por favor, inicia sesión nuevamente.");
       window.location.href = "/auth/login"; 
     };
 
     try {
       const decoded = jwtDecode(token);
+      
       const expirationTime = decoded.exp * 1000; 
       const currentTime = Date.now();
 
@@ -31,6 +38,8 @@ function Header() {
       }
 
       setUserEmail(decoded.email || decoded.user || "Usuario");
+      setUserName(decoded.nombre || decoded.name || "Usuario");
+      setUserType(decoded.tipo || decoded.userType || null);
 
       const timeLeft = expirationTime - currentTime;
 
@@ -48,23 +57,31 @@ function Header() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     setUserEmail(null);
+    setUserName(null);
+    setUserType(null);
     setShowMenu(false);
     window.location.reload();
   };
 
+  const handleLogoClick = () => {
+    resetearFiltros();
+  };
+
   return (
     <div className="header-container">
-      <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
+      <Link to="/" className="logo-link" onClick={handleLogoClick}>
+        <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
+      </Link>
       <nav>
         <ul className="header-list">
           <li className="header-list-element">
-            <Link to="/">Publicar Alojamiento</Link>
+            <Link to="/seasonalOffers">🎉 Ofertas</Link>
           </li>
           <li className="header-list-element">
-            <Link to="/">Ayuda</Link>
+            <a href="#footer">Ayuda</a>
           </li>
           <li className="header-list-element">
-            <Link to="/bookings">Mis reservas</Link>
+            <Link to="/myReservations">Mis reservas</Link>
           </li>
 
           {!userEmail ? (
@@ -78,11 +95,16 @@ function Header() {
                 className="user-email"
                 style={{ cursor: "pointer" }}
               >
-                Hola, {userEmail} ▼
+                Hola, {userName} ▼
               </span>
 
               {showMenu && (
                 <div className="dropdown-menu">
+                  {userType === "anfitrion" && (
+                    <Link to="/myAccommodations" onClick={() => setShowMenu(false)}>
+                      Alojamientos
+                    </Link>
+                  )}
                   <button onClick={handleLogout}>Cerrar sesión</button>
                 </div>
               )}

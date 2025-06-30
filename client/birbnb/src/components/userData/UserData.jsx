@@ -1,7 +1,12 @@
 import './UserData.css';
 import { useState } from 'react';
+import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.jsx';
+import alojamientosMocks from '../../mocks/alojamientos.js';
+import { useNavigate } from 'react-router-dom';
 
 function UserData() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     nombre: '',
     apellido: '',
@@ -9,18 +14,19 @@ function UserData() {
   });
 
   const [errors, setErrors] = useState({});
+  const { cargarAlojamientos, alojamientos } = useMisAlojamientosContext();
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
+    const { name, value } = e.target; // name es:  "nombre", "apellido", "email" || value es el valor del input
 
-    setFormData({
+    setFormData({ // mantiene actualizado el estado del formulario
       ...formData,
       [name]: value,
     });
 
-    // Sacar error si el campo se completa correctamente
+    // Sacar los errores si el campo se completa correctamente (mejora de UX)
     setErrors((prev) => ({
       ...prev,
       [name]: '',
@@ -28,10 +34,10 @@ function UserData() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    e.preventDefault(); // evita que se recargue la página al enviar el formulario
     const newErrors = {};
 
-    if (!formData.nombre.trim()) newErrors.nombre = 'required';
+    if (!formData.nombre.trim()) newErrors.nombre = 'required'; // trim() elimina espacios en blanco al inicio y al final
     if (!formData.apellido.trim()) newErrors.apellido = 'required';
     if (!formData.email.trim()) {
       newErrors.email = 'required';
@@ -41,8 +47,22 @@ function UserData() {
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) {
-      console.log('Formulario enviado', formData);
+    if (Object.keys(newErrors).length === 0) { // no hay errores
+      console.log('Formulario enviado ', formData)
+      
+      const alojamientoReservado = alojamientosMocks[0]
+
+      cargarAlojamientos(alojamientoReservado)
+      alert(`¡Reserva a confirmar ${formData.nombre}!`)
+      
+      // No se si es necesario resetear el formulario, pero lo hago por si acaso
+      setFormData({
+        nombre: '',
+        apellido: '',
+        email: '',
+      });
+
+      navigate('/accommodationSearch')
     }
   };
 
@@ -53,7 +73,7 @@ function UserData() {
       <div className="intro-ingresoDato">
         <div className="circulo">✔</div>
         <p>
-          ¡Ya casi estás! Solo tienes que rellenar los campos marcados con <span>*</span>
+          ¡Ya casi estás! Solo tienes que rellenar los campos marcados con
         </p>
       </div>
 

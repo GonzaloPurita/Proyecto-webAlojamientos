@@ -23,31 +23,44 @@
     margin: 0;
 }
 
+.logo {
+  cursor: pointer;
+  color: var(--blanco);
+  height: 3.3rem;
+  width: auto;
+  display: block;
+  z-index: 1000;
+  position: relative;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  z-index: 1001;
+  position: relative;
+}
+
 .header-list-element{
-    color: var(--blanco);
-    margin: 0px 80px;
-    white-space: nowrap;
+  color: var(--blanco);
+  margin: 0px 80px;
+  white-space: nowrap;
+  font-size: 18px;
 }
 
 a {
-    text-decoration: none;
-    color: var(--blanco);
+  text-decoration: none;
+  color: var(--blanco);
 }
 
 .header-list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: row;
-    list-style-type: none;
-    color: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  list-style-type: none;
+  color: var(--blanco);
 
-}
-
-.logo{
-    color: var(--blanco);
-    height: 60%;
-    margin-left: 65px;
 }
 
 .user-dropdown {
@@ -80,5 +93,19 @@ a {
 }
 
 .dropdown-menu button:hover {
+  background-color: #f0f0f0;
+}
+
+.dropdown-menu a {
+  display: block;
+  text-decoration: none;
+  color: #333;
+  padding: 4px 8px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.dropdown-menu a:hover {
   background-color: #f0f0f0;
 }

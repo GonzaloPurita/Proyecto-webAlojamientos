@@ -29,10 +29,6 @@
   margin-bottom: 10px;
 }
 
-.usuario-data p span {
-  color: var(--rojo);
-}
-
 .circulo {
   width: 15px;
   height: 15px;

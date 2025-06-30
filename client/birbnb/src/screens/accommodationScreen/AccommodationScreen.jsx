@@ -4,11 +4,15 @@ import AccommodationSearchBar from "../../components/accommodationSearchBar/Acco
 import AccommodationView from "../../components/accommodationView/AccommodationView.jsx"
 
 function AccommodationScreen(){
-    // const {id} = useParams()
+  const { id } = useParams();
+
   return (
     <div className="accommodation-screen">
-    <AccommodationSearchBar/>
-    <AccommodationView /> {/*id = {id}*/}
+    <div className="accomodation-search-screen">
+      <div className="filtered-search-component"></div>
+      <hr className="division-line" />
+    </div>
+    <AccommodationView id={id} />
     </div>
   )
 }
