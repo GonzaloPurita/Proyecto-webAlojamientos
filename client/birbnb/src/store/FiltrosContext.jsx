@@ -61,6 +61,10 @@ export const FiltrosProvider = ({ children }) => {
     setCurrentPage(1);
   };
 
+  const getAlojamientoPorId = (id) => {
+  return alojamientos.find(a => a.id == id);
+  };
+
   return (
     <FiltrosContext.Provider value={{
       filtros,
@@ -72,7 +76,8 @@ export const FiltrosProvider = ({ children }) => {
       totalDeAlojamientos,
       limit,
       isLoading,
-      resetearFiltros
+      resetearFiltros,
+      getAlojamientoPorId
     }}>
       {children}
     </FiltrosContext.Provider>

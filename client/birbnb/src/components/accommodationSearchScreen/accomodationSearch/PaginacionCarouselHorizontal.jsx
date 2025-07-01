@@ -1,3 +1,4 @@
+import "./PaginacionCarouselHorizontal.css"
 
 function PaginacionCarouselHorizontal({ currentPage, setCurrentPage, total, limit }) {
   const totalPages = Math.ceil(total / limit);

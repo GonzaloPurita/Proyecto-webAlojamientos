@@ -3,9 +3,10 @@ import "./AccommodationCharasteristics.css"
 
 function AccommodationCharasteristics({ caracteristicas }) {
 
+
     return (
         <div className="accommodation-card-characteristics">
-            {caracteristicas.map((caracteristica, index) => (
+            {caracteristicas?.map((caracteristica, index) => (
             <div key={index} className="characteristic">
                 {caracteristicaToDiv(caracteristica)}
             </div>

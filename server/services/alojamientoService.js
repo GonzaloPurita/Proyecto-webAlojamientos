@@ -54,7 +54,7 @@ export class AlojamientoService {
     // Convertimos el alojamiento como tal a Data Transfer Object
     toDTO(alojamiento) { 
         return {
-            id: alojamiento.id,
+            id: alojamiento._id,
             anfitrion: alojamiento.anfitrion,
             nombre: alojamiento.nombre,
             descripcion: alojamiento.descripcion,

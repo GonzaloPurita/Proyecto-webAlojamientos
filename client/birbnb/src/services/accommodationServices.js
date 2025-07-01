@@ -3,13 +3,29 @@ import axios from 'axios'
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
     const ruta = `http://localhost:3000/alojamientos` + queryParams
-    console.log("Llamando al back con ruta")
-    console.log(ruta)
+    //console.log("Llamando al back con ruta")
+    //console.log(ruta)
     try {
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
     } catch (error) {
         console.error('Error al obtener los alojamientos', error)
+        return []
+    }
+}
+
+export const getAccommodationById = async (id) => {
+    console.log("RUTA desde env:", process.env.RUTA_ALOJAMIENTOS);
+    const ruta = process.env.RUTA_ALOJAMIENTOS + id
+    console.log("id")
+    console.log(id)
+    console.log("ruta")
+    console.log(ruta)
+    try {
+        const response = await axios.get(ruta)
+        return response.data.dato // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
+    } catch (error) {
+        console.error('Error al obtener el alojamiento con id: ' + id, error)
         return []
     }
 }

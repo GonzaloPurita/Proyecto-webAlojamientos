@@ -5,49 +5,53 @@ import AccommodationCharasteristics from "../accommodationCharacteristics/Accomm
 import AccommodationGalleryImages from "./accommodationGalleryImages/AccommodationGalleryImages.jsx"
 import AccommodationBookingBoton from "./accommodationBookingBoton/AccommodationBookingBoton.jsx"
 import { FaMapMarkerAlt } from "react-icons/fa"
-import { getAllAccommodations } from '../../services/accommodationServices.js';
+import { getAccommodationById } from '../../services/accommodationServices.js';
 import { useEffect, useState } from "react";
+import { useParams } from "react-router"
+import { useFiltrosContext } from "../../store/FiltrosContext.jsx"
 
 function AccommodationView({ id }) {
     const [alojamiento, setAlojamiento] = useState(null);
-    const alojamientoMock = alojamientos[0];
 
     useEffect(() => {
         async function fetchAlojamiento() {
-            const data = await getAllAccommodations({ id: id });
+            const data = await getAccommodationById(id);
             setAlojamiento(data);
         }
         fetchAlojamiento();
     }, [id]);
 
-    if (!alojamiento) {
-        return <div>Cargando...</div>;
-    }
-    //const alojamiento = alojamientos[0]
-    // const alojamiento = await getAllAccommodations({id: id});
-    // const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
+    /*const { getAlojamientoPorId } = useFiltrosContext();
+
+    const alojamiento = getAlojamientoPorId(id);*/
+
+    if (!alojamiento) return <div>Cargando...</div>;
+    const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
 
     return (
         <div className="accommodation-screen">
             <div className="acommodation-view-fistInfo">
-                <h2>{alojamientoMock.nombre}</h2>
+                <h2>{nombre}</h2>
                 <div className="accommodation-view-location">
-                    <h5> <span> <FaMapMarkerAlt /> </span> {alojamientoMock.direccion.calle} {alojamientoMock.direccion.altura}, {alojamientoMock.direccion.ciudad.nombre}</h5>
+                    <h5>
+                        <FaMapMarkerAlt />{" "}
+                        {direccion?.calle} {direccion?.altura}, {direccion?.ciudad?.nombre}
+                    </h5>
                 </div>
             </div>
             <div className="accommodation-main">
                 <div className="accommodation-left">
-                    <AccommodationGalleryImages fotos={alojamientoMock.fotos}/>
+                    <AccommodationGalleryImages fotos={fotos} />
                     <div className="accommodation-description">
-                        <h3>Descripcion</h3>
-                        <p>{alojamientoMock.descripcion}</p>
+                        <h3>Descripción</h3>
+                        <p>{descripcion}</p>
                     </div>
                 </div>
                 <div className="accommodation-right">
-                    <AccommodationBookingBoton alojamiento={alojamientoMock}/>
+                    <AccommodationBookingBoton alojamiento={alojamiento} />
                     <div className="charasteristics-box">
                         <h4>Características</h4>
-                        <AccommodationCharasteristics caracteristicas={alojamientoMock.caracteristicas} />
+                        <AccommodationCharasteristics caracteristicas={caracteristicas} />
                     </div>
                 </div>
             </div>

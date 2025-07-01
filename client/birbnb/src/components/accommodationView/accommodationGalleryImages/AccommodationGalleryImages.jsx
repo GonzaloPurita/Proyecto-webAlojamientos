@@ -2,14 +2,18 @@ import { Carousel, Image } from "antd";
 import "./AccommodationGalleryImages.css";
 
 function AccommodationGalleryImages({ fotos }) {
+  if (!Array.isArray(fotos) || fotos.length === 0) {
+    return <div>No hay imágenes para mostrar</div>;
+  }
+
   return (
     <div>
-        <Image className="image"
-          src={fotos[0].path}
-          alt={fotos[0].descripcion}
-        />
+      <Image className="image"
+        src={fotos[0].path}
+        alt={fotos[0].descripcion}
+      />
     </div>
-  )
+  );
 }
 
 

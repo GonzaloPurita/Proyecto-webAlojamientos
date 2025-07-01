@@ -28,7 +28,7 @@ function App() {
               <Route path='/' element={<Layout />}>
               <Route index element={<HomeScreen />} />
               <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
-              <Route path='/accommodation/:682a49b21783e54a67a59257' element={<AccomodationScreen />} />
+              <Route path='/accommodation/:id' element={<AccomodationScreen />} />
               <Route path='/booking/:682a49b21783e54a67a59257' element={<BookingScreen />} />
               <Route path='/myAccommodations' element={<MyAccommodations />} />
               <Route path='/myReservations' element={<MyReservations />} />
