@@ -55,8 +55,9 @@ function AccommodationView({ id }) {
                     </div>
                 </div>
             </div>
+            <hr className="division-line" />
             <div className="carrousel">
-            <Accommodationcarousel title="Búsquedas con tus mismos intereses" />
+                <Accommodationcarousel title="Búsquedas con tus mismos intereses" />
             </div>
         </div>
     )
