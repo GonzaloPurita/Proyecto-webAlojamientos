@@ -6,8 +6,8 @@
   flex-direction: column;
   height: 100%;
   width: 100%;
-  max-width: 283.5px;
-  max-height: 472.5px;
+  max-width: 200.5px;
+  max-height: 400.5px;
   box-sizing: border-box;
   padding: 10px 16px; /* ✅ Uniforme para todos los hijos */
   gap: 10px;

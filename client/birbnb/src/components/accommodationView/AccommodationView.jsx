@@ -25,11 +25,11 @@ function AccommodationView({ id }) {
 
     const alojamiento = getAlojamientoPorId(id);*/
 
-    if (!alojamiento) return <div>Cargando...</div>;
+    if (!alojamiento) return <div>Alojamiento no encontrado</div>;
     const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
 
     return (
-        <div className="accommodation-screen">
+        <div className="accommodation-view">
             <div className="acommodation-view-fistInfo">
                 <h2>{nombre}</h2>
                 <div className="accommodation-view-location">
@@ -55,7 +55,9 @@ function AccommodationView({ id }) {
                     </div>
                 </div>
             </div>
+            <div className="carrousel">
             <Accommodationcarousel title="Búsquedas con tus mismos intereses" />
+            </div>
         </div>
     )
 }
