@@ -55,6 +55,15 @@
   padding-left: 10px;
 }
 
+.booking-userData-container a{
+  color: var(--azul-oscuro);
+  text-decoration: underline;
+}
+
+.booking-userData-container a:hover{
+  color: var(--gris);
+}
+
 .booking-userData-container svg{
   margin: 0% 5%;
   font-size: 250%;

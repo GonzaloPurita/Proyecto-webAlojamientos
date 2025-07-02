@@ -1,14 +1,25 @@
 import axios from 'axios'
 
 export const userExists = async (usuario) => {
-    const usuarioBuscado = getAllUsers.filter(u => u.nombre === usuario.nombre && u.email === usuario.email)
+    console.log("Buscando emails")
+    const usuarios = getAllUsers()
+    const usuarioBuscado = usuarios.filter(u => u.nombre === usuario.nombre && u.email === usuario.email)
     if(usuarioBuscado > 0)
     return usuarioBuscado[0]
     else return null
 }
 
+export const emailExists = async (unEmail) => {
+    const users = await getAllUsers();
+    const usuarioBuscado = users.filter(u => u.email === unEmail);
+    if (usuarioBuscado.length > 0)
+        return usuarioBuscado[0];
+    else
+        return null;
+}
+
 export const getAllUsers = async () => {
-    const ruta = `localhost:3000/usuarios`
+    const ruta = "http://localhost:3000/usuarios"
     try {
         const response = await axios.get(ruta)
         return response.data.datos
@@ -18,20 +29,21 @@ export const getAllUsers = async () => {
     }
 }
 
-/*
-usuario = {
-    "nombre": "Valentin",
-    "email": "valen@gmail.com",
-    "tipo": "huesped"
-}
-*/
+
 export const postUsers = async (usuario) => {
-    const ruta = `http://localhost:3000/usuarios`
     try {
-        const response = await axios.post(ruta, usuario)
-        return response.data
-    } catch (error) {
-        console.error('Error al crear el usuario', error)
-        return null
+      const response = await fetch("http://localhost:3000/usuarios", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(usuario),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Error al registrar usuario");
+      }
+      alert("Usuario creado correctamente");
+    } catch (err) {
+      console.log(err.message);
     }
 }

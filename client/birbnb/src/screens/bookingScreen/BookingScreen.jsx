@@ -3,28 +3,36 @@ import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css"
 import UserData from "../../components/userData/UserData.jsx";
 import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
-import { data, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useEffect, useState, createContext } from "react";
 import { getAccommodationById } from '../../services/accommodationServices.js';
 import { jwtDecode } from "jwt-decode";
 import ReservaData from "../../components/reservaData/ReservaData.jsx";
 import { Spinner } from "react-bootstrap";
+import { postReserva } from "../../services/bookingServices.js";
+import {Link, useLocation} from "react-router-dom"
+import {postUsers} from "../../services/userServices.js"
 
 const BookingScreenContext = createContext();
 function BookingScreen() {
+  const location = useLocation();
   const {id} = useParams();
   const [alojamiento, setAlojamiento] = useState(null); // REEMPLAZAR EL MOCK POR ESTO
-  const [usuario, setUsuario] = useState(null);
+  const [usuario, setUsuario] = useState(null); // para probar logeado {nombre: "Valentin", email:"elpepe@gmail.com"}
 
   const [formData, setFormData] = useState(
     usuario
       ? {
           nombre: usuario.nombre,
           email: usuario.email,
+          password: usuario.password,
+          tipo: "huesped"
         }
       : {
           nombre: "",
           email: "",
+          password: "",
+          tipo: "huesped"
         }
   );  
   
@@ -32,18 +40,21 @@ function BookingScreen() {
 
   const handleFormSubmit = (formCompleto) => {
     setFormData(formCompleto)
-    // ESTOY TESTEANDO, LO COMENTO
-    // const usuarioBuscado = userExists(formCompleto)
-    // if(!usuarioBuscado) {
-    //   postUsers(usuario)
-    // }
-    // setUsuario(usuario)
-    setUsuario({nombre: formCompleto.nombre, email: formCompleto.email})
+    postUsers(usuario)
+    setUsuario(usuario)
     setDatosUsuarioConfirmados(true)
   }
 
   const handleReservaSubmit = () => {
-    console.log("Reserva enviada")
+    postReserva({
+    huespedId: "68479b3cb9bb5efe25e3f9e1",
+    alojamientoId: "68479918b9bb5efe25e3f4a6",
+    rangoFechas: {
+      fechaInicio: "2030-06-04T10:00:00.000Z",
+      fechaFin: "2030-07-03T10:00:00.000Z"
+    },
+    cantHuespedes: 3
+  })
   }
   console.log("Enviando: "+ datosUsuarioConfirmados)
 
@@ -74,6 +85,7 @@ function BookingScreen() {
       }
     }
   }, []);
+
   if (!alojamiento) {
     return (
       <div className="d-flex justify-content-center align-items-center" style={{ height: "60vh" }}>
@@ -108,8 +120,20 @@ function BookingScreen() {
               </div>
             )}
 
+            {!usuario && (
+              <div className="booking-userData-container">
+                <FaUser color="skyblue"/>
+                <div>
+                  <p>¡<Link to="/auth/login" data-discover="true" state={{from:location}}>Inicia sesión</Link> para reservar con los datos que tienes guardados o introduce tus datos!</p>
+                </div>
+              </div>
+            )}
+
             {/* REGISTER FORM */}
-            <UserData/>
+            {!usuario && (
+              <UserData/>
+            )}
+            
 
             {/* HORARIO CHECK-IN */}
             <div className="usuario-llegada-container">
@@ -119,7 +143,7 @@ function BookingScreen() {
               </div>
             </div>
           
-            {datosUsuarioConfirmados && (
+            {(datosUsuarioConfirmados || usuario) && (
               <ReservaData/>
             )}
             
