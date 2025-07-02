@@ -1,5 +1,5 @@
 .accomodation-search-container {
-    width: 1230px;
+    width: 100%;
     height: 1000px;
     display: flex;
     flex-direction: row;
@@ -15,7 +15,7 @@
 .filters-container {
   position: sticky;
   top: 20px;
-  width: 320px;
+  width: 20%;
   border-radius: 16px;
   border: 2px solid var(--azul-oscuro);
   background-color: white;
@@ -79,9 +79,8 @@
 }
 
 .accomodation-search-results-container {
-  width: 895px;
-  height: 800px;
-
+  width: 65vw;
+  height: 100%;
   margin: 5px;
 }
 

@@ -7,7 +7,7 @@ function AccommodationGalleryImages({ fotos }) {
   }
 
   return (
-    <div>
+    <div className="imageWrapper">
       <Image className="image"
         src={fotos[0].path}
         alt={fotos[0].descripcion}
