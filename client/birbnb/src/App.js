@@ -28,8 +28,8 @@ function App() {
               <Route path='/' element={<Layout />}>
               <Route index element={<HomeScreen />} />
               <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
-              <Route path='/accommodation/:682a49b21783e54a67a59257' element={<AccomodationScreen />} />
-              <Route path='/booking/:682a49b21783e54a67a59257' element={<BookingScreen />} />
+              <Route path='/accommodation/:68479918b9bb5efe25e3f490' element={<AccomodationScreen />} />
+              <Route path='/booking/:id' element={<BookingScreen />} />
               <Route path='/myAccommodations' element={<MyAccommodations />} />
               <Route path='/myReservations' element={<MyReservations />} />
               <Route path='/notifications' element={<MyNotifications />} />

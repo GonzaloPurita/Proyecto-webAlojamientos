@@ -1,32 +1,31 @@
 import './UserData.css';
-import { useState } from 'react';
-import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.jsx';
-import alojamientosMocks from '../../mocks/alojamientos.js';
-import { useNavigate } from 'react-router-dom';
+import { useContext, useState } from 'react';
+import { BookingScreenContext } from '../../screens/bookingScreen/BookingScreen';
 
 function UserData() {
-  const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     nombre: '',
-    apellido: '',
     email: '',
   });
 
   const [errors, setErrors] = useState({});
-  const { cargarAlojamientos, alojamientos } = useMisAlojamientosContext();
+  const [tocado, setTocado] = useState({ nombre: false, email: false });
+  const [submited, setSubmited] = useState(false);
+  const { handleFormSubmit, usuario } = useContext(BookingScreenContext);
+
+  let nombreInvalido = tocado.nombre && formData.nombre.trim() === '';
+  let emailInvalido = tocado.email && formData.email.trim() === '';
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const handleChange = (e) => {
-    const { name, value } = e.target; // name es:  "nombre", "apellido", "email" || value es el valor del input
+    const { name, value } = e.target;
 
-    setFormData({ // mantiene actualizado el estado del formulario
+    setFormData({
       ...formData,
       [name]: value,
     });
 
-    // Sacar los errores si el campo se completa correctamente (mejora de UX)
     setErrors((prev) => ({
       ...prev,
       [name]: '',
@@ -34,35 +33,32 @@ function UserData() {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault(); // evita que se recargue la página al enviar el formulario
+    e.preventDefault();
+    if (usuario) {
+      console.log(usuario)
+      handleFormSubmit(usuario);
+      setSubmited(true);
+      return;
+    }
+
     const newErrors = {};
 
-    if (!formData.nombre.trim()) newErrors.nombre = 'required'; // trim() elimina espacios en blanco al inicio y al final
-    if (!formData.apellido.trim()) newErrors.apellido = 'required';
+    if (!formData.nombre.trim()) {
+      newErrors.nombre = 'required';
+      setTocado(t => ({ ...t, nombre: true }));
+    }
     if (!formData.email.trim()) {
       newErrors.email = 'required';
+      setTocado(t => ({ ...t, email: true }));
     } else if (!emailRegex.test(formData.email)) {
       newErrors.email = 'invalid';
     }
 
     setErrors(newErrors);
 
-    if (Object.keys(newErrors).length === 0) { // no hay errores
-      console.log('Formulario enviado ', formData)
-      
-      const alojamientoReservado = alojamientosMocks[0]
-
-      cargarAlojamientos(alojamientoReservado)
-      alert(`¡Reserva a confirmar ${formData.nombre}!`)
-      
-      // No se si es necesario resetear el formulario, pero lo hago por si acaso
-      setFormData({
-        nombre: '',
-        apellido: '',
-        email: '',
-      });
-
-      navigate('/accommodationSearch')
+    if (Object.keys(newErrors).length === 0) {
+      handleFormSubmit(formData);
+      setSubmited(true);
     }
   };
 
@@ -71,64 +67,67 @@ function UserData() {
       <h3>Introduce tus datos</h3>
 
       <div className="intro-ingresoDato">
-        <div className="circulo">✔</div>
-        <p>
-          ¡Ya casi estás! Solo tienes que rellenar los campos marcados con
-        </p>
+        {!usuario && (
+          <div className="circulo">✔</div>
+        )}
+        {!usuario && (
+          <p>
+            ¡Ya casi estás! Solo tienes que rellenar los campos marcados con <span>*</span>
+          </p>
+        )}
       </div>
 
       <div className="ingreso-datos-container">
         <div className="data-nombreYapellido">
           <div className="data-nombre">
             <label>
-              Nombre {errors.nombre && <span style={{ color: 'red' }}>*</span>}
+              Nombre {(errors.nombre && <span style={{ color: 'red' }}>*</span>) || (nombreInvalido && <span style={{ color: 'red' }}>*</span>)}
             </label>
             <input
               type="text"
               name="nombre"
-              value={formData.nombre}
+              value={usuario ? usuario.nombre : formData.nombre}
               onChange={handleChange}
+              onBlur={() => setTocado(t => ({ ...t, nombre: true }))}
               className={errors.nombre ? 'input-error' : ''}
+              disabled={!!usuario}
+              readOnly={!!usuario}
             />
-          </div>
-
-          <div className="data-apellido">
-            <label>
-              Apellido {errors.apellido && <span style={{ color: 'red' }}>*</span>}
-            </label>
-            <input
-              type="text"
-              name="apellido"
-              value={formData.apellido}
-              onChange={handleChange}
-              className={errors.apellido ? 'input-error' : ''}
-            />
+            {nombreInvalido && (
+              <span style={{ color: 'red', fontSize: '13px' }}>Ingrese su nombre</span>
+            )}
           </div>
         </div>
 
         <div className="data-email">
           <label>
-            Email {' '}
-            {errors.email && (
+            Email{' '}
+            {(errors.email && (
               <span style={{ color: 'red' }}>
                 * {errors.email === 'invalid' ? 'Ingrese un email válido' : ''}
               </span>
-            )}
+            )) ||
+              (emailInvalido && <span style={{ color: 'red' }}>*</span>)
+            }
           </label>
           <input
             type="email"
             name="email"
-            value={formData.email}
+            value={usuario ? usuario.email : formData.email}
             onChange={handleChange}
+            onBlur={() => setTocado(t => ({ ...t, email: true }))}
             className={errors.email ? 'input-error' : ''}
+            disabled={!!usuario}
+            readOnly={!!usuario}
           />
-          <p>El e-mail de confirmación se enviará a esta dirección</p>
         </div>
       </div>
 
-      <button type="submit" className="boton-reserva">
-        Reservar
-      </button>
+      {!submited && (
+        <button type="submit" className="boton-reserva">
+          Continuar
+        </button>
+      )}
     </form>
   );
 }

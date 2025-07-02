@@ -49,11 +49,15 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 20px;
   border: 1px solid var(--gris);
   border-radius: 8px;
   background: var(--blanco);
   padding-left: 10px;
+}
+
+.booking-userData-container svg{
+  margin: 0% 5%;
+  font-size: 250%;
 }
 
 .usuario-llegada-container {
