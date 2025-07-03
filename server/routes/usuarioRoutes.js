@@ -10,6 +10,10 @@ export default function usuarioRoutes(getController) {
         getController(UsuarioController).findById(req, res, next)
     }) 
 
+    router.get(USUARIO_PATH, (req, res, next) => {
+        getController(UsuarioController).findAll(req, res, next)
+    }) 
+
     router.post(USUARIO_PATH, (req, res, next) => {
         getController(UsuarioController).create(req, res, next)
     })

@@ -124,16 +124,11 @@ function BookingScreen() {
               <div className="booking-userData-container">
                 <FaUser color="skyblue"/>
                 <div>
-                  <p>¡<Link to="/auth/login" data-discover="true" state={{from:location}}>Inicia sesión</Link> para reservar con los datos que tienes guardados o introduce tus datos!</p>
+                  <p>¡<Link to="/auth/login" data-discover="true" state={{from:location}}>Inicia sesión</Link> para reservar con los datos que tienes 
+                  guardados o <Link to="/auth/register" data-discover="true" state={{from:location}}>crea una cuenta</Link>!</p> 
                 </div>
               </div>
             )}
-
-            {/* REGISTER FORM */}
-            {!usuario && (
-              <UserData/>
-            )}
-            
 
             {/* HORARIO CHECK-IN */}
             <div className="usuario-llegada-container">
