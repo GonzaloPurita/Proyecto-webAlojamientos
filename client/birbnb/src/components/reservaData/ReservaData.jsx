@@ -23,7 +23,7 @@ function ReservaData() {
     e.preventDefault();
     setTocado(true);
     if (huespedes >= 1 && huespedes <= (alojamiento.huespedes || 10)) {
-      handleReservaSubmit({ huespedes });
+      handleReservaSubmit(huespedes);
       setSubmited(true);
     }
   };

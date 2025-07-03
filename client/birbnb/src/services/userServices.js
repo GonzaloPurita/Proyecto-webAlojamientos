@@ -1,7 +1,6 @@
 import axios from 'axios'
 
 export const userExists = async (usuario) => {
-    console.log("Buscando emails")
     const usuarios = getAllUsers()
     const usuarioBuscado = usuarios.filter(u => u.nombre === usuario.nombre && u.email === usuario.email)
     if(usuarioBuscado > 0)
@@ -23,6 +22,17 @@ export const getAllUsers = async () => {
     try {
         const response = await axios.get(ruta)
         return response.data.datos
+    } catch (error) {
+        console.error('Error al obtener los usuarios', error)
+        return []
+    }
+}
+
+export const getByEmail = async (email) => {
+    const ruta = "http://localhost:3000/usuarios/byEmail/" + email
+    try {
+        const response = await axios.get(ruta)
+        return response.data
     } catch (error) {
         console.error('Error al obtener los usuarios', error)
         return []

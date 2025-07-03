@@ -8,20 +8,33 @@ export const useMisReservasContext = () => useContext(MisReservasContext);
 export const MisReservasProvider = ({ children }) => {
   const [reservas, setReservas] = useState(reservasMocks);
   const [isLoading, setIsLoading] = useState(false);
-  
+  const [fechasReserva, setFechasReserva] = useState({fechaInicio: null, fechaFin: null})
+
   // Estados para paginación
   const [currentPage, setCurrentPage] = useState(1);
   const totalDeReservas = reservas.length;
 
-  const cargarReserva = (nuevaReserva) => {
+  function cargarReserva(nuevaReserva){
     setIsLoading(true);
     try {
       setReservas(reservasAnteriores => [...reservasAnteriores, nuevaReserva]);
     } catch (error) {
-      console.error("Error al cargar alojamiento:", error);
+      console.error("Error al cargar reserva:", error);
     } finally {
       setIsLoading(false);
     }
+  };
+
+  function getFechas(){
+    return fechasReserva
+  }
+
+  function cargarFechas(fechaI, fechaF){
+    console.log("Cargando fechas: " + fechaI + " y " + fechaF)
+    setFechasReserva({
+      fechaInicio: fechaI, 
+      fechaFin: fechaF
+    })
   };
 
   const value = {
@@ -30,7 +43,9 @@ export const MisReservasProvider = ({ children }) => {
     cargarReserva,
     currentPage,
     setCurrentPage,
-    totalDeReservas
+    totalDeReservas,
+    cargarFechas,
+    getFechas
   };
 
   return (

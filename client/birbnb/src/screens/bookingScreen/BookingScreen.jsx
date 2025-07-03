@@ -2,6 +2,7 @@ import AccommodationCard from "../../components/accommodationCard/AccommodationC
 import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css"
 import UserData from "../../components/userData/UserData.jsx";
+import {postUsers} from "../../services/userServices.js"
 import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
 import { useParams } from "react-router-dom";
 import { useEffect, useState, createContext } from "react";
@@ -11,7 +12,8 @@ import ReservaData from "../../components/reservaData/ReservaData.jsx";
 import { Spinner } from "react-bootstrap";
 import { postReserva } from "../../services/bookingServices.js";
 import {Link, useLocation} from "react-router-dom"
-import {postUsers} from "../../services/userServices.js"
+import { getByEmail } from "../../services/userServices.js";
+import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
 
 const BookingScreenContext = createContext();
 function BookingScreen() {
@@ -19,6 +21,7 @@ function BookingScreen() {
   const {id} = useParams();
   const [alojamiento, setAlojamiento] = useState(null); // REEMPLAZAR EL MOCK POR ESTO
   const [usuario, setUsuario] = useState(null); // para probar logeado {nombre: "Valentin", email:"elpepe@gmail.com"}
+  const { cargarReserva, getFechas } = useMisReservasContext()
 
   const [formData, setFormData] = useState(
     usuario
@@ -36,27 +39,31 @@ function BookingScreen() {
         }
   );  
   
-  const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false)
+  // Esto era para cuando estaba el formulario de usuarios
+  // const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false)
+  // const handleFormSubmit = (formCompleto) => {
+  //   setFormData(formCompleto)
+  //   postUsers(usuario)
+  //   setUsuario(usuario)
+  //   setDatosUsuarioConfirmados(true)
+  // }
 
-  const handleFormSubmit = (formCompleto) => {
-    setFormData(formCompleto)
-    postUsers(usuario)
-    setUsuario(usuario)
-    setDatosUsuarioConfirmados(true)
+  const handleReservaSubmit = (huespedes) => {
+    getByEmail(usuario.email).then(huespedId => {
+      const fechas = getFechas
+      const reserva = {
+      huespedId: huespedId,
+      alojamientoId: alojamiento.id,
+      rangoFechas: {
+        fechaInicio: fechas.fechaInicio, // No anda porque me tiene que llegar de algún lado y no se guarda el context después de la busqueda
+        fechaFin: fechas.fechaFin // No anda porque me tiene que llegar de algún lado y no se guarda el context después de la busqueda
+      },
+      cantHuespedes: huespedes
+      }
+      cargarReserva(reserva) // Crea en el context
+      postReserva(reserva) // Crea en la BD
+    })
   }
-
-  const handleReservaSubmit = () => {
-    postReserva({
-    huespedId: "68479b3cb9bb5efe25e3f9e1",
-    alojamientoId: "68479918b9bb5efe25e3f4a6",
-    rangoFechas: {
-      fechaInicio: "2030-06-04T10:00:00.000Z",
-      fechaFin: "2030-07-03T10:00:00.000Z"
-    },
-    cantHuespedes: 3
-  })
-  }
-  console.log("Enviando: "+ datosUsuarioConfirmados)
 
    useEffect(() => {
     async function fetchAlojamiento() {
@@ -96,7 +103,7 @@ function BookingScreen() {
     );
   }
   return (
-    <BookingScreenContext.Provider value = {{handleFormSubmit, usuario, alojamiento, handleReservaSubmit, datosUsuarioConfirmados}}>
+    <BookingScreenContext.Provider value = {{usuario, alojamiento, handleReservaSubmit}}>
       <div className="booking-screen-container">
         <PasosReserva />
         
@@ -125,7 +132,7 @@ function BookingScreen() {
                 <FaUser color="skyblue"/>
                 <div>
                   <p>¡<Link to="/auth/login" data-discover="true" state={{from:location}}>Inicia sesión</Link> para reservar con los datos que tienes 
-                  guardados o <Link to="/auth/register" data-discover="true" state={{from:location}}>crea una cuenta</Link>!</p> 
+                  guardados!</p> 
                 </div>
               </div>
             )}
@@ -138,11 +145,11 @@ function BookingScreen() {
               </div>
             </div>
           
-            {(datosUsuarioConfirmados || usuario) && (
+            {(usuario) && (
               <ReservaData/>
             )}
             
-          </div>
+          </div>0
           
         </div>
       </div>

@@ -16,6 +16,11 @@ export class UsuarioService {
         return usuario ? this.toDTO(usuario) : null
     }
 
+    async findByEmail(email) {
+        const usuario = await this.usuarioRepository.findByEmail(email)
+        return usuario ? this.toDTO(usuario) : null
+    }
+
     async create(usuarioData) {
         const { nombre, email, tipo, password } = usuarioData;
 

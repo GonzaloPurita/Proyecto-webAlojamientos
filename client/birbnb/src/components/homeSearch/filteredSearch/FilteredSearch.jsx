@@ -7,6 +7,7 @@ import { useState } from 'react'
 import findLocationByMapBox from "../../../services/mapBoxService.js"
 import { SearchBox } from '@mapbox/search-js-react';
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
+import { useMisReservasContext } from '../../../store/MisReservasContext.jsx'
 
 function FilteredSearch() {
   const { filtradoPor } = useFiltrosContext();
@@ -14,16 +15,19 @@ function FilteredSearch() {
   const [ubicacion, setUbicacion] = useState('');
   const [fechas, setFechas] = useState([]);
   const [cantHuespedes, setHuespedes] = useState(null);
+  const { isLoading, cargarFechas } = useMisReservasContext()
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    console.log("Submit ejecutado")
 
     filtradoPor({  // le mando los filtros al servicio, o no si no hay filtros
       ubicacion: ubicacion ? ubicacion : null,
       fechas: fechas ? fechas.map(f => f.toISOString()) : null,
       cantHuespedes: cantHuespedes,
     })
+
+    cargarFechas(fechas[0].$d,fechas[1].$d)
+
     navigate('/accommodationSearch');
   }
 
