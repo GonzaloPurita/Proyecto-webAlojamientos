@@ -1,12 +1,11 @@
 import "./MyReservations.css"
-import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
-import { useMisReservasContext } from "../../store/MisReservasContext.jsx"
+import { useMisAlojamientosContext } from "../../store/MisAlojamientosContext.jsx"
 import { Spinner } from "react-bootstrap"
 import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodationSearch/PaginacionCarouselHorizontal.jsx"
+import ReservationCardHorizontal from "../reservationCard/ReservationCardHorizontal.jsx"
 
 const MyReservations = () => {
-  const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos } = useMisReservasContext()
-  
+  const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos } = useMisAlojamientosContext()
   const limit = 2;
   
   const indiceDesdeDondeEmpezar = (currentPage - 1) * limit
@@ -24,7 +23,7 @@ const MyReservations = () => {
         ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
           <div style={{ marginLeft: "20px" }}>No se encontraron reservas.</div>
         ) : ( // sino muestra los alojamientos encontrados
-          <AccommodationCarouselHorizontal alojamientos={alojamientosPaginados} />
+          <ReservationCardHorizontal alojamientos={alojamientosPaginados} />
         )}
 
         <PaginacionCarouselHorizontal
