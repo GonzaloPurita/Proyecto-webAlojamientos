@@ -22,22 +22,32 @@ const AccommodationMap = ({alojamientos}) => {
   }, []);
 
   useEffect(() => {
-    if(!map.current) return // Si no está, arafue los marcadores
+  if (!map.current) return;
 
-    markers.forEach((marker) => marker.remove());
-    setMarkers([]); // sacamos todos los marcadores cada vez q cambian los alojamientos
+  // Limpiar markers existentes
+  markers.forEach((marker) => marker.remove());
+  setMarkers([]);
 
-    const nuevosMarkers = alojamientos
-        .map(alojamiento => {
-            const marker = new mapboxgl.Marker()
-                .setLngLat([alojamiento.direccion.longitud, alojamiento.direccion.latitud])
-                .setPopup(new mapboxgl.Popup().setText(alojamiento.nombre || "Alojamiento"))
-                .addTo(map.current)
-            return marker
-        })
-    setMarkers(nuevosMarkers)
-  }, [alojamientos])
+  // Crear nuevos markers válidos
+  const newMarkers = alojamientos
+    .filter(alojamiento => {
+      const lat = alojamiento?.direccion?.latitud;
+      const lng = alojamiento?.direccion?.longitud;
+      return lat && lng})
+    .map(alojamiento => {
+      const lat = Number(alojamiento.direccion.latitud);
+      const lng = Number(alojamiento.direccion.longitud);
 
+      const marker = new mapboxgl.Marker()
+        .setLngLat([lng, lat]) 
+        .setPopup(new mapboxgl.Popup().setText(alojamiento.nombre || "Alojamiento"))
+        .addTo(map.current);
+
+      return marker;
+    });
+
+  setMarkers(newMarkers);
+  }, [alojamientos]);
   return <div ref={mapContainer} className="map-container" />;
 };
 

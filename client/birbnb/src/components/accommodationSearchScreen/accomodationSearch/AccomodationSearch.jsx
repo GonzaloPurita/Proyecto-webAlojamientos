@@ -15,6 +15,7 @@ const limit = 4;
 function AccomodationSearch({ AlojamientosConPrecios }) {
   const {
     alojamientos,
+    todosLosAlojamientos,
     currentPage,
     setCurrentPage,
     totalDeAlojamientos,
@@ -102,7 +103,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
         </div>
         <hr className="division-filter-line" />
         <div className="ubicacion-input-container">
-          <AccommodationMap alojamientos = {alojamientos}/>
+          <AccommodationMap alojamientos = {todosLosAlojamientos}/>
         </div>
       </aside>
 
