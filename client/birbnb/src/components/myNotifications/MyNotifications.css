@@ -1,4 +1,18 @@
+.container{
+    margin: 0;
+    background: linear-gradient(
+    to bottom right,
+    rgba(0, 0, 255, 0.4),   /* azul con opacidad */
+    rgba(138, 43, 226, 0.4) /* violeta (blueviolet) con opacidad */
+    );
+    }
+
+h1, .title {
+  margin-top: 0;
+}
+
 .title{
+    margin-top: 0;
     padding-left: 5%;
     
 }

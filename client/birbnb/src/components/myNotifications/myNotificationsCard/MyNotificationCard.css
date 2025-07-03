@@ -36,6 +36,18 @@
   gap: 10px;
 }
 
+.avatar-wrapper {
+  background-color: black;
+  border-radius: 50%;
+  width: 48px;  /* ajustá según el tamaño del ícono */
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
 .avatar {
   width: 40px;
   height: 40px;

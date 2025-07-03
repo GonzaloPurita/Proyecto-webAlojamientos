@@ -8,7 +8,7 @@ import { jwtDecode } from "jwt-decode"
 
 function MyNotifications(){
     return(
-        <div>
+        <div className="container">
             <div className="title">
                 <h2>My Notifications</h2>
             </div>

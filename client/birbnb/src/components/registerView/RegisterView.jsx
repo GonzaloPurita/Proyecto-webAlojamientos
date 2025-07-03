@@ -1,6 +1,9 @@
+
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./RegisterView.css";
+import { register } from "../../services/userService";
 
 function RegisterView() {
   const [nombre, setNombre] = useState("");
@@ -17,25 +20,8 @@ function RegisterView() {
     setLoading(true);
     setError(null);
 
-    const usuarioData = {
-      nombre,
-      email,
-      tipo,
-      password,
-    };
-
     try {
-      const response = await fetch("http://localhost:3000/usuarios", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(usuarioData),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Error al registrar usuario");
-      }
-
+      await register({ nombre, email, tipo, password });
       alert("Usuario creado correctamente");
       navigate("/auth/login");
     } catch (err) {
@@ -104,5 +90,6 @@ function RegisterView() {
 }
 
 export default RegisterView;
+
 
 

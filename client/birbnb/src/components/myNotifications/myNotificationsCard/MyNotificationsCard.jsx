@@ -20,7 +20,10 @@ function MyNotificationCard({notification}){
     <div className="stripe"></div>
     <div className="card-content">
         <div className="card-header">
-            <img src="https://via.placeholder.com/40" alt="logo" className="avatar" />
+            <div className="avatar-wrapper" >
+                <img src="LOGO.svg" alt="logo" className="avatar" />
+            </div>
+            
             <div>
                 <strong>Birbnb</strong>
                 <p>{message}</p>

@@ -1,69 +1,19 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { jwtDecode } from "jwt-decode";
-import { hasUnreadNoti } from "../../services/notificationService";
+import { useState, useContext } from "react";
+import { AuthContext } from "../../context/authContext/AuthContext";
+import { NotificationContext } from "../../context/contextNotifications/NotificationContext";
+import MyNotificationsSubMenu from "../myNotifications/myNotificationsSubMenu/MyNotificationsSubMenu";
 
 function Header() {
-  const [userEmail, setUserEmail] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
-  const [hasUnread,setHasUnread] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
-
-    let timeoutId;
-
-    const logoutDueToExpiration = () => {
-      localStorage.removeItem("token");
-      setUserEmail(null);
-      alert("Tu sesión ha expirado. Por favor, inicia sesión nuevamente.");
-      window.location.href = "/auth/login"; 
-    };
-
-    const checkUnReadNotifications = async (userId) => {
-      try{
-        const data = await hasUnreadNoti(userId);
-        console.log("Esto es el data", data)
-        setHasUnread(data.hasUnreadNotifications)
-      }
-      catch(err){
-        console.log(err)
-      }
-    }
-
-    try {
-      const decoded = jwtDecode(token);
-      const expirationTime = decoded.exp * 1000; 
-      const currentTime = Date.now();
-
-      if (expirationTime <= currentTime) {
-        logoutDueToExpiration();
-        return;
-      }
-
-      setUserEmail(decoded.email || decoded.user || "Usuario");
-      checkUnReadNotifications(decoded.id);
-
-      const timeLeft = expirationTime - currentTime;
-
-      timeoutId = setTimeout(() => {
-        logoutDueToExpiration();
-      }, timeLeft);
-    } catch (err) {
-      console.error("Token inválido", err);
-      logoutDueToExpiration();
-    }
-
-    return () => clearTimeout(timeoutId);
-  }, []);
+  const [showNotiSidebar, setShowNotiSidebar] = useState(false);
+  const { user, logout } = useContext(AuthContext);
+    const { hasUnread } = useContext(NotificationContext);
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    setUserEmail(null);
+    logout(); // esto ya hace todo: limpia token, redirige (si querés) y actualiza estado global
     setShowMenu(false);
-    window.location.reload();
   };
 
   return (
@@ -81,19 +31,19 @@ function Header() {
             <Link to="/bookings">Mis reservas</Link>
           </li>
 
-          {!userEmail ? (
+          {!user ? (
             <li className="header-list-element">
               <Link to="/auth/login">Iniciar Sesión</Link>
             </li>
           ) : (
             <li className="header-list-element user-dropdown">
-              <span
+              <a
                 onClick={() => setShowMenu(!showMenu)}
                 className="user-email"
                 style={{ cursor: "pointer" }}
               >
-                Hola, {userEmail} ▼
-              </span>
+                Hola, {user.email} ▼
+              </a>
 
               {showMenu && (
                 <div className="dropdown-menu">
@@ -103,14 +53,19 @@ function Header() {
             </li>
           )}
 
-          {userEmail && (
-            <li className="header-list-element">
-              <Link to="/notifications">
-                <div style={{ position: "relative", display: "inline-block" }}>
-                  <i className="bx bx-bell" style={{ fontSize: "24px" }}></i>
+          
+          {user && (
+           <li className="header-list-element">
+              <div className="notification-button" onClick={() => setShowNotiSidebar(true)}>
+                <div className="bell-icon-wrapper">
+                  <i className="bx bx-bell" />
                   {hasUnread && <span className="notification-badge"></span>}
-                </div>                
-              </Link>
+                </div>
+              </div>
+
+              {showNotiSidebar && (
+                <MyNotificationsSubMenu onClose={() => setShowNotiSidebar(false)} />
+              )}
             </li>
           )}
         </ul>

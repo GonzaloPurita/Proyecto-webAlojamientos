@@ -20,11 +20,12 @@
     flex-direction: row;
     background-color: var(--azul-oscuro);
     height: 5em;
-    margin: 0;
+    
 }
 
 .header-list-element {
-  margin: 0 3em;
+  position: inherit;
+  margin: 0 2em;
   white-space: nowrap;
 }
 
@@ -70,28 +71,47 @@ a {
 }
 
 .dropdown-menu button {
-  background: none;
+  padding: 0.6em 1.4em;
+  background-color: darkblue;
+  color: var(--blanco);
+  font-weight: 600;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
-  padding: 4px 8px;
-  font-size: 14px;
-  color: #333;
+  font-family: var(--letra);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 3px 6px #003580;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  border: 2px solid transparent;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.dropdown-menu button:hover {
-  background-color: #f0f0f0;
+.dropdown-menu button:hover,
+.dropdown-menu button:focus {
+  background-color: var(--amarillo);
+  color: var(--blanco); /* texto blanco siempre */
+  box-shadow: 0 6px 12px rgba(254, 186, 2, 0.5);
+  transform: translateY(-2px);
+  outline: none;
+  border-color: var(--amarillo);
+}
+
+.dropdown-menu button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(254, 186, 2, 0.3);
 }
 
 .notification-badge {
   position: absolute;
-  top: 5%;     /* ajusta para que quede justo arriba */
-  right: 5%;   /* ajusta para que quede a la derecha */
-  width: 0.5em;
-  height: 0.5em;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
   background-color: red;
   border-radius: 50%;
-  border: 2px solid white; /* opcional: borde blanco para que resalte */
-  box-sizing: content-box;
+  border: 2px solid white;
 }
 
 @media (max-width: 768px) {
@@ -112,4 +132,84 @@ a {
   .header-list-element {
     margin: 0.5em 0;
   }
+}
+
+/* Estilos para los links del header */
+.header-list-element a {
+  display: inline-block;
+  padding: 0.5em 1.2em;
+  border-radius: 6px;
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+  font-weight: 600;
+  font-family: var(--letra);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 3px 6px #003580;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  border: 2px solid transparent;
+}
+
+/* Hover y focus */
+.header-list-element a:hover,
+.header-list-element a:focus {
+  background-color: var(--amarillo);
+  color: var(--blanco); /* letra blanca siempre */
+  transform: translateY(-2px);
+  outline: none;
+  border-color: var(--amarillo);
+}
+
+/* Activo */
+.header-list-element a:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(254, 186, 2, 0.3);
+}
+
+.notification-button-wrapper {
+  position: relative;
+}
+
+.notification-button {
+  display: inline-block;
+  padding: 0.5em 1.2em;
+  border-radius: 6px;
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+  font-weight: 600;
+  font-family: var(--letra);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 3px 6px #003580;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.bell-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bell-icon-wrapper i {
+  font-size: 24px;
+}
+
+.notification-button:hover,
+.notification-button:focus {
+  background-color: var(--amarillo);
+  color: var(--blanco);
+  transform: translateY(-2px);
+  border-color: var(--amarillo);
+}
+
+.notification-button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 6px rgba(254, 186, 2, 0.3);
+}
+
+.notification-button i {
+  font-size: 24px;
 }
