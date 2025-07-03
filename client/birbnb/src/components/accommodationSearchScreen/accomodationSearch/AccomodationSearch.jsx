@@ -7,6 +7,8 @@ import { Spinner } from "react-bootstrap";
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import PaginacionCarouselHorizontal from "./PaginacionCarouselHorizontal.jsx";
 
+import AccommodationMap from "../accommodationMap/AccommodationMap.jsx";
+
 function AccomodationSearch({ AlojamientosConPrecios }) {
   const {
     alojamientos,
@@ -50,7 +52,8 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     <div className="accomodation-search-container">
       <aside className="filters-container">
         <h3>Filtrar por</h3>
-        <hr className="division-filter-line" />
+        <hr cla
+        sName="division-filter-line" />
         <h4>Tu presupuesto (por noche)</h4>
         <h5>${precioMinimo} - ${precioMaximo} +</h5>
         <div className="slider-container">
@@ -74,17 +77,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
         </div>
         <hr className="division-filter-line" />
         <div className="ubicacion-input-container">
-          <h4>Ubicación</h4>
-          <Input
-            placeholder="-51.745560"
-            className="ubicacion-input"
-            onChange={handleChangeLatitud}
-            />
-          <Input
-            placeholder="-58.746309"
-            className="ubicacion-input"
-            onChange={handleChangeLongitud}
-            />
+          <AccommodationMap alojamientos = {alojamientos}/>
         </div>
       </aside>
 
@@ -114,9 +107,10 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
             total={totalDeAlojamientos}
             limit={4}
           />
-        </div>
+        </div> 
       </div>
     </div>
+    
   );
 }
 

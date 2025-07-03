@@ -21,6 +21,7 @@
   background-color: white;
   margin: 5px;
   font-family: var(--letra);
+  height: 80%;
 }
 
 .division-filter-line {
