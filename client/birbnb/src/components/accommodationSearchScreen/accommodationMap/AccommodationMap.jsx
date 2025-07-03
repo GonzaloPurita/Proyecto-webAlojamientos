@@ -45,9 +45,10 @@ const AccommodationMap = ({alojamientos}) => {
 
       return marker;
     });
-
-  setMarkers(newMarkers);
+    console.log(newMarkers)
+    setMarkers(newMarkers);
   }, [alojamientos]);
+  
   return <div ref={mapContainer} className="map-container" />;
 };
 
