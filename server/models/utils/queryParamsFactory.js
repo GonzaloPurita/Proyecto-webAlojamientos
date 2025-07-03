@@ -9,20 +9,21 @@ export default class QueryFilterFactory {
 
     crear() {
         //agregas todos los filtros que se pueden hacer directamente en alojamiento
-        this.agregarFiltrosDireccion();
-        this.agregarFiltrosPrecio();
-        this.agregarFiltroEstandares();
-        this.agregarFiltrosCoordenadas();
-
+        this.agregarFiltrosDireccion()
+        this.agregarFiltrosPrecio()
+        this.agregarFiltroEstandares()
+        this.agregarFiltrosCoordenadas()
+        
         // si no son nulos, los agregas a los etapas
         if (Object.keys(this.query).length > 0) { //devuelve todos los nombres de las propiedades de query
-            this.etapas.push({ $match: this.query });
+            this.etapas.push({ $match: this.query })
         }
+        this.agregarFiltroDeOrdenamiento()
         // agregas en los etapas el buscar las reservas y popularlas en objetos planos
         this.buscarReservas()
         // agregas en los etapas el filtrar por las que no tiene reservas en el rango consultado
-        this.agregarFiltroFechas();
-
+        this.agregarFiltroFechas()
+        
         return this.etapas;
     }
 
@@ -90,6 +91,17 @@ export default class QueryFilterFactory {
             });
         }
     }
+
+    agregarFiltroDeOrdenamiento() {
+        const raw = this.filtros.ordenPorPrecio;
+        const ordenPorPrecio = Number(raw);
+
+        if (ordenPorPrecio === 0 || ordenPorPrecio === 1) {
+            const direccion = ordenPorPrecio === 1 ? -1 : 1;
+            this.etapas.push({ $sort: { precioPorNoche: direccion } });
+        }
+    }
+
     // va a buscar las reservas de ese alojamiento usando el id como clave
     buscarReservas(){
         this.etapas.push({

@@ -10,6 +10,8 @@ import PaginacionCarouselHorizontal from "./PaginacionCarouselHorizontal.jsx";
 
 import AccommodationMap from "../accommodationMap/AccommodationMap.jsx";
 
+const limit = 4;
+
 function AccomodationSearch({ AlojamientosConPrecios }) {
   const {
     alojamientos,
@@ -27,22 +29,28 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     filtradoPor(nuevoFiltro);
   };
 
-  const [ascendingSort, setAscendingSort] = useState(null) // null sin orden || false descendente || true ascendente
-
-  const togglePriceSort = () => {
-    if(ascendingSort === null) 
-      setAscendingSort(true)
-    if(ascendingSort === true) 
-      setAscendingSort(false)
-    if(ascendingSort === false)
-      setAscendingSort(null)
+  const [ordenPrecio, setOrdenPrecio] = useState(null); // null || desc || asc
+  const TYPE_SORT = {
+    ASC_SORT : 0,
+    DESC_SORT : 1,
+    NONE_SORT: null
   }
 
-  const alojamientosOrdenadosPor = 
-    ascendingSort === null? 
-    alojamientos : ascendingSort === true? 
-    [...alojamientos].sort((a1, a2) => a1.precioPorNoche  - a2.precioPorNoche ) : [...alojamientos].sort((a1, a2) => a2.precioPorNoche  - a1.precioPorNoche )
-  
+  const togglePriceSort = () => {
+    let nuevoOrden;
+    if (ordenPrecio === TYPE_SORT.NONE_SORT) {
+      nuevoOrden = TYPE_SORT.DESC_SORT;
+    } else if (ordenPrecio === TYPE_SORT.DESC_SORT) {
+      nuevoOrden = TYPE_SORT.ASC_SORT;
+    } else {
+      nuevoOrden = TYPE_SORT.NONE_SORT;
+    }
+    console.log("Valor: " + nuevoOrden)
+    setOrdenPrecio(nuevoOrden);
+    filtradoPor({ ordenPorPrecio: nuevoOrden });
+    setCurrentPage(1);
+  };
+
   const handleChangeLatitud = (event) => {
     filtrar({
       coordenadas: {
@@ -103,9 +111,9 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
           <span className="icon">⬍</span>
           <span className="text">Ordenar por: Precio</span>
           <span className="dropdown-icon">
-            {ascendingSort === null && "⬌" /* flechita horizontal = sin orden */}
-            {ascendingSort === true && "⬆" /* flecha hacia arriba = ascendente */}
-            {ascendingSort === false && "⬇" /* flecha hacia abajo = descendente */}
+            {ordenPrecio === TYPE_SORT.NONE_SORT && "⬌"}
+            {ordenPrecio === TYPE_SORT.ASC_SORT && "⬆"}
+            {ordenPrecio === TYPE_SORT.DESC_SORT && "⬇"}
           </span>
         </div>
 
@@ -119,14 +127,14 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
           ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
             <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
           ) : ( // sino muestra los alojamientos encontrados
-            <AccommodationCarouselHorizontal alojamientos={alojamientosOrdenadosPor} />
+            <AccommodationCarouselHorizontal alojamientos={alojamientos} />
           )}
 
           <PaginacionCarouselHorizontal
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
             total={totalDeAlojamientos}
-            limit={4}
+            limit={limit}
           />
         </div> 
       </div>

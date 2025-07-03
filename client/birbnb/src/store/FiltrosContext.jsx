@@ -19,7 +19,7 @@ export const FiltrosProvider = ({ children }) => {
     const filtrosCompletos = {
       ...filtros,
       page: currentPage,
-      limit
+      limit,
     };
 
     try {
