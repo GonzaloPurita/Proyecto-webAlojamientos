@@ -2,6 +2,7 @@ import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
 import PopularFilters from "./popularFilters/popularFilters.jsx";
 import { Pagination } from "antd";
+import { useState } from "react"
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { Spinner } from "react-bootstrap";
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
@@ -25,6 +26,22 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
   const filtrar = (nuevoFiltro) => {
     filtradoPor(nuevoFiltro);
   };
+
+  const [ascendingSort, setAscendingSort] = useState(null) // null sin orden || false descendente || true ascendente
+
+  const togglePriceSort = () => {
+    if(ascendingSort === null) 
+      setAscendingSort(true)
+    if(ascendingSort === true) 
+      setAscendingSort(false)
+    if(ascendingSort === false)
+      setAscendingSort(null)
+  }
+
+  const alojamientosOrdenadosPor = 
+    ascendingSort === null? 
+    alojamientos : ascendingSort === true? 
+    [...alojamientos].sort((a1, a2) => a1.precioPorNoche  - a2.precioPorNoche ) : [...alojamientos].sort((a1, a2) => a2.precioPorNoche  - a1.precioPorNoche )
   
   const handleChangeLatitud = (event) => {
     filtrar({
@@ -82,10 +99,14 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
       </aside>
 
       <div className="accomodation-search-results-container">
-        <div className="sort-button">
+        <div className="sort-button" onClick={togglePriceSort}>
           <span className="icon">⬍</span>
-          <span className="text">Ordenar por: Favoritos para grupos</span>
-          <span className="dropdown-icon">⮟</span>
+          <span className="text">Ordenar por: Precio</span>
+          <span className="dropdown-icon">
+            {ascendingSort === null && "⬌" /* flechita horizontal = sin orden */}
+            {ascendingSort === true && "⬆" /* flecha hacia arriba = ascendente */}
+            {ascendingSort === false && "⬇" /* flecha hacia abajo = descendente */}
+          </span>
         </div>
 
         <h4 className="search-results-quantity">
@@ -98,7 +119,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
           ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
             <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
           ) : ( // sino muestra los alojamientos encontrados
-            <AccommodationCarouselHorizontal alojamientos={alojamientos} />
+            <AccommodationCarouselHorizontal alojamientos={alojamientosOrdenadosPor} />
           )}
 
           <PaginacionCarouselHorizontal

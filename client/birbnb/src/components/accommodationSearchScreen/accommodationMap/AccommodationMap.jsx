@@ -24,7 +24,7 @@ const AccommodationMap = ({alojamientos}) => {
   useEffect(() => {
     if(!map.current) return // Si no está, arafue los marcadores
 
-    markers.forEach((marker) => marker.remove);
+    markers.forEach((marker) => marker.remove());
     setMarkers([]); // sacamos todos los marcadores cada vez q cambian los alojamientos
 
     const nuevosMarkers = alojamientos
