@@ -1,0 +1,29 @@
+/* reservationCarouselHorizontal.css */
+.reservations-carouselHorizontal {
+  padding-left: 2%;
+  padding-right: 2%;
+}
+
+.reservations-carouselHorizontal .ant-carousel .slick-slide {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  height: auto !important;
+}
+
+.reservations-carouselHorizontal .ant-carousel .slick-dots {
+  bottom: -30px;
+}
+
+.reservations-carouselHorizontal .ant-carousel .slick-slide > div {
+  width: 100%;
+}
+
+.reservation-item {
+  margin-bottom: 20px;
+}
+
+.reservationHorizontal-column-container {
+  width: 100%;
+  margin-bottom: 2px;
+}
