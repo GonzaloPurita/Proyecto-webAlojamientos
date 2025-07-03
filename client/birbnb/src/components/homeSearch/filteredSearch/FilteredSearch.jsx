@@ -7,13 +7,20 @@ import { useState, useEffect } from 'react'
 import findLocationByMapBox from "../../../services/mapBoxService.js"
 import { SearchBox } from '@mapbox/search-js-react';
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
+import dayjs from 'dayjs';
+
+
+const armadoDeUbicacion = (filtros) => {
+  return filtros.altura? (filtros.calle + filtros.altura) : (filtros.calle? filtros.calle : (filtros.ciudad? filtros.ciudad : filtros.pais? filtros.pais : ''))
+}
 
 function FilteredSearch() {
-  const { filtradoPor } = useFiltrosContext();
+  const { filtros, filtradoPor } = useFiltrosContext();
   const navigate = useNavigate();
-  const [ubicacion, setUbicacion] = useState('');
-  const [fechas, setFechas] = useState([]);
-  const [cantHuespedes, setHuespedes] = useState(null);
+  const [ubicacion, setUbicacion] = useState(armadoDeUbicacion(filtros.ubicacion) || '');
+  // la idea es rearmar el string de la ubicacion para que aparezca en la barra de busqueda
+  const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
+  const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
   const [mostrarFiltros, setMostrarFiltros] = useState(false);
   const [esMobile, setEsMobile] = useState(false);
 
@@ -53,6 +60,7 @@ function FilteredSearch() {
       calle: nuevaCalle,
       altura: nuevaAltura
     };
+
 
     if (lugar) {
       setUbicacion(nuevaUbi);
