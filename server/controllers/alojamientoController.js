@@ -13,6 +13,16 @@ export class AlojamientoController {
         }
     }
 
+    findById = async(req, res, next) => {
+        try {
+            const id = req.params.id
+            const alojamiento = await this.alojamientoService.findById(id)
+            res.status(200).json(alojamiento)
+        } catch(error) {
+            next(error)
+        }
+    }
+    
     findReservasAnfitrion = async (req, res, next) => {
         try {
             const anfitrion = req.params.id
@@ -23,15 +33,6 @@ export class AlojamientoController {
         }
     }
 
-    findById = async(req, res, next) => {
-        try {
-            const id = req.params.id
-            const alojamiento = await this.alojamientoService.findById(id)
-            res.status(200).json(alojamiento)
-        } catch(error) {
-            next(error)
-        }
-    }
 
     create = async(req, res, next) => {
         try{

@@ -22,6 +22,19 @@ function AccommodationCardHorizontal({ alojamiento }) {
         navigate(`/accommodation/${id}`, { state: { alojamiento } }); // TODO: todavia no funciona redirigir al ID correcto porque los alojamientos de la BD no tienen ID
     };
 
+    const handlePrice = (moneda) => {
+        switch(moneda) {
+            case 'dolar':
+                return 'US$'
+            case 'peso argentino':
+                return 'ARS$'
+            case 'reales':
+                return 'R$'
+            default:
+                return '$'
+        }
+    }
+
     return (
         <section className="accommodation-cardHorizontal">
             <div className="accomodation-image-containerHorizontal">
@@ -39,7 +52,7 @@ function AccommodationCardHorizontal({ alojamiento }) {
                         <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
                     </div>
                     <div className="accommodation-cardHorizontal-availability">
-                        <h4 className="accommodation-cardHorizontal-price">${precioPorNoche}</h4>
+                        <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
                         <button className="accommodation-cardHorizontal-button" onClick={handleDisponibilidad}>Ver más</button>
                     </div>
                 </div>

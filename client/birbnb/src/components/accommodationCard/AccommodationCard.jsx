@@ -6,7 +6,6 @@ import "./AccommodationCard.css"
 
 function AccommodationCard({ alojamiento }) {
     const navigate = useNavigate();
-    
     const {
         id,
         nombre,
@@ -22,6 +21,19 @@ function AccommodationCard({ alojamiento }) {
         navigate(`/accommodation/${id}`);
     };
 
+    const handlePrice = (moneda) => {
+        switch(moneda) {
+            case 'dolar':
+                return 'US$'
+            case 'peso argentino':
+                return 'ARS$'
+            case 'reales':
+                return 'R$'
+            default:
+                return '$'
+        }
+    }
+
     return (
         <section className="accommodation-card">
             <div className="accommodation-image-container" onClick={handleAccommodationClick} style={{ cursor: 'pointer' }}>
@@ -36,7 +48,7 @@ function AccommodationCard({ alojamiento }) {
             <div className="accommodation-card-characteristics-container">
             <AccommodationCharasteristics caracteristicas={caracteristicas} />
             </div>
-            <h4 className="accommodation-card-price">${precioPorNoche}</h4>
+            <h4 className="accommodation-card-price">{handlePrice(moneda)}{precioPorNoche}</h4>
         </section>
     )
 }
