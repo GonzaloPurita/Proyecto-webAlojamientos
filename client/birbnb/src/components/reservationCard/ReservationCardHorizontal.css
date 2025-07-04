@@ -24,6 +24,11 @@
   font-size: 14px;
 }
 
+.custom-pagination{
+  display: flex;
+  justify-content: center;
+}
+
 .reservation-cardHorizontal h5 {
   font-family: var(--letra);
   font-size: 15px;
