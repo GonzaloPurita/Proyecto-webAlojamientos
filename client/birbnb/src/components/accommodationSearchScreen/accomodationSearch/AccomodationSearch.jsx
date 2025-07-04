@@ -2,14 +2,20 @@ import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
 import PopularFilters from "./popularFilters/popularFilters.jsx";
 import { Pagination } from "antd";
+import { useState } from "react"
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { Spinner } from "react-bootstrap";
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import PaginacionCarouselHorizontal from "./PaginacionCarouselHorizontal.jsx";
 
+import AccommodationMap from "../accommodationMap/AccommodationMap.jsx";
+
+const limit = 4;
+
 function AccomodationSearch({ AlojamientosConPrecios }) {
   const {
     alojamientos,
+    todosLosAlojamientos,
     currentPage,
     setCurrentPage,
     totalDeAlojamientos,
@@ -23,7 +29,29 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
   const filtrar = (nuevoFiltro) => {
     filtradoPor(nuevoFiltro);
   };
-  
+
+  const [ordenPrecio, setOrdenPrecio] = useState(null); // null || desc || asc
+  const TYPE_SORT = {
+    ASC_SORT : 0,
+    DESC_SORT : 1,
+    NONE_SORT: null
+  }
+
+  const togglePriceSort = () => {
+    let nuevoOrden;
+    if (ordenPrecio === TYPE_SORT.NONE_SORT) {
+      nuevoOrden = TYPE_SORT.DESC_SORT;
+    } else if (ordenPrecio === TYPE_SORT.DESC_SORT) {
+      nuevoOrden = TYPE_SORT.ASC_SORT;
+    } else {
+      nuevoOrden = TYPE_SORT.NONE_SORT;
+    }
+    console.log("Valor: " + nuevoOrden)
+    setOrdenPrecio(nuevoOrden);
+    filtradoPor({ ordenPorPrecio: nuevoOrden });
+    setCurrentPage(1);
+  };
+
   const handleChangeLatitud = (event) => {
     filtrar({
       coordenadas: {
@@ -50,7 +78,8 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     <div className="accomodation-search-container">
       <aside className="filters-container">
         <h3>Filtrar por</h3>
-        <hr className="division-filter-line" />
+        <hr cla
+        sName="division-filter-line" />
         <h4>Tu presupuesto (por noche)</h4>
         <h5>${precioMinimo} - ${precioMaximo} +</h5>
         <div className="slider-container">
@@ -74,25 +103,19 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
         </div>
         <hr className="division-filter-line" />
         <div className="ubicacion-input-container">
-          <h4>Ubicación</h4>
-          <Input
-            placeholder="-51.745560"
-            className="ubicacion-input"
-            onChange={handleChangeLatitud}
-            />
-          <Input
-            placeholder="-58.746309"
-            className="ubicacion-input"
-            onChange={handleChangeLongitud}
-            />
+          <AccommodationMap alojamientos = {todosLosAlojamientos}/>
         </div>
       </aside>
 
       <div className="accomodation-search-results-container">
-        <div className="sort-button">
+        <div className="sort-button" onClick={togglePriceSort}>
           <span className="icon">⬍</span>
-          <span className="text">Ordenar por: Favoritos para grupos</span>
-          <span className="dropdown-icon">⮟</span>
+          <span className="text">Ordenar por: Precio</span>
+          <span className="dropdown-icon">
+            {ordenPrecio === TYPE_SORT.NONE_SORT && "⬌"}
+            {ordenPrecio === TYPE_SORT.ASC_SORT && "⬆"}
+            {ordenPrecio === TYPE_SORT.DESC_SORT && "⬇"}
+          </span>
         </div>
 
         <h4 className="search-results-quantity">
@@ -112,11 +135,12 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
             currentPage={currentPage}
             setCurrentPage={setCurrentPage}
             total={totalDeAlojamientos}
-            limit={4}
+            limit={limit}
           />
-        </div>
+        </div> 
       </div>
     </div>
+    
   );
 }
 

@@ -1,4 +1,5 @@
-import "./PaginacionCarouselHorizontal.css"
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import "./PaginacionCarouselHorizontal.css";
 
 function PaginacionCarouselHorizontal({ currentPage, setCurrentPage, total, limit }) {
   const totalPages = Math.ceil(total / limit);
@@ -13,14 +14,26 @@ function PaginacionCarouselHorizontal({ currentPage, setCurrentPage, total, limi
 
   return (
     <div className="custom-pagination">
-      <button onClick={handlePrevious} disabled={currentPage === 1}>
-        ← Anterior
+      <button
+        onClick={handlePrevious}
+        disabled={currentPage === 1}
+        className={`pagination-button ${currentPage === 1 ? "disabled" : ""}`}
+      >
+        <ChevronLeft size={18} />
+        <span>Anterior</span>
       </button>
-      <span style={{ margin: "0 12px" }}>
-        Página {currentPage} de {totalPages}
+
+      <span className="pagination-info">
+        Página <strong className="page-num">{currentPage}</strong> de <strong className="page-num">{totalPages}</strong>
       </span>
-      <button onClick={handleNext} disabled={currentPage === totalPages || totalPages === 0}>
-        Siguiente →
+
+      <button
+        onClick={handleNext}
+        disabled={currentPage === totalPages || totalPages === 0}
+        className={`pagination-button ${currentPage === totalPages || totalPages === 0 ? "disabled" : ""}`}
+      >
+        <span>Siguiente</span>
+        <ChevronRight size={18} />
       </button>
     </div>
   );

@@ -17,12 +17,12 @@
   top: 20px;
   width: 20%;
   border-radius: 16px;
-  border: 2px solid var(--azul-oscuro);
+  border: 2px solid var(--gris);
   background-color: white;
   margin: 5px;
   font-family: var(--letra);
+  height: 80%;
 }
-
 
 .division-filter-line {
   border: none;
@@ -49,17 +49,12 @@
     margin: 15px
 }
 
-
-.ubicacion-input-container h4{
-  margin: 0;
-  margin-bottom: 2%;
-}
-
 .ubicacion-input-container {
   display: flex;
   justify-content: center;
   flex-direction: column;
-  padding: 5%
+  padding: 5%;
+  
 }
 
 .ubicacion-input {
@@ -87,15 +82,17 @@
 .sort-button {
   display: inline-flex;
   align-items: center;
-  padding: 8px 12px;
+  padding: 1% 1%;
   border: 1px solid var(--gris);
   border-radius: 999px; 
   font-family: sans-serif;
   font-size: 14px;
   cursor: pointer;
   gap: 6px;
-  margin-left: 15px;
-  margin-top: 15px;
+  margin-left: 1%;
+  margin-top: 1%;
+  height: 7%;
+  width: 35%;
 }
 
 .sort-button .icon,
@@ -125,6 +122,8 @@
 
 .sort-button {
   margin-top: 0px;
+  width: 25%;
+  height: 6%;
 }
 
 .search-results-quantity {
@@ -146,3 +145,4 @@
   justify-content: center;
   width: 90%
 }
+

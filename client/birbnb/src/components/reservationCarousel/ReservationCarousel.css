@@ -1,0 +1,61 @@
+.reservations-carousel {
+    margin: auto;
+    width: 80%;
+    align-items: center;
+    max-width: 2000px;
+}
+
+html, body {
+  overflow-x: hidden;
+}
+
+.reservations-carousel h2 {
+    font-family: var(--letra);
+    color: var(--azul-oscuro);
+    margin-left: 6.3%;
+    padding-bottom: 1%;
+    max-height: 20px;
+}
+
+.reservations-group {
+  margin-bottom: 40px;
+}
+
+.reservations-carousel .ant-row {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.reservations-carousel .slick-slide {
+  padding: 0 10px; /* Espaciado entre tarjetas */
+  box-sizing: border-box;
+}
+
+.reservations-carousel .slick-list {
+  margin: 0 -10px; /* Compensa el padding interno */
+}
+
+.reservations-carousel .slick-arrow {
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  background-color: var(--azul-oscuro) !important;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px  var(--azul-oscuro);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.reservations-carousel .slick-prev {
+  left: 40px !important;
+}
+
+.reservations-carousel .slick-next {
+  right: 60px !important;
+}
+
+.reservations-carousel .slick-arrow:hover {
+  background-color: #1890ff;
+  transform: translateY(-50%) scale(1.3);
+}
+
+

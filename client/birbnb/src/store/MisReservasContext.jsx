@@ -1,22 +1,22 @@
 import { createContext, useContext, useState } from "react";
-import alojamientosMocks from "../mocks/alojamientos";
+import reservasMocks from "../mocks/reservas";
 
 const MisReservasContext = createContext();
 
 export const useMisReservasContext = () => useContext(MisReservasContext);
 
 export const MisReservasProvider = ({ children }) => {
-  const [alojamientos, setAlojamientos] = useState([alojamientosMocks[0], alojamientosMocks[1], alojamientosMocks[2]]);
+  const [reservas, setReservas] = useState(reservasMocks);
   const [isLoading, setIsLoading] = useState(false);
   
   // Estados para paginación
   const [currentPage, setCurrentPage] = useState(1);
-  const totalDeAlojamientos = alojamientos.length;
+  const totalDeReservas = reservas.length;
 
-  const cargarAlojamientos = (alojamientoReservado) => {
+  const cargarReserva = (nuevaReserva) => {
     setIsLoading(true);
     try {
-      setAlojamientos(alojamientosAnteriores => [...alojamientosAnteriores, alojamientoReservado]);
+      setReservas(reservasAnteriores => [...reservasAnteriores, nuevaReserva]);
     } catch (error) {
       console.error("Error al cargar alojamiento:", error);
     } finally {
@@ -25,12 +25,12 @@ export const MisReservasProvider = ({ children }) => {
   };
 
   const value = {
-    alojamientos,
+    reservas,
     isLoading,
-    cargarAlojamientos,
+    cargarReserva,
     currentPage,
     setCurrentPage,
-    totalDeAlojamientos
+    totalDeReservas
   };
 
   return (
