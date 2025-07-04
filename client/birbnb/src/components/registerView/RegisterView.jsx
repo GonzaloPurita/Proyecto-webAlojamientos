@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import "./RegisterView.css";
 
 function RegisterView() {
@@ -10,7 +10,11 @@ function RegisterView() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // Para navegacion
+  const location = useLocation();
   const navigate = useNavigate();
+
+  const from = location.state?.from?.pathname || "/";
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -37,12 +41,13 @@ function RegisterView() {
       }
 
       alert("Usuario creado correctamente");
-      navigate("/auth/login");
+      navigate("/auth/login", { state: { from } });
     } catch (err) {
       setError(err.message);
     } finally {
       setLoading(false);
     }
+    navigate(from, { replace: true });
   };
 
   return (

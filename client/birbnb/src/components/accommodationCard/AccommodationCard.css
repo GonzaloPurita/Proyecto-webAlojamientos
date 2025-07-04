@@ -9,16 +9,14 @@
   max-width: 200.5px;
   max-height: 400.5px;
   box-sizing: border-box;
-  padding: 10px 16px; /* ✅ Uniforme para todos los hijos */
+  padding: 10px 16px;
   gap: 10px;
 }
 
 /* Imagen cuadrada y centrada */
 .accommodation-image-container {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1; /* ✅ Garantiza que sea cuadrada */
-  overflow: hidden;
+  width: auto;
+  height: 200px;
   border-radius: 10px;
   display: flex;
   justify-content: center;

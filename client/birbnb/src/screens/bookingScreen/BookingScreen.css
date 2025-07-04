@@ -1,89 +1,152 @@
-.booking-screen-container{
+.booking-screen-container {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: 100vh;
-  width: 100%
+  align-items: center;
+  padding: 30px 5%;
+  min-height: 100vh;
+  background-color: #f5f7fa;
 }
 
 .division-line {
   border: none;
   height: 1px;
-  width: 70vw;
-  background-color: var(--gris);
-  margin: 10px auto 2% auto;
+  width: 90%;
+  background-color: #dcdcdc;
+  margin: 20px auto;
 }
 
 .booking-main-container {
-  display:flex;
-  justify-content: center;
+  display: flex;
+  justify-content: space-between;
   width: 100%;
-  height: 80%;
-  margin: 0% 0% 7% 0%
+  max-width: 1300px;
+  gap: 24px; /* REDUCIDO */
 }
 
 .booking-accommodationCard-container {
-  width: 20%;
-  height: 70%;
-  margin: 0% 1% 0% 1%
+  display: flex;
+  flex: 0 0 30%;
+  justify-content: center;
 }
 
 .booking-info-container {
   flex: 1;
-  height: 100%;
-  max-width: 60%;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  justify-content: flex-start;
-  gap: 10px;
+  gap: 20px;
 }
 
-.usuarioData-container {
-  width: 100%
+/* Aseguramos que todos los bloques hijos tengan mismo ancho */
+.booking-info-container > div {
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .booking-userData-container {
-  width: 100%;
-  height: 15%;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 20px;
-  border: 1px solid var(--gris);
-  border-radius: 8px;
-  background: var(--blanco);
-  padding-left: 10px;
+  gap: 15px;
+  background-color: #eef3f8;
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1px solid #d3d3d3;
 }
 
-.usuario-llegada-container {
+.booking-userData-container svg {
+  font-size: 28px;
+  color: #0071c2;
+}
+
+.booking-userData-container a {
+  color: #003580;
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.booking-userData-container a:hover {
+  color: #666;
+}
+
+/* CONTENEDOR DE FECHA, LLEGADA Y DATOS */
+.usuario-llegada-container,
+.fecha-container,
+.datos-reserva-container {
+  background-color: #f1f6fc;
+  border-radius: 10px;
+  padding: 20px;
+  border: 1px solid #d3d3d3;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fecha-container .ant-picker {
+  width: 100%;
+}
+
+.datos-reserva-container {
   display: flex;
   flex-direction: column;
-  align-items: start;
-  border: 1px solid var(--gris);
-  border-radius: 8px;
-  background: var(--blanco);
-  width: 100%;
-  padding-left: 10px;
+  gap: 15px;
 }
 
-.boton-reserva {
-  padding: 6px 12px;
-  background-color: var(--azul-oscuro);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  height: 30px;
-  width: 100%;
+.datos-reserva-container h3 {
+  margin-bottom: 10px;
+}
+
+.datos-reserva-container p {
+  margin: 0;
+  color: green;
+}
+
+.contador-huespedes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contador-huespedes button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  background: white;
   cursor: pointer;
-  font-family: var(--letra);
+  font-size: 18px;
+  border-radius: 5px;
+}
+
+.contador-huespedes span {
   font-size: 16px;
 }
 
-@media (max-width: var(--mediaQuerieTablet)){
-
+.boton-reserva {
+  margin-top: 10px;
+  width: 100%;
+  background-color: #003580;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
-@media (max-width: var(--mediaQuerieCelular)){
+.boton-reserva:hover {
+  background-color: #0051a3;
+}
 
+@media (max-width: 992px) {
+  .booking-main-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .booking-accommodationCard-container {
+    width: 100%;
+  }
+
+  .booking-info-container {
+    max-width: 100%;
+  }
 }

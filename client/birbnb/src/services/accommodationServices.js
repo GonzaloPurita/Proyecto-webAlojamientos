@@ -20,8 +20,8 @@ export const getAccommodationById = async (id) => {
     const ruta = 'http://localhost:3000/alojamientos/' + id
     try {
         const response = await axios.get(ruta)
-        console.log("alojamiento:")
-        console.log(response.data)
+        // console.log("alojamiento:")
+        // console.log(response.data)
         return response.data // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
     } catch (error) {
         console.error('Error al obtener el alojamiento con id: ' + id, error)

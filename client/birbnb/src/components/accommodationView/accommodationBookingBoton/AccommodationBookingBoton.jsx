@@ -29,11 +29,13 @@ function AccommodationBookingBoton({ alojamiento }) {
     }, []);
 
     const handleReservar = () => {
-        if (!isAuthenticated) {
-            alert("Debes iniciar sesión para hacer una reserva");
-            navigate("/auth/login");
-            return; // Para no ir a booking
-        }
+        // El login se lo piden en booking, no hace falta
+        
+        // if (!isAuthenticated) {
+        //     alert("Debes iniciar sesión para hacer una reserva");
+        //     navigate("/auth/login");
+        //     return; // Para no ir a booking
+        // }
         navigate(`/booking/${alojamiento.id}`, { state: { alojamiento } });
     };
 

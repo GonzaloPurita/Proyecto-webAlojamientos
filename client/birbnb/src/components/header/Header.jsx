@@ -1,15 +1,18 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useState, createContext, useContext } from "react";
 import { jwtDecode } from "jwt-decode";
 import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
+import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
 
 function Header() {
   const [userEmail, setUserEmail] = useState(null);
+  const [userId, setUserId] = useState(null);
   const [userName, setUserName] = useState(null);
   const [userType, setUserType] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
   const { resetearFiltros } = useFiltrosContext();
+  const { setearUsuario } = useMisReservasContext();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -22,6 +25,8 @@ function Header() {
       setUserEmail(null);
       setUserName(null);
       setUserType(null);
+      setUserId(null);
+      setearUsuario({})
       alert("Tu sesión ha expirado. Por favor, inicia sesión nuevamente.");
       window.location.href = "/auth/login"; 
     };
@@ -38,8 +43,15 @@ function Header() {
       }
 
       setUserEmail(decoded.email || decoded.user || "Usuario");
+      setUserId(decoded.id || "Usuario");
       setUserName(decoded.nombre || decoded.name || "Usuario");
       setUserType(decoded.tipo || decoded.userType || null);
+      setearUsuario({
+        email: decoded.email || decoded.user || "Usuario",
+        id: decoded.id || "Usuario",
+        nombre: decoded.nombre || decoded.name || "Usuario",
+        tipo: decoded.tipo || decoded.userType || null
+      })
 
       const timeLeft = expirationTime - currentTime;
 
@@ -57,9 +69,11 @@ function Header() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     setUserEmail(null);
+    setUserId(null);
     setUserName(null);
     setUserType(null);
     setShowMenu(false);
+    setearUsuario({})
     window.location.reload();
   };
 
@@ -75,7 +89,7 @@ function Header() {
       <nav>
         <ul className="header-list">
           <li className="header-list-element">
-            <Link to="/seasonalOffers">🎉 Ofertas</Link>
+            <Link to="/seasonalOffers">Ofertas</Link>
           </li>
           <li className="header-list-element">
             <a href="#footer">Ayuda</a>
@@ -121,6 +135,7 @@ function Header() {
         </ul>
       </nav>
     </div>
+    
   );
 }
 

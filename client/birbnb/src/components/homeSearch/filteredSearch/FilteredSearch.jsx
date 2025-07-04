@@ -8,6 +8,7 @@ import findLocationByMapBox from "../../../services/mapBoxService.js"
 import { SearchBox } from '@mapbox/search-js-react';
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import dayjs from 'dayjs';
+import { useMisReservasContext } from '../../../store/MisReservasContext.jsx'
 
 
 const armadoDeUbicacion = (filtros) => {
@@ -23,6 +24,7 @@ function FilteredSearch() {
   const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
   const [mostrarFiltros, setMostrarFiltros] = useState(false);
   const [esMobile, setEsMobile] = useState(false);
+  const { isLoading, cargarFechas } = useMisReservasContext()
 
   useEffect(() => {
     const handleResize = () => {
@@ -36,14 +38,16 @@ function FilteredSearch() {
   const handleSubmit = (e) => {
 
     e.preventDefault()
-    console.log("Submit ejecutado")
 
 
     filtradoPor({
       ubicacion: ubicacion ? ubicacion : null,
       fechas: fechas ? fechas.map(f => f.toISOString()) : null,
       cantHuespedes: cantHuespedes,
-    });
+    })
+
+    // cargarFechas(fechas[0].$d,fechas[1].$d)
+
     navigate('/accommodationSearch');
   };
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./AuthView.css";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 
 function AuthView() {
   const [user, setUser] = useState("");
@@ -9,6 +9,9 @@ function AuthView() {
   const [successMessage, setSuccessMessage] = useState(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from?.pathname || "/";
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -35,7 +38,7 @@ function AuthView() {
       const result = await response.json();
       setSuccessMessage("Sesión iniciada correctamente");
       localStorage.setItem("token", result.token);
-      navigate("/");
+      navigate(from, { replace: true });
 
     } catch (err) {
       setError("Error de red o servidor");

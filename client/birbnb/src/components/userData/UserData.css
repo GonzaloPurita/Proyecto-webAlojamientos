@@ -2,13 +2,18 @@
   display: flex;
   flex-direction: column;
   align-items: start;
+  justify-content: start;
   border: 1px solid var(--gris);
   border-radius: 8px;
   background: var(--blanco);
   width: 100%;
-  height: 500px;
+  height: 400px;
   padding-left: 10px;
   font-family: var(--letra);
+}
+
+.introduceDatos-title{
+  margin: 2% 0;
 }
 
 .intro-ingresoDato {
@@ -29,6 +34,10 @@
   margin-bottom: 10px;
 }
 
+.usuario-data p span {
+  color: var(--rojo);
+}
+
 .circulo {
   width: 15px;
   height: 15px;
@@ -45,13 +54,13 @@
 }
 
 .ingreso-datos-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 95%;
-  height: 40%;
-  padding-left: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: 80%;
+    height: auto;
+    margin-bottom: 2%;
 }
 
 .data-nombreYapellido {
@@ -60,16 +69,15 @@
   align-items: center;
   justify-content: start;
   width: 100%;
-  margin-bottom: 5%;
+  margin-bottom: 2%;
   font-size: 20px;
 }
 
-.data-nombre,
-.data-apellido {
+.data-nombre {
   display: flex;
   flex-direction: column;
   align-items: start;
-  width: 45%
+  width: 100%
 }
 
 .data-nombre {
@@ -106,7 +114,7 @@
 }
 
 .data-email input {
-  width: 80%;
+  width: 95%;
   padding: 5px;
   border: 1px solid var(--gris);
   border-radius: 4px;
@@ -117,4 +125,10 @@
   font-size: 15px;
   margin-top: 4px;
   color: var(--gris-oscuro);
+}
+
+.boton-reserva-container{
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }

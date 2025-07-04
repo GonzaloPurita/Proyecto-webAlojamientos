@@ -124,20 +124,21 @@ export class ReservaService {
     }
     if(reserva.cantHuespedes != reservaOriginal.cantHuespedes){
       if (!alojamiento.puedenAlojarse(reserva.cantHuespedes)) {
-        throw new ConflictError(`No pueden alojarse ${reserva.cantHuespedes} en el alojamiento`);
+        throw new ConflictError(`No pueden alojarse ${reserva.cantHuespedes} en el alojamiento, la cantidad maxima es ${alojamiento.cantHuespedes}`);
       }
     }
 
     if(reserva.rangoFechas.fechaInicio != reservaOriginal.rangoFechas.fechaInicio || reserva.rangoFechas.fechaFin != reservaOriginal.rangoFechas.fechaFin){
       if (!alojamiento.estasDisponibleEn(rangoConsultado)) {
-        throw new ConflictError(`No pueden alojarse en el rango de fechas ${reserva.rangoFechas.fechaInicio} - ${reserva.rangoFechas.fechaFin}`);
+        throw new ConflictError(`El alojamiento no está disponible en el rango de fechas: ${reserva.rangoFechas.fechaInicio.split("T")[0]} - ${reserva.rangoFechas.fechaFin.split("T")[0]}`);
       }
       if (reserva.rangoFechas.fechaInicio > reserva.rangoFechas.fechaFin){
-        throw new ConflictError(`Error de fechas, ultima fecha: ${reserva.rangoFechas.fechaFin} - primer fecha: ${reserva.rangoFechas.fechaInicio}`);
+        throw new ConflictError(`Error de fechas, ultima fecha: ${reserva.rangoFechas.fechaFin.split("T")[0]} - primer fecha: ${reserva.rangoFechas.fechaInicio.split("T")[0]}`);
       }
     }
 
     // Actualizacion de la reserva
+    reserva.estado = "pendiente"
     const reservaActualizada = await this.reservasRepository.save(reserva);
     return toDTO(reservaActualizada);
   }
