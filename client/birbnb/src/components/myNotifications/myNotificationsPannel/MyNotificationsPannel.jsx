@@ -12,7 +12,7 @@ function MyNotificationPannel() {
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState("all");
-  const [selectedNotification, setSelectedNotification] = useState(null); // NUEVO
+  const [selectedNotification, setSelectedNotification] = useState(null); 
 
   const token = localStorage.getItem('token');
   const decoded = jwtDecode(token);

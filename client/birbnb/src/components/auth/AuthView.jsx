@@ -3,6 +3,7 @@ import { AuthContext } from "../../context/authContext/AuthContext";
 import "./AuthView.css";
 import { useNavigate, Link } from "react-router-dom";
 import { login } from "../../services/userService";
+import Swal from 'sweetalert2';
 
 function AuthView() {
   const [userInput, setUserInput] = useState("");
@@ -13,18 +14,28 @@ function AuthView() {
   const navigate = useNavigate();
   const { login, user } = useContext(AuthContext);
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-    setSuccessMessage(null);
+const handleLogin = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+  setError(null);
+  setSuccessMessage(null);
 
     try {
       await login(userInput, password); 
-      setSuccessMessage("Sesión iniciada correctamente");
+      Swal.fire({
+      icon: 'success',
+      title: '¡Bienvenido!',
+      text: 'Sesión iniciada correctamente',
+      confirmButtonColor: '#3085d6',
+      });
       navigate("/"); 
     } catch (err) {
-      setError(err.message);
+      Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text: err.message || 'Error al iniciar sesión',
+      confirmButtonColor: '#d33',
+    });
     } finally {
       setLoading(false);
     }
