@@ -72,6 +72,6 @@ export const MisReservasProvider = ({ children }) => {
   return (
     <MisReservasContext.Provider value={value}>
       {children}
-    </MisReservasContext.Provider>
+    </MisReservasContext.Provider>  
   );
 };
