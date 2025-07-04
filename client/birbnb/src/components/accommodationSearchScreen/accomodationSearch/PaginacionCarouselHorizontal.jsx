@@ -12,6 +12,9 @@ function PaginacionCarouselHorizontal({ currentPage, setCurrentPage, total, limi
     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
 
+  if(totalPages === 0)
+    currentPage = 0
+
   return (
     <div className="custom-pagination">
       <button

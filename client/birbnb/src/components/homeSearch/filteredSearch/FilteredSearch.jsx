@@ -12,13 +12,19 @@ import { useMisReservasContext } from '../../../store/MisReservasContext.jsx'
 
 
 const armadoDeUbicacion = (filtros) => {
-  return filtros.altura? (filtros.calle + filtros.altura) : (filtros.calle? filtros.calle : (filtros.ciudad? filtros.ciudad : filtros.pais? filtros.pais : ''))
+  if(Object.keys(filtros).length === 0)
+    return ''
+  return filtros.ubicacion.altura? 
+        (filtros.ubicacion.calle + filtros.ubicacion.altura) : 
+        (filtros.ubicacion.calle? filtros.ubicacion.calle : (filtros.ubicacion.ciudad? filtros.ubicacion.ciudad : filtros.ubicacion.pais? filtros.ubicacion.pais : ''))
 }
 
 function FilteredSearch() {
   const { filtros, filtradoPor } = useFiltrosContext();
   const navigate = useNavigate();
-  const [ubicacion, setUbicacion] = useState(armadoDeUbicacion(filtros.ubicacion) || '');
+  console.log(filtros)
+  console.log("HOLA: " + filtros.ubicacion)
+  const [ubicacion, setUbicacion] = useState(armadoDeUbicacion(filtros));
   // la idea es rearmar el string de la ubicacion para que aparezca en la barra de busqueda
   const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
   const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
