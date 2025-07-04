@@ -12,6 +12,7 @@ export const MisReservasProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [usuario, setUsuario] = useState({ id: null });
+  const [recargarReservas, setRecargarReservas] = useState(false)
 
   useEffect(() => {
     async function fetchReservas() {
@@ -40,10 +41,11 @@ export const MisReservasProvider = ({ children }) => {
         setReservas([]);
       } finally {
         setIsLoading(false);
+        setRecargarReservas(false)
       }
     }
     fetchReservas();
-  }, [usuario]);
+  }, [usuario, recargarReservas]);
 
 
   const totalDeReservas = reservas.length;
@@ -63,7 +65,8 @@ export const MisReservasProvider = ({ children }) => {
     setCurrentPage,
     totalDeReservas,
     setearUsuario,
-    obtenerUsuario
+    obtenerUsuario,
+    setRecargarReservas
   };
 
   return (

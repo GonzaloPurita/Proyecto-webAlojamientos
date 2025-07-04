@@ -9,7 +9,7 @@ import EditarReservaModal from './EditarReservaModal.jsx'
 import { Modal, Input, Tag, Spin } from 'antd'
 
 function ReservationCardHorizontal({ reserva }) {
-  const {obtenerUsuario} = useMisReservasContext()
+  const {obtenerUsuario, setRecargarReservas} = useMisReservasContext()
   const esHuesped = obtenerUsuario().tipo === "huesped" ? true : false
   const [modalEditarAbierto, setModalEditarAbierto] = useState(false)
 
@@ -48,8 +48,10 @@ function ReservationCardHorizontal({ reserva }) {
   const confirmarAccion = async () => {
     if (accionPendiente === 'cancelar') {
       await cancelarReserva(id, { motivo })
+      setRecargarReservas(true)
     } else if (accionPendiente === 'rechazar') {
       await rechazarReserva(reserva._id, { motivo })
+      setRecargarReservas(true)
     }
     cerrarModal()
   }
@@ -62,6 +64,7 @@ function ReservationCardHorizontal({ reserva }) {
   
   const handleConfirmarReserva = (unId) => {
     confirmarReserva(unId)
+    setRecargarReservas(true)
   }
 
   const mostrarBotonesHuesped = estado !== 'cancelada' && estado !== 'rechazada'

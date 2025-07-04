@@ -16,7 +16,8 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
   const [detalleErrorAlModificar, setDetalleErrorAlModificar] = useState("")
   const [loading, setLoading] = useState(false)
   const [exito, setExito] = useState(false)
-
+  const {setRecargarReservas} = useMisReservasContext()
+  
   const handleOk = async () => {
     setLoading(true)
     setErrorAlModificar(false)
@@ -33,6 +34,7 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
       precioPorNoche: reserva.precioPorNoche,
       cantHuespedes: cantidad
     })
+    setRecargarReservas(true)
 
     if (resultadoPut.ok) {
       setExito(true)

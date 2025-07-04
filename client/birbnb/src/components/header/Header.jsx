@@ -109,7 +109,7 @@ function Header() {
                 className="user-email"
                 style={{ cursor: "pointer" }}
               >
-                Hola, {userName} ▼
+                {userName} ▼
               </span>
 
               {showMenu && (

@@ -90,6 +90,7 @@
 .reservation-image-containerHorizontal {
   display: flex;
   align-items: center;
+  width: 33%;
 }
 
 .reservation-cardHorizontal-name h4{
@@ -146,4 +147,19 @@
   flex-direction: row;
   justify-content: end;
   align-items: center;
+}
+
+@media (max-width: 768px) {
+  .reservation-image-containerHorizontal {
+    display: none;
+  }
+
+  .reservation-cardHorizontal {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .reservation-cardHorizontal-info {
+    padding: 4%;
+  }
 }
