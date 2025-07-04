@@ -5,14 +5,18 @@ import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodat
 import ReservationCardHorizontal from "../reservationCard/ReservationCardHorizontal.jsx"
 
 const MyReservations = () => {
-  const { reservas, isLoading, cargarReserva, currentPage, setCurrentPage, totalDeReservas } = useMisReservasContext()
-  console.log(reservas)
+  const { reservas, isLoading, obtenerUsuario, currentPage, setCurrentPage, totalDeReservas } = useMisReservasContext()
   const limit = 2;
   
+
   const indiceDesdeDondeEmpezar = (currentPage - 1) * limit
   const indiceHastaDondeMostrar = indiceDesdeDondeEmpezar + limit
   const reservasPaginadas = reservas.slice(indiceDesdeDondeEmpezar, indiceHastaDondeMostrar)
-
+  
+  console.log("----------- DEBUG My Reservations -----------")
+  console.log(obtenerUsuario())
+  console.log("-----------------------------")
+  
   return (
     <div className="my-reservations-container">
       <div className="reservations-image"></div>
@@ -24,7 +28,9 @@ const MyReservations = () => {
         ) : reservas.length === 0 ? ( // si no hay reservas muestra un mensaje
           <div style={{ marginLeft: "20px" }}>No se encontraron reservas.</div>
         ) : ( // sino muestra las reservas encontrados
-          <ReservationCardHorizontal reservas={reservasPaginadas} />
+            reservasPaginadas.map((reserva, index) => (
+              <ReservationCardHorizontal key={index} reserva={reserva} />
+            ))
         )}
 
         <PaginacionCarouselHorizontal

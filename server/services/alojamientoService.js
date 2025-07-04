@@ -24,6 +24,14 @@ export class AlojamientoService {
         return alojamientosPaginados
     }
 
+    async findReservasAnfitrion(id) {
+        const alojamientosPaginados = await this.findAll({})
+        const reservas = alojamientosPaginados.datos
+            .filter(alojamiento => alojamiento.anfitrion == id)
+            .flatMap(alojamiento => alojamiento.reservas || [])
+        return reservas
+    }
+
     async findById(id) {
         if(!mongoose.isValidObjectId(id)) {
             throw new CastError(`¡El ID: ${id} no es válido!`)

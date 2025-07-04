@@ -35,6 +35,16 @@ export const postReserva = async (reserva) => {
     }
 };
 
+export const putReserva = async (reservaId, reserva) => {
+    const ruta = `http://localhost:3000/reservas/`+ reservaId;
+    try {
+        const response = await axios.put(ruta, reserva);
+        return { ok: true, data: response.data };
+    } catch (error) {
+        return { ok: false, error: error.response.data.message }; 
+    }
+};
+
 export const confirmarReserva = async (reservaId) => {
     const ruta = `http://localhost:3000/gestion/confirmacion/` + reservaId;
     try {

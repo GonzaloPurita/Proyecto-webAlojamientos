@@ -1,20 +1,57 @@
 import { createContext, useContext, useState } from "react";
 import reservasMocks from "../mocks/reservas";
+import { getUserReservations, getAnfitrionReservations } from "../services/bookingServices";
+import { useEffect } from "react";
 
 const MisReservasContext = createContext();
 
 export const useMisReservasContext = () => useContext(MisReservasContext);
 
 export const MisReservasProvider = ({ children }) => {
-  const [reservas, setReservas] = useState(reservasMocks);
-  const [isLoading, setIsLoading] = useState(false);
-  const [fechasReserva, setFechasReserva] = useState({fechaInicio: null, fechaFin: null})
-
-  // Estados para paginación
+  const [reservas, setReservas] = useState([]); 
+  const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
+  
+  const [usuario, setUsuario] = useState({id: null});
+  
+  useEffect(() => {
+    async function fetchReservas() {
+      setIsLoading(true);
+      try {
+        if(usuario.id != null){
+          if(usuario.tipo === "huesped") {
+            const data = await getUserReservations(usuario.id);
+            setReservas(data.data);
+          }
+          else {
+            const data = await getAnfitrionReservations(usuario.id);
+            setReservas(data.data);
+          }
+        }
+      } catch (error) {
+        console.error("Error al obtener reservas:", error);
+        setReservas([]);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    
+    fetchReservas();
+  }, [usuario]);
+
   const totalDeReservas = reservas.length;
 
+  function obtenerUsuario(){
+    return usuario
+  }
+  
+  function setearUsuario(unUser){
+    setUsuario(unUser) 
+  }
+
   function cargarReserva(nuevaReserva){
+    console.log("Cargando reserva...")
+    console.log(nuevaReserva)
     setIsLoading(true);
     try {
       setReservas(reservasAnteriores => [...reservasAnteriores, nuevaReserva]);
@@ -25,18 +62,6 @@ export const MisReservasProvider = ({ children }) => {
     }
   };
 
-  function getFechas(){
-    return fechasReserva
-  }
-
-  function cargarFechas(fechaI, fechaF){
-    console.log("Cargando fechas: " + fechaI + " y " + fechaF)
-    setFechasReserva({
-      fechaInicio: fechaI, 
-      fechaFin: fechaF
-    })
-  };
-
   const value = {
     reservas,
     isLoading,
@@ -44,8 +69,8 @@ export const MisReservasProvider = ({ children }) => {
     currentPage,
     setCurrentPage,
     totalDeReservas,
-    cargarFechas,
-    getFechas
+    setearUsuario,
+    obtenerUsuario
   };
 
   return (
