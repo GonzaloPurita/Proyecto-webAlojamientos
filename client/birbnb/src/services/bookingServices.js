@@ -1,5 +1,29 @@
 import axios from 'axios';
 
+export const getUserReservations = async (idHuesped) => {
+    const ruta = `http://localhost:3000/reservas?huespedId=` + idHuesped
+    console.log(ruta)
+    try {
+        const response = await axios.get(ruta)
+        return response.data
+    } catch (error) {
+        console.error('Error al obtener los alojamientos', error)
+        return []
+    }
+}
+
+export const getAnfitrionReservations = async (idAnfitrion) => {
+    const ruta = `http://localhost:3000/alojamientos/reservas/` + idAnfitrion
+    console.log(ruta)
+    try {
+        const response = await axios.get(ruta)
+        return response.data
+    } catch (error) {
+        console.error('Error al obtener los alojamientos', error)
+        return []
+    }
+}
+
 export const postReserva = async (reserva) => {
     const ruta = `http://localhost:3000/reservas`;
     try {
@@ -7,6 +31,39 @@ export const postReserva = async (reserva) => {
         return response.data;
     } catch (error) {
         console.error('Error al crear la reserva', error);
+        return null;
+    }
+};
+
+export const confirmarReserva = async (reservaId) => {
+    const ruta = `http://localhost:3000/gestion/confirmacion/` + reservaId;
+    try {
+        const response = await axios.patch(ruta);
+        return response.data;
+    } catch (error) {
+        console.error('Error al confirmar la reserva', error);
+        return null;
+    }
+};
+
+export const cancelarReserva = async (reservaId, motivo) => {
+    const ruta = `http://localhost:3000/gestion/cancelacion/` + reservaId;
+    try {
+        const response = await axios.patch(ruta, {motivo});
+        return response.data;
+    } catch (error) {
+        console.error('Error al cancelar la reserva', error);
+        return null;
+    }
+};
+
+export const rechazarReserva = async (reservaId, motivo) => {
+    const ruta = `http://localhost:3000/gestion/rechazo/` + reservaId;
+    try {
+        const response = await axios.patch(ruta, {motivo});
+        return response.data;
+    } catch (error) {
+        console.error('Error al rechazar la reserva', error);
         return null;
     }
 };
