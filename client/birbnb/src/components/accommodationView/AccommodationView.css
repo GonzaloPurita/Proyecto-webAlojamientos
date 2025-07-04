@@ -76,9 +76,21 @@
   cursor: pointer;
 }
 
+.charasteristics-box {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  margin-top: 2%;
+  display: flex;
+  flex-direction: column;
+}
+
 .charasteristics-box h4 {
   font-family: var(--letra);
-  color: var(gris)
+  color: var(gris);
+  margin-top: 0;
+  margin-bottom: 5%;
 }
 
 .accommodation-center-block {

@@ -47,6 +47,9 @@ function ReservationCardHorizontal({ reserva }) {
 
   const confirmarAccion = async () => {
     if (accionPendiente === 'cancelar') {
+      console.log("----------------- DEBUG CANCELACION ----------")
+      console.log(id,{motivo})
+      console.log("----------------------------------------------")
       await cancelarReserva(id, { motivo })
     } else if (accionPendiente === 'rechazar') {
       await rechazarReserva(reserva._id, { motivo })
