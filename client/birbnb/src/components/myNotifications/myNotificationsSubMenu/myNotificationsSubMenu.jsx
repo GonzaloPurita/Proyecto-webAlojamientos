@@ -1,35 +1,11 @@
 import "./MyNotificationsSubMenu.css";
-import { useEffect, useState, useContext, useRef } from "react";
-import { getNotifications } from "../../../services/notificationService";
-import { AuthContext } from "../../../context/authContext/AuthContext";
-import MyNotificationCard from "../myNotificationsCard/MyNotificationsCard";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import MyNotificationList from "./notificationsList/MyNotificationsList";
 
 function MyNotificationsSubMenu({ onClose }) {
-  const [notifications, setNotifications] = useState([]);
   const [isClosing, setIsClosing] = useState(false);
-  const { user } = useContext(AuthContext);
   const sidebarRef = useRef();
-  const navigate = useNavigate();
-
-   const handleGoToNotifications = () => {
-    navigate("/notifications");
-    };
-
-  useEffect(() => {
-    if (!user) return;
-
-    const fetch = async () => {
-      try {
-        const res = await getNotifications(user.id, 1, 5);
-        setNotifications(res.notificaciones);
-      } catch (err) {
-        console.error("Error al cargar notificaciones", err);
-      }
-    };
-
-    fetch();
-  }, [user]);
 
   const handleClose = () => {
     setIsClosing(true);
@@ -50,40 +26,36 @@ function MyNotificationsSubMenu({ onClose }) {
 
   return (
     <div className="notifications-overlay">
-      <div
-        className={`notifications-sidebar ${isClosing ? "closing" : ""}`}
-        ref={sidebarRef}
-      >
-        <div className="sidebar-header">
-          <button className="close-btn" onClick={handleClose}>
-            X
-          </button>
-          <h3>Notificaciones</h3>
+      <div className="notifications-wrapper">
+        <div
+          className={`notifications-sidebar ${isClosing ? "closing" : ""}`}
+          ref={sidebarRef}
+        >
+          <div className="sidebar-header">
+            <button className="close-btn" onClick={handleClose}>
+              X
+            </button>
+            <div className="title-with-link">
+              <h3>Notificaciones</h3>
+            </div>
+          </div>
+
+          <div className="separator"></div>
+
+          <MyNotificationList />
+          <Link to="/notifications" className="ver-todas">
+            Ver todas
+         </Link>
+         
         </div>
-
-        <div className="separator"></div>
-
-        <div className="sidebar-content">
-          {notifications.length === 0 ? (
-            <p>No hay notificaciones nuevas</p>
-          ) : (
-            notifications.map((noti) => (
-              <MyNotificationCard
-                key={noti.id}
-                notification={noti}
-                variant="sidebar"
-              />
-            ))
-          )}
-        </div>
-
-        <button type="button" className="ver-todas" onClick={handleGoToNotifications}>
-          Ver todas
-        </button>
+        
       </div>
     </div>
   );
 }
 
 export default MyNotificationsSubMenu;
+
+
+
 

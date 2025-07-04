@@ -73,3 +73,21 @@ export const hasUnreadNoti = async (userId) => {
     }
 }
 
+export async function markAsRead(notificationId) {
+  const res = await fetch(`http://localhost:3000/notificaciones/${notificationId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+    },
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Error al marcar como leída");
+  }
+
+  return data;
+}
+

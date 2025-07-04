@@ -1,6 +1,6 @@
 import "./MyNotificationsPannel.css"
 import MyNotificationCard from "../myNotificationsCard/MyNotificationsCard";
-import { getNotifications, getRead, getUnRead, hasUnread } from "../../../services/notificationService";
+import { getNotifications, getRead, getUnRead, hasUnread,markAsRead } from "../../../services/notificationService";
 import { jwtDecode } from "jwt-decode";
 import { use, useEffect, useState } from "react";
 
@@ -17,6 +17,21 @@ function MyNotificationPannel() {
   const token = localStorage.getItem('token');
   const decoded = jwtDecode(token);
   const userId = decoded.id;
+
+  const handleSelectNotification = async (noti) => {
+    setSelectedNotification(noti);
+    if (!noti.leida) {
+    try {
+      await markAsRead(noti.id);       
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === noti.id ? { ...n, leida: true } : n))
+      );
+    } catch (err) {
+      console.error("Error al marcar como leída", err);
+    }
+  }
+};
+
 
   useEffect(() => {
     const fetchNotifications = async () => {
@@ -59,7 +74,7 @@ function MyNotificationPannel() {
         ) : notifications.length > 0 ? (
           <div className="notifications-list">
             {notifications.map((n) => (
-              <div key={n.id} onClick={() => setSelectedNotification(n)}>
+              <div key={n.id} onClick={() => handleSelectNotification(n)}>
                 <MyNotificationCard notification={n} />
               </div>
             ))}

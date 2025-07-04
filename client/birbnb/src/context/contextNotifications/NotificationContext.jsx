@@ -6,7 +6,7 @@ export const NotificationContext = createContext();
 
 export function NotificationProvider({ children }) {
   const [hasUnread, setHasUnread] = useState(false);
-  const { user } = useContext(AuthContext); // 👈 accedemos al user
+  const { user } = useContext(AuthContext); 
 
   useEffect(() => {
     if (!user || !user.id) return;
@@ -22,10 +22,10 @@ export function NotificationProvider({ children }) {
 
     fetchUnread();
 
-    const intervalId = setInterval(fetchUnread, 10000); // actualizar cada 10 segundos
+    const intervalId = setInterval(fetchUnread, 10000); 
 
     return () => clearInterval(intervalId);
-  }, [user]); // 👈 ahora reacciona a cambios de usuario
+  }, [user]); 
 
   return (
     <NotificationContext.Provider value={{ hasUnread }}>
