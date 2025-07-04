@@ -12,17 +12,21 @@ import { postReserva } from "../../services/bookingServices.js";
 import { Link, useLocation } from "react-router-dom";
 import { getByEmail } from "../../services/userServices.js";
 import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
+import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
 import { DatePicker } from 'antd'
+import dayjs from 'dayjs';
 import { FaCalendarDay, FaMale } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
 
 const BookingScreenContext = createContext();
 function BookingScreen() {
+  const { filtros, filtradoPor } = useFiltrosContext();
+  const {setRecargarReservas} = useMisReservasContext()
   const location = useLocation();
   const { id } = useParams();
   const [alojamiento, setAlojamiento] = useState(null);
   const [usuario, setUsuario] = useState(null);
-  const [fechas, setFechas] = useState([]);
+  const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
   const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
 
   const handleReservaSubmit = (huespedes) => {
@@ -37,11 +41,16 @@ function BookingScreen() {
         cantHuespedes: huespedes,
       };
       postReserva(reserva); // Crea en la BD
+      setRecargarReservas(true)
     });
   };
 
   const handleInputFechas = (fechas) => {
     setFechas(fechas)
+    filtradoPor({ 
+        ...filtros,
+        fechas: fechas.map(f => f.toISOString())
+    })
   };
 
   useEffect(() => {

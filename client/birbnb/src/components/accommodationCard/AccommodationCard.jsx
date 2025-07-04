@@ -33,7 +33,9 @@ function AccommodationCard({ alojamiento }) {
             <div className="accommodation-card-location">
                 <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
             </div>
+            <div className="accommodation-card-characteristics-container">
             <AccommodationCharasteristics caracteristicas={caracteristicas} />
+            </div>
             <h4 className="accommodation-card-price">${precioPorNoche}</h4>
         </section>
     )

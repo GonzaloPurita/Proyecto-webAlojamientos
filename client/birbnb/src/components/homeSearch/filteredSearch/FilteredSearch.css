@@ -50,6 +50,7 @@
 
 .fa-icons {
   color: var(--gris);
+  margin-right: 12px;
 }
 
 .filtered-search-locationBox {

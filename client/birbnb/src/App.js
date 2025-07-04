@@ -15,6 +15,7 @@ import { MisReservasProvider } from "./store/MisReservasContext.jsx"
 import { MisAlojamientosProvider } from "./store/MisAlojamientosContext.jsx"
 import MyReservations from './components/myReservations/MyReservations.jsx'
 import OffersOfSeason from './components/seasonalOffers/OffersOfSeason.jsx'
+import {AuthProvider} from './context/authContext/AuthContext.jsx'
 
 function App() {
   return (

@@ -16,7 +16,6 @@ export const FiltrosProvider = ({ children }) => {
 
   const fetchAlojamientos = async () => {
     setIsLoading(true);
-
     const filtrosCompletos = {
       ...filtros,
       page: currentPage,

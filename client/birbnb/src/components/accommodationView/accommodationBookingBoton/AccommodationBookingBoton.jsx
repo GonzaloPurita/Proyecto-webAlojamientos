@@ -59,6 +59,14 @@ function AccommodationBookingBoton({ alojamiento }) {
     }
     const cantidadDeDias = fechas.length === 2 ? fechas[1].diff(fechas[0], 'day') : 0;
 
+    const handleDateChange = (values) => {
+        setFechas(values)
+        filtradoPor({ 
+            ...filtros,
+            fechas: values.map(f => f.toISOString())
+        })
+    }
+
     return (
         <div className="booking-card">
             <div className="booking-date-picker">
@@ -67,7 +75,7 @@ function AccommodationBookingBoton({ alojamiento }) {
                     placeholder={["Desde", "Hasta"]}
                     suffixIcon={null}
                     value={fechas}
-                    onChange={(values) => setFechas(values)}
+                    onChange={handleDateChange}
                 />
             </div>
             <h4> Precio por noche: {handlePrice(alojamiento.moneda)} {alojamiento.precioPorNoche}</h4>

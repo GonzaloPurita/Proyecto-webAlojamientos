@@ -12,8 +12,10 @@ import { useMisReservasContext } from '../../../store/MisReservasContext.jsx'
 
 
 const armadoDeUbicacion = (filtros) => {
-  if(Object.keys(filtros).length === 0 )
-    return ''
+  
+  if (typeof filtros !== 'object' || filtros === null) return '';
+  if (typeof filtros.ubicacion !== 'object' || filtros.ubicacion === null) return '';
+
   return filtros.ubicacion.altura? 
         (filtros.ubicacion.calle + filtros.ubicacion.altura) : 
         (filtros.ubicacion.calle? filtros.ubicacion.calle : (filtros.ubicacion.ciudad? filtros.ubicacion.ciudad : filtros.ubicacion.pais? filtros.ubicacion.pais : ''))
@@ -102,7 +104,7 @@ return (
                 theme={{ variables: { borderRadius: '8px', minWidth: '20px' } }}
                 placeholder='Ubicación'
                 accessToken='pk.eyJ1Ijoib3NvZWYiLCJhIjoiY21icGZuOTY4MDRibzJrcTQ0dzZjY2FrZyJ9.EP9fmcdY71yIew2yVbw3Jw'
-                value={ubicacion.name}
+                value={armadoDeUbicacion(filtros)}
                 onRetrieve={(res) => { handleUbicacionOnChange(res) }}
               />
             </div>
@@ -113,7 +115,11 @@ return (
                 placeholder={["Desde", "Hasta"]}
                 suffixIcon={null}
                 value={fechas}
-                onChange={(values) => setFechas(values)}
+                onChange=
+                {
+                  (values) => setFechas(values)
+                    
+                }
               />
             </div>
 
@@ -137,7 +143,7 @@ return (
             theme={{ variables: { borderRadius: '8px', minWidth: '20px' } }}
             placeholder='Ubicación'
             accessToken='pk.eyJ1Ijoib3NvZWYiLCJhIjoiY21icGZuOTY4MDRibzJrcTQ0dzZjY2FrZyJ9.EP9fmcdY71yIew2yVbw3Jw'
-            value={ubicacion.name}
+            value={armadoDeUbicacion(filtros)}
             onRetrieve={(res) => { handleUbicacionOnChange(res) }}
           />
         </div>

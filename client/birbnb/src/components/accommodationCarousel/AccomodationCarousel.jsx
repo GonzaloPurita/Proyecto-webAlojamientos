@@ -26,7 +26,7 @@ function AccommodationCarousel({title}) {
   return (
     <div className="accommodations-carousel">
       <h2>{title}</h2>
-      <Carousel arrows={true} autoplay={true} autoplaySpeed={3000}>
+      <Carousel arrows={true} autoplay={false} autoplaySpeed={3000}>
         {slides.map((grupo, index) => (
           <div key={index} className="accommodations-group">
             <Row gutter={5} justify="center" align="stretch">
