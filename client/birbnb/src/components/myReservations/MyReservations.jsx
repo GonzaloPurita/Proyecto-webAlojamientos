@@ -6,17 +6,13 @@ import ReservationCardHorizontal from "../reservationCard/ReservationCardHorizon
 
 const MyReservations = () => {
   const { reservas, isLoading, obtenerUsuario, currentPage, setCurrentPage, totalDeReservas } = useMisReservasContext()
-  const limit = 2;
+  const limit = 3;
   
 
   const indiceDesdeDondeEmpezar = (currentPage - 1) * limit
   const indiceHastaDondeMostrar = indiceDesdeDondeEmpezar + limit
   const reservasPaginadas = reservas.slice(indiceDesdeDondeEmpezar, indiceHastaDondeMostrar)
-  
-  console.log("----------- DEBUG My Reservations -----------")
-  console.log(obtenerUsuario())
-  console.log("-----------------------------")
-  
+
   return (
     <div className="my-reservations-container">
       <div className="reservations-image"></div>
