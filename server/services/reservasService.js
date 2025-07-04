@@ -138,6 +138,7 @@ export class ReservaService {
     }
 
     // Actualizacion de la reserva
+    reserva.estado = "pendiente"
     const reservaActualizada = await this.reservasRepository.save(reserva);
     return toDTO(reservaActualizada);
   }

@@ -20,8 +20,8 @@ const BookingScreenContext = createContext();
 function BookingScreen() {
   const location = useLocation();
   const { id } = useParams();
-  const [alojamiento, setAlojamiento] = useState(null); // REEMPLAZAR EL MOCK POR ESTO
-  const [usuario, setUsuario] = useState(null); // para probar logeado {nombre: "Valentin", email:"elpepe@gmail.com"}
+  const [alojamiento, setAlojamiento] = useState(null);
+  const [usuario, setUsuario] = useState(null);
   const [fechas, setFechas] = useState([]);
   const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
 
@@ -42,7 +42,6 @@ function BookingScreen() {
 
   const handleInputFechas = (fechas) => {
     setFechas(fechas)
-    console.log(fechas)
   };
 
   useEffect(() => {
@@ -50,12 +49,10 @@ function BookingScreen() {
       const data = await getAccommodationById(id);
       setAlojamiento(data);
     }
-    console.log(alojamiento); // Acá se muestra el alojamiento correctamente
     fetchAlojamiento();
   }, []);
 
   useEffect(() => {
-    // Obtener información del usuario desde el token JWT
     const token = localStorage.getItem("token");
     if (token) {
       try {

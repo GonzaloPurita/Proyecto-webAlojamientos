@@ -6,7 +6,7 @@ import { getAccommodationById } from '../../services/accommodationServices.js'
 import { confirmarReserva, cancelarReserva, rechazarReserva } from '../../services/bookingServices.js'
 import { useMisReservasContext } from '../../store/MisReservasContext.jsx'
 import EditarReservaModal from './EditarReservaModal.jsx'
-import { Modal, Input, Tag } from 'antd'
+import { Modal, Input, Tag, Spin } from 'antd'
 
 function ReservationCardHorizontal({ reserva }) {
   const {obtenerUsuario} = useMisReservasContext()
@@ -49,7 +49,7 @@ function ReservationCardHorizontal({ reserva }) {
     if (accionPendiente === 'cancelar') {
       await cancelarReserva(id, { motivo })
     } else if (accionPendiente === 'rechazar') {
-      await rechazarReserva(id, { motivo })
+      await rechazarReserva(reserva._id, { motivo })
     }
     cerrarModal()
   }
@@ -145,7 +145,7 @@ function ReservationCardHorizontal({ reserva }) {
             <>
               {estado === 'pendiente' && (
                 <button
-                  onClick={() => handleConfirmarReserva(id)}
+                  onClick={() => handleConfirmarReserva(reserva._id)}
                   className="reservation-cardHorizontal-button-confirm"
                 >
                   Confirmar
@@ -170,8 +170,8 @@ function ReservationCardHorizontal({ reserva }) {
         open={isModalOpen}
         onOk={confirmarAccion}
         onCancel={cerrarModal}
-        okText="Confirmar motivo"
-        cancelText="Cancelar"
+        okText={`${accionPendiente === 'cancelar' ? 'Cancelar reserva' : 'Rechazar reserva'}`}
+        cancelText="Volver"
         okButtonProps={{
           style: {
             backgroundColor: '#003580',

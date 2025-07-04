@@ -8,23 +8,31 @@ const MisReservasContext = createContext();
 export const useMisReservasContext = () => useContext(MisReservasContext);
 
 export const MisReservasProvider = ({ children }) => {
-  const [reservas, setReservas] = useState([]); 
+  const [reservas, setReservas] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [usuario, setUsuario] = useState({id: null});
-  
+  const [usuario, setUsuario] = useState({ id: null });
+
   useEffect(() => {
     async function fetchReservas() {
       setIsLoading(true);
       try {
-        if(usuario.id != null){
-          if(usuario.tipo === "huesped") {
-            const data = await getUserReservations(usuario.id);
+        if (usuario.id != null) {
+          let data;
+
+          if (usuario.tipo === "huesped") {
+            data = await getUserReservations(usuario.id);
+          } else {
+            data = await getAnfitrionReservations(usuario.id);
+          }
+
+          if (data && Array.isArray(data.data) && usuario.tipo === "huesped") {
             setReservas(data.data);
           }
-          else {
-            const data = await getAnfitrionReservations(usuario.id);
-            setReservas(data.data);
+          else if (data && Array.isArray(data) && usuario.tipo === "anfitrion") {
+            setReservas(data);
+          } else {
+            setReservas([]);
           }
         }
       } catch (error) {
@@ -34,9 +42,9 @@ export const MisReservasProvider = ({ children }) => {
         setIsLoading(false);
       }
     }
-    
     fetchReservas();
   }, [usuario]);
+
 
   const totalDeReservas = reservas.length;
 

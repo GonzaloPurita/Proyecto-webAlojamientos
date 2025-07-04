@@ -8,6 +8,7 @@ const MyReservations = () => {
   const { reservas, isLoading, obtenerUsuario, currentPage, setCurrentPage, totalDeReservas } = useMisReservasContext()
   const limit = 3;
   
+  
 
   const indiceDesdeDondeEmpezar = (currentPage - 1) * limit
   const indiceHastaDondeMostrar = indiceDesdeDondeEmpezar + limit
