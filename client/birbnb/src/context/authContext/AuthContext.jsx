@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
   const [token, setToken] = useState(null); 
   const [loading, setLoading] = useState(true); 
 
-  // Esta función ahora también se puede llamar desde cualquier parte
+  
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -18,7 +18,7 @@ export function AuthProvider({ children }) {
     userService.logout(); 
   };
 
-  // Detectar expiración y programar alerta
+  
   const handleTokenExpiration = (token) => {
   try {
     const decoded = jwtDecode(token);
@@ -42,8 +42,7 @@ export function AuthProvider({ children }) {
         });
       }, timeUntilExpiry);
     } else {
-      // NO hacemos logout directo, solo mostramos el alert
-      Swal.fire({
+       Swal.fire({
         title: "Sesión expirada",
         text: "Tu sesión ha expirado. Por favor, inicia sesión nuevamente.",
         icon: "warning",
@@ -58,7 +57,7 @@ export function AuthProvider({ children }) {
       });
     }
   } catch (err) {
-    logout(); // solo si el token es inválido totalmente
+    logout(); 
   }
 };
 
@@ -73,7 +72,7 @@ export function AuthProvider({ children }) {
             id: decoded.id,
             email: decoded.email || decoded.user || null,
           });
-          handleTokenExpiration(tokenLocal); // <--- Programar expiración
+          handleTokenExpiration(tokenLocal); 
         } else {
           localStorage.removeItem("token");
         }
@@ -95,7 +94,7 @@ export function AuthProvider({ children }) {
         id: decoded.id,
         email: decoded.email || decoded.user || null,
       });
-      handleTokenExpiration(token); // <--- Programar expiración tras login
+      handleTokenExpiration(token); 
     } catch (error) {
       throw error;
     }
