@@ -4,7 +4,6 @@ import { BookingScreenContext } from '../../screens/bookingScreen/BookingScreen'
 
 function PasosReserva() {
   const {datosUsuarioConfirmados} = useContext(BookingScreenContext)
-  console.log("DATOS: " + datosUsuarioConfirmados)
   return (
     <div className="pasos-reserva">
       <div className="paso completado">

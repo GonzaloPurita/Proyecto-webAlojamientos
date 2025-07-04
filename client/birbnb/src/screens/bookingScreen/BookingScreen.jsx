@@ -1,8 +1,6 @@
 import AccommodationCard from "../../components/accommodationCard/AccommodationCard.jsx";
 import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css";
-import UserData from "../../components/userData/UserData.jsx";
-import { postUsers } from "../../services/userServices.js";
 import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
 import { useParams } from "react-router-dom";
 import { useEffect, useState, createContext } from "react";
@@ -15,7 +13,6 @@ import { Link, useLocation } from "react-router-dom";
 import { getByEmail } from "../../services/userServices.js";
 import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
 import { DatePicker } from 'antd'
-import { InputNumber } from 'antd'
 import { FaCalendarDay, FaMale } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
 
@@ -25,33 +22,8 @@ function BookingScreen() {
   const { id } = useParams();
   const [alojamiento, setAlojamiento] = useState(null); // REEMPLAZAR EL MOCK POR ESTO
   const [usuario, setUsuario] = useState(null); // para probar logeado {nombre: "Valentin", email:"elpepe@gmail.com"}
-  const { cargarReserva } = useMisReservasContext();
   const [fechas, setFechas] = useState([]);
-
-  const [formData, setFormData] = useState(
-    usuario
-      ? {
-          nombre: usuario.nombre,
-          email: usuario.email,
-          password: usuario.password,
-          tipo: "huesped",
-        }
-      : {
-          nombre: "",
-          email: "",
-          password: "",
-          tipo: "huesped",
-        }
-  );
-
-  // Esto era para cuando estaba el formulario de usuarios
-  // const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false)
-  // const handleFormSubmit = (formCompleto) => {
-  //   setFormData(formCompleto)
-  //   postUsers(usuario)
-  //   setUsuario(usuario)
-  //   setDatosUsuarioConfirmados(true)
-  // }
+  const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
 
   const handleReservaSubmit = (huespedes) => {
     getByEmail(usuario.email).then((huesped) => {
@@ -64,7 +36,6 @@ function BookingScreen() {
         },
         cantHuespedes: huespedes,
       };
-      cargarReserva(reserva); // Crea en el context
       postReserva(reserva); // Crea en la BD
     });
   };
@@ -76,9 +47,7 @@ function BookingScreen() {
 
   useEffect(() => {
     async function fetchAlojamiento() {
-      console.log("Buscando alojamiento..." + id);
       const data = await getAccommodationById(id);
-      console.log(data);
       setAlojamiento(data);
     }
     console.log(alojamiento); // Acá se muestra el alojamiento correctamente
@@ -96,6 +65,7 @@ function BookingScreen() {
           nombre: decoded.nombre,
           tipo: decoded.tipo,
         });
+        setDatosUsuarioConfirmados(true)
       } catch (error) {
         console.error("Error al decodificar el token:", error);
       }
@@ -116,7 +86,7 @@ function BookingScreen() {
   }
   return (
     <BookingScreenContext.Provider
-      value={{ usuario, alojamiento, handleReservaSubmit }}
+      value={{ usuario, alojamiento, handleReservaSubmit, datosUsuarioConfirmados }}
     >
       <div className="booking-screen-container">
         <PasosReserva />
@@ -163,14 +133,17 @@ function BookingScreen() {
               </div>
             )}
 
-            <div className="filtered-search-element">
-              <FaCalendarDay className="fa-icons" />
-              <DatePicker.RangePicker
-                placeholder={["Desde", "Hasta"]}
-                suffixIcon={null}
-                value={fechas}
-                onChange={(values) => handleInputFechas(values)}
-              />
+            <div className="usuario-llegada-container">
+              <h3>Confirma la fecha</h3>
+              <div className="filtered-search-element">
+                <FaCalendarDay className="fa-icons" />
+                <DatePicker.RangePicker
+                  placeholder={["Desde", "Hasta"]}
+                  suffixIcon={null}
+                  value={fechas}
+                  onChange={(values) => handleInputFechas(values)}
+                />
+              </div>
             </div>
 
             {/* HORARIO CHECK-IN */}

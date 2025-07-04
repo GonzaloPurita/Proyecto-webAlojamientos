@@ -11,7 +11,6 @@ export const MisReservasProvider = ({ children }) => {
   const [reservas, setReservas] = useState([]); 
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  
   const [usuario, setUsuario] = useState({id: null});
   
   useEffect(() => {
@@ -49,23 +48,9 @@ export const MisReservasProvider = ({ children }) => {
     setUsuario(unUser) 
   }
 
-  function cargarReserva(nuevaReserva){
-    console.log("Cargando reserva...")
-    console.log(nuevaReserva)
-    setIsLoading(true);
-    try {
-      setReservas(reservasAnteriores => [...reservasAnteriores, nuevaReserva]);
-    } catch (error) {
-      console.error("Error al cargar reserva:", error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const value = {
     reservas,
     isLoading,
-    cargarReserva,
     currentPage,
     setCurrentPage,
     totalDeReservas,
