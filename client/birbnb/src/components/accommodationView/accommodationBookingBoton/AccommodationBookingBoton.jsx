@@ -2,10 +2,16 @@ import "./AccommodationBookingBoton.css"
 import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from "jwt-decode";
 import { useState, useEffect } from 'react';
+import { FaCalendarDay } from "react-icons/fa"
+import { DatePicker } from 'antd'
+import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
+import dayjs from 'dayjs';
 
 function AccommodationBookingBoton({ alojamiento }) {
     const navigate = useNavigate();
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const { filtros, filtradoPor } = useFiltrosContext();
+    const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : [])
 
     useEffect(() => {
         // Verificar si el usuario está autenticado
@@ -39,11 +45,34 @@ function AccommodationBookingBoton({ alojamiento }) {
         navigate(`/booking/${alojamiento.id}`, { state: { alojamiento } });
     };
 
+    const handlePrice = (moneda) => {
+        switch(moneda) {
+            case 'dolar':
+                return 'US$'
+            case 'peso argentino':
+                return 'ARS$'
+            case 'reales':
+                return 'R$'
+            default:
+                return '$'
+        }
+    }
+    const cantidadDeDias = fechas.length === 2 ? fechas[1].diff(fechas[0], 'day') : 0;
+
     return (
         <div className="booking-card">
-            <h4>USD$ {alojamiento.precioPorNoche}</h4>
-            <span><h5 style={{ color: 'red' }}>Aca va la fecha de Reserva y la cant de huespedes</h5></span>
-            <h5>Total:</h5>
+            <div className="booking-date-picker">
+                <FaCalendarDay className="fa-icons" />
+                <DatePicker.RangePicker
+                    placeholder={["Desde", "Hasta"]}
+                    suffixIcon={null}
+                    value={fechas}
+                    onChange={(values) => setFechas(values)}
+                />
+            </div>
+            <h4> Precio por noche: {handlePrice(alojamiento.moneda)} {alojamiento.precioPorNoche}</h4>
+            <h4> Cantidad de días: {cantidadDeDias} </h4>
+            <h4> Total: {handlePrice(alojamiento.moneda)} {alojamiento.precioPorNoche * cantidadDeDias}</h4>
             <button 
                 className="btn-reservar" 
                 onClick={handleReservar}
