@@ -12,7 +12,7 @@ function Header() {
     const { hasUnread } = useContext(NotificationContext);
 
   const handleLogout = () => {
-    logout(); // esto ya hace todo: limpia token, redirige (si querés) y actualiza estado global
+    logout(); 
     setShowMenu(false);
   };
 

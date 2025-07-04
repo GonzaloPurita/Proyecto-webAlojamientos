@@ -97,3 +97,80 @@
   gap: 5px; 
   margin-left: 10px; 
 }
+.notification-card.sidebar {
+  width: 100%;              /* que ocupe todo el ancho del contenedor padre */
+  max-width: 35rem;         /* máximo ancho para que no sea demasiado ancho */
+  
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;       /* un poco más legible */
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;   /* para que padding no afecte tamaño total */
+  position: relative;
+}
+
+.notification-card.sidebar .card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  /* no altura fija para que crezca según contenido */
+  max-width: 100%;
+  overflow: hidden; /* evita overflow horizontal */
+}
+
+.notification-card.sidebar .avatar-wrapper {
+  flex-shrink: 0;           /* que no se reduzca */
+  width: 32px;              /* tamaño fijo del avatar */
+  height: 32px;
+  border-radius: 50%;       /* avatar redondo */
+  overflow: hidden;
+}
+
+.notification-card.sidebar .avatar-wrapper .avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* mantiene proporción y rellena */
+  display: block;
+}
+
+.notification-card.sidebar .card-header strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.notification-card.sidebar .card-content p {
+  margin-bottom: 0.4rem; /* espacio abajo */
+  white-space: nowrap;   /* para que no haga wrap y se corte con ellipsis */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notification-card.sidebar .card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #777;
+  margin-top: 0.5rem;
+}
+
+.notification-card.sidebar .new-wrapper .new {
+  font-size: 0.7rem;
+  color: #d33; /* rojo para nuevo */
+  font-weight: 700;
+}
+
+.notification-card .stripe {
+  width: 4px;
+  background-color: #007BFF; /* color azul, puedes cambiar */
+  border-radius: 4px 0 0 4px; /* bordes redondeados solo a la izquierda */
+  position: absolute;         /* posicion absoluta dentro de la card */
+  top: 0;
+  bottom: 0;
+  left: 0;
+}

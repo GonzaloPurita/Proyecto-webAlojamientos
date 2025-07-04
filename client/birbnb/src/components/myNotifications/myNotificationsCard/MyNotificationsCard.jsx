@@ -1,46 +1,46 @@
 import "./MyNotificationCard.css"
-function MyNotificationCard({notification}){
+function MyNotificationCard({ notification, variant }) {
+  const message = notification.mensaje;
+  const date = notification.fecha;
+  const isNew = notification.leida;
 
-    const message = notification.mensaje
-    const date = notification.fecha
-    const isNew = notification.leida
+  const formattedDate = new Date(date).toLocaleString('es-AR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
 
-    const formattedDate = new Date(date).toLocaleString('es-AR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false 
-    });
+  
+  const cardClass = `notification-card ${variant === 'sidebar' ? 'sidebar' : ''}`;
 
-
-    return(
-    <div className="notification-card">
-    <div className="stripe"></div>
-    <div className="card-content">
+  return (
+    <div className={cardClass}>
+      <div className="stripe"></div>
+      <div className="card-content">
         <div className="card-header">
-            <div className="avatar-wrapper" >
-                <img src="LOGO.svg" alt="logo" className="avatar" />
-            </div>
-            
-            <div>
-                <strong>Birbnb</strong>
-                <p>{message}</p>
-            </div>
+          <div className="avatar-wrapper">
+            <img src="LOGO.svg" alt="logo" className="avatar" />
+          </div>
+          <div>
+            <strong>Birbnb</strong>
+            <p>{message}</p>
+          </div>
         </div>
         <div className="card-footer">
-            <span>{formattedDate}</span>
-            {!isNew && (
-                <div className="new-wrapper">
-                    <span className="dot"></span>
-                    <span className="new">NEW</span>
-                </div>
-            )}
+          <span>{formattedDate}</span>
+          {!isNew && (
+            <div className="new-wrapper">
+              <span className="dot"></span>
+              <span className="new">NEW</span>
+            </div>
+          )}
         </div>
+      </div>
     </div>
-</div>
-    );
+  );
 }
 
 export default MyNotificationCard
