@@ -1,50 +1,77 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect, useRef } from "react";
 import { AuthContext } from "../../context/authContext/AuthContext.jsx";
 import { NotificationContext } from "../../context/contextNotifications/NotificationContext.jsx";
 import MyNotificationsSubMenu from "../myNotifications/myNotificationsSubMenu/myNotificationsSubMenu.jsx";
-import { getByEmail } from "../../services/userServices.js";
 
 function Header() {
+  const { user, logout } = useContext(AuthContext);
+  const { hasUnread } = useContext(NotificationContext);
   const [showMenu, setShowMenu] = useState(false);
   const [showNotiSidebar, setShowNotiSidebar] = useState(false);
-  const { user, logout } = useContext(AuthContext);
-    const { hasUnread } = useContext(NotificationContext);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const [esMobile, setEsMobile] = useState(window.innerWidth <= 1100);
+
+  const esMobileRef = useRef(esMobile);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const isMobile = window.innerWidth <= 1100;
+      if (isMobile !== esMobileRef.current) {
+        esMobileRef.current = isMobile;
+        setEsMobile(isMobile);
+        setShowMenu(false);
+        setShowMobileMenu(false);
+        setShowNotiSidebar(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const handleLogout = () => {
-    logout(); 
+    logout();
     setShowMenu(false);
   };
 
   return (
     <div className="header-container">
       <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
-      <nav>
+
+      <div className="hamburger" onClick={() => setShowMobileMenu(prev => !prev)}>
+        &#9776;
+      </div>
+
+      <nav className={`header-nav ${showMobileMenu ? "open" : ""}`}>
         <ul className="header-list">
           <li className="header-list-element">
-            <Link to="/">Publicar Alojamiento</Link>
+            <Link to="/" onClick={() => setShowMobileMenu(false)}>Publicar Alojamiento</Link>
           </li>
           <li className="header-list-element">
-            <Link to="/">Ayuda</Link>
+            <Link to="/" onClick={() => setShowMobileMenu(false)}>Ayuda</Link>
           </li>
           <li className="header-list-element">
-            <Link to="/myReservations">Mis reservas</Link>
+            <Link to="/myReservations" onClick={() => setShowMobileMenu(false)}>Mis reservas</Link>
           </li>
 
           {!user ? (
             <li className="header-list-element">
-              <Link to="/auth/login">Iniciar Sesión</Link>
+              <Link to="/auth/login" onClick={() => setShowMobileMenu(false)}>Iniciar Sesión</Link>
             </li>
           ) : (
             <li className="header-list-element user-dropdown">
-              <a
-                onClick={() => setShowMenu(!showMenu)}
+              <span
+                onClick={() => {
+                  setShowMenu(prev => !prev);
+                  setShowNotiSidebar(false);
+                  setShowMobileMenu(false);
+                }}
                 className="user-email"
-                style={{ cursor: "pointer" }}
               >
                 {user.email}
-              </a>
+              </span>
 
               {showMenu && (
                 <div className="dropdown-menu">
@@ -54,10 +81,16 @@ function Header() {
             </li>
           )}
 
-          
           {user && (
-           <li className="header-list-element">
-              <div className="notification-button" onClick={() => setShowNotiSidebar(true)}>
+            <li className="header-list-element">
+              <div
+                className="notification-button"
+                onClick={() => {
+                  setShowNotiSidebar(prev => !prev);
+                  setShowMenu(false);
+                  setShowMobileMenu(false);
+                }}
+              >
                 <div className="bell-icon-wrapper">
                   <i className="bx bx-bell" />
                   {hasUnread && <span className="notification-badge"></span>}

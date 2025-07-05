@@ -12,7 +12,6 @@ html, body {
 .accommodations-carousel h2 {
     font-family: var(--letra);
     color: var(--azul-oscuro);
-    margin-left: 7%;
     padding-bottom: 0.7%;
     max-height: 20px;
     color: var(--azul-oscuro);

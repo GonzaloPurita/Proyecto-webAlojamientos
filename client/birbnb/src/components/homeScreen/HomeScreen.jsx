@@ -1,15 +1,50 @@
 import "./HomeScreen.css";
 import HomeSearch from "../homeSearch/HomeSearch.jsx";
 import AccomodationCarousel from "../accommodationCarousel/AccomodationCarousel.jsx";
+import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
+import { getAllAccommodations } from "../../services/accommodationServices.js";
+import { useEffect, useState } from "react";
 
 function HomeScreen() {
+  const [cambioResolucion, setcambioResolucion] = useState(false);
+  const [alojamientos, setAlojamientos] = useState([]);
+
+  useEffect(() => {
+      const findData = async () => {
+      const as = await getAllAccommodations()
+      setAlojamientos(as)
+    }
+  
+      findData();
+    }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const changeResolution = window.innerWidth <= 1100;
+      if (changeResolution !== cambioResolucion) {
+        setcambioResolucion(changeResolution);
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [cambioResolucion]);
+
   return (
     <>
-      <div className="home-screen">
-          <HomeSearch />
-          <AccomodationCarousel title="Destinos populares"/>
-          <AccomodationCarousel title="Escapadas de fin de semana"/>
-      </div>
+      {!cambioResolucion && (<div className="home-screen">
+        <HomeSearch />
+        <AccomodationCarousel title="Destinos populares" />
+        <AccomodationCarousel title="Escapadas de fin de semana" />
+      </div>)}
+      {cambioResolucion && (<div className="home-screen">
+        <HomeSearch />
+        <h3>Para ti</h3>
+        <div className="carousel-container">
+          <AccommodationCarouselHorizontal alojamientos={alojamientos}/>
+        </div>
+      </div>)}
     </>
   )
 }

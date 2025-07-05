@@ -70,6 +70,11 @@
     gap: 10px;
   }
 
+  .filtered-search-container {
+    background-color: transparent;
+    border: none;
+  }
+
   .filtered-search-topbar {
     display: flex;
     justify-content: space-between;
@@ -103,6 +108,7 @@
     padding: 8px 12px;
     font-size: 18px;
     cursor: pointer;
+    width: 100%;
   }
 
   .filtered-search-expanded {
@@ -122,5 +128,6 @@
   .filtered-search-element,
   .filtered-search-locationBox {
     width: 100%;
+    margin-right: 0;
   }
 }

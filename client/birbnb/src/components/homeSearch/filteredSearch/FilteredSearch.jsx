@@ -28,18 +28,22 @@ function FilteredSearch() {
   // la idea es rearmar el string de la ubicacion para que aparezca en la barra de busqueda
   const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
   const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
-  const [mostrarFiltros, setMostrarFiltros] = useState(false);
-  const [esMobile, setEsMobile] = useState(false);
+  const [cambioResolucion, setcambioResolucion] = useState(false);
   const { isLoading, cargarFechas } = useMisReservasContext()
 
   useEffect(() => {
     const handleResize = () => {
-      setEsMobile(window.innerWidth <= 1100);
+      const changeResolution = window.innerWidth <= 1100;
+      if (changeResolution !== cambioResolucion) {
+        setcambioResolucion(changeResolution);
+      }
     };
+
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [cambioResolucion]); 
+
 
   const handleSubmit = (e) => {
 
@@ -79,32 +83,16 @@ function FilteredSearch() {
 
 return (
   <form className='filtered-search-container' onSubmit={handleSubmit}>
-    {esMobile ? (
+    {cambioResolucion ? (
       <>
-        {/* Topbar con botón de filtros y botón de búsqueda SIEMPRE visibles */}
-        <div className="filtered-search-topbar">
-          <button
-            type="button"
-            className="filtered-toggle-button"
-            onClick={() => setMostrarFiltros(!mostrarFiltros)}
-          >
-            Filtros
-          </button>
-
-          <button className='filtered-search-button' type="submit">
-            <FaSearch />
-          </button>
-        </div>
-
-        {/* Filtros visibles solo si mostrarFiltros es true */}
-        {mostrarFiltros && (
+        {(
           <div className="filtered-search-expanded">
             <div className="filtered-search-locationBox">
               <SearchBox
                 theme={{ variables: { borderRadius: '8px', minWidth: '20px' } }}
                 placeholder='Ubicación'
                 accessToken='pk.eyJ1Ijoib3NvZWYiLCJhIjoiY21icGZuOTY4MDRibzJrcTQ0dzZjY2FrZyJ9.EP9fmcdY71yIew2yVbw3Jw'
-                value={armadoDeUbicacion(filtros)}
+                value={typeof ubicacion === 'string' ? ubicacion : armadoDeUbicacion({ ubicacion })}
                 onRetrieve={(res) => { handleUbicacionOnChange(res) }}
               />
             </div>
@@ -132,6 +120,9 @@ return (
                 onChange={(value) => setHuespedes(value)}
               />
             </div>
+            <button className='filtered-search-button' type="submit">
+              <FaSearch />
+            </button>
           </div>
         )}
       </>

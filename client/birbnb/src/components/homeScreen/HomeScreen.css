@@ -14,6 +14,17 @@
     padding: 5%;
 }
 
+.home-screen h3{
+    font-family: var(--letra);
+    margin-left: 5%;
+    color: var(--azul-oscuro)
+}
+
+.carousel-container{
+    width: 95%;
+    margin-bottom: 7%;
+}
+
 .home-search-phrase {
     margin: 0;
     font-family: 'Albert Sans', sans-serif;
