@@ -62,31 +62,46 @@ function AccomodationSearchScreen() {
 
   return (
     // antes de retornar la vista, esperamos con un spinner a que se carguen los datos de findDataToShow
-    <div className="accomodation-search-screen">
-      {}
-      {!preciosCargados ? (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            marginTop: "2rem",
-          }}
-        >
-          <Spinner />
-        </div>
-      ) : (
-        <>
-          <div className="accomodation-search-bar-container">
-            <AccommodationSearchBar />
-          </div>
-          <div className="contenedor-accomodation-search">
-            <AccomodationSearch
-              AlojamientosConPrecios={AlojamientosConPrecios}
-            />
-          </div>
-        </>
-      )}
-    </div>
+  <div className="accomodation-search-screen">
+    {!preciosCargados ? (
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          marginTop: "2rem",
+        }}
+      >
+        <Spinner />
+      </div>
+    ) : (
+      <>
+        {cambioResolucion? (
+          // si la resolucio es menor a 1100px
+          <>
+            <div className="filtered-search-component">
+              
+            </div>
+              <hr className="division-line" />
+            <div className="contenedor-accomodation-search">
+              <AccomodationSearch
+                AlojamientosConPrecios={AlojamientosConPrecios}/>
+            </div>
+          </>
+        ) : (
+          // si la resolucion es mayor a 1100px
+          <>
+            <div className="accomodation-search-bar-container">
+              <AccommodationSearchBar />
+            </div>
+            <div className="contenedor-accomodation-search">
+              <AccomodationSearch
+                AlojamientosConPrecios={AlojamientosConPrecios}/>
+            </div>
+          </>
+        )}
+      </>
+    )}
+  </div>
   );
 }
 

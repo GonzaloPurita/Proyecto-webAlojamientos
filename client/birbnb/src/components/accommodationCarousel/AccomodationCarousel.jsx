@@ -18,9 +18,15 @@ function AccommodationCarousel({title, fetchAlojamientos}) {
     findData()
   }, [])
 
+  const popularAccommodations = () => {
+    return [...alojamientos].sort((a1, a2) => a1.reservas.length - a2.reservas.length)
+                .slice(0, 12)
+  }
+
   const slides = [];
-  for (let i = 0; i < alojamientos.length; i += 4) {
-    slides.push(alojamientos.slice(i, i + 4));
+  const populares = popularAccommodations();
+  for (let i = 0; i < populares.length; i += 4) {
+    slides.push(populares.slice(i, i + 4));
   }
 
   return (

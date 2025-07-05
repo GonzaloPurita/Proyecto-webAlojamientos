@@ -16,6 +16,15 @@
   margin-left: 5%;
 }
 
+.charasteristics-box h6 {
+  color: var(--grisOscuro)
+}
+
+.charasteristics-box h4 {
+  color: var(--grisOscuro)
+}
+
+
 .acommodation-view-fistInfo {
   flex:auto;
   justify-items:normal;
