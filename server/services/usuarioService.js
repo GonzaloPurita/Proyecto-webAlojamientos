@@ -59,7 +59,7 @@ export class UsuarioService {
         }
 
         const token = jwt.sign(payload, process.env.JWT_SECRET, {
-            expiresIn: '500m'
+            expiresIn: '1h'
         })
 
         return {

@@ -16,31 +16,36 @@ import { MisAlojamientosProvider } from "./store/MisAlojamientosContext.jsx"
 import MyReservations from './components/myReservations/MyReservations.jsx'
 import OffersOfSeason from './components/seasonalOffers/OffersOfSeason.jsx'
 import {AuthProvider} from './context/authContext/AuthContext.jsx'
+import { NotificationProvider } from './context/contextNotifications/NotificationContext.jsx'
 
 function App() {
   return (
-    <FiltrosProvider>
-      <MisAlojamientosProvider>
-        <MisReservasProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route path='/auth/login' element={<AuthView />} />
-              <Route path='/auth/register' element={<RegisterView />} />
-              <Route path='/' element={<Layout />}>
-              <Route index element={<HomeScreen />} />
-              <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
-              <Route path='/accommodation/:id' element={<AccomodationScreen />} />
-              <Route path='/booking/:id' element={<BookingScreen />} />
-              <Route path='/myAccommodations' element={<MyAccommodations />} />
-              <Route path='/myReservations' element={<MyReservations />} />
-              <Route path='/notifications' element={<MyNotifications />} />
-              <Route path='/seasonalOffers' element={<OffersOfSeason />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </MisReservasProvider>
-      </MisAlojamientosProvider>
-    </FiltrosProvider>
+    <AuthProvider>
+      <NotificationProvider>
+        <FiltrosProvider>
+          <MisAlojamientosProvider>
+            <MisReservasProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path='/auth/login' element={<AuthView />} />
+                  <Route path='/auth/register' element={<RegisterView />} />
+                  <Route path='/' element={<Layout />}>
+                  <Route index element={<HomeScreen />} />
+                  <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
+                  <Route path='/accommodation/:id' element={<AccomodationScreen />} />
+                  <Route path='/booking/:id' element={<BookingScreen />} />
+                  <Route path='/myAccommodations' element={<MyAccommodations />} />
+                  <Route path='/myReservations' element={<MyReservations />} />
+                  <Route path='/notifications' element={<MyNotifications />} />
+                  <Route path='/seasonalOffers' element={<OffersOfSeason />} />
+                  </Route>
+                </Routes>
+              </BrowserRouter>
+            </MisReservasProvider>
+          </MisAlojamientosProvider>
+        </FiltrosProvider>
+      </NotificationProvider>
+    </AuthProvider>
   )
 }
 

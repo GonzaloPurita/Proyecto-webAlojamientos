@@ -1,141 +1,77 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
-import { useEffect, useState, createContext, useContext } from "react";
-import { jwtDecode } from "jwt-decode";
-import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
-import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
+import { useState, useContext } from "react";
+import { AuthContext } from "../../context/authContext/AuthContext.jsx";
+import { NotificationContext } from "../../context/contextNotifications/NotificationContext.jsx";
+import MyNotificationsSubMenu from "../myNotifications/myNotificationsSubMenu/myNotificationsSubMenu.jsx";
+import { getByEmail } from "../../services/userServices.js";
 
 function Header() {
-  const [userEmail, setUserEmail] = useState(null);
-  const [userId, setUserId] = useState(null);
-  const [userName, setUserName] = useState(null);
-  const [userType, setUserType] = useState(null);
   const [showMenu, setShowMenu] = useState(false);
-  const { resetearFiltros } = useFiltrosContext();
-  const { setearUsuario } = useMisReservasContext();
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) return;
-
-    let timeoutId;
-
-    const logoutDueToExpiration = () => {
-      localStorage.removeItem("token");
-      setUserEmail(null);
-      setUserName(null);
-      setUserType(null);
-      setUserId(null);
-      setearUsuario({})
-      alert("Tu sesión ha expirado. Por favor, inicia sesión nuevamente.");
-      window.location.href = "/auth/login"; 
-    };
-
-    try {
-      const decoded = jwtDecode(token);
-      
-      const expirationTime = decoded.exp * 1000; 
-      const currentTime = Date.now();
-
-      if (expirationTime <= currentTime) {
-        logoutDueToExpiration();
-        return;
-      }
-
-      setUserEmail(decoded.email || decoded.user || "Usuario");
-      setUserId(decoded.id || "Usuario");
-      setUserName(decoded.nombre || decoded.name || "Usuario");
-      setUserType(decoded.tipo || decoded.userType || null);
-      setearUsuario({
-        email: decoded.email || decoded.user || "Usuario",
-        id: decoded.id || "Usuario",
-        nombre: decoded.nombre || decoded.name || "Usuario",
-        tipo: decoded.tipo || decoded.userType || null
-      })
-
-      const timeLeft = expirationTime - currentTime;
-
-      timeoutId = setTimeout(() => {
-        logoutDueToExpiration();
-      }, timeLeft);
-    } catch (err) {
-      console.error("Token inválido", err);
-      logoutDueToExpiration();
-    }
-
-    return () => clearTimeout(timeoutId);
-  }, []);
+  const [showNotiSidebar, setShowNotiSidebar] = useState(false);
+  const { user, logout } = useContext(AuthContext);
+    const { hasUnread } = useContext(NotificationContext);
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    setUserEmail(null);
-    setUserId(null);
-    setUserName(null);
-    setUserType(null);
+    logout(); 
     setShowMenu(false);
-    setearUsuario({})
-    window.location.reload();
-  };
-
-  const handleLogoClick = () => {
-    resetearFiltros();
   };
 
   return (
     <div className="header-container">
-      <Link to="/" className="logo-link" onClick={handleLogoClick}>
-        <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
-      </Link>
+      <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
       <nav>
         <ul className="header-list">
           <li className="header-list-element">
-            <Link to="/seasonalOffers">Ofertas</Link>
+            <Link to="/">Publicar Alojamiento</Link>
           </li>
           <li className="header-list-element">
-            <a href="#footer">Ayuda</a>
+            <Link to="/">Ayuda</Link>
           </li>
           <li className="header-list-element">
             <Link to="/myReservations">Mis reservas</Link>
           </li>
 
-          {!userEmail ? (
+          {!user ? (
             <li className="header-list-element">
               <Link to="/auth/login">Iniciar Sesión</Link>
             </li>
           ) : (
             <li className="header-list-element user-dropdown">
-              <span
+              <a
                 onClick={() => setShowMenu(!showMenu)}
                 className="user-email"
                 style={{ cursor: "pointer" }}
               >
-                {userName} ▼
-              </span>
+                {user.email}
+              </a>
 
               {showMenu && (
                 <div className="dropdown-menu">
-                  {userType === "anfitrion" && (
-                    <Link to="/myAccommodations" onClick={() => setShowMenu(false)}>
-                      Alojamientos
-                    </Link>
-                  )}
                   <button onClick={handleLogout}>Cerrar sesión</button>
                 </div>
               )}
             </li>
           )}
 
-          {userEmail && (
-            <li className="header-list-element">
-              <Link to="/notifications">
-                <i className="bx bx-bell"></i>
-              </Link>
+          
+          {user && (
+           <li className="header-list-element">
+              <div className="notification-button" onClick={() => setShowNotiSidebar(true)}>
+                <div className="bell-icon-wrapper">
+                  <i className="bx bx-bell" />
+                  {hasUnread && <span className="notification-badge"></span>}
+                </div>
+              </div>
+
+              {showNotiSidebar && (
+                <MyNotificationsSubMenu onClose={() => setShowNotiSidebar(false)} />
+              )}
             </li>
           )}
         </ul>
       </nav>
     </div>
-    
   );
 }
 

@@ -1,6 +1,6 @@
 import React, { createContext, useState, useEffect } from "react";
 import { jwtDecode } from "jwt-decode";
-import * as userService from '../../services/userServices'
+import * as userService from "../../services/userService";
 import Swal from "sweetalert2";
 
 export const AuthContext = createContext();

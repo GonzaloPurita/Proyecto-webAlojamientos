@@ -1,0 +1,164 @@
+.notifications-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.notifications-sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30%;
+  height: 100%;
+  background: var(--azul-oscuro);
+  
+  z-index: 0;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out forwards;
+  justify-content: space-between;
+}
+
+.notifications-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  z-index: 0;
+  }
+
+.notifications-sidebar.closing {
+  animation: slideOut 0.3s ease-in forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  color: white;
+}
+
+.close-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+.close-btn:hover {
+  transform: translateX(-2px);
+}
+
+.separator {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 0.5rem 0;
+  border-radius: 2px;
+}
+
+.sidebar-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.4) transparent;
+}
+
+.sidebar-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 4px;
+}
+.ver-todas {
+  z-index: 2;
+  background-color: var(--azul-oscuro);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 6px #003580;
+  width: 100%;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  border: 2px solid transparent;
+   margin-top: auto;
+   transition: transform 0.2s ease;
+}
+
+.ver-todas:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-header h3 {
+  font-family: var(--letra);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  color: white;
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-left: 0.5rem;
+  position: relative;
+}
+
+.sidebar-header h3::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.5);
+  margin-top: 4px;
+  border-radius: 2px;
+}
+
+
+.notifications-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 35%;
+  width: 100%;
+  max-height: 100%;
+}

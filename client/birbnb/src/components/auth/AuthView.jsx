@@ -1,47 +1,43 @@
-import { useState } from "react";
+import { useState,useContext } from "react";
+import { AuthContext } from "../../context/authContext/AuthContext";
 import "./AuthView.css";
 import { useNavigate, Link, useLocation } from "react-router-dom";
+import { login } from "../../services/userService";
+import Swal from 'sweetalert2';
 
 function AuthView() {
-  const [user, setUser] = useState("");
+  const [userInput, setUserInput] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { login, user } = useContext(AuthContext);
   const location = useLocation();
-
   const from = location.state?.from?.pathname || "/";
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setError(null);
-    setSuccessMessage(null);
-
-    const data = { user, password };
+const handleLogin = async (e) => {
+  e.preventDefault();
+  setLoading(true);
+  setError(null);
+  setSuccessMessage(null);
 
     try {
-      const response = await fetch("http://localhost:3000/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+      await login(userInput, password); 
+      Swal.fire({
+      icon: 'success',
+      title: '¡Bienvenido!',
+      text: 'Sesión iniciada correctamente',
+      confirmButtonColor: '#3085d6',
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        setError(errorData.error || "Error en la autenticación");
-        setLoading(false);
-        return;
-      }
-
-      const result = await response.json();
-      setSuccessMessage("Sesión iniciada correctamente");
-      localStorage.setItem("token", result.token);
       navigate(from, { replace: true });
-
     } catch (err) {
-      setError("Error de red o servidor");
+      Swal.fire({
+      icon: 'error',
+      title: 'Error',
+      text: err.message || 'Error al iniciar sesión',
+      confirmButtonColor: '#d33',
+    });
     } finally {
       setLoading(false);
     }
@@ -62,10 +58,10 @@ function AuthView() {
           <form onSubmit={handleLogin}>
             <label>Usuario o email</label>
             <input
-              onChange={(e) => setUser(e.target.value)}
+              onChange={(e) => setUserInput(e.target.value)}
               type="text"
               placeholder="Ej: ejemplo@frba.utn.edu.ar"
-              value={user}
+              value={userInput}
             />
             <label>Contraseña</label>
             <input
@@ -81,8 +77,7 @@ function AuthView() {
             {successMessage && <p style={{ color: "green" }}>{successMessage}</p>}
           </form>
 
-          {/* Sección de registro */}
-          <div style={{ marginTop: "1.5rem" }}>
+           <div style={{ marginTop: "1.5rem" }}>
             <p style={{ marginBottom: "0.5rem", color: "#333" }}>
               ¿No estás registrado?
             </p>
@@ -97,4 +92,3 @@ function AuthView() {
 }
 
 export default AuthView;
-

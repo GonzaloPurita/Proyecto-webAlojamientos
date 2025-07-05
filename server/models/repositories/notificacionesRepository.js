@@ -31,20 +31,20 @@ export class NotificacionRepository {
 
     async findAllByUser(userId,page,limit){
         const skip = variableSkip(page,limit)
-        const data = await this.model.find({usuario: userId}).skip(skip).limit(limit)
+        const data = await this.model.find({usuario: userId}).sort({ createdAt: -1 }).skip(skip).limit(limit)
         return data
     }
 
     
     async findUnreadByUser(userId,page,limit) {
         const skip = variableSkip(page,limit)
-        const data = await this.model.find({usuario: userId , leida: false}).skip(skip).limit(limit)
+        const data = await this.model.find({usuario: userId , leida: false}).sort({ createdAt: -1 }).skip(skip).limit(limit)
         return data            
     }
 
     async findReadByUser(userId,page,limit){
         const skip = variableSkip(page,limit)
-        const data = await this.model.find({usuario: userId, leida: true}).skip(skip).limit(limit)
+        const data = await this.model.find({usuario: userId, leida: true}).sort({ createdAt: -1 }).skip(skip).limit(limit)
         return data        
     }
 

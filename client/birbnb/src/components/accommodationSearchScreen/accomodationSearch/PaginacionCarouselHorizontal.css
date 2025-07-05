@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 16px;
   padding: 16px 0;
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--letra);
 }
 
 .pagination-button {
