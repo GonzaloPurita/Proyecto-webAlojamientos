@@ -92,7 +92,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
               min={precioMinimo}
               max={precioMaximo}
               step={10}
-              onChange={handleChangeSlider}
+              onAfterChange={handleChangeSlider}
               />
           </div>
         </div>

@@ -48,7 +48,10 @@ function AccommodationCard({ alojamiento }) {
             <div className="accommodation-card-characteristics-container">
             <AccommodationCharasteristics caracteristicas={caracteristicas} />
             </div>
-            <h4 className="accommodation-card-price">{handlePrice(moneda)}{precioPorNoche}</h4>
+            <div className='accommodation-card-price'>
+                <h4 className="accommodation-text-price">{handlePrice(moneda)}{precioPorNoche}</h4>
+            </div>
+            
         </section>
     )
 }

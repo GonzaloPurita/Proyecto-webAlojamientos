@@ -4,14 +4,13 @@
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start; 
   height: 100%;
   width: 100%;
   max-width: 200.5px;
-  max-height: 400.5px;
   box-sizing: border-box;
   padding: 10px 16px;
-  gap: 10px;
+  gap: 8px; /* Esto ya te da espacio entre secciones */
 }
 
 /* Imagen cuadrada y centrada */
@@ -82,16 +81,17 @@
   font-size: 14px !important;
 }
 
-/* Características */
 .accommodation-charasteristics {
   width: 50%;
-  /* Agregá estilos consistentes si usás flex o lista */
 }
 
-/* Precio */
-.accommodation-card-price {
+.accommodation-text-price {
   font-family: var(--letra);
-  font-size: 18px;
-  text-align: right;
+  font-size: 18px !important;
   margin-top: auto;
+}
+
+.accommodation-card-price {
+  margin-top: auto; /* empuja hacia abajo */
+  text-align: right;
 }

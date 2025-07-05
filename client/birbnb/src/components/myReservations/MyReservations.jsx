@@ -3,11 +3,9 @@ import { useMisReservasContext } from "../../store/MisReservasContext.jsx"
 import { Spinner } from "react-bootstrap"
 import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodationSearch/PaginacionCarouselHorizontal.jsx"
 import ReservationCardHorizontal from "../reservationCard/ReservationCardHorizontal.jsx"
-
 const MyReservations = () => {
   const { reservas, isLoading, obtenerUsuario, currentPage, setCurrentPage, totalDeReservas } = useMisReservasContext()
   const limit = 3;
-  
   
 
   const indiceDesdeDondeEmpezar = (currentPage - 1) * limit

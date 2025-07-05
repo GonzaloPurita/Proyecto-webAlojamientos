@@ -2,7 +2,7 @@ import "./HomeScreen.css";
 import HomeSearch from "../homeSearch/HomeSearch.jsx";
 import AccomodationCarousel from "../accommodationCarousel/AccomodationCarousel.jsx";
 import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
-import { getAllAccommodations } from "../../services/accommodationServices.js";
+import { getAllAccommodations, getWeekendAccommodations} from "../../services/accommodationServices.js";
 import { useEffect, useState } from "react";
 
 function HomeScreen() {
@@ -35,8 +35,8 @@ function HomeScreen() {
     <>
       {!cambioResolucion && (<div className="home-screen">
         <HomeSearch />
-        <AccomodationCarousel title="Destinos populares" />
-        <AccomodationCarousel title="Escapadas de fin de semana" />
+        <AccomodationCarousel title="Destinos populares" fetchAlojamientos={getAllAccommodations}/>
+        <AccomodationCarousel title="Escapadas de fin de semana" fetchAlojamientos={getWeekendAccommodations}/>
       </div>)}
       {cambioResolucion && (<div className="home-screen">
         <HomeSearch />

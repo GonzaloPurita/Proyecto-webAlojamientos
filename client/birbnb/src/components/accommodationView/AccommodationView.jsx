@@ -9,6 +9,7 @@ import { getAccommodationById } from '../../services/accommodationServices.js';
 import { useEffect, useState } from "react";
 import { useParams } from "react-router"
 import { useFiltrosContext } from "../../store/FiltrosContext.jsx"
+import { getAllAccommodations } from "../../services/accommodationServices.js";
 
 function AccommodationView({ id }) {
     const [alojamiento, setAlojamiento] = useState(null);
@@ -61,7 +62,7 @@ function AccommodationView({ id }) {
             <div className= "myAccommodation-carousel">
                 <hr className="division-line" />
                 <div className="carrousel">
-                    <Accommodationcarousel title="Búsquedas con tus mismos intereses" />
+                    <Accommodationcarousel title="Búsquedas con tus mismos intereses" fetchAlojamientos={getAllAccommodations}/>
                 </div>
             </div>
         </div>

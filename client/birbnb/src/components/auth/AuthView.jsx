@@ -31,6 +31,7 @@ const handleLogin = async (e) => {
       confirmButtonColor: '#3085d6',
       });
       navigate(from, { replace: true });
+
     } catch (err) {
       Swal.fire({
       icon: 'error',

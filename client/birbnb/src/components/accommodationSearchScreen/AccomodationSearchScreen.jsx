@@ -6,57 +6,88 @@ import { useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
 
 function AccomodationSearchScreen() {
-    const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
-      alojamientoConMenorPrecio: null,
-      alojamientoConMayorPrecio: null
-    });
-    const [preciosCargados, setPreciosCargados] = useState(false);
-    
-    useEffect(() => {
-      const findDataToShow = async () => {
-        try {
-          const alojamientosData = await getAllAccommodations()
-          const alojamientoConMenorPrecio = alojamientosData.reduce((alojamientoConMenorPrecio, alojamiento) => {
-            return alojamiento.precioPorNoche < alojamientoConMenorPrecio.precioPorNoche ? alojamiento : alojamientoConMenorPrecio;
-          })
-          const alojamientoConMayorPrecio = alojamientosData.reduce((alojamientoConMayorPrecio, alojamiento) => {
-            return alojamiento.precioPorNoche > alojamientoConMayorPrecio.precioPorNoche ? alojamiento : alojamientoConMayorPrecio;
-          })
-          setAlojamientosConPrecios({
-            alojamientoConMenorPrecio,
-            alojamientoConMayorPrecio
-          })
-        } catch (err) {
-          console.error(err); //TODO: Error handler
-        }
-        finally {
-          setPreciosCargados(true);
-        }
+  const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
+    alojamientoConMenorPrecio: null,
+    alojamientoConMayorPrecio: null,
+  });
+  const [preciosCargados, setPreciosCargados] = useState(false);
+  const [cambioResolucion, setcambioResolucion] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const changeResolution = window.innerWidth <= 1100;
+      if (changeResolution !== cambioResolucion) {
+        setcambioResolucion(changeResolution);
       }
-      
-      findDataToShow();
-    }, []); // se ejecuta una sola vez cuando el componente se monta
-    
-  return ( // antes de retornar la vista, esperamos con un spinner a que se carguen los datos de findDataToShow
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [cambioResolucion]);
+
+  useEffect(() => {
+    const findDataToShow = async () => {
+      try {
+        const alojamientosData = await getAllAccommodations();
+        const alojamientoConMenorPrecio = alojamientosData.reduce(
+          (alojamientoConMenorPrecio, alojamiento) => {
+            return alojamiento.precioPorNoche <
+              alojamientoConMenorPrecio.precioPorNoche
+              ? alojamiento
+              : alojamientoConMenorPrecio;
+          }
+        );
+        const alojamientoConMayorPrecio = alojamientosData.reduce(
+          (alojamientoConMayorPrecio, alojamiento) => {
+            return alojamiento.precioPorNoche >
+              alojamientoConMayorPrecio.precioPorNoche
+              ? alojamiento
+              : alojamientoConMayorPrecio;
+          }
+        );
+        setAlojamientosConPrecios({
+          alojamientoConMenorPrecio,
+          alojamientoConMayorPrecio,
+        });
+      } catch (err) {
+        console.error(err); //TODO: Error handler
+      } finally {
+        setPreciosCargados(true);
+      }
+    };
+
+    findDataToShow();
+  }, []); // se ejecuta una sola vez cuando el componente se monta
+
+  return (
+    // antes de retornar la vista, esperamos con un spinner a que se carguen los datos de findDataToShow
     <div className="accomodation-search-screen">
+      {}
       {!preciosCargados ? (
-      <div style={{ display: "flex", justifyContent: "center", marginTop: "2rem" }}>
-        <Spinner />
-      </div>
-    ) : (
-      <>
-        <div className="accomodation-search-bar-container">
-          <AccommodationSearchBar/>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "2rem",
+          }}
+        >
+          <Spinner />
         </div>
-        <div className="contenedor-accomodation-search">
-          <AccomodationSearch
-            AlojamientosConPrecios={AlojamientosConPrecios}
-          />
-        </div>
+      ) : (
+        <>
+          <div className="accomodation-search-bar-container">
+            <AccommodationSearchBar />
+          </div>
+          <div className="contenedor-accomodation-search">
+            <AccomodationSearch
+              AlojamientosConPrecios={AlojamientosConPrecios}
+            />
+          </div>
         </>
       )}
     </div>
   );
 }
 
-export default AccomodationSearchScreen
+export default AccomodationSearchScreen;

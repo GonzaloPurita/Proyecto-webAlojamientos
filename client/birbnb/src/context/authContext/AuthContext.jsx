@@ -1,16 +1,19 @@
 import React, { createContext, useState, useEffect } from "react";
+import { useContext } from "react";
 import { jwtDecode } from "jwt-decode";
 import * as userService from "../../services/userService";
 import Swal from "sweetalert2";
-
+import { getByEmail } from "../../services/userServices";
 export const AuthContext = createContext();
+
+export const useAuthContext = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);  
   const [token, setToken] = useState(null); 
   const [loading, setLoading] = useState(true); 
+  const [usuario, setUsuario] = useState(null); 
 
-  
   const logout = () => {
     setToken(null);
     setUser(null);
@@ -18,8 +21,8 @@ export function AuthProvider({ children }) {
     userService.logout(); 
   };
 
-  
   const handleTokenExpiration = (token) => {
+  
   try {
     const decoded = jwtDecode(token);
     const expTime = decoded.exp * 1000;
@@ -72,6 +75,10 @@ export function AuthProvider({ children }) {
             id: decoded.id,
             email: decoded.email || decoded.user || null,
           });
+          (async () => {
+            const usuarioData = await getByEmail(decoded.email);
+            setUsuario(usuarioData);
+          })();
           handleTokenExpiration(tokenLocal); 
         } else {
           localStorage.removeItem("token");
@@ -94,6 +101,7 @@ export function AuthProvider({ children }) {
         id: decoded.id,
         email: decoded.email || decoded.user || null,
       });
+      const usuarioData = await getByEmail(decoded.email);
       handleTokenExpiration(token); 
     } catch (error) {
       throw error;
@@ -101,7 +109,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, token, login, logout, loading, usuario}}>
       {children}
     </AuthContext.Provider>
   );

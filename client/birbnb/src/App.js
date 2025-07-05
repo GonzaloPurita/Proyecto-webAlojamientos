@@ -17,6 +17,7 @@ import MyReservations from './components/myReservations/MyReservations.jsx'
 import OffersOfSeason from './components/seasonalOffers/OffersOfSeason.jsx'
 import {AuthProvider} from './context/authContext/AuthContext.jsx'
 import { NotificationProvider } from './context/contextNotifications/NotificationContext.jsx'
+import HelpScreen from './screens/helpScreen/HelpScreen.jsx'
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
                   <Route path='/' element={<Layout />}>
                   <Route index element={<HomeScreen />} />
                   <Route path='/accommodationSearch' element={<AccomodationSearchScreen />} />
+                  <Route path='/help' element={<HelpScreen />} />
                   <Route path='/accommodation/:id' element={<AccomodationScreen />} />
                   <Route path='/booking/:id' element={<BookingScreen />} />
                   <Route path='/myAccommodations' element={<MyAccommodations />} />

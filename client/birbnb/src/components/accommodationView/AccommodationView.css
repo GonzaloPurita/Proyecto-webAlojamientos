@@ -44,8 +44,8 @@
 .accommodation-main {
   display: flex;
   flex-direction: row;
-  justify-content: flex-start; /* o flex-start */
-  width: 100%;
+  justify-content: start;
+  margin: 0;
 }
 
 .accommodation-description {

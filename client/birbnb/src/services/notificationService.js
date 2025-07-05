@@ -63,7 +63,6 @@ export const getUnRead = async (userId,pageNum,limit) => {
 export const hasUnreadNoti = async (userId) => {
     try{
         const response = await axios.get(`${API_BASE_URL}/${userId}/unread-count`)
-        console.log("Esta es la respuesta del hasUnRead",response)
         return{
             hasUnreadNotifications: response.data.hasUnRead
         }

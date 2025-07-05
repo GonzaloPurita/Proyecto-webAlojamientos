@@ -2,6 +2,7 @@ import { createContext, useContext, useState } from "react";
 import reservasMocks from "../mocks/reservas";
 import { getUserReservations, getAnfitrionReservations } from "../services/bookingServices";
 import { useEffect } from "react";
+import { useAuthContext } from "../context/authContext/AuthContext";
 
 const MisReservasContext = createContext();
 
@@ -11,8 +12,8 @@ export const MisReservasProvider = ({ children }) => {
   const [reservas, setReservas] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
-  const [usuario, setUsuario] = useState({ id: null });
   const [recargarReservas, setRecargarReservas] = useState(false)
+  const {usuario} = useAuthContext()
 
   useEffect(() => {
     async function fetchReservas() {
@@ -53,10 +54,6 @@ export const MisReservasProvider = ({ children }) => {
   function obtenerUsuario(){
     return usuario
   }
-  
-  function setearUsuario(unUser){
-    setUsuario(unUser) 
-  }
 
   const value = {
     reservas,
@@ -64,7 +61,6 @@ export const MisReservasProvider = ({ children }) => {
     currentPage,
     setCurrentPage,
     totalDeReservas,
-    setearUsuario,
     obtenerUsuario,
     setRecargarReservas
   };

@@ -25,6 +25,17 @@ export const getAccommodationById = async (id) => {
     }
 }
 
+export const getWeekendAccommodations = async() => {
+    try {
+        const poolFilter = {caracteristicas: ["piscina"]}
+        const wkndAccommodations = await getAllAccommodations(poolFilter)
+        console.log(wkndAccommodations)
+        return wkndAccommodations
+    } catch(error) {
+        console.error('Error al obtener el alojamiento con id: ' + error)
+        return []
+    }
+}
 
 function createQueryParams(filtros) {
     let queryParams = ""

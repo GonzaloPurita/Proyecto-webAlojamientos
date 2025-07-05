@@ -2,6 +2,7 @@ import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
 import { FaMapMarkerAlt, FaHome } from "react-icons/fa"
 import "./AccommodationCardHorizontal.css"
 import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 
 function AccommodationCardHorizontal({ alojamiento }) {
     const {
@@ -22,6 +23,20 @@ function AccommodationCardHorizontal({ alojamiento }) {
         navigate(`/accommodation/${id}`, { state: { alojamiento } }); // TODO: todavia no funciona redirigir al ID correcto porque los alojamientos de la BD no tienen ID
     };
 
+    const [cambioResolucion, setcambioResolucion] = useState(false);
+    useEffect(() => {
+        const handleResize = () => {
+        const changeResolution = window.innerWidth <= 1100;
+        if (changeResolution !== cambioResolucion) {
+            setcambioResolucion(changeResolution);
+        }
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, [cambioResolucion]); 
+
     const handlePrice = (moneda) => {
         switch(moneda) {
             case 'dolar':
@@ -34,7 +49,8 @@ function AccommodationCardHorizontal({ alojamiento }) {
                 return '$'
         }
     }
-
+    
+    if(!cambioResolucion)
     return (
         <section className="accommodation-cardHorizontal">
             <div className="accomodation-image-containerHorizontal">
@@ -55,6 +71,35 @@ function AccommodationCardHorizontal({ alojamiento }) {
                         <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
                         <button className="accommodation-cardHorizontal-button" onClick={handleDisponibilidad}>Ver más</button>
                     </div>
+                </div>
+                
+            </div>
+        </section>
+    )
+
+    else
+    return (
+        <section className="accommodation-cardHorizontal">
+            <div className="accomodation-image-containerHorizontal">
+                <AccomodationImage foto={fotos[0]} />
+            </div>
+            <div className="accommodation-cardHorizontal-info">
+                <div className="accommodation-cardHorizontal-name-container">
+                    <h4 className="accommodation-cardHorizontal-name">{nombre}</h4>
+                    <h5 className="accommodation-cardHorizontal-cantHuespedes-text">
+                        <span> <FaHome /> </span> {cantHuespedes} Huespedes
+                    </h5>
+                </div>
+                <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
+                <div className="accommodation-cardHorizontal-details">
+                    <div className="accommodation-cardHorizontal-location">
+                        <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
+                    </div>
+                    <div className="accommodation-cardHorizontal-availability">
+                    </div>
+                </div>
+                <div className='button-container'>
+                    <button className="accommodation-cardHorizontal-button" onClick={handleDisponibilidad}>Ver más</button>
                 </div>
                 
             </div>

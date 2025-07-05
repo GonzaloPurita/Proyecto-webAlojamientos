@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 export const getUserReservations = async (idHuesped) => {
+    console.log("Me estan llamando")
     const ruta = `http://localhost:3000/reservas?huespedId=` + idHuesped
     console.log(ruta)
     try {

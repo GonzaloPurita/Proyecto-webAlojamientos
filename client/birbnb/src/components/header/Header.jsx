@@ -49,15 +49,15 @@ function Header() {
 
       <nav className={`header-nav ${showMobileMenu ? "open" : ""}`}>
         <ul className="header-list">
-          <li className="header-list-element">
+          {/* <li className="header-list-element">
             <Link to="/" onClick={() => setShowMobileMenu(false)}>Publicar Alojamiento</Link>
-          </li>
+          </li> */}
           <li className="header-list-element">
-            <Link to="/" onClick={() => setShowMobileMenu(false)}>Ayuda</Link>
+            <Link to="/help" onClick={() => setShowMobileMenu(false)}>Ayuda</Link>
           </li>
-          <li className="header-list-element">
+          {user && (<li className="header-list-element">
             <Link to="/myReservations" onClick={() => setShowMobileMenu(false)}>Mis reservas</Link>
-          </li>
+          </li>)}
 
           {!user ? (
             <li className="header-list-element">

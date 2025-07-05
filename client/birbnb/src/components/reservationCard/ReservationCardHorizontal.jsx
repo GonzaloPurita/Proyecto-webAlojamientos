@@ -70,6 +70,19 @@ function ReservationCardHorizontal({ reserva }) {
     setRecargarReservas(true)
   }
 
+  const handlePrice = (moneda) => {
+    switch(moneda) {
+      case 'dolar':
+          return 'US$'
+      case 'peso argentino':
+          return 'ARS$'
+      case 'reales':
+          return 'R$'
+      default:
+          return '$'
+    }
+  }
+
   const mostrarBotonesHuesped = estado !== 'cancelada' && estado !== 'rechazada'
   const mostrarBotonesAnfitrion = estado === 'pendiente' || estado === 'confirmada'
 
@@ -166,7 +179,8 @@ function ReservationCardHorizontal({ reserva }) {
             </>
           )}
 
-          <h4 className="reservation-cardHorizontal-price">${precioPorNoche}</h4>
+          <h4 className="reservation-cardHorizontal-price">{handlePrice(elAlojamiento.moneda)}{precioPorNoche}</h4>
+
         </div>
       </div>
 

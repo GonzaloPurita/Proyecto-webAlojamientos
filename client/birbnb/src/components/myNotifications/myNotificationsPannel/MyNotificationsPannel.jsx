@@ -1,6 +1,7 @@
 import "./MyNotificationsPannel.css"
 import MyNotificationCard from "../myNotificationsCard/MyNotificationsCard";
 import { getNotifications, getRead, getUnRead, hasUnread,markAsRead } from "../../../services/notificationService";
+import { FaEnvelope, FaCheckCircle, FaBellSlash } from "react-icons/fa";
 import { jwtDecode } from "jwt-decode";
 import { use, useEffect, useState } from "react";
 
@@ -55,10 +56,11 @@ function MyNotificationPannel() {
 
   return (
     <div className="notifications-layout">
+      
       <aside className="sidebar">
-        <button className="icon" onClick={() => { setFilter("all"); setPage(1); }}>📩</button>
-        <button className="icon" onClick={() => { setFilter("read"); setPage(1); }}>✅</button>
-        <button className="icon" onClick={() => { setFilter("unread"); setPage(1); }}>🔕</button>
+        <button className="icon" onClick={() => { setFilter("all"); setPage(1); }}><FaEnvelope size={20}></FaEnvelope></button>
+        <button className="icon" onClick={() => { setFilter("read"); setPage(1); }}><FaCheckCircle size={20}></FaCheckCircle></button>
+        <button className="icon" onClick={() => { setFilter("unread"); setPage(1); }}><FaBellSlash size={20}></FaBellSlash></button>
       </aside>
 
       <div className="pannel-container">

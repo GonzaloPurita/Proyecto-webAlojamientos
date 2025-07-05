@@ -41,7 +41,7 @@
   font-family: var(--letra);
   font-size: 25px;
   text-align: right;
-  /*margin-top: 0px;*/
+  text-align: start;
 }
 
 .accommodation-cardHorizontal-name {
@@ -123,4 +123,16 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: end;
+}
+
+@media (max-width: 1000px){
+  .accomodation-image-containerHorizontal image{
+    display: none;
+  }
+  .image-container{
+    display: none;
+  }
+  .accomodation-image-containerHorizontal{
+    display: none;
+  }
 }

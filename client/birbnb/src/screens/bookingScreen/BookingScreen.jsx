@@ -17,6 +17,7 @@ import { DatePicker } from 'antd'
 import dayjs from 'dayjs';
 import { FaCalendarDay, FaMale } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
+import AccommodationCardHorizontal from "../../components/accommodationCard/AccommodationCardHorizontal.jsx";
 
 const BookingScreenContext = createContext();
 function BookingScreen() {
@@ -28,6 +29,20 @@ function BookingScreen() {
   const [usuario, setUsuario] = useState(null);
   const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
   const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
+
+  const [cambioResolucion, setcambioResolucion] = useState(false);
+  useEffect(() => {
+    const handleResize = () => {
+      const changeResolution = window.innerWidth <= 1100;
+      if (changeResolution !== cambioResolucion) {
+        setcambioResolucion(changeResolution);
+      }
+    };
+
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [cambioResolucion]); 
 
   const handleReservaSubmit = (huespedes) => {
     getByEmail(usuario.email).then((huesped) => {
@@ -93,16 +108,21 @@ function BookingScreen() {
   return (
     <BookingScreenContext.Provider
       value={{ usuario, alojamiento, handleReservaSubmit, datosUsuarioConfirmados }}
-    >
+    > 
+      <div className="reservations-image"></div>
       <div className="booking-screen-container">
-        <PasosReserva />
-
-        <hr className="division-line" />
+        {!cambioResolucion && (<PasosReserva />)}
 
         <div className="booking-main-container">
           {/* ACCOMMODATION CARD */}
           <div className="booking-accommodationCard-container">
-            <AccommodationCard alojamiento={alojamiento} />
+            {!cambioResolucion && (<AccommodationCard alojamiento={alojamiento} />)}
+            {cambioResolucion && (
+              <div className="card-container">
+                <AccommodationCardHorizontal alojamiento={alojamiento}/>
+              </div>
+            
+            )}
           </div>
           <div className="booking-info-container">
             {/* ALREADY LOGIN CONTAINER */}
@@ -141,7 +161,7 @@ function BookingScreen() {
 
             <div className="usuario-llegada-container">
               <h3>Confirma la fecha</h3>
-              <div className="filtered-search-element">
+              <div className="user-search-element">
                 <FaCalendarDay className="fa-icons" />
                 <DatePicker.RangePicker
                   placeholder={["Desde", "Hasta"]}

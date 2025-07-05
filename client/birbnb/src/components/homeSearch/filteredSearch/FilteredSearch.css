@@ -20,7 +20,7 @@
   border-radius: 8px;
   padding: 0 14px;
   height: 40px;
-  width: 19vw
+  width: 19vw;
 }
 
 .filtered-search-element input,
@@ -57,9 +57,7 @@
   width: 19vw;
   height: 48px;
   margin-top: 10px;
-
 }
-
 
 @media (max-width: 1100px) {
   .filtered-search-container {
@@ -115,7 +113,7 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 10px;
+    margin-top: -10px;
     background-color: var(--blanco);
     border: 1px solid var(--gris);
     border-radius: 10px;
@@ -124,10 +122,50 @@
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
   }
 
-
-  .filtered-search-element,
-  .filtered-search-locationBox {
+  .filtered-search-element {
     width: 100%;
-    margin-right: 0;
+    height: 40px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .filtered-search-element .ant-input-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    flex: 1;
+  }
+
+  .filtered-search-locationBox {
+    height: auto;
+    margin-top: 0;
+    width: 100%;
+    align-items: center;
+  }
+
+  .filtered-search-element .ant-picker {
+    flex: 1; /* sirve para que ocupe todo el espacio restante */
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  /*.ant-picker {
+    width: 90vw !important;
+  }*/
+
+  .ant-picker .ant-picker-input > input {
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    line-height: 40px;
+    height: 100%;
+    box-sizing: border-box;
   }
 }
