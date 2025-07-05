@@ -1,5 +1,6 @@
 import "./AccommodationView.css"
 import Accommodationcarousel from "../accommodationCarousel/AccomodationCarousel.jsx"
+import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
 import alojamientos from "../../mocks/alojamientos.js"
 import AccommodationCharasteristics from "../accommodationCharacteristics/AccommodationCharasteristics.jsx"
 import AccommodationGalleryImages from "./accommodationGalleryImages/AccommodationGalleryImages.jsx"
@@ -13,6 +14,20 @@ import { getAllAccommodations } from "../../services/accommodationServices.js";
 
 function AccommodationView({ id }) {
     const [alojamiento, setAlojamiento] = useState(null);
+    const [cambioResolucion, setcambioResolucion] = useState(false);
+
+    useEffect(() => {
+        const handleResize = () => {
+        const changeResolution = window.innerWidth <= 1100;
+        if (changeResolution !== cambioResolucion) {
+            setcambioResolucion(changeResolution);
+        }
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, [cambioResolucion]); 
 
     useEffect(() => {
         async function fetchAlojamiento() {
@@ -29,6 +44,7 @@ function AccommodationView({ id }) {
     if (!alojamiento) return <div>Alojamiento no encontrado</div>;
     const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
 
+    if(!cambioResolucion) 
     return (
         <div className="accommodation-view">
             <div className="accommodation-center-block">
@@ -66,7 +82,50 @@ function AccommodationView({ id }) {
                 </div>
             </div>
         </div>
+    ) 
+    else
+    return (
+        <div className="accommodation-view">
+            <div className="accommodation-center-block">
+                <div className="acommodation-view-fistInfo">
+                    <h2 className="accommodation-name">{nombre}</h2>
+                    <div className="accommodation-view-location">
+                        <h5>
+                          <FaMapMarkerAlt />{" "}
+                          {direccion?.calle} {direccion?.altura}, {direccion?.ciudad?.nombre}
+                          </h5>
+                    </div>
+                </div>
+                <div className="accommodation-main">
+                    <div className="accommodation-left">
+                        <AccommodationGalleryImages fotos={fotos} />
+                        <div className="accommodation-description">
+                            <h3 className="accommodation-title-description">Descripción</h3>
+                            <p>{descripcion}</p>
+                        </div>
+                    </div>
+                    <div className="accommodation-right">
+                        <AccommodationBookingBoton alojamiento={alojamiento} />
+                        <div className="charasteristics-box">
+                            <h4>Características</h4>
+                            <AccommodationCharasteristics caracteristicas={caracteristicas} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div className= "myAccommodation-carousel">
+                <hr className="division-line" />
+                <div className="carrousel">
+                </div>
+            </div>
+        </div>
     )
+    
+
 }
+
+
+
 
 export default AccommodationView

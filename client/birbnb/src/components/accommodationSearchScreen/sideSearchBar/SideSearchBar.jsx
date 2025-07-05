@@ -1,12 +1,15 @@
 import "./SideSearchBar.css";
+import { FaAngleLeft  } from "react-icons/fa"
+import SideFilteredSearch from "./SideFilteredSearch.jsx";
 
 function SideSearchBar({ isOpen, onClose }) {
   return (
     <div className={`side-search-bar ${isOpen ? "open" : ""}`}>
-      <button className="close-button" onClick={onClose}>X</button>
-      {/* todo (van los 3 componentes de la busqueda y el boton buscar) */}
+      <button className="close-button" onClick={onClose}>
+        <FaAngleLeft />
+      </button>
       <div className="content">
-        Barra de búsqueda
+        <SideFilteredSearch/>
       </div>
     </div>
   );

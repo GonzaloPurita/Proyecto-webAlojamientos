@@ -79,16 +79,19 @@ function AccomodationSearchScreen() {
         <>
           {cambioResolucion ? (
             // si la resolucio es menor a 1100px
-  <>
-    <button onClick={() => setShowSideBar(true)}> Buscar </button>
+            <>
+              <button
+                className="buscar-toggle-button"
+                onClick={() => setShowSideBar(true)}> Buscar
+              </button>
 
-    <SideSearchBar isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
-
-    <hr className="division-line" />
-    <div className="contenedor-accomodation-search">
-      <AccomodationSearch AlojamientosConPrecios={AlojamientosConPrecios} />
-    </div>
-  </>
+              <SideSearchBar isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
+              <div className="filtered-search-component"> </div>
+              <hr className="division-line" />
+              <div className="contenedor-accomodation-search">
+                <AccomodationSearch AlojamientosConPrecios={AlojamientosConPrecios} />
+              </div>
+            </>
           ) : (
             // si la resolucion es mayor a 1100px
             <>

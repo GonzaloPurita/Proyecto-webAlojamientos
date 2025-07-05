@@ -97,8 +97,8 @@ function AccommodationCardHorizontal({ alojamiento }) {
                     <div className="accommodation-cardHorizontal-availability">
                     </div>
                 </div>
-                <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
-                <div className='button-container'>
+                <div className="accommodation-cardHorizontal-availability">
+                    <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
                     <button className="accommodation-cardHorizontal-button" onClick={handleDisponibilidad}>Ver más</button>
                 </div>
                 
