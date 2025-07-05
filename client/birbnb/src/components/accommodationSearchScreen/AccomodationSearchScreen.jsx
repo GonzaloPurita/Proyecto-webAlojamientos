@@ -1,6 +1,7 @@
 import AccomodationSearch from "./accomodationSearch/AccomodationSearch.jsx";
 import AccommodationSearchBar from "../accommodationSearchBar/AccommodationSearchBar.jsx";
 import { getAllAccommodations } from "../../services/accommodationServices.js";
+import SideSearchBar from "./sideSearchBar/SideSearchBar.jsx";
 import "./AccomodationSearchScreen.css";
 import { useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
@@ -12,6 +13,7 @@ function AccomodationSearchScreen() {
   });
   const [preciosCargados, setPreciosCargados] = useState(false);
   const [cambioResolucion, setcambioResolucion] = useState(false);
+  const [showSideBar, setShowSideBar] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -62,46 +64,47 @@ function AccomodationSearchScreen() {
 
   return (
     // antes de retornar la vista, esperamos con un spinner a que se carguen los datos de findDataToShow
-  <div className="accomodation-search-screen">
-    {!preciosCargados ? (
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          marginTop: "2rem",
-        }}
-      >
-        <Spinner />
-      </div>
-    ) : (
-      <>
-        {cambioResolucion? (
-          // si la resolucio es menor a 1100px
-          <>
-            <div className="filtered-search-component">
-              
-            </div>
-              <hr className="division-line" />
-            <div className="contenedor-accomodation-search">
-              <AccomodationSearch
-                AlojamientosConPrecios={AlojamientosConPrecios}/>
-            </div>
-          </>
-        ) : (
-          // si la resolucion es mayor a 1100px
-          <>
-            <div className="accomodation-search-bar-container">
-              <AccommodationSearchBar />
-            </div>
-            <div className="contenedor-accomodation-search">
-              <AccomodationSearch
-                AlojamientosConPrecios={AlojamientosConPrecios}/>
-            </div>
-          </>
-        )}
-      </>
-    )}
-  </div>
+    <div className="accomodation-search-screen">
+      {!preciosCargados ? (
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "2rem",
+          }}
+        >
+          <Spinner />
+        </div>
+      ) : (
+        <>
+          {cambioResolucion ? (
+            // si la resolucio es menor a 1100px
+  <>
+    <button onClick={() => setShowSideBar(true)}> Buscar </button>
+
+    <SideSearchBar isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
+
+    <hr className="division-line" />
+    <div className="contenedor-accomodation-search">
+      <AccomodationSearch AlojamientosConPrecios={AlojamientosConPrecios} />
+    </div>
+  </>
+          ) : (
+            // si la resolucion es mayor a 1100px
+            <>
+              <div className="accomodation-search-bar-container">
+                <AccommodationSearchBar />
+              </div>
+              <div className="contenedor-accomodation-search">
+                <AccomodationSearch
+                  AlojamientosConPrecios={AlojamientosConPrecios}
+                />
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
   );
 }
 

@@ -14,7 +14,6 @@ function HomeScreen() {
       const as = await getAllAccommodations()
       setAlojamientos(as)
     }
-  
       findData();
     }, []);
 

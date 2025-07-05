@@ -125,14 +125,43 @@
   align-items: end;
 }
 
-@media (max-width: 1000px){
-  .accomodation-image-containerHorizontal image{
-    display: none;
+@media (max-width: 1100px){
+
+  .accommodation-cardHorizontal {
+    width: 100%;
   }
-  .image-container{
-    display: none;
+
+  .accommodation-cardHorizontal-button { 
+    display:flex;
+    justify-items: flex-end;
   }
-  .accomodation-image-containerHorizontal{
-    display: none;
+
+  .accommodation-cardHorizontal-info {
+    width: auto;
+    overflow: hidden;
   }
+
+
+  .accommodation-cardHorizontal-price {
+      width: 25%;
+      font-size: 21px;
+  }
+
+  .accommodation-cardHorizontal-location {
+    width: auto;  
+    display: flex;
+  }
+
+  .accommodation-cardHorizontal-location h5 {
+    margin-left: 0;
+  }
+
+  .accommodation-cardHorizontal-name {
+    width: 68%;
+  }
+
+  .accommodation-cardHorizontal-cantHuespedes-text {
+    width: 25%
+  }
+
 }

@@ -90,7 +90,6 @@ function AccommodationCardHorizontal({ alojamiento }) {
                         <span> <FaHome /> </span> {cantHuespedes} Huespedes
                     </h5>
                 </div>
-                <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
                 <div className="accommodation-cardHorizontal-details">
                     <div className="accommodation-cardHorizontal-location">
                         <h5> <span> <FaMapMarkerAlt /> </span> {direccion.calle} {direccion.altura}, {direccion.ciudad.nombre}</h5>
@@ -98,6 +97,7 @@ function AccommodationCardHorizontal({ alojamiento }) {
                     <div className="accommodation-cardHorizontal-availability">
                     </div>
                 </div>
+                <h4 className="accommodation-cardHorizontal-price">{handlePrice(moneda)}{precioPorNoche}</h4>
                 <div className='button-container'>
                     <button className="accommodation-cardHorizontal-button" onClick={handleDisponibilidad}>Ver más</button>
                 </div>
