@@ -20,41 +20,16 @@ function SideSearchBar({ AlojamientosConPrecios, isOpen, onClose }) {
     filtrar({ rangoPrecios: event });
   };
 
-  const [dragging, setDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
+  // Estado para la posición de la barra
   const [leftOffset, setLeftOffset] = useState(-300);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    // Los filtros ya se aplican automáticamente cuando se cambian
-    // Solo cerramos la barra lateral
+    // cerramos la barra lateral
     onClose();
   };
 
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      if (!dragging) return;
-      const newLeft = Math.min(Math.max(e.clientX - startX, -250), 0);
-      setLeftOffset(newLeft);
-    };
-
-    const handleMouseUp = () => setDragging(false);
-
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [dragging, startX]);
-
-  const handleMouseDown = (e) => {
-    setDragging(true);
-    setStartX(e.clientX - leftOffset);
-  };
-
+  // Solo mantener el efecto que sincroniza la posición con isOpen
   useEffect(() => {
     setLeftOffset(isOpen ? 0 : -300);
   }, [isOpen]);
@@ -62,7 +37,6 @@ function SideSearchBar({ AlojamientosConPrecios, isOpen, onClose }) {
   return (
     <div
       className={`side-search-bar ${isOpen ? "open" : ""}`}
-      onMouseDown={handleMouseDown}
       style={{ left: `${leftOffset}px` }}
     >
       <div className="side-top-line">
