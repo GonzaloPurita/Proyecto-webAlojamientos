@@ -9,10 +9,8 @@ import { Slider } from "antd";
 function SideSearchBar({ AlojamientosConPrecios, isOpen, onClose }) {
   const { setCurrentPage, filtradoPor, filtros } = useFiltrosContext();
 
-  const precioMinimo =
-    AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche;
-  const precioMaximo =
-    AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche;
+  const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche;
+  const precioMaximo = AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche;
 
   const filtrar = (nuevoFiltro) => {
     filtradoPor(nuevoFiltro);
