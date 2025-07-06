@@ -117,7 +117,12 @@ return (
                 min={1}
                 placeholder="Huéspedes"
                 value={cantHuespedes}
-                onChange={(value) => setHuespedes(value)}
+                onChange={(value) => {
+                  if (typeof value === 'number' && !isNaN(value)) {
+                    setHuespedes(value);
+                  }
+                }}
+                style={{ width: '100%' }}
               />
             </div>
             <button className='filtered-search-button' type="submit">

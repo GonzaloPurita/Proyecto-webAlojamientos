@@ -3,9 +3,8 @@ import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css";
 import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
 import { useParams, useNavigate } from "react-router-dom";
-import { useEffect, useState, createContext, use } from "react";
+import { useEffect, useState } from "react";
 import { getAccommodationById } from "../../services/accommodationServices.js";
-import { jwtDecode } from "jwt-decode";
 import ReservaData from "../../components/reservaData/ReservaData.jsx";
 import { Spinner } from "react-bootstrap";
 import { postReserva } from "../../services/bookingServices.js";
@@ -16,23 +15,21 @@ import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
 import { DatePicker } from 'antd'
 import dayjs from 'dayjs';
 import Swal from 'sweetalert2';
-import { FaCalendarDay, FaMale } from "react-icons/fa"
+import { FaCalendarDay } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
 import AccommodationCardHorizontal from "../../components/accommodationCard/AccommodationCardHorizontal.jsx";
 import { useAuthContext } from "../../context/authContext/AuthContext.jsx";
 
-const BookingScreenContext = createContext();
 function BookingScreen() {
   const { filtros, filtradoPor } = useFiltrosContext();
   const {setRecargarReservas} = useMisReservasContext();
   const location = useLocation();
   const { id } = useParams();
   const [alojamiento, setAlojamiento] = useState(null);
-  const [usuario, setUsuario] = useState(null);
   const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
-  const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
   const navigate = useNavigate()
   const [cambioResolucion, setcambioResolucion] = useState(false);
+  const [cambiandoTipo, setCambiandoTipo] = useState(false);
   const { user, changeUserType } = useAuthContext();
 
   useEffect(() => {
@@ -48,7 +45,7 @@ function BookingScreen() {
     return () => window.removeEventListener('resize', handleResize);
   }, [cambioResolucion]);
 
-  const handleReservaSubmit = (huespedes) => {
+  const handleReservaSubmit = async (huespedes) => {
     if(!user) {
       Swal.fire({
         icon: 'error',
@@ -78,7 +75,26 @@ function BookingScreen() {
       }).then(async (result) => {
         console.log("Tipo de usuario: ", user.tipo);
         if (result.isConfirmed) {
-          await changeUserType('huesped');
+          setCambiandoTipo(true);
+          try {
+            await changeUserType('huesped');
+            setCambiandoTipo(false);
+            Swal.fire({
+              icon: 'success',
+              title: '¡Cambio exitoso!',
+              text: 'Ahora puedes realizar tu reserva',
+              confirmButtonColor: '#003580',
+              confirmButtonText: 'Continuar',
+            });
+          } catch (error) {
+            setCambiandoTipo(false);
+            Swal.fire({
+              icon: 'error',
+              title: 'Error al cambiar tipo de usuario',
+              text: 'Inténtalo nuevamente',
+              confirmButtonColor: '#003580',
+            });
+          }
         }
       });
     } 
@@ -129,24 +145,7 @@ function BookingScreen() {
       setAlojamiento(data);
     }
     fetchAlojamiento();
-  }, []);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      try {
-        const decoded = jwtDecode(token);
-        setUsuario({
-          email: decoded.email,
-          nombre: decoded.nombre,
-          tipo: decoded.tipo,
-        });
-        setDatosUsuarioConfirmados(true)
-      } catch (error) {
-        console.error("Error al decodificar el token:", error);
-      }
-    }
-  }, []);
+  }, [id]);
 
   if (!alojamiento) {
     return (
@@ -161,9 +160,7 @@ function BookingScreen() {
     );
   }
   return (
-    <BookingScreenContext.Provider
-      value={{ usuario, alojamiento, handleReservaSubmit, datosUsuarioConfirmados }}
-    > 
+    <div>
       <div className="reservations-image"></div>
       <div className="booking-screen-container">
         {!cambioResolucion && (<PasosReserva />)}
@@ -238,13 +235,18 @@ function BookingScreen() {
               </div>
             </div>
 
-            {user && <ReservaData />}
+            {user && (
+              <ReservaData 
+                handleReservaSubmit={handleReservaSubmit}
+                alojamiento={alojamiento}
+                cambiandoTipo={cambiandoTipo}
+              />
+            )}
           </div>
         </div>
       </div>
-    </BookingScreenContext.Provider>
+    </div>
   );
 }
 
 export default BookingScreen;
-export { BookingScreenContext };
