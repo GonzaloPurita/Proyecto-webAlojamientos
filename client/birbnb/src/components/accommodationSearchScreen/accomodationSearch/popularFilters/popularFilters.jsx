@@ -1,11 +1,22 @@
 import "./popularFilters.css"
 import Filter from "./Filter.jsx"
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { getCharacteristics } from '../../../../services/characteristicsService.js';
+
+const characteristics = async () => await getCharacteristics()
 
 const PopularFilters = ({ filtrar }) => {
   const [filtrosPopulares, setFiltrosPopulares] = useState(null);
+  const [characteristics, setCharacteristics] = useState([])
 
-  // filtros = ["wifi", "estacionamiento", "mascotas permitidas"]
+  useEffect(() => {
+    const fetch = async () => {
+      const data = await getCharacteristics()
+      setCharacteristics(data)
+    }
+    fetch()
+    console.log(characteristics)
+  }, [])
 
   const agregarFiltro = (titulo, valor) => {
     let filtros = []
@@ -33,15 +44,22 @@ const PopularFilters = ({ filtrar }) => {
     }
 
     filtrar({caracteristicas: filtros})
-  }  
+  }
+
+  const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
 
   return (
-      <div className="filters">
-        <Filter titulo="Wifi" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
-        <Filter titulo="Piscina" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
-        <Filter titulo="Mascotas Permitidas" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
-        <Filter titulo="Estacionamiento" agregarFiltro={agregarFiltro} filtrosPopulares={filtrosPopulares}></Filter>
+    <div className="filters">
+      {characteristics.map((charac, i) => (
+        <Filter 
+          key={i} 
+          titulo={capitalize(charac)} 
+          agregarFiltro={agregarFiltro} 
+          filtrosPopulares={filtrosPopulares} 
+        />))}
     </div>
   )
 }
+
+
 export default PopularFilters

@@ -1,0 +1,31 @@
+.side-search-bar {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  height: 100%;
+  width: 250px;
+  background-color: white;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+  transition: left 0.3s ease;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.side-search-bar.open {
+  left: 0px;
+}
+
+.close-button {
+  background: var(--azul-oscuro);
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  float: right;
+  height: auto;
+  align-items: center;
+  padding: 6px 13px;
+}
+
+.content {
+  margin-top: 4rem;
+}

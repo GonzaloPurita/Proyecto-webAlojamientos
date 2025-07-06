@@ -1,11 +1,10 @@
 .accomodation-search-container {
-    width: 1230px;
+    width: 100%;
     height: 1000px;
     display: flex;
     flex-direction: row;
     align-items: start;
     justify-content: center;
-
 }
 
 .accomodation-pagination-container {
@@ -15,14 +14,14 @@
 .filters-container {
   position: sticky;
   top: 20px;
-  width: 320px;
+  width: 20%;
   border-radius: 16px;
-  border: 2px solid var(--azul-oscuro);
+  border: 2px solid var(--gris);
   background-color: white;
   margin: 5px;
   font-family: var(--letra);
+  height: 80%;
 }
-
 
 .division-filter-line {
   border: none;
@@ -49,17 +48,12 @@
     margin: 15px
 }
 
-
-.ubicacion-input-container h4{
-  margin: 0;
-  margin-bottom: 2%;
-}
-
 .ubicacion-input-container {
   display: flex;
   justify-content: center;
   flex-direction: column;
-  padding: 5%
+  padding: 5%;
+  
 }
 
 .ubicacion-input {
@@ -79,24 +73,24 @@
 }
 
 .accomodation-search-results-container {
-  width: 895px;
-  height: 800px;
-
+  width: 65vw;
+  height: 100%;
   margin: 5px;
 }
 
 .sort-button {
   display: inline-flex;
   align-items: center;
-  padding: 8px 12px;
+  padding: 8px 16px;
   border: 1px solid var(--gris);
-  border-radius: 999px; 
-  font-family: sans-serif;
+  border-radius: 999px;
+  font-family: var(--letra);
   font-size: 14px;
   cursor: pointer;
   gap: 6px;
-  margin-left: 15px;
-  margin-top: 15px;
+  margin: 16px 0;
+  width: auto; 
+  height: auto;
 }
 
 .sort-button .icon,
@@ -124,10 +118,6 @@
   font-weight: bold;
 }
 
-.sort-button {
-  margin-top: 0px;
-}
-
 .search-results-quantity {
   margin: 10px 0;
   font-family: var(--letra);
@@ -146,4 +136,55 @@
   flex-direction: column;
   justify-content: center;
   width: 90%
+}
+
+@media (max-width: 1100px) {
+  .accomodation-search-container {
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    align-items: center;
+  }
+
+  .filters-container {
+    display: none; /* Oculta los filtros si no querés que se muestren en tablet */
+  }
+
+  .sort-button {
+    width: 100% !important;
+    justify-content: center;
+    margin: 10px auto;
+    box-sizing: border-box !important;
+  }
+
+  .accomodation-search-results-container {
+    width: 100%;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 500px) {
+  .accomodation-search-container {
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    max-width: 360px
+  }
+
+  .filters-container {
+    position: relative;
+    width: 100%;
+    max-height: none;
+    margin-bottom: 20px;
+  }
+
+  .sort-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .accomodation-search-results-container {
+    width: 100%;
+    min-width: auto;
+  }
 }

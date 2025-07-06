@@ -1,48 +1,64 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "./RegisterView.css";
+import { useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { register } from "../../services/userService";
+import Swal from "sweetalert2";
 
 function RegisterView() {
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [tipo, setTipo] = useState("huesped");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // Para navegacion
+  const location = useLocation();
   const navigate = useNavigate();
+
+  const from = location.state?.from?.pathname || "/";
+
+  const isValidEmail = (email) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const handleRegister = async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setError(null);
 
-    const usuarioData = {
-      nombre,
-      email,
-      tipo,
-      password,
-    };
+    // Validaciones básicas
+    if (!nombre.trim()) {
+      Swal.fire("Campo obligatorio", "El nombre es obligatorio", "warning");
+      return;
+    }
+    if (!isValidEmail(email)) {
+      Swal.fire("Email inválido", "Ingresá un email válido", "warning");
+      return;
+    }
+    if (!password || password.length < 6) {
+      Swal.fire(
+        "Contraseña débil",
+        "La contraseña debe tener al menos 6 caracteres",
+        "warning"
+      );
+      return;
+    }
+
+    setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:3000/usuarios", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(usuarioData),
+      await register({ nombre, email, tipo, password });
+      Swal.fire({
+        title: "Registro exitoso",
+        text: "Tu cuenta fue creada correctamente.",
+        icon: "success",
+        confirmButtonText: "Iniciar sesión"
+      }).then(() => {
+        navigate("/auth/login");
       });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Error al registrar usuario");
-      }
-
-      alert("Usuario creado correctamente");
-      navigate("/auth/login");
     } catch (err) {
-      setError(err.message);
+      Swal.fire("Error", err.message || "Error al registrar", "error");
     } finally {
       setLoading(false);
     }
+    navigate(from, { replace: true });
   };
 
   return (
@@ -64,7 +80,6 @@ function RegisterView() {
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
               placeholder="Ej: Juan Pérez"
-              required
             />
 
             <label>Email</label>
@@ -73,7 +88,6 @@ function RegisterView() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ejemplo@correo.com"
-              required
             />
 
             <label>Tipo de usuario</label>
@@ -88,14 +102,11 @@ function RegisterView() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              required
             />
 
             <button className="login-button" type="submit" disabled={loading}>
               {loading ? "Registrando..." : "Registrarse"}
             </button>
-
-            {error && <p style={{ color: "red" }}>{error}</p>}
           </form>
         </div>
       </div>
@@ -104,5 +115,7 @@ function RegisterView() {
 }
 
 export default RegisterView;
+
+
 
 

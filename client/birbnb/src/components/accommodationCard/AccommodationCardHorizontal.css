@@ -41,7 +41,7 @@
   font-family: var(--letra);
   font-size: 25px;
   text-align: right;
-  /*margin-top: 0px;*/
+  text-align: start;
 }
 
 .accommodation-cardHorizontal-name {
@@ -76,14 +76,16 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 10px;
-  flex: 1
+  flex: 1;
 }
 
 .accomodation-image-containerHorizontal {
   display: flex;
   align-items: center;
   padding: 2% 0 2% 2%;
-  width: 25%;
+  width: auto;
+  height: 100% !important;
+  aspect-ratio: 1 / 1;
 }
 
 .accommodation-cardHorizontal-name h4{
@@ -102,7 +104,7 @@
 .accommodation-cardHorizontal-price {
   font-size: 25px;
   margin: 0;
-  margin-bottom: 8px;           /* espacio entre el precio y el botón */
+  margin-bottom: 8px;   
 }
 
 .accommodation-cardHorizontal-button {
@@ -121,4 +123,152 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: end;
+}
+
+@media (max-width: 1100px){
+
+  .accommodation-cardHorizontal {
+    width: 98%;
+    margin-left: 1%;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative
+  }
+
+  .accommodation-cardHorizontal-button {
+    position: absolute; 
+    bottom: 10px;    
+    right: 10px;     
+    padding: 6px 12px;
+    background-color: var(--azul-oscuro);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .accommodation-cardHorizontal-info {
+    width: 100% !important; 
+    padding: 10px; 
+  }
+
+  .accommodation-cardHorizontal-price {
+    width: 25%;
+    margin-left: 0;
+    font-size: 20px;
+  }
+
+  .accomodation-image-containerHorizontal {
+    height: 86%;
+  }
+
+  .accommodation-cardHorizontal-location {
+    width: auto;  
+    display: flex;
+  }
+
+  .accommodation-cardHorizontal-location h5 {
+    margin-left: 0;
+  }
+
+  .accommodation-cardHorizontal-name {
+    width: 68%;
+  }
+
+  .accommodation-cardHorizontal-cantHuespedes-text {
+    width: 25%
+  }
+
+  .accommodation-cardHorizontal-availability {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 8px 12px;
+  }
+
+  .accommodation-cardHorizontal-location span {
+    margin: 0% !important
+  }
+
+  @media (max-width: 500px) {
+  .accommodation-cardHorizontal {
+    width: 95%;
+    margin: 2.5% auto;
+    flex-direction: column;
+    height: auto;
+    padding-bottom: 40px; 
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .accommodation-cardHorizontal-button {
+    bottom: 10px;
+    right: 10px;
+    font-size: 12px;
+    height: 28px;
+    width: 30% !important
+  }
+
+  .accommodation-cardHorizontal-info {
+    width: 100% !important;
+    padding: 8px;
+  }
+
+  .accommodation-cardHorizontal-price {
+    width: 100%;
+    font-size: 16px;
+    margin-top: 8px;
+  }
+
+  .accommodation-cardHorizontal-name {
+    font-size: 16px;
+    width: 100%;
+    margin-bottom: 4px;
+  }
+
+  .accommodation-cardHorizontal-location {
+    font-size: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .accommodation-cardHorizontal-location h5 {
+    font-size: 12px;
+  }
+
+  .accommodation-cardHorizontal-cantHuespedes-text {
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .accommodation-cardHorizontal-availability {
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .accommodation-cardHorizontal-location span {
+    font-size: 11px !important;
+  }
+
+  .accomodation-image-containerHorizontal {
+    width: 100%;
+    height: 180px;
+    padding: 10px;
+    border-radius: 10px 10px 0 0;
+    box-sizing: border-box; 
+  }
+
+  .accommodation-cardHorizontal img {
+    display: flex;
+    justify-content: center;
+  }
+
+
+}
+
 }

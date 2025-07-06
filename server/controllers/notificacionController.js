@@ -29,7 +29,8 @@ export class NotificacionController {
     findByUser = async (req,res) => {
         try{
         const { userId } = queryUserIdValido.parse(req.params)
-        const {pageNum,limit} = queryNotificacionPageLimit.parse(req.query)
+        {/*const {pageNum,limit} = queryNotificacionPageLimit.parse(req.query)*/}
+        const {pageNum,limit} = req.query
 
         if(!userId){ res.status(400).json({error: "userId requerido"}) }
         
@@ -98,7 +99,7 @@ export class NotificacionController {
                 return res.status(404).json({message:"Este usuario no tiene notificaciones leidas"})
             }
             
-            res.json({paginacion: paginacion,notificcaciones: notificacionesLeidas})
+            res.json({paginacion: paginacion,notificaciones: notificacionesLeidas})
 
         } catch(err){
             res.status(500).json({error:"Error interno del servidor", message: err.message})
@@ -133,14 +134,30 @@ export class NotificacionController {
             return res.status(404).json({ message: "Notificación no encontrada" });
             }
 
-            res.json({estatus: "Notificacion leida",mensaje: notificacionLeida})
+            res.json({estatus: "ok",mensaje: notificacionLeida})
         }
         catch(err){
             res.status(500).json({error: "error interno del servidor", mensaje: err.message})
         }
     }
-     
-     
+
+    hasUnRead = async (req,res) => {
+        try{
+            const { userId } = queryUserIdValido.parse(req.params)
+
+            const criterio = {usuario: userId, leida: false}
+
+            const data = await this.notificacionService.count(criterio)
+            
+            if(data == 0){
+                return res.status(200).json({hasUnRead:false})
+            }
+            return res.status(200).json({hasUnRead:true})
+        }
+        catch(err){
+            res.status(500).json({error: "error interno del servidor", mensaje: err.message})
+        }
+    }
 }
 
 export default NotificacionController

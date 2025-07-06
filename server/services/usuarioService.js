@@ -16,10 +16,31 @@ export class UsuarioService {
         return usuario ? this.toDTO(usuario) : null
     }
 
+    async findByEmail(email) {
+        const usuario = await this.usuarioRepository.findByEmail(email)
+        return usuario ? this.toDTO(usuario) : null
+    }
+
     async create(usuarioData) {
         const { nombre, email, tipo, password } = usuarioData;
 
         // Verificar si el email ya está registrado
+        const existente = await this.usuarioRepository.findByEmail(email);
+        if (existente) {
+            throw new Error("Ya existe un usuario con ese email");
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const usuarioNuevo = new Usuario(nombre, email, tipo);
+        usuarioNuevo.password = hashedPassword;
+
+        const usuarioGuardado = await this.usuarioRepository.save(usuarioNuevo);
+        return this.toDTO(usuarioGuardado);
+    }
+
+    async changeType(tipoDeUsuario) {
+        const { nombre, email, tipo, password } = usuarioData;
+
         const existente = await this.usuarioRepository.findByEmail(email);
         if (existente) {
             throw new Error("Ya existe un usuario con ese email");
@@ -49,11 +70,12 @@ export class UsuarioService {
         const payload = {
             id: usuario.id,
             email: usuario.email,
+            nombre: usuario.nombre,
             tipo: usuario.tipo
         }
 
         const token = jwt.sign(payload, process.env.JWT_SECRET, {
-            expiresIn: '3m'
+            expiresIn: '1h'
         })
 
         return {
@@ -61,6 +83,25 @@ export class UsuarioService {
             usuario: this.toDTO(usuario)
         }
     }
+
+    
+    async updateUserType(email, newType) {
+
+        const validTypes = ['huesped', 'anfitrion'];
+        if (!validTypes.includes(newType)) {
+            throw new Error(`Tipo de usuario inválido: ${newType}. Debe ser 'huesped' o 'anfitrion'`);
+        }
+
+        const existingUser = await this.usuarioRepository.findByEmail(email);
+        if (!existingUser) {
+            throw new Error(`Usuario con email ${email} no encontrado`);
+        }
+
+        const updatedUser = await this.usuarioRepository.updateUserType(existingUser._id, newType);
+        
+        return this.toDTO(updatedUser);
+    }
+
 
     toDTO(usuario) {
         return {

@@ -7,11 +7,17 @@ export class ReservasController {
     async findAll(req, res) {
         const parametros = req.query;
         const reservas = await this.reservasService.findAll(parametros);
-        res.json(reservas);
+        if (reservas === null) {
+            return res.status(204).send();
+        }
+        res.status(200).json(reservas);
     };
 
     async findById(req, res) {
         const reserva = await this.reservasService.findById(req.params.id);
+        if (reserva === null) {
+            return res.status(204).send();
+        }
         res.json(reserva);
     }
     

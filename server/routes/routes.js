@@ -4,6 +4,8 @@ import usuarioRoutes from "./usuarioRoutes.js"
 import reservasRoutes from "./reservasRoutes.js"
 import notificacionesRoutes from "./notificacionesRoutes.js"
 import authRoutes from "./authRoutes.js"
+import caracteristicasRoutes from "./caracteristicasRoutes.js"
+import monedasRoutes from "./monedasRoutes.js"
 
 const routes = [
     healtCheckRoute,
@@ -11,6 +13,8 @@ const routes = [
     usuarioRoutes,
     reservasRoutes,
     notificacionesRoutes,
-    authRoutes
+    authRoutes,
+    caracteristicasRoutes,
+    monedasRoutes
 ]
 export default routes

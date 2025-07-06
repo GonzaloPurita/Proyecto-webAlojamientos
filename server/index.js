@@ -10,7 +10,8 @@ import { UsuarioController } from "./controllers/usuarioController.js";
 import { ReservasController } from "./controllers/reservasController.js";
 import { NotificacionController} from "./controllers/notificacionController.js"
 import { AuthController } from "./controllers/authController.js";
-
+import { CaracteristicasController } from "./controllers/caracteristicasController.js";
+import { MonedasController } from "./controllers/monedasController.js";
 
 // Importamos los Repositories
 import { CambioEstadoReservaRepository} from "./models/repositories/cambioEstadoReservaRepository.js";
@@ -83,7 +84,8 @@ const reservasController = new ReservasController(reservasService)
 const usuarioController = new UsuarioController(usuarioService)
 const authController = new AuthController(usuarioService)
 const healthController = new HealthController()
-
+const caracteristicasController = new CaracteristicasController()
+const monedasController = new MonedasController()
 
 // Registro de controladores para el servidor
 server.setController(HealthController, healthController)
@@ -91,7 +93,10 @@ server.setController(AlojamientoController, alojamientoController)
 server.setController(UsuarioController, usuarioController)
 server.setController(ReservasController, reservasController)
 server.setController(NotificacionController, notificaionController)
-server.setController(AuthController,authController)
+server.setController(AuthController, authController)
+server.setController(CaracteristicasController, caracteristicasController)
+server.setController(MonedasController, monedasController)
+
 
 // Configuración de rutas y lanzamiento
 routes.forEach(route => server.addRoute(route))

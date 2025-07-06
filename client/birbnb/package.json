@@ -13,7 +13,8 @@
     "antd": "^5.25.4",
     "axios": "^1.9.0",
     "bcryptjs": "^3.0.2",
-    "dotenv": "^16.5.0",
+    "dotenv": "^16.6.1",
+    "env": "^0.0.2",
     "jsonwebtoken": "^9.0.2",
     "jwt-decode": "^4.0.0",
     "lucide-react": "^0.513.0",
@@ -26,6 +27,7 @@
     "react-scripts": "5.0.1",
     "react-slick": "^0.30.3",
     "slick-carousel": "^1.8.1",
+    "sweetalert2": "^11.22.2",
     "web-vitals": "^2.1.4"
   },
   "scripts": {

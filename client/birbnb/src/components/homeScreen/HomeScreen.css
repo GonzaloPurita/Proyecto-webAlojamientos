@@ -10,13 +10,25 @@
     justify-items: center;
     align-items: center;
     justify-self: center;
-
     padding: 5%;
 }
 
-.home-search-phrase {
-    margin: 0;
-    font-family: 'Albert Sans', sans-serif;
-    text-align: center;
-    color: var(--blanco);
+.home-screen h3{
+    font-family: var(--letra);
+    margin-left: 5%;
+    color: var(--azul-oscuro)
+}
+
+.carousel-container{
+    width: 95%;
+    margin-bottom: 7%;
+}
+
+@media (max-width: 500px) {
+  .carousel-container {
+    width: 95%;
+    margin: 0 auto 7% auto; /* centrado horizontal */
+    display: flex;
+    justify-content: center;
+  }
 }

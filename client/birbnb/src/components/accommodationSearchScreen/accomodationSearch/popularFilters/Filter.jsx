@@ -35,7 +35,7 @@ function iconConverter(word) {
   let size = 15
   if(word==="Wifi") return (<FaWifi color="white" size={size} />)
   if(word==="Piscina") return (<FaSwimmingPool color="white" size={size} />)
-  if(word==="Mascotas Permitidas") return (<FaPaw color="white" size={size} />)
+  if(word==="Mascotas permitidas") return (<FaPaw color="white" size={size} />)
   if(word==="Estacionamiento") return (<FaCar color="white" size={size} />)
 }
 

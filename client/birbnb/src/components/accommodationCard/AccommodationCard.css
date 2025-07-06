@@ -1,75 +1,97 @@
 .accommodation-card {
   position: relative;
   border: 1px solid var(--gris);
-  border-radius: 14px;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
-  height: 500px; /* era 600px era 110% */
-  width: 300px;
+  justify-content: flex-start; 
+  height: 100%;
+  width: 100%;
+  max-width: 200.5px;
   box-sizing: border-box;
+  padding: 10px 16px;
+  gap: 8px; /* Esto ya te da espacio entre secciones */
 }
 
-.accommodation-image-container{
-  width: 70%;
-  align-self: center;
+/* Imagen cuadrada y centrada */
+.accommodation-image-container {
+  width: auto;
+  height: 160px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  margin-top: 20px;
-  margin-bottom: 5px;
 }
 
-.accommodation-card-location {
-  font-family: var(--letra);
-  width: 250px;
-  margin-top: 0px;
+.image-container {
+  height: 100%
 }
 
-.accommodation-card-location span {
-  margin-right: 6px;
-  margin-left: 12px;
-  font-size: 14px;
+.accommodation-image-container img {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
-.accommodation-card h5 {
-  font-family: var(--letra);
-  font-size: 20px;
-  font-weight: normal;
-  color: var(--grisOscuro);
-  margin-bottom: 2px;
-  margin-top: 3px;
-  margin-left: 12px;
-  padding-top: 0%;
-  gap: 0;
-  white-space: nowrap;
-  overflow: hidden;         
-  text-overflow: ellipsis;  
-}
-
-.accommodation-card-price {
-  font-family: var(--letra);
-  font-size: 25px;
-  text-align: right;
-  margin-right: 25px;
-  margin-top: auto;
+/* Nombre */
+.accommodation-card-name-container {
+  width: 100%;
+  text-align: left;
 }
 
 .accommodation-card-name {
   font-family: var(--letra);
   color: var(--azul-oscuro);
   font-size: 22px;
-  gap: 0;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis; 
-  justify-self: center;
+  text-overflow: ellipsis;
   margin: 0;
 }
 
-.accommodation-card-name-container{
-  width: 250px;
-  text-align: left;
-  margin-left: 7%;
-  padding-bottom: 0%;
-  margin-bottom: 0px;
+/* Ubicación */
+.accommodation-card-location {
+  font-family: var(--letra);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+.accommodation-card-location span {
+  margin-right: 6px;
+  font-size: 14px;
+}
 
+.accommodation-card h5 {
+  font-family: var(--letra);
+  font-size: 16px;
+  font-weight: normal;
+  color: var(--grisOscuro);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.accommodation-card-characteristics-container{
+  font-size: 14px !important;
+}
+
+.accommodation-charasteristics {
+  width: 50%;
+}
+
+.accommodation-text-price {
+  font-family: var(--letra);
+  font-size: 18px !important;
+  margin-top: auto;
+}
+
+.accommodation-card-price {
+  margin-top: auto; /* empuja hacia abajo */
+  text-align: right;
+}

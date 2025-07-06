@@ -1,12 +1,20 @@
 .notification-card {
   background-color: #d3d3d3;
+  border: 1px solid #888;
   border-radius: 10px;
   height: 20%;
   width: 90%;
   display: flex;
+  flex-direction: column;
   padding: 10px;
   margin-bottom: 10px;
   align-items: center;
+  transition: box-shadow 0.3s ease; 
+}
+
+.notification-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .stripe {
@@ -27,6 +35,16 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.avatar-wrapper {
+  background-color: var(--azul-oscuro);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .avatar {
@@ -51,14 +69,149 @@
 }
 
 .new {
+  display: flex;
   color: red;
   font-weight: bold;
 }
 
 .dot {
+  display: flex;
+  flex-direction: column;
   width: 10px;
   height: 10px;
   background-color: red;
   border-radius: 50%;
-  margin-top: 5px;
+  filter: brightness(5);
+}
+
+.new-wrapper {
+  position:relative;
+  padding-left: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px; 
+  margin-left: 10px; 
+}
+.notification-card.sidebar {
+  width: 100%;              
+  max-width: 35rem;        
+  
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;      
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: white;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;   
+  position: relative;
+}
+
+.notification-card.sidebar .card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.notification-card.sidebar .avatar-wrapper {
+  flex-shrink: 0;           
+  width: 32px;            
+  height: 32px;
+  border-radius: 50%;   
+  overflow: hidden;
+}
+
+.notification-card.sidebar .avatar-wrapper .avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  display: block;
+}
+
+#cardClass p {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: start;
+  color: black;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+
+.notification-card.sidebar .card-header strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.notification-card.sidebar .card-content p {
+  margin-bottom: 0.4rem; 
+  white-space: nowrap;   
+  text-overflow: ellipsis;
+}
+
+.notification-card.sidebar .card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1vw;
+  color: #777;
+  margin-top: 0.5rem;
+}
+
+.notification-card.sidebar .new-wrapper .new {
+  font-size: 0.7rem;
+  color: #d33; 
+  font-weight: 700;
+}
+
+.notification-card .stripe {
+  width: 4px;
+  background-color: #007BFF;
+  border-radius: 4px 0 0 4px; 
+  position: absolute;     
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.header-list-element a,
+.dropdown-menu button,
+.notification-button {
+  position: relative;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .notification-card.sidebar .avatar-wrapper,
+  .notification-card.sidebar .card-header strong {
+    display: none !important;
+  }
+
+  .notification-card.sidebar .card-header {
+    justify-content: flex-start;
+  }
+
+  .notification-card.sidebar .card-footer {
+    justify-content: flex-start;
+    font-size: 0.9rem; /* Ajusta el tamaño de la fecha */
+    margin-top: 0.3rem;
+  }
+
+  .notification-card.sidebar #cardClass p {
+    font-size: 0.70rem;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .notification-card.sidebar {
+    padding: 0.8rem;
+    width: 100%;
+    max-width: 100%;
+  }
 }

@@ -8,7 +8,6 @@ export class AuthController {
         try {
 
             const { user, password } = req.body;
-            console.log('Login recibido:', user, password);
             const resultado = await this.usuarioService.login(user, password);
 
             res.status(200).json(resultado);
