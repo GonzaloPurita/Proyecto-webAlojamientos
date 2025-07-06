@@ -7,7 +7,7 @@ import PopularFilters from "../accomodationSearch/popularFilters/popularFilters.
 import { Slider } from "antd";
 
 function SideSearchBar({ AlojamientosConPrecios, isOpen, onClose }) {
-  const { setCurrentPage, filtradoPor, filtros } = useFiltrosContext();
+  const { filtradoPor, filtros } = useFiltrosContext();
 
   const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche;
   const precioMaximo = AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche;
@@ -16,37 +16,9 @@ function SideSearchBar({ AlojamientosConPrecios, isOpen, onClose }) {
     filtradoPor(nuevoFiltro);
   };
 
-  const [ordenPrecio, setOrdenPrecio] = useState(
-    filtros.ordenPorPrecio || null
-  );
-  const TYPE_SORT = {
-    ASC_SORT: 0,
-    DESC_SORT: 1,
-    NONE_SORT: null,
-  };
-
-  const togglePriceSort = () => {
-    let nuevoOrden;
-    if (ordenPrecio === TYPE_SORT.NONE_SORT) {
-      nuevoOrden = TYPE_SORT.DESC_SORT;
-    } else if (ordenPrecio === TYPE_SORT.DESC_SORT) {
-      nuevoOrden = TYPE_SORT.ASC_SORT;
-    } else {
-      nuevoOrden = TYPE_SORT.NONE_SORT;
-    }
-    setOrdenPrecio(nuevoOrden);
-    filtradoPor({ ordenPorPrecio: nuevoOrden });
-    setCurrentPage(1);
-  };
-
   const handleChangeSlider = (event) => {
     filtrar({ rangoPrecios: event });
   };
-
-  // Sincronizar el estado del ordenamiento con el contexto
-  useEffect(() => {
-    setOrdenPrecio(filtros.ordenPorPrecio || null);
-  }, [filtros.ordenPorPrecio]);
 
   const [dragging, setDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -123,7 +95,7 @@ function SideSearchBar({ AlojamientosConPrecios, isOpen, onClose }) {
             />
           </div>
         </div>
-        <hr cla sName="division-filter-line" />
+        <hr className="division-filter-line" />
         <div>
           <h4>Filtros Populares</h4>
           <PopularFilters filtrar={filtrar} />
