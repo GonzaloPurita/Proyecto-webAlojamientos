@@ -1,20 +1,34 @@
 import "./Footer.css"
-import { Link } from 'react-router-dom';
 
 function Footer() {
     return (
-        <>
-            <div id="footer" className="footer-container">
-                <div>
-                    <ul className="footer-list">
-                        <li className="footer-list-element"><Link to="/">Tu cuenta</Link></li>
-                        <li className="footer-list-element"><Link to="/">Gestiona tus reservas online</Link></li>
-                        <li className="footer-list-element"><Link to="/">Atencion al cliente</Link></li>
-                        <li className="footer-list-element"><Link to="/">Conviertete en afiliado</Link></li>
-                    </ul> 
+        <footer className="footer-container">
+            <div className="footer-content">
+                <div className="footer-brand">
+                    <img src="/LOGO.svg" alt="Birbnb" className="footer-logo" />
+                    <p className="footer-frase">Comodidad asegurada</p>
+                </div>
+                
+                <div className="footer-info">
+                    <div className="footer-section">
+                        <h4>Soporte</h4>
+                        <p>Centro de ayuda</p>
+                        <p>Atención al cliente</p>
+                    </div>
+                    
+                    <div className="footer-section">
+                        <h4>Anfitrión</h4>
+                        <p>Beneficios ilimitados</p>
+                        <p>Recursos para anfitriones</p>
+                    </div>
                 </div>
             </div>
-        </>
+            
+            <div className="footer-bottom">
+                <p>&copy; 2025 Birbnb. Todos los derechos reservados.</p>
+            </div>
+        </footer>
     )
 }
+
 export default Footer
