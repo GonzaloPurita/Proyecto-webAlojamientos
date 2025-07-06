@@ -38,6 +38,22 @@ export class UsuarioService {
         return this.toDTO(usuarioGuardado);
     }
 
+    async changeType(tipoDeUsuario) {
+        const { nombre, email, tipo, password } = usuarioData;
+
+        const existente = await this.usuarioRepository.findByEmail(email);
+        if (existente) {
+            throw new Error("Ya existe un usuario con ese email");
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const usuarioNuevo = new Usuario(nombre, email, tipo);
+        usuarioNuevo.password = hashedPassword;
+
+        const usuarioGuardado = await this.usuarioRepository.save(usuarioNuevo);
+        return this.toDTO(usuarioGuardado);
+    }
+
     async login(email, passwordPlano) {
         console.log("INGRESO A SERVICE")
         const usuario = await this.usuarioRepository.findByEmail(email)
@@ -67,6 +83,25 @@ export class UsuarioService {
             usuario: this.toDTO(usuario)
         }
     }
+
+    
+    async updateUserType(email, newType) {
+
+        const validTypes = ['huesped', 'anfitrion'];
+        if (!validTypes.includes(newType)) {
+            throw new Error(`Tipo de usuario inválido: ${newType}. Debe ser 'huesped' o 'anfitrion'`);
+        }
+
+        const existingUser = await this.usuarioRepository.findByEmail(email);
+        if (!existingUser) {
+            throw new Error(`Usuario con email ${email} no encontrado`);
+        }
+
+        const updatedUser = await this.usuarioRepository.updateUserType(existingUser._id, newType);
+        
+        return this.toDTO(updatedUser);
+    }
+
 
     toDTO(usuario) {
         return {

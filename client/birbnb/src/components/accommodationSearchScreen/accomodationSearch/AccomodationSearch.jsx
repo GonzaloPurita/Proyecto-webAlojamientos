@@ -2,7 +2,7 @@ import "./AccomodationSearch.css";
 import { Slider, Input } from "antd";
 import PopularFilters from "./popularFilters/popularFilters.jsx";
 import { Pagination } from "antd";
-import { useState } from "react"
+import { useState, useEffect} from "react"
 import AccommodationCarouselHorizontal from "../../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { Spinner } from "react-bootstrap";
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
@@ -22,6 +22,21 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     isLoading,
     filtradoPor,
   } = useFiltrosContext();
+
+  const [cambioResolucion, setcambioResolucion] = useState(false);
+    useEffect(() => {
+        const handleResize = () => {
+        const changeResolution = window.innerWidth <= 1100;
+        if (changeResolution !== cambioResolucion) {
+            setcambioResolucion(changeResolution);
+        }
+        };
+
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, [cambioResolucion]); 
+
 
   const precioMinimo = AlojamientosConPrecios.alojamientoConMenorPrecio.precioPorNoche;
   const precioMaximo = AlojamientosConPrecios.alojamientoConMayorPrecio.precioPorNoche;
@@ -74,6 +89,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     filtrar({ rangoPrecios: event });
   };
   
+  if(!cambioResolucion)
   return (
     <div className="accomodation-search-container">
       <aside className="filters-container">
@@ -141,7 +157,37 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
       </div>
     </div>
     
-  );
+  ); else 
+  return (
+    <div className="accomodation-search-container">
+      <div className="sort-button" onClick={togglePriceSort}>
+        <span className="icon">⬍</span>
+        <span className="text">Ordenar por: Precio</span>
+        <span className="dropdown-icon">
+          {ordenPrecio === TYPE_SORT.NONE_SORT && "⬌"}
+          {ordenPrecio === TYPE_SORT.ASC_SORT && "⬆"}
+          {ordenPrecio === TYPE_SORT.DESC_SORT && "⬇"}
+        </span>
+      </div>
+
+      <div className="accomodation-pagination-container">
+        {isLoading ? ( // cuando está cargando muestra un spinner
+          <div><Spinner /></div>
+        ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
+          <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
+        ) : ( // sino muestra los alojamientos encontrados
+          <AccommodationCarouselHorizontal alojamientos={alojamientos} />
+        )}
+
+        <PaginacionCarouselHorizontal
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+          total={totalDeAlojamientos}
+          limit={limit}
+        />
+      </div> 
+    </div>
+  )
 }
 
 export default AccomodationSearch;

@@ -5,7 +5,6 @@
     flex-direction: row;
     align-items: start;
     justify-content: center;
-
 }
 
 .accomodation-pagination-container {
@@ -82,17 +81,16 @@
 .sort-button {
   display: inline-flex;
   align-items: center;
-  padding: 1% 1%;
+  padding: 8px 16px;
   border: 1px solid var(--gris);
-  border-radius: 999px; 
-  font-family: sans-serif;
+  border-radius: 999px;
+  font-family: var(--letra);
   font-size: 14px;
   cursor: pointer;
   gap: 6px;
-  margin-left: 1%;
-  margin-top: 1%;
-  height: 4% !important;
-  width: 19% !important;
+  margin: 16px 0;
+  width: auto; 
+  height: auto;
 }
 
 .sort-button .icon,
@@ -120,12 +118,6 @@
   font-weight: bold;
 }
 
-.sort-button {
-  margin-top: 0px;
-  width: 25%;
-  height: 6%;
-}
-
 .search-results-quantity {
   margin: 10px 0;
   font-family: var(--letra);
@@ -146,3 +138,29 @@
   width: 90%
 }
 
+@media (max-width: 500px) {
+  .accomodation-search-container {
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+    max-width: 360px
+  }
+
+  .filters-container {
+    position: relative;
+    width: 100%;
+    max-height: none;
+    margin-bottom: 20px;
+  }
+
+  .accomodation-search-results-container {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .sort-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+}

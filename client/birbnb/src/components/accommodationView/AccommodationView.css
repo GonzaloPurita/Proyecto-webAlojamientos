@@ -120,7 +120,7 @@
 }
 
 @media (max-width: 500px) {
-    .accommodation-main {
+  .accommodation-main {
     flex-direction: column;
     align-items: center;
   }

@@ -30,7 +30,7 @@ function SideFilteredSearch() {
     const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
     const { isLoading, cargarFechas } = useMisReservasContext()
 
-    
+
     const handleSubmit = (e) => {
 
         e.preventDefault()
@@ -79,7 +79,7 @@ function SideFilteredSearch() {
                         />
                     </div>
 
-                    <div className="side-search-element">
+                    <div className="side-search-dateBox">
                         <FaCalendarDay className="fa-icons" />
                         <DatePicker.RangePicker
                             placeholder={["Desde", "Hasta"]}
@@ -93,7 +93,7 @@ function SideFilteredSearch() {
                         />
                     </div>
 
-                    <div className="side-search-element">
+                    <div className="side-search-guestBox">
                         <FaMale className="fa-icons" />
                         <InputNumber
                             min={1}

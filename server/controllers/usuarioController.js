@@ -30,6 +30,21 @@ export class UsuarioController {
             next(error)
         }
     }
+
+    updateUserType = async (req, res, next) => {
+        try {
+            const { tipo: nuevoTipo } = req.params;
+            const { email } = req.body; // en el body llega el mail nada mas
+            
+            const updatedUser = await this.usuarioService.updateUserType(email, nuevoTipo);
+            res.status(200).json({
+                message: `Tipo de usuario actualizado a ${nuevoTipo}`,
+                usuario: updatedUser
+            });
+        } catch(error) {
+            next(error);
+        }
+    }
     
     // findAll = async (req,res,next) => {
     //     try{

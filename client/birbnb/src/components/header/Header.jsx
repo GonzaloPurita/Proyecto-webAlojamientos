@@ -80,12 +80,17 @@ function Header() {
 
               {showMenu && (
                 <div className="dropdown-menu">
-                  <button onClick={handleLogout}>Cerrar sesión</button>
                   {user && user.tipo === "anfitrion" && (
                     <li className="dropdown-menu-element">
-                      <Link to="/publishAccommodations" onClick={() => setShowMenu(false)}>Publicar Alojamiento</Link>
+                      <Link to="/publishAccommodations" onClick={() => setShowMenu(false)}>Modo Huesped</Link>
                     </li>
                   )}
+                  {user && user.tipo === "huesped" && (
+                    <li className="dropdown-menu-element">
+                      <Link to="/publishAccommodations" onClick={() => setShowMenu(false)}>Modo Anfitrion</Link>
+                    </li>
+                  )}
+                  <button onClick={handleLogout}>Cerrar sesión</button>
                 </div>
               )}
             </li>

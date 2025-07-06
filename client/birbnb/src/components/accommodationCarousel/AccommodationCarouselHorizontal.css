@@ -1,7 +1,8 @@
 /* AccommodationCarouselHorizontal.css */
 .accommodations-carouselHorizontal {
-  padding-left: 2%;
-  padding-right: 2%;
+  padding-left: 0;
+  padding-right: 0;
+  width: 100%;
 }
 
 .accommodations-carouselHorizontal .ant-carousel .slick-slide {
@@ -20,8 +21,8 @@
 }
 
 .accommodation-item {
-  margin-bottom: 20px;
-  width: 100%;
+  margin: 0 auto 20px auto;
+  width: 95%;
 }
 
 .accomodationHorizontal-column-container {

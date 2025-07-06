@@ -22,5 +22,9 @@ export default function usuarioRoutes(getController) {
         getController(UsuarioController).create(req, res, next)
     })
 
+    router.put(USUARIO_PATH + "/gestionTipo/:tipo", (req, res, next) => {
+        getController(UsuarioController).updateUserType(req, res, next)
+    })
+
     return router
 }

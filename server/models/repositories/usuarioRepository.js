@@ -34,6 +34,17 @@ export class UsuarioRepository {
         );
     }
 
+    async updateUserType(userId, newType) {
+        return await this.model.findByIdAndUpdate(
+            userId,
+            { tipo: newType },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+    }
+
 }
 
 function mapToUsuario(dataObjects) {
