@@ -5,11 +5,6 @@ function Footer() {
     return (
         <>
             <div id="footer" className="footer-container">
-                {/* <div className="footer-button">
-                    <button>
-                        Registra tu alojamiento
-                    </button>
-                </div> */}
                 <div>
                     <ul className="footer-list">
                         <li className="footer-list-element"><Link to="/">Tu cuenta</Link></li>

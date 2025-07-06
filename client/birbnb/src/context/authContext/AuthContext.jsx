@@ -117,8 +117,24 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const changeUserType = async (newType) => {
+    try {
+      const result = await userService.changeUserType(user.email, newType);
+      
+      // actualizo el estado del usuario
+      setUser(prev => ({
+        ...prev,
+        tipo: newType
+      }));
+      
+      return result;
+    } catch (error) {
+      throw error;
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, token, login, logout, loading, changeUserType }}>
       {children}
     </AuthContext.Provider>
   );

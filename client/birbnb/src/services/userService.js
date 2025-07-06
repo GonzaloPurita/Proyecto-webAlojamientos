@@ -38,3 +38,23 @@ export async function register({ nombre, email, tipo, password }) {
 
   return await response.json();
 }
+
+export async function changeUserType(email, newType) {
+  const token = localStorage.getItem("token");
+  
+  const response = await fetch(`http://localhost:3000/usuarios/gestionTipo/${newType}`, {
+    method: "PUT",
+    headers: { 
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    },
+    body: JSON.stringify({ email }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json();
+    throw new Error(errorData.error || "Error al cambiar el tipo de usuario");
+  }
+
+  return await response.json();
+}

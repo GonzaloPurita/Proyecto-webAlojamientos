@@ -6,7 +6,7 @@ import { useNotificationContext } from "../../context/contextNotifications/Notif
 import MyNotificationsSubMenu from "../myNotifications/myNotificationsSubMenu/myNotificationsSubMenu.jsx";
 
 function Header() {
-  const { user, logout } = useAuthContext();
+  const { user, logout, changeUserType } = useAuthContext();
   const { hasUnread } = useNotificationContext();
   const [showMenu, setShowMenu] = useState(false);
   const [showNotiSidebar, setShowNotiSidebar] = useState(false);
@@ -36,9 +36,21 @@ function Header() {
     setShowMenu(false);
   };
 
+  const handleChangeType = async (newType) => {
+    try {
+      await changeUserType(newType); // del context AuthContext
+      setShowMenu(false);
+      
+      alert(`Cambiaste exitosamente a modo ${newType}`);
+    } catch (error) {
+      console.error("Error al cambiar tipo de usuario:", error);
+      alert("Error al cambiar el tipo de usuario: " + error.message);
+    }
+  };
+
   return (
     <div className="header-container">
-      <Link to="/" onClick={() => setShowMobileMenu(false)}>
+      <Link to="/" onClick={() => {setShowMobileMenu(false); setShowMenu(false);}}>
         <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
       </Link>
 
@@ -49,21 +61,21 @@ function Header() {
       <nav className={`header-nav ${showMobileMenu ? "open" : ""}`}>
         <ul className="header-list">
           {user && user.tipo === 'anfitrion' && (<li className="header-list-element">
-            <Link to="/publishAccommodations" onClick={() => setShowMobileMenu(false)}>Publicar Alojamientos</Link>
+            <Link to="/publishAccommodations" onClick={() => {setShowMobileMenu(false); setShowMenu(false);}}>Publicar Alojamientos</Link>
           </li>)}
           <li className="header-list-element">
-            <Link to="/help" onClick={() => setShowMobileMenu(false)}>Ayuda</Link>
+            <Link to="/help" onClick={() => {setShowMobileMenu(false); setShowMenu(false);}}>Ayuda</Link>
           </li>
           {user && user.tipo === 'anfitrion' && (<li className="header-list-element">
-            <Link to="/myAccommodations" onClick={() => setShowMobileMenu(false)}>Mis Alojamientos</Link>
+            <Link to="/myAccommodations" onClick={() => {setShowMobileMenu(false); setShowMenu(false);}}>Mis Alojamientos</Link>
           </li>)}
           {user && (<li className="header-list-element">
-            <Link to="/myReservations" onClick={() => setShowMobileMenu(false)}>Mis reservas</Link>
+            <Link to="/myReservations" onClick={() => {setShowMobileMenu(false); setShowMenu(false);}}>Mis reservas</Link>
           </li>)}
 
           {!user ? (
             <li className="header-list-element">
-              <Link to="/auth/login" onClick={() => setShowMobileMenu(false)}>Iniciar Sesión</Link>
+              <Link to="/auth/login" onClick={() => {setShowMobileMenu(false); setShowMenu(false);}}>Iniciar Sesión</Link>
             </li>
           ) : (
             <li className="header-list-element user-dropdown">
@@ -82,12 +94,12 @@ function Header() {
                 <div className="dropdown-menu">
                   {user && user.tipo === "anfitrion" && (
                     <li className="dropdown-menu-element">
-                      <Link to="/publishAccommodations" onClick={() => setShowMenu(false)}>Modo Huesped</Link>
+                      <button onClick={() => handleChangeType("huesped")}>Modo Huesped</button>
                     </li>
                   )}
                   {user && user.tipo === "huesped" && (
                     <li className="dropdown-menu-element">
-                      <Link to="/publishAccommodations" onClick={() => setShowMenu(false)}>Modo Anfitrion</Link>
+                      <button onClick={() => handleChangeType("anfitrion")}>Modo Anfitrion</button>
                     </li>
                   )}
                   <button onClick={handleLogout}>Cerrar sesión</button>
