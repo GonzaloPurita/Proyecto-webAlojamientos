@@ -160,7 +160,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
   ); else 
   return (
     <div className="accomodation-search-container">
-      <div className="sort-button" onClick={togglePriceSort}>
+      <div className={`sort-button ${cambioResolucion ? "sort-button-tablet" : ""}`} onClick={togglePriceSort}>
         <span className="icon">⬍</span>
         <span className="text">Ordenar por: Precio</span>
         <span className="dropdown-icon">

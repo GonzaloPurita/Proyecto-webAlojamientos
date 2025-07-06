@@ -1,7 +1,7 @@
 import React, { createContext, useState, useEffect } from "react";
 import { useContext } from "react";
 import { jwtDecode } from "jwt-decode";
-import * as userService from "../../services/userService";
+import * as userServices from "../../services/userService";
 import Swal from "sweetalert2";
 import { getByEmail } from "../../services/userServices";
 export const AuthContext = createContext();
@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
     setToken(null);
     setUser(null);
     localStorage.removeItem("token");
-    userService.logout(); 
+    userServices.logout(); 
   };
 
   const handleTokenExpiration = (token) => {
@@ -101,7 +101,7 @@ export function AuthProvider({ children }) {
 
   const login = async (userInput, password) => {
     try {
-      const result = await userService.login(userInput, password);
+      const result = await userServices.login(userInput, password);
       const { token } = result;
       localStorage.setItem("token", token);
       const decoded = jwtDecode(token);
@@ -119,7 +119,7 @@ export function AuthProvider({ children }) {
 
   const changeUserType = async (newType) => {
     try {
-      const result = await userService.changeUserType(user.email, newType);
+      const result = await userServices.changeUserType(user.email, newType);
       
       // actualizo el estado del usuario
       setUser(prev => ({

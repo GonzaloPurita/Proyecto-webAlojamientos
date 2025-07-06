@@ -7,6 +7,7 @@ import { confirmarReserva, cancelarReserva, rechazarReserva } from '../../servic
 import { useMisReservasContext } from '../../store/MisReservasContext.jsx'
 import EditarReservaModal from './EditarReservaModal.jsx'
 import { Modal, Input, Tag, Spin } from 'antd'
+import Swal from "sweetalert2";
 
 function ReservationCardHorizontal({ reserva }) {
   const {obtenerUsuario, setRecargarReservas} = useMisReservasContext()
@@ -47,9 +48,6 @@ function ReservationCardHorizontal({ reserva }) {
 
   const confirmarAccion = async () => {
     if (accionPendiente === 'cancelar') {
-      console.log("----------------- DEBUG CANCELACION ----------")
-      console.log(id,{motivo})
-      console.log("----------------------------------------------")
       await cancelarReserva(id, { motivo })
       setRecargarReservas(true)
     } else if (accionPendiente === 'rechazar') {
@@ -164,7 +162,15 @@ function ReservationCardHorizontal({ reserva }) {
             <>
               {estado === 'pendiente' && (
                 <button
-                  onClick={() => handleConfirmarReserva(reserva._id)}
+                  onClick={() => {
+                    handleConfirmarReserva(reserva._id)
+                    Swal.fire({
+                      icon: 'success',
+                      title: `¡Reserva confirmada!`,
+                      text: 'Se le comunicará al huesped la confirmación',
+                      confirmButtonColor: '#003580',
+                    });}
+                  }
                   className="reservation-cardHorizontal-button-confirm"
                 >
                   Confirmar
@@ -188,8 +194,18 @@ function ReservationCardHorizontal({ reserva }) {
       <Modal
         title="Ingresá el motivo"
         open={isModalOpen}
-        onOk={confirmarAccion}
-        onCancel={cerrarModal}
+        onOk={() => {
+          confirmarAccion();
+          Swal.fire({
+            icon: 'success',
+            title: `¡Reserva ${accionPendiente === 'cancelar' ? 'cancelada' : 'rechazada'} correctamente!`,
+            text: `Se comunicarán los cambios al ${accionPendiente === 'cancelar' ? 'anfitrión' : 'huesped'}`,
+            confirmButtonColor: '#003580',
+          });
+        }}
+        onCancel={() => {
+          cerrarModal();
+        }}
         okText={`${accionPendiente === 'cancelar' ? 'Cancelar reserva' : 'Rechazar reserva'}`}
         cancelText="Volver"
         okButtonProps={{
@@ -217,6 +233,12 @@ function ReservationCardHorizontal({ reserva }) {
         onCancel={() => setModalEditarAbierto(false)}
         reserva={reserva}
         onSubmit={(nuevaData) => {
+          Swal.fire({
+            icon: 'success',
+            title: `¡Reserva modificada correctamente!`,
+            text: 'Gracias por comunicar los cambios',
+            confirmButtonColor: '#003580',
+          });
           reserva.rangoFechas = nuevaData.rangoFechas
           reserva.cantHuespedes = nuevaData.cantHuespedes
           setModalEditarAbierto(false)

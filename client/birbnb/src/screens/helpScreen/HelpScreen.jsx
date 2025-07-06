@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
-import "./HelpScreen.css"; // Asegurate de importar los estilos
+import "./HelpScreen.css";
 
 export default function HelpScreen() {
   const [form, setForm] = useState({
@@ -27,7 +27,7 @@ export default function HelpScreen() {
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-    setErrors({ ...errors, [e.target.name]: "" }); // limpia error al escribir
+    setErrors({ ...errors, [e.target.name]: "" });
   };
 
   const handleSubmit = async (e) => {
@@ -37,14 +37,22 @@ export default function HelpScreen() {
       setErrors(newErrors);
       return;
     }
-
-    // Simulación de envío (sustituí por EmailJS o API real)
-    try {
-      Swal.fire("¡Mensaje enviado!", "Gracias por contactarte", "success");
-      setForm({ nombre: "", email: "", asunto: "", mensaje: "" });
-    } catch (err) {
-      Swal.fire("Error", "No se pudo enviar el mensaje", "error");
-    }
+  try {
+    Swal.fire({
+      icon: 'success',
+      title: '¡Mensaje enviado!',
+      text: 'Gracias por contactarte',
+      confirmButtonColor: '#003580',
+    });
+    setForm({ nombre: "", email: "", asunto: "", mensaje: "" });
+  } catch (err) {
+    Swal.fire({
+      icon: 'error',
+      title: '¡No se pudo enviar el mensaje!',
+      text: 'Por favor, inténtalo nuevamente',
+      confirmButtonColor: '#003580',
+    });
+  }
   };
 
   return (

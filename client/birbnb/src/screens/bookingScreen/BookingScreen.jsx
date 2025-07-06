@@ -2,7 +2,7 @@ import AccommodationCard from "../../components/accommodationCard/AccommodationC
 import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css";
 import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState, createContext } from "react";
 import { getAccommodationById } from "../../services/accommodationServices.js";
 import { jwtDecode } from "jwt-decode";
@@ -15,6 +15,7 @@ import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
 import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
 import { DatePicker } from 'antd'
 import dayjs from 'dayjs';
+import Swal from 'sweetalert2';
 import { FaCalendarDay, FaMale } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
 import AccommodationCardHorizontal from "../../components/accommodationCard/AccommodationCardHorizontal.jsx";
@@ -29,7 +30,7 @@ function BookingScreen() {
   const [usuario, setUsuario] = useState(null);
   const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : []);
   const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
-
+  const navigate = useNavigate()
   const [cambioResolucion, setcambioResolucion] = useState(false);
   useEffect(() => {
     const handleResize = () => {
@@ -42,22 +43,51 @@ function BookingScreen() {
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [cambioResolucion]); 
+  }, [cambioResolucion]);
 
   const handleReservaSubmit = (huespedes) => {
-    getByEmail(usuario.email).then((huesped) => {
-      const reserva = {
-        huespedId: huesped.id,
-        alojamientoId: alojamiento.id,
-        rangoFechas: {
-          fechaInicio: fechas[0].toDate(),
-          fechaFin: fechas[1].toDate(),
-        },
-        cantHuespedes: huespedes,
-      };
-      postReserva(reserva); // Crea en la BD
-      setRecargarReservas(true)
-    });
+    if(usuario.tipo !== 'huesped'){
+      Swal.fire({
+        icon: 'error',
+        title: `¡Solo los huespedes pueden hacer reservas!`,
+        text: 'Por favor, cambie a su perfil a modo huesped para realizar reservas',
+        confirmButtonColor: '#003580',
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          navigate(`/`);
+        }
+      });
+    }
+    else{
+      Swal.fire({
+        icon: 'success',
+        title: `¡Reserva realizada con éxito!`,
+        text: 'Encontrará la reserva en Mis Reservas',
+        showCancelButton: true,
+        confirmButtonColor: '#003580',
+        confirmButtonText: 'Ir a Mis Reservas',
+        cancelButtonText: 'Cerrar',
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          navigate(`/myReservations`);
+        }
+        else
+          navigate(`/`);
+      });
+      getByEmail(usuario.email).then((huesped) => {
+        const reserva = {
+          huespedId: huesped.id,
+          alojamientoId: alojamiento.id,
+          rangoFechas: {
+            fechaInicio: fechas[0].toDate(),
+            fechaFin: fechas[1].toDate(),
+          },
+          cantHuespedes: huespedes,
+        }; 
+        postReserva(reserva); // Crea en la BD
+        setRecargarReservas(true)
+      });
+    }
   };
 
   const handleInputFechas = (fechas) => {

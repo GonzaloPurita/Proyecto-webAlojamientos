@@ -25,10 +25,10 @@ const handleLogin = async (e) => {
     try {
       await login(userInput, password); 
       Swal.fire({
-      icon: 'success',
-      title: '¡Bienvenido!',
-      text: 'Sesión iniciada correctamente',
-      confirmButtonColor: '#3085d6',
+        icon: 'success',
+        title: '¡Bienvenido!',
+        text: 'Sesión iniciada correctamente',
+        confirmButtonColor: '#003580',
       });
       navigate(from, { replace: true });
 

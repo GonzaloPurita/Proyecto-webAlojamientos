@@ -5,11 +5,25 @@ import { useAuthContext } from '../../context/authContext/AuthContext.jsx';
 
 function PublishAccommodations() {
   const [nombre, setNombre] = useState('');
+  const [descripcion, setDescripcion] = useState('');
   const [direccion, setDireccion] = useState('');
   const [precioPorNoche, setPrecioPorNoche] = useState('');
+  const [moneda, setMoneda] = useState("USD");
+  const [cantHuespedes, setCantHuespedes] = useState(''); 
+  const [caracteristicas, setCaracteristicas] = useState([]); 
   
   const { cargarAlojamientos } = useMisAlojamientosContext();
   const { user } = useAuthContext();
+
+  const opcionesCaracteristicas = ['Wifi', 'Piscina', 'Mascotas Permitidas', 'Estacionamiento'];
+
+  const handleCaracteristicaChange = (caracteristica) => {
+    setCaracteristicas(prev => 
+      prev.includes(caracteristica) 
+        ? prev.filter(c => c !== caracteristica)
+        : [...prev, caracteristica]
+    );
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -17,9 +31,13 @@ function PublishAccommodations() {
     if (nombre && direccion && precioPorNoche) {
       const nuevoAlojamiento = {
         nombre,
+        descripcion,
         direccion,
         anfitrion: user.id, // no me acuerdo si estaba embebido
-        precioPorNoche: parseFloat(precioPorNoche) // de String a numero
+        precioPorNoche: parseFloat(precioPorNoche), // de String a float
+        moneda,
+        cantHuespedes: parseInt(cantHuespedes), // de String a int
+        caracteristicas,
       };
       
       cargarAlojamientos(nuevoAlojamiento);
@@ -28,6 +46,8 @@ function PublishAccommodations() {
       setNombre('');
       setDireccion('');
       setPrecioPorNoche('');
+      setCantHuespedes('');
+      setCaracteristicas([]);
       
       alert('¡Alojamiento publicado!');
     }
@@ -50,6 +70,17 @@ function PublishAccommodations() {
         </div>
 
         <div>
+          <label>Descripcion del Alojamiento:</label>
+          <input
+            type="text"
+            value={descripcion}
+            onChange={(e) => setDescripcion(e.target.value)}
+            placeholder="Lugar ideal para..."
+            required
+          />
+        </div>
+
+        <div>
           <label>Dirección:</label>
           <input
             type="text"
@@ -60,16 +91,55 @@ function PublishAccommodations() {
           />
         </div>
 
+        <div className="precio-container">
+          <div className="precio-field">
+            <label>Precio por Noche:</label>
+            <input
+              type="number"
+              value={precioPorNoche}
+              onChange={(e) => setPrecioPorNoche(e.target.value)}
+              placeholder="$50"
+              min="10"
+              required
+            />
+          </div>
+
+          <div className="moneda-field">
+            <label>Moneda:</label>
+            <select value={moneda} onChange={(e) => setMoneda(e.target.value)}>
+              <option value="USD">Dólar (USD)</option>
+              <option value="ARS">Peso Argentino (ARS)</option>
+              <option value="BRL">Real Brasileño (BRL)</option>
+            </select>
+          </div>
+        </div>
+
         <div>
-          <label>Precio por Noche:</label>
-          <input
-            type="number"
-            value={precioPorNoche}
-            onChange={(e) => setPrecioPorNoche(e.target.value)}
-            placeholder="$50"
-            min="1"
-            required
-          />
+            <label>Cantidad Máxima de Huespedes:</label>
+            <input
+              type="number"
+              value={cantHuespedes}
+              onChange={(e) => setCantHuespedes(e.target.value)}
+              placeholder="4"
+              min="1"
+              required
+            />
+        </div>
+
+        <div>
+          <label>Características del Alojamiento:</label>
+          <div className="caracteristicas-container">
+            {opcionesCaracteristicas.map(caracteristica => (
+              <label key={caracteristica} className="caracteristica-checkbox">
+                <input
+                  type="checkbox"
+                  checked={caracteristicas.includes(caracteristica)}
+                  onChange={() => handleCaracteristicaChange(caracteristica)}
+                />
+                <span>{caracteristica}</span>
+              </label>
+            ))}
+          </div>
         </div>
 
         <button type="submit">Publicar</button>

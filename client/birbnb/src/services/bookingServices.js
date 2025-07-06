@@ -2,7 +2,7 @@ import axios from 'axios';
 
 export const getUserReservations = async (idHuesped) => {
     console.log("Me estan llamando")
-    const ruta = `http://localhost:3000/reservas?huespedId=` + idHuesped
+    const ruta = `http://localhost:3000/reservas?limit=50&huespedId=` + idHuesped
     console.log(ruta)
     try {
         const response = await axios.get(ruta)
@@ -58,12 +58,10 @@ export const confirmarReserva = async (reservaId) => {
 };
 
 export const cancelarReserva = async (reservaId, motivo) => {
-    console.log("------DEBUG CANCELAR----")
-    console.log(reservaId, { motivo })
-    console.log("------------------------")
     const ruta = `http://localhost:3000/gestion/cancelacion/` + reservaId;
     try {
-        const response = await axios.patch(ruta, {motivo});
+        console.log("Cancelando con motivo", motivo)
+        const response = await axios.patch(ruta, motivo);
         return response.data;
     } catch (error) {
         console.error('Error al cancelar la reserva', error);
@@ -74,7 +72,7 @@ export const cancelarReserva = async (reservaId, motivo) => {
 export const rechazarReserva = async (reservaId, motivo) => {
     const ruta = `http://localhost:3000/gestion/rechazo/` + reservaId;
     try {
-        const response = await axios.patch(ruta, {motivo});
+        const response = await axios.patch(ruta, motivo);
         return response.data;
     } catch (error) {
         console.error('Error al rechazar la reserva', error);

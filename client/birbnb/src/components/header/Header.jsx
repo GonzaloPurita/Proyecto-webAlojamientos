@@ -1,9 +1,10 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
-import { useState, useContext, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useAuthContext } from "../../context/authContext/AuthContext.jsx";
 import { useNotificationContext } from "../../context/contextNotifications/NotificationContext.jsx";
 import MyNotificationsSubMenu from "../myNotifications/myNotificationsSubMenu/myNotificationsSubMenu.jsx";
+import Swal from "sweetalert2";
 
 function Header() {
   const { user, logout, changeUserType } = useAuthContext();
@@ -38,15 +39,27 @@ function Header() {
 
   const handleChangeType = async (newType) => {
     try {
-      await changeUserType(newType); // del context AuthContext
-      setShowMenu(false);
-      
-      alert(`Cambiaste exitosamente a modo ${newType}`);
-    } catch (error) {
-      console.error("Error al cambiar tipo de usuario:", error);
-      alert("Error al cambiar el tipo de usuario: " + error.message);
+      Swal.fire({
+        icon: 'success',
+        title: `Cambiaste exitosamente a modo ${newType}`,
+        text: '¡Tus operaciones se han actualizo!',
+        confirmButtonColor: '#003580',
+      }).then(async (result) => {
+        if (result.isConfirmed) {
+          await changeUserType(newType); // del context AuthContext
+          setShowMenu(false);
+        }
+      });
+    
+    } catch (err) {
+      Swal.fire({
+        icon: 'error',
+        title: '¡Error al cambiar tipo de usuario!',
+        text: 'Por favor, inténtalo nuevamente',
+        confirmButtonColor: '#003580',
+      });
     }
-  };
+  }
 
   return (
     <div className="header-container">

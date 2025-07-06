@@ -6,12 +6,16 @@ import { FaCalendarDay } from "react-icons/fa"
 import { DatePicker } from 'antd'
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import dayjs from 'dayjs';
+import { useAuthContext } from "../../../context/authContext/AuthContext.jsx";
+import Swal from 'sweetalert2';
+
 
 function AccommodationBookingBoton({ alojamiento }) {
     const navigate = useNavigate();
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const { filtros, filtradoPor } = useFiltrosContext();
     const [fechas, setFechas] = useState(filtros.fechas ? filtros.fechas.map(f => dayjs(f)) : [])
+    const {user, changeUserType} = useAuthContext()
 
     useEffect(() => {
         // Verificar si el usuario está autenticado
@@ -34,14 +38,23 @@ function AccommodationBookingBoton({ alojamiento }) {
         }
     }, []);
 
-    const handleReservar = () => {
-        // El login se lo piden en booking, no hace falta
-        
-        // if (!isAuthenticated) {
-        //     alert("Debes iniciar sesión para hacer una reserva");
-        //     navigate("/auth/login");
-        //     return; // Para no ir a booking
-        // }
+    const handleReservar = async () => {
+    if(user.tipo !== 'huesped'){
+        Swal.fire({
+            icon: 'error',
+            title: `¡Solo los huespedes pueden hacer reservas!`,
+            text: 'Por favor, cambie a su perfil a modo huesped para realizar reservas',
+            confirmButtonColor: '#003580',
+            showCancelButton: true,
+            confirmButtonText: 'Cambiar a huésped',
+            cancelButtonText: 'Cerrar',
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                await changeUserType('huesped')
+            }
+        });
+    }
+    else
         navigate(`/booking/${alojamiento.id}`, { state: { alojamiento } });
     };
 

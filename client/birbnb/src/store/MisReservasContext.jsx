@@ -30,7 +30,7 @@ export const MisReservasProvider = ({ children }) => {
 
           if (data && Array.isArray(data.data) && user.tipo === "huesped") {
             setReservas(data.data);
-          }
+          } 
           else if (data && Array.isArray(data) && user.tipo === "anfitrion") {
             setReservas(data);
           } else {
