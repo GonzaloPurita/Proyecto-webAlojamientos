@@ -1,13 +1,20 @@
 import './ReservaData.css';
-import { useContext, useState } from 'react';
-import { BookingScreenContext } from '../../screens/bookingScreen/BookingScreen';
+import { useState, useEffect } from 'react';
+import { useAuthContext } from '../../context/authContext/AuthContext';
 
-function ReservaData() {
+function ReservaData({ handleReservaSubmit, alojamiento, cambiandoTipo }) {
   const [huespedes, setHuespedes] = useState(1);
   const [tocado, setTocado] = useState(false);
   const [submited, setSubmited] = useState(false);
-  const { handleReservaSubmit, alojamiento } = useContext(BookingScreenContext);
+  const { user } = useAuthContext();
   const [avisoHuespedMaximo, setAvisoHuespedMaximo] = useState(false);
+
+  // Resetear el estado submited cuando el usuario cambie de tipo
+  useEffect(() => {
+    if (user && user.tipo === 'huesped' && submited) {
+      setSubmited(false);
+    }
+  }, [user, submited]);
 
   const handleIncrement = () => {
     if (huespedes < (alojamiento.cantHuespedes || 10)) setHuespedes(huespedes + 1);
@@ -83,8 +90,12 @@ function ReservaData() {
         </div>
       </div>
       {!submited && (
-        <button type="submit" className="boton-reservar">
-          Reservar
+        <button 
+          type="submit" 
+          className="boton-reservar"
+          disabled={cambiandoTipo}
+        >
+          {cambiandoTipo ? 'Cambiando tipo de usuario...' : 'Reservar'}
         </button>
       )}
     </form>

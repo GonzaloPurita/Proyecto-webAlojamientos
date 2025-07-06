@@ -1,9 +1,9 @@
 import './PasosReserva.css';
-import { useContext } from 'react';
-import { BookingScreenContext } from '../../screens/bookingScreen/BookingScreen';
+import { useAuthContext } from '../../context/authContext/AuthContext';
 
 function PasosReserva() {
-  const {datosUsuarioConfirmados} = useContext(BookingScreenContext)
+  const { user } = useAuthContext();
+  const datosUsuarioConfirmados = user !== null; // me fijo si hay un usuario logueado
   return (
     <div className="pasos-reserva">
       <div className="paso completado">

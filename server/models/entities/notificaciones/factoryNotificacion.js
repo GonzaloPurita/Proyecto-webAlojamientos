@@ -1,4 +1,4 @@
-import { ConflictError } from "../../excepciones/conflictError.js";
+import { ConflictError } from "../../Excepciones/conflictError.js";
 import { EstadoReserva } from "../enums/estadoReserva.js"
 import { Notificacion } from "./notificacion.js"
 
@@ -13,6 +13,14 @@ class FactoryNotificacion {
         let receptor = this.calcularReceptor(reserva)
         let mensaje = this.crearMensajeCambioEstado(reserva, motivo)
         const notificacion = new Notificacion(mensaje, receptor)
+        notificacion.fechaAlta = new Date()
+        return notificacion
+    }
+
+    crearNotificacionParaHuesped(reserva){
+        let receptor = reserva.huespedReservador
+        let mensaje = "¡Tu reserva fue realizada con exito, el anfitrion ya ha sido notificado!"
+        const notificacion = new Notificacion(mensaje,receptor)
         notificacion.fechaAlta = new Date()
         return notificacion
     }

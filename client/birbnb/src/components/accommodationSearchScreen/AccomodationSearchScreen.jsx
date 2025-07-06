@@ -19,7 +19,7 @@ function AccomodationSearchScreen() {
   useEffect(() => {
     const handleResize = () => {
       const changeResolution = window.innerWidth <= 1100;
-      if (changeResolution !== cambioResolucion) {
+      if (changeResolution !== cambioResolucion) { 
         setcambioResolucion(changeResolution);
       }
     };
@@ -87,7 +87,7 @@ function AccomodationSearchScreen() {
                 <FaSlidersH /> Filtros
               </button>
 
-              <SideSearchBar isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
+              <SideSearchBar AlojamientosConPrecios={AlojamientosConPrecios} isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
               <div className="filtered-search-component"> </div>
               <hr className="division-line" />
               <div className="contenedor-accomodation-search">
