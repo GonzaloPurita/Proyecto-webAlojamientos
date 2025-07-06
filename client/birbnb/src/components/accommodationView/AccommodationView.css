@@ -117,5 +117,65 @@
     font-size: 80%;
     margin-left: 10%;
   }
+}
+
+@media (max-width: 500px) {
+    .accommodation-main {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .accommodation-left, .accommodation-right {
+    width: 100%;
+    margin: 0;
+    padding: 0 10px;
+  }
+
+  .accommodation-center-block {
+    margin-left: 0;
+    padding: 0 10px;
+  }
+
+  .accommodation-name {
+    font-size: 20px !important;
+    text-align: center;
+  }
+
+  .accommodation-view-location h5 {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .btn-reservar {
+    width: 100% !important;
+    font-size: 16px;
+    margin: 16px 0;
+  }
+
+  .charasteristics-box {
+    padding: 10px;
+  }
+
+  .accommodation-description h3 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .accommodation-description p {
+    font-size: 14px;
+    text-align: justify;
+  }
+
+  .myAccommodation-carousel {
+    padding: 10px 0;
+  }
+
+  .division-line {
+    width: 90%;
+  }
+
+  .carousel .accommodations-carouselHorizontal {
+    width: 95% !important
+  }
 
 }

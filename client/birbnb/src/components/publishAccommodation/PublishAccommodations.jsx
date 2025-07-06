@@ -1,6 +1,7 @@
 import './PublishAccommodations.css';
 import { useState } from 'react';
 import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.jsx';
+import { useAuthContext } from '../../context/authContext/AuthContext.jsx';
 
 function PublishAccommodations() {
   const [nombre, setNombre] = useState('');
@@ -8,6 +9,7 @@ function PublishAccommodations() {
   const [precioPorNoche, setPrecioPorNoche] = useState('');
   
   const { cargarAlojamientos } = useMisAlojamientosContext();
+  const { user } = useAuthContext();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -16,7 +18,8 @@ function PublishAccommodations() {
       const nuevoAlojamiento = {
         nombre,
         direccion,
-        precioPorNoche: parseFloat(precioPorNoche)
+        anfitrion: user.id, // no me acuerdo si estaba embebido
+        precioPorNoche: parseFloat(precioPorNoche) // de String a numero
       };
       
       cargarAlojamientos(nuevoAlojamiento);
