@@ -1,6 +1,11 @@
 import axios from 'axios'
 //import dotenv from "dotenv"
 //dotenv.config()
+import dayjs from 'dayjs'
+import isBetween from 'dayjs/plugin/isBetween.js'
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore.js'
+dayjs.extend(isBetween)
+dayjs.extend(isSameOrBefore)
 
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
@@ -131,6 +136,27 @@ function createQueryParams(filtros) {
     }
     if (queryParams === "?") return ""
     return queryParams
+}
+
+export function obtenerFechasOcupadas(alojamiento) {
+  if (!alojamiento || !Array.isArray(alojamiento.reservas)) return []
+
+  const fechasOcupadas = new Set()
+
+  alojamiento.reservas.forEach(reserva => {
+    const inicio = dayjs(reserva.rangoFechas.fechaInicio).startOf('day')
+    const fin = dayjs(reserva.rangoFechas.fechaFin).startOf('day')
+
+    for (
+      let fecha = inicio.clone();
+      fecha.isSameOrBefore(fin);
+      fecha = fecha.add(1, 'day')
+    ) {
+      fechasOcupadas.add(fecha.format('YYYY-MM-DD')) // Se usa string para evitar duplicados en diferentes instancias
+    }
+  })
+
+  return Array.from(fechasOcupadas).map(fecha => dayjs(fecha))
 }
 
 let alojamiento = {

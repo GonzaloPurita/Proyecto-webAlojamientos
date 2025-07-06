@@ -23,33 +23,16 @@ const armadoDeUbicacion = (filtros) => {
     ? filtros.ubicacion.ciudad
     : filtros.ubicacion.pais
     ? filtros.ubicacion.pais
-    : "";
-};
+    : "";};
 
 function SideFilteredSearch() {
   const { filtros, filtradoPor } = useFiltrosContext();
-  const navigate = useNavigate();
   const [ubicacion, setUbicacion] = useState(armadoDeUbicacion(filtros));
   // la idea es rearmar el string de la ubicacion para que aparezca en la barra de busqueda
   const [fechas, setFechas] = useState(
     filtros.fechas ? filtros.fechas.map((f) => dayjs(f)) : []
   );
   const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
-  const { isLoading, cargarFechas } = useMisReservasContext();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    filtradoPor({
-      ubicacion: ubicacion ? ubicacion : null,
-      fechas: fechas ? fechas.map((f) => f.toISOString()) : null,
-      cantHuespedes: cantHuespedes,
-    });
-
-    // cargarFechas(fechas[0].$d,fechas[1].$d)
-
-    navigate("/accommodationSearch");
-  };
 
   const handleUbicacionOnChange = (res) => {
     const lugar = res;
@@ -69,8 +52,43 @@ function SideFilteredSearch() {
     };
     if (lugar) {
       setUbicacion(nuevaUbi);
+      // Aplicar filtro inmediatamente
+      filtradoPor({ ubicacion: nuevaUbi });
     }
   };
+
+  const handleFechasChange = (values) => {
+    setFechas(values);
+    // Aplicar filtro inmediatamente
+    filtradoPor({ 
+      fechas: values ? values.map(f => f.toISOString()) : null 
+    });
+  };
+
+  const handleHuespedesChange = (value) => {
+    setHuespedes(value);
+    // Aplicar filtro inmediatamente
+    filtradoPor({ cantHuespedes: value });
+  };
+
+  // Sincronizar estados locales con el contexto
+  useEffect(() => {
+    if (filtros.fechas) {
+      const fechasFromContext = filtros.fechas.map((f) => dayjs(f));
+      setFechas(fechasFromContext);
+    } else {
+      setFechas([]);
+    }
+  }, [filtros.fechas]);
+
+  useEffect(() => {
+    setHuespedes(filtros.cantHuespedes || null);
+  }, [filtros.cantHuespedes]);
+
+  useEffect(() => {
+    const ubicacionString = armadoDeUbicacion(filtros);
+    setUbicacion(ubicacionString);
+  }, [filtros]);
 
   return (
     <>
@@ -81,7 +99,7 @@ function SideFilteredSearch() {
               theme={{ variables: { borderRadius: "8px", minWidth: "20px" } }}
               placeholder="Ubicación"
               accessToken="pk.eyJ1Ijoib3NvZWYiLCJhIjoiY21icGZuOTY4MDRibzJrcTQ0dzZjY2FrZyJ9.EP9fmcdY71yIew2yVbw3Jw"
-              value={armadoDeUbicacion(filtros)}
+              value={ubicacion}
               onRetrieve={(res) => {
                 handleUbicacionOnChange(res);
               }}
@@ -94,7 +112,7 @@ function SideFilteredSearch() {
               placeholder={["Desde", "Hasta"]}
               suffixIcon={null}
               value={fechas}
-              onChange={(values) => setFechas(values)}
+              onChange={handleFechasChange}
             />
           </div>
 
@@ -104,12 +122,10 @@ function SideFilteredSearch() {
               min={1}
               placeholder="Huéspedes"
               value={cantHuespedes}
-              onChange={(value) => setHuespedes(value)}
+              onChange={handleHuespedesChange}
             />
           </div>
-          <button className="side-search-button" type="submit">
-            Buscar
-          </button>
+
         </div>
       }
     </>

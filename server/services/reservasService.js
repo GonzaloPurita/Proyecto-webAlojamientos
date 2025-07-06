@@ -90,10 +90,7 @@ export class ReservaService {
     // Aviso al anfitrion
     this.notificacionService.create(nuevaReserva, null)
 
-    //Aviso al huesped de reserva en espera
-    this.notificacionService.create(nuevaReserva,null)
-
-    return toDTO(reservaGuardada)
+     return toDTO(reservaGuardada)
   }
 
   async delete(id) {
