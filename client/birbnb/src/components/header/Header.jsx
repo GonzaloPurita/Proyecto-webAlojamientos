@@ -41,7 +41,6 @@ function Header() {
       <Link to="/" onClick={() => setShowMobileMenu(false)}>
         <img className="logo" src="/LOGO.svg" alt="Logo de birbnb" />
       </Link>
-      
 
       <div className="hamburger" onClick={() => setShowMobileMenu(prev => !prev)}>
         &#9776;

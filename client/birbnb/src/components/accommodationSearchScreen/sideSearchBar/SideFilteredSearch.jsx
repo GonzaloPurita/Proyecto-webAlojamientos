@@ -30,10 +30,7 @@ function SideFilteredSearch() {
     const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
     const { isLoading, cargarFechas } = useMisReservasContext()
 
-
-
-
-
+    
     const handleSubmit = (e) => {
 
         e.preventDefault()
