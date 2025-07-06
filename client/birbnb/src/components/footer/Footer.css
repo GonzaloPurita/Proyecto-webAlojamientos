@@ -56,6 +56,7 @@
 
 .footer-section p {
   font-size: 14px;
+  color: slategrey;
   line-height: 1.4;
   margin: 4px 0;
   opacity: 0.8;
@@ -70,6 +71,10 @@
   opacity: 0.7;
 }
 
+.footer-bottom p{
+  color: slategrey
+}
+
 @media (max-width: 1100px) {
   .footer-container {
     padding: 10px 20px;
@@ -79,34 +84,33 @@
     flex-direction: row;
     justify-content: space-evenly;
     align-items: center;
-    gap: 20px;
     flex-wrap: nowrap;
+    margin-left: 3%;
   }
 
   .footer-brand,
   .footer-info {
     flex: 1 1 0;
-    max-width: 52%;
+    max-width: 45%;
   }
 
   .footer-brand {
-    max-width: 25%;
+    max-width: 3%;
     margin-right: 0;
   }
 
   .footer-info {
     justify-content: space-around;
+    gap: 30%;
   }
-
 }
-
 
 @media (max-width: 500px) {
   .footer-content {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 30px;
+    gap: 10px
   }
 
   .footer-info {

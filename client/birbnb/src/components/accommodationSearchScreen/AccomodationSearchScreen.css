@@ -27,7 +27,7 @@
     left: 20px;
     z-index: 999;
     padding: 0.5rem 1rem;
-    background-color: #007bff;
+    background-color: var(--azul-oscuro);
     color: white;
     border: none;
     border-radius: 4px;

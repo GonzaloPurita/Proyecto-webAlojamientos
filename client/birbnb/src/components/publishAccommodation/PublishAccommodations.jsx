@@ -130,14 +130,14 @@ function PublishAccommodations() {
           <label>Características del Alojamiento:</label>
           <div className="caracteristicas-container">
             {opcionesCaracteristicas.map(caracteristica => (
-              <label key={caracteristica} className="caracteristica-checkbox">
+              <div key={caracteristica} className="caracteristica-checkbox">
                 <input
                   type="checkbox"
                   checked={caracteristicas.includes(caracteristica)}
                   onChange={() => handleCaracteristicaChange(caracteristica)}
                 />
                 <span>{caracteristica}</span>
-              </label>
+              </div>
             ))}
           </div>
         </div>
