@@ -128,15 +128,25 @@
 @media (max-width: 1100px){
 
   .accommodation-cardHorizontal {
-    width: 100%;
+    width: 98%;
+    margin-left: 1%;
     box-sizing: border-box;
     overflow: hidden;
+    position: relative
   }
 
-  .accommodation-cardHorizontal-button { 
-    display:flex;
-    justify-items: flex-end;
-    margin-left: 25%;
+  .accommodation-cardHorizontal-button {
+    position: absolute; 
+    bottom: 10px;    
+    right: 10px;     
+    padding: 6px 12px;
+    background-color: var(--azul-oscuro);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: bold;
   }
 
   .accommodation-cardHorizontal-info {
@@ -145,8 +155,13 @@
   }
 
   .accommodation-cardHorizontal-price {
-      width: 25%;
-      font-size: 20px;
+    width: 25%;
+    margin-left: 0;
+    font-size: 20px;
+  }
+
+  .accomodation-image-containerHorizontal {
+    height: 86%;
   }
 
   .accommodation-cardHorizontal-location {

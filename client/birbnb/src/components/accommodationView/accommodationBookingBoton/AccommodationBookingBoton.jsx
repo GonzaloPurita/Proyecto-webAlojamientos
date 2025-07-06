@@ -86,9 +86,7 @@ function AccommodationBookingBoton({ alojamiento }) {
                 onClick={handleReservar}
                 style={{ 
                     opacity: isAuthenticated ? 1 : 0.7,
-                    cursor: isAuthenticated ? 'pointer' : 'not-allowed'
-                }}
-            >
+                }}>
                 Reservar
             </button>
         </div>

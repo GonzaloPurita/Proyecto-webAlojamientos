@@ -1,5 +1,6 @@
 import React from 'react';
 import { Carousel } from 'antd';
+
 const contentStyle = {
   margin: 0,
   height: '160px',

@@ -10,11 +10,12 @@ import { getAccommodationById } from '../../services/accommodationServices.js';
 import { useEffect, useState } from "react";
 import { useParams } from "react-router"
 import { useFiltrosContext } from "../../store/FiltrosContext.jsx"
-import { getAllAccommodations } from "../../services/accommodationServices.js";
+import { getAllAccommodations, getRelatedAccommodations } from "../../services/accommodationServices.js";
 
 function AccommodationView({ id }) {
     const [alojamiento, setAlojamiento] = useState(null);
     const [cambioResolucion, setcambioResolucion] = useState(false);
+    const [relatedAccommodations, setRelatedAccommodations] = useState([])
 
     useEffect(() => {
         const handleResize = () => {
@@ -37,13 +38,19 @@ function AccommodationView({ id }) {
         fetchAlojamiento();
     }, [id]);
 
-    /*const { getAlojamientoPorId } = useFiltrosContext();
-
-    const alojamiento = getAlojamientoPorId(id);*/
+    useEffect(() => {
+        if(!alojamiento) return
+        async function fetchRelatedAccommodations() {
+            
+            const data = await getRelatedAccommodations({caracteristicasAny: alojamiento.caracteristicas})
+            setRelatedAccommodations(data)
+        }
+        fetchRelatedAccommodations()
+    }, [alojamiento])
 
     if (!alojamiento) return <div>Alojamiento no encontrado</div>;
     const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
-
+    
     if(!cambioResolucion) 
     return (
         <div className="accommodation-view">
@@ -117,15 +124,11 @@ function AccommodationView({ id }) {
             <div className= "myAccommodation-carousel">
                 <hr className="division-line" />
                 <div className="carrousel">
+                    <AccommodationCarouselHorizontal alojamientos={relatedAccommodations}/>
                 </div>
             </div>
         </div>
     )
-    
-
 }
-
-
-
 
 export default AccommodationView

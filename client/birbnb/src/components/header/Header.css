@@ -73,17 +73,18 @@ a {
 .dropdown-menu {
   position: absolute;
   top: 100%;
-  right: 0;
-  background-color: white;
+  left: 50%; /* Muevo el elemento desde el borde izquierdo del padre, un 50% para adentro */
+  transform: translateX(-50%); /* Lo muevo otra vez hacia la izquierda, por la mitad de su propio width */
+  background-color: var(--azul-oscuro);
   border: 1px solid #ccc;
-  padding: 8px;
+  padding: 5px;
   z-index: 1000;
   border-radius: 4px;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
 
 .dropdown-menu button {
-  padding: 0.6em 1.4em;
+  padding: 0.6em 0em;
   background-color: var(--azul-oscuro);
   color: var(--blanco);
   font-weight: 600;
@@ -92,6 +93,11 @@ a {
   cursor: pointer;
   font-family: var(--letra);
   width: 100%;
+}
+
+.dropdown-menu-element {
+  margin: 0.5em 0;
+  text-align: center;
 }
 
 .dropdown-menu button:hover {

@@ -13,25 +13,25 @@ export const MisReservasProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [recargarReservas, setRecargarReservas] = useState(false)
-  const {usuario} = useAuthContext()
+  const {user} = useAuthContext()
 
   useEffect(() => {
     async function fetchReservas() {
       setIsLoading(true);
       try {
-        if (usuario.id != null) {
+        if (user && user.id != null) {
           let data;
 
-          if (usuario.tipo === "huesped") {
-            data = await getUserReservations(usuario.id);
+          if (user.tipo === "huesped") {
+            data = await getUserReservations(user.id);
           } else {
-            data = await getAnfitrionReservations(usuario.id);
+            data = await getAnfitrionReservations(user.id);
           }
 
-          if (data && Array.isArray(data.data) && usuario.tipo === "huesped") {
+          if (data && Array.isArray(data.data) && user.tipo === "huesped") {
             setReservas(data.data);
           }
-          else if (data && Array.isArray(data) && usuario.tipo === "anfitrion") {
+          else if (data && Array.isArray(data) && user.tipo === "anfitrion") {
             setReservas(data);
           } else {
             setReservas([]);
@@ -46,13 +46,13 @@ export const MisReservasProvider = ({ children }) => {
       }
     }
     fetchReservas();
-  }, [usuario, recargarReservas]);
+  }, [user, recargarReservas]);
 
 
   const totalDeReservas = reservas.length;
 
   function obtenerUsuario(){
-    return usuario
+    return user
   }
 
   const value = {

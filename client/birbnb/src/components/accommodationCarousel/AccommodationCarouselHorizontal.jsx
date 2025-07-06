@@ -3,10 +3,12 @@ import AccomodationCardHorizontal from '../accommodationCard/AccommodationCardHo
 import "./AccommodationCarouselHorizontal.css";
 
 function AccommodationCarouselHorizontal({alojamientos}) {
+
   const slides = [];
   for (let i = 0; i < alojamientos.length; i += 4) {
     slides.push(alojamientos.slice(i, i + 4));
   }
+
   return (
       <div className="accommodations-carouselHorizontal">
         <Carousel>

@@ -1,13 +1,13 @@
 import "./Header.css";
 import { Link } from "react-router-dom";
 import { useState, useContext, useEffect, useRef } from "react";
-import { AuthContext } from "../../context/authContext/AuthContext.jsx";
-import { NotificationContext } from "../../context/contextNotifications/NotificationContext.jsx";
+import { useAuthContext } from "../../context/authContext/AuthContext.jsx";
+import { useNotificationContext } from "../../context/contextNotifications/NotificationContext.jsx";
 import MyNotificationsSubMenu from "../myNotifications/myNotificationsSubMenu/myNotificationsSubMenu.jsx";
 
 function Header() {
-  const { user, logout } = useContext(AuthContext);
-  const { hasUnread } = useContext(NotificationContext);
+  const { user, logout } = useAuthContext();
+  const { hasUnread } = useNotificationContext();
   const [showMenu, setShowMenu] = useState(false);
   const [showNotiSidebar, setShowNotiSidebar] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
@@ -49,12 +49,12 @@ function Header() {
 
       <nav className={`header-nav ${showMobileMenu ? "open" : ""}`}>
         <ul className="header-list">
-          {/* <li className="header-list-element">
-            <Link to="/" onClick={() => setShowMobileMenu(false)}>Publicar Alojamiento</Link>
-          </li> */}
           <li className="header-list-element">
             <Link to="/help" onClick={() => setShowMobileMenu(false)}>Ayuda</Link>
           </li>
+          {user && (<li className="header-list-element">
+            <Link to="/myAccommodations" onClick={() => setShowMobileMenu(false)}>Mis Alojamientos</Link>
+          </li>)}
           {user && (<li className="header-list-element">
             <Link to="/myReservations" onClick={() => setShowMobileMenu(false)}>Mis reservas</Link>
           </li>)}
@@ -73,12 +73,17 @@ function Header() {
                 }}
                 className="user-email"
               >
-                {user.email}
+                {user.nombre}
               </span>
 
               {showMenu && (
                 <div className="dropdown-menu">
                   <button onClick={handleLogout}>Cerrar sesión</button>
+                  {user && user.tipo === "anfitrion" && (
+                    <li className="dropdown-menu-element">
+                      <Link to="/publishAccommodations" onClick={() => setShowMenu(false)}>Publicar Alojamiento</Link>
+                    </li>
+                  )}
                 </div>
               )}
             </li>

@@ -57,7 +57,7 @@ const handleLogin = async (e) => {
         </div>
         <div className="login-inputs">
           <form onSubmit={handleLogin}>
-            <label>Usuario o email</label>
+            <label>Email</label>
             <input
               onChange={(e) => setUserInput(e.target.value)}
               type="text"

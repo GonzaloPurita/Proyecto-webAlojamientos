@@ -4,6 +4,8 @@ import { AuthContext } from "../authContext/AuthContext";
 
 export const NotificationContext = createContext();
 
+export const useNotificationContext = () => useContext(NotificationContext);
+
 export function NotificationProvider({ children }) {
   const [hasUnread, setHasUnread] = useState(false);
   const { user } = useContext(AuthContext); 

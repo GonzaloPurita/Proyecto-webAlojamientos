@@ -1,0 +1,70 @@
+.publish-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.publish-container h2 {
+  color: var(--azul-oscuro);
+  font-family: var(--letra);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.publish-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.publish-form div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.publish-form label {
+  font-family: var(--letra);
+  font-weight: 600;
+  color: var(--azul-oscuro);
+}
+
+.publish-form input {
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-family: var(--letra);
+  font-size: 1rem;
+}
+
+.publish-form input:focus {
+  outline: none;
+  border-color: var(--azul-oscuro);
+}
+
+.publish-form button {
+  padding: 1rem;
+  background-color: var(--azul-oscuro);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-family: var(--letra);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.publish-form button:hover {
+  background-color: #002660;
+}
+
+@media (max-width: 768px) {
+  .publish-container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+}

@@ -12,7 +12,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);  
   const [token, setToken] = useState(null); 
   const [loading, setLoading] = useState(true); 
-  const [usuario, setUsuario] = useState(null); 
 
   const logout = () => {
     setToken(null);
@@ -71,14 +70,24 @@ export function AuthProvider({ children }) {
         const decoded = jwtDecode(tokenLocal);
         if (decoded.exp * 1000 > Date.now()) {
           setToken(tokenLocal);
-          setUser({
-            id: decoded.id,
-            email: decoded.email || decoded.user || null,
-          });
+          
+          // Cargar datos completos del usuario
           (async () => {
-            const usuarioData = await getByEmail(decoded.email);
-            setUsuario(usuarioData);
+            try {
+              const usuarioData = await getByEmail(decoded.email);
+              setUser(usuarioData);
+            } catch (error) {
+              console.error("Error al cargar usuario:", error);
+              // Si falla, usar datos básicos del token
+              setUser({
+                id: decoded.id,
+                email: decoded.email || decoded.user || null,
+                nombre: decoded.nombre || null,
+                tipo: decoded.tipo || null
+              });
+            }
           })();
+          
           handleTokenExpiration(tokenLocal); 
         } else {
           localStorage.removeItem("token");
@@ -97,11 +106,11 @@ export function AuthProvider({ children }) {
       localStorage.setItem("token", token);
       const decoded = jwtDecode(token);
       setToken(token);
-      setUser({
-        id: decoded.id,
-        email: decoded.email || decoded.user || null,
-      });
+      
+      // Cargar datos completos del usuario
       const usuarioData = await getByEmail(decoded.email);
+      setUser(usuarioData);
+      
       handleTokenExpiration(token); 
     } catch (error) {
       throw error;
@@ -109,7 +118,7 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading, usuario}}>
+    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

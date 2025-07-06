@@ -25,8 +25,7 @@
 .division-line {
     border: none;
     height: 0.1vh;
-    width: 90%;
-    max-width: 1350px;
+    width: 75%;
     background-color: var(--gris);
     margin: 10px auto 2% auto;
 }

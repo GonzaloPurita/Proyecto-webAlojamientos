@@ -29,11 +29,20 @@ export const getWeekendAccommodations = async() => {
     try {
         const poolFilter = {caracteristicas: ["piscina"]}
         const wkndAccommodations = await getAllAccommodations(poolFilter)
-        console.log(wkndAccommodations)
         return wkndAccommodations
     } catch(error) {
         console.error('Error al obtener el alojamiento con id: ' + error)
         return []
+    }
+}
+
+export const getRelatedAccommodations = async (characteristics) => {
+    try {
+        const accommodations = await getAllAccommodations(characteristics)
+        return accommodations
+    } catch(error) {
+        console.error('Error al obtener el alojamiento con id: ' + error)
+        return []        
     }
 }
 
@@ -48,15 +57,14 @@ function createQueryParams(filtros) {
                     queryParams += "&";
                 }
 
-                if (filtro === "caracteristicas") {
-                    let j = 0
-                    for (let caracteristica = 0; caracteristica < filtros[filtro].length; caracteristica++) {
-                        if (j !== 0) {
-                            queryParams += "&"
-                        }
-                        queryParams += ("caracteristicas" + "=" + filtros[filtro][caracteristica])
-                        j++
-                        i++
+                if (filtro === "caracteristicas" || filtro === "caracteristicasAny") {
+                    const key = filtro; // puede ser caracteristicas o caracteristicasAny
+                    let j = 0;
+                    for (let c of filtros[filtro]) {
+                        if (j !== 0) queryParams += "&";
+                        queryParams += `${key}=${encodeURIComponent(c)}`;
+                        j++;
+                        i++;
                     }
                 }
                 else if (filtro === "coordenadas") {

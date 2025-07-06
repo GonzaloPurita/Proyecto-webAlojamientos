@@ -12,6 +12,7 @@ export default class QueryFilterFactory {
         this.agregarFiltrosDireccion()
         this.agregarFiltrosPrecio()
         this.agregarFiltroEstandares()
+        this.agregarFiltroAnyCaracteristica()
         this.agregarFiltrosCoordenadas()
         
         // si no son nulos, los agregas a los etapas
@@ -58,6 +59,16 @@ export default class QueryFilterFactory {
         }
         if (typeof caracteristicas === "string") {
             this.query.caracteristicas = caracteristicas;
+        }
+    }
+
+    agregarFiltroAnyCaracteristica() {
+        const { caracteristicasAny } = this.filtros
+        if (Array.isArray(caracteristicasAny) && caracteristicasAny.length > 0) 
+            this.query.caracteristicasAny = { $in: caracteristicasAny }
+
+        if (typeof caracteristicasAny === "string") {
+            this.query.caracteristicasAny = caracteristicasAny;
         }
     }
 
