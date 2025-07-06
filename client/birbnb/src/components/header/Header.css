@@ -26,6 +26,7 @@
   height: 3.3rem;
   width: auto;
   z-index: 1000;
+  margin-left: 5vh;
 }
 
 .hamburger {
@@ -98,10 +99,6 @@ a {
 .dropdown-menu-element {
   margin: 0.5em 0;
   text-align: center;
-}
-
-.dropdown-menu button:hover {
-  text-decoration: underline;
 }
 
 .notification-badge {
