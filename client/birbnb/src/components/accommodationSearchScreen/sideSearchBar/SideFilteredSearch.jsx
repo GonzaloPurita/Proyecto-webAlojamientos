@@ -1,12 +1,7 @@
 import { DatePicker } from "antd";
 import { InputNumber } from "antd";
 import "./SideFilteredSearch.css";
-import {
-  FaMapMarkerAlt,
-  FaCalendarDay,
-  FaMale,
-  FaSearch,
-} from "react-icons/fa";
+import { FaMapMarkerAlt, FaCalendarDay, FaMale, FaSearch,} from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import findLocationByMapBox from "../../../services/mapBoxService.js";

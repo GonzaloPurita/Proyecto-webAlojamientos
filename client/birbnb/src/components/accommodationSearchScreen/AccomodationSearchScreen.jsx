@@ -5,6 +5,7 @@ import SideSearchBar from "./sideSearchBar/SideSearchBar.jsx";
 import "./AccomodationSearchScreen.css";
 import { useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
+import { FaSlidersH } from "react-icons/fa";
 
 function AccomodationSearchScreen() {
   const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
@@ -82,7 +83,8 @@ function AccomodationSearchScreen() {
             <>
               <button
                 className="buscar-toggle-button"
-                onClick={() => setShowSideBar(true)}> Buscar
+                onClick={() => setShowSideBar(true)} >
+                <FaSlidersH /> Filtros
               </button>
 
               <SideSearchBar isOpen={showSideBar} onClose={() => setShowSideBar(false)} />

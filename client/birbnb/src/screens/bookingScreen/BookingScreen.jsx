@@ -3,7 +3,7 @@ import { FaUser } from "react-icons/fa";
 import "./BookingScreen.css";
 import PasosReserva from "../../components/pasosReserva/PasosReserva.jsx";
 import { useParams, useNavigate } from "react-router-dom";
-import { useEffect, useState, createContext } from "react";
+import { useEffect, useState, createContext, use } from "react";
 import { getAccommodationById } from "../../services/accommodationServices.js";
 import { jwtDecode } from "jwt-decode";
 import ReservaData from "../../components/reservaData/ReservaData.jsx";
@@ -19,11 +19,12 @@ import Swal from 'sweetalert2';
 import { FaCalendarDay, FaMale } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
 import AccommodationCardHorizontal from "../../components/accommodationCard/AccommodationCardHorizontal.jsx";
+import { useAuthContext } from "../../context/authContext/AuthContext.jsx";
 
 const BookingScreenContext = createContext();
 function BookingScreen() {
   const { filtros, filtradoPor } = useFiltrosContext();
-  const {setRecargarReservas} = useMisReservasContext()
+  const {setRecargarReservas} = useMisReservasContext();
   const location = useLocation();
   const { id } = useParams();
   const [alojamiento, setAlojamiento] = useState(null);
@@ -32,6 +33,8 @@ function BookingScreen() {
   const [datosUsuarioConfirmados, setDatosUsuarioConfirmados] = useState(false);
   const navigate = useNavigate()
   const [cambioResolucion, setcambioResolucion] = useState(false);
+  const { user, changeUserType } = useAuthContext();
+
   useEffect(() => {
     const handleResize = () => {
       const changeResolution = window.innerWidth <= 1100;
@@ -46,18 +49,39 @@ function BookingScreen() {
   }, [cambioResolucion]);
 
   const handleReservaSubmit = (huespedes) => {
-    if(usuario.tipo !== 'huesped'){
+    if(!user) {
       Swal.fire({
         icon: 'error',
-        title: `¡Solo los huespedes pueden hacer reservas!`,
-        text: 'Por favor, cambie a su perfil a modo huesped para realizar reservas',
+        title: `¡Debes iniciar sesión para realizar una reserva!`,
+        text: 'Por favor, inicia sesión o regístrate',
         confirmButtonColor: '#003580',
+        showCancelButton: true,
+        confirmButtonText: 'Iniciar Sesión',
+        cancelButtonText: 'Cerrar',
       }).then(async (result) => {
         if (result.isConfirmed) {
-          navigate(`/`);
+          navigate(`/auth/login`, { state: { from: location } });
         }
       });
+      return;
     }
+
+    if ( user.tipo !== "huesped") {
+      Swal.fire({
+        icon: "error",
+        title: `¡Solo los huespedes pueden hacer reservas!`,
+        text: "Por favor, cambie a su perfil a modo huesped para realizar reservas",
+        confirmButtonColor: "#003580",
+        showCancelButton: true,
+        confirmButtonText: "Cambiar a huésped",
+        cancelButtonText: "Cerrar",
+      }).then(async (result) => {
+        console.log("Tipo de usuario: ", user.tipo);
+        if (result.isConfirmed) {
+          await changeUserType('huesped');
+        }
+      });
+    } 
     else{
       Swal.fire({
         icon: 'success',
@@ -68,13 +92,14 @@ function BookingScreen() {
         confirmButtonText: 'Ir a Mis Reservas',
         cancelButtonText: 'Cerrar',
       }).then(async (result) => {
+        console.log("Tipo de usuario: ", user.tipo);
         if (result.isConfirmed) {
           navigate(`/myReservations`);
         }
         else
-          navigate(`/`);
+          navigate(`/auth/login`, { state: { from: location } });
       });
-      getByEmail(usuario.email).then((huesped) => {
+      getByEmail(user.email).then((huesped) => {
         const reserva = {
           huespedId: huesped.id,
           alojamientoId: alojamiento.id,
@@ -156,21 +181,21 @@ function BookingScreen() {
           </div>
           <div className="booking-info-container">
             {/* ALREADY LOGIN CONTAINER */}
-            {usuario && (
+            {user && (
               <div className="booking-userData-container">
                 <FaUser color="skyblue" />
                 <div>
                   <p>
                     <strong>
-                      ¡Hola otra vez {usuario.nombre}! Has iniciado sesión
+                      ¡Hola otra vez {user.nombre}! Has iniciado sesión
                     </strong>
                   </p>
-                  <p>{usuario.email}</p>
+                  <p>{user.email}</p>
                 </div>
               </div>
             )}
 
-            {!usuario && (
+            {!user && (
               <div className="booking-userData-container">
                 <FaUser color="skyblue" />
                 <div>
@@ -213,7 +238,7 @@ function BookingScreen() {
               </div>
             </div>
 
-            {usuario && <ReservaData />}
+            {user && <ReservaData />}
           </div>
         </div>
       </div>

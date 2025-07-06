@@ -8,6 +8,7 @@ import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import dayjs from "dayjs";
 import { useAuthContext } from "../../../context/authContext/AuthContext.jsx";
 import Swal from "sweetalert2";
+import { useLocation } from "react-router-dom";
 
 function AccommodationBookingBoton({ alojamiento }) {
   const navigate = useNavigate();
@@ -17,6 +18,7 @@ function AccommodationBookingBoton({ alojamiento }) {
     filtros.fechas ? filtros.fechas.map((f) => dayjs(f)) : []
   );
   const { user, changeUserType } = useAuthContext();
+  const location = useLocation();
 
   useEffect(() => {
     // Verificar si el usuario está autenticado
@@ -40,7 +42,23 @@ function AccommodationBookingBoton({ alojamiento }) {
   }, []);
 
   const handleReservar = async () => {
-    if (user == null || user.tipo !== "huesped") {
+    if(!user) {
+        Swal.fire({
+        icon: 'error',
+        title: `¡Debes iniciar sesión para realizar una reserva!`,
+        text: 'Por favor, inicia sesión o regístrate',
+        confirmButtonColor: '#003580',
+        showCancelButton: true,
+        confirmButtonText: 'Iniciar Sesión',
+        cancelButtonText: 'Cerrar',
+        }).then(async (result) => {
+        if (result.isConfirmed) {
+            navigate(`/auth/login`, { state: { from: location } });
+        }
+        });
+        return;
+    }
+    if ( user.tipo !== "huesped") {
       Swal.fire({
         icon: "error",
         title: `¡Solo los huespedes pueden hacer reservas!`,

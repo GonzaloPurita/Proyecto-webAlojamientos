@@ -7,6 +7,7 @@ import AccommodationCarouselHorizontal from "../../accommodationCarousel/Accommo
 import { Spinner } from "react-bootstrap";
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import PaginacionCarouselHorizontal from "./PaginacionCarouselHorizontal.jsx";
+import { FaSlidersH } from "react-icons/fa";
 
 import AccommodationMap from "../accommodationMap/AccommodationMap.jsx";
 
