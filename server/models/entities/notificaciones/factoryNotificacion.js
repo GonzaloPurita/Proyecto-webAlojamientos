@@ -25,8 +25,7 @@ class FactoryNotificacion {
                     fecha: reserva.fechaInicialEnArg(),
                     dias: reserva.cantDiasEstadia(),
                     alojamiento: reserva.nombreDeAlojamiento()
-                }
-            
+            }            
             const mensaje = this.interpolarEnMensaje(plantilla,variables)
             const notificacion = new Notificacion(mensaje,receptor)
             notificacion.fechaAlta = new Date()

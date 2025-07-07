@@ -27,8 +27,8 @@ function PublishAccommodations() {
     );
   };
 
-  const handleImageChange = ({ imagenes }) => {
-    setImagenes(imagenes);
+  const handleImageChange = ({ fileList }) => {
+    setImagenes(fileList || []);
   };
 
   const beforeUpload = (imagen) => {
@@ -64,13 +64,14 @@ function PublishAccommodations() {
         moneda,
         cantHuespedes: parseInt(cantHuespedes), // de String a int
         caracteristicas,
-        imagenes: imagenes.map(img => img.originFileObj || img) // extrae el archivo real de los objetos que maneja Ant
+        imagenes: (imagenes || []).map(img => img.originFileObj || img) // extrae el archivo real de los objetos que maneja Ant
       };
       
       cargarAlojamientos(nuevoAlojamiento);
       
       // para limpiar el formulario
       setNombre('');
+      setDescripcion('');
       setDireccion('');
       setPrecioPorNoche('');
       setCantHuespedes('');
@@ -186,7 +187,7 @@ function PublishAccommodations() {
             accept="image/*" // es para q solo acepte imágenes
             className="upload-container"
           >
-            {imagenes.length >= 8 ? null : uploadButton} {/* se oculta el boton si hay mas de 8 imagenes */}
+            {(imagenes?.length || 0) >= 8 ? null : uploadButton} {/* se oculta el boton si hay mas de 8 imagenes */}
           </Upload>
           <p style={{ color: '#666', fontSize: '14px', marginTop: '8px' }}>
             Puedes subir hasta 8 imágenes (JPG/PNG, máx. 2MB cada una)
