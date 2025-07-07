@@ -181,6 +181,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
+    //TODO: aca hay que cambiar el create por update
     this.notificacionService.create(reservaCancelada, motivo)
     return toDTO(reservaCancelada);
   }
@@ -216,6 +217,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
+    //TODO: aca hay que cambiar el create por update
     this.notificacionService.create(reservaConfirmada, null)
     return toDTO(reservaConfirmada);
   }
