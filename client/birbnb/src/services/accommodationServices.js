@@ -143,6 +143,7 @@ export function obtenerFechasOcupadas(alojamiento) {
 
   const fechasOcupadas = new Set()
 
+  // Agregar fechas ocupadas por reservas
   alojamiento.reservas.forEach(reserva => {
     const inicio = dayjs(reserva.rangoFechas.fechaInicio).startOf('day')
     const fin = dayjs(reserva.rangoFechas.fechaFin).startOf('day')
@@ -152,12 +153,25 @@ export function obtenerFechasOcupadas(alojamiento) {
       fecha.isSameOrBefore(fin);
       fecha = fecha.add(1, 'day')
     ) {
-      fechasOcupadas.add(fecha.format('YYYY-MM-DD')) // Se usa string para evitar duplicados en diferentes instancias
+      fechasOcupadas.add(fecha.format('YYYY-MM-DD'))
     }
   })
 
+  // Agregar todas las fechas anteriores a hoy
+  const hoy = dayjs().startOf('day')
+  const fechaMinima = dayjs('2025-01-01') // Puedes cambiar esta fecha según tu caso
+
+  for (
+    let fecha = fechaMinima.clone();
+    fecha.isBefore(hoy);
+    fecha = fecha.add(1, 'day')
+  ) {
+    fechasOcupadas.add(fecha.format('YYYY-MM-DD'))
+  }
+
   return Array.from(fechasOcupadas).map(fecha => dayjs(fecha))
 }
+
 
 let alojamiento = {
         "id": "6868335cd5a2d3821b79ee59",

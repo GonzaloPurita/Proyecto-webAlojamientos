@@ -93,9 +93,9 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId, aloj
           <Form.Item label="Rango de fechas">
             <RangePicker
               value={fechas}
+              validRange={[dayjs().startOf('day'), null]}
               onChange={(values) => setFechas(values)}
               style={{ width: '100%' }}
-              disabledDate={disabledDate}
               renderExtraFooter={() => (
                 <div style={{ textAlign: 'center', fontSize: 15, color: '#888' }}>
                     Las fechas marcadas en gris no están disponibles

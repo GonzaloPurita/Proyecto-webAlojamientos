@@ -11,7 +11,10 @@ import Swal from "sweetalert2";
 
 function ReservationCardHorizontal({ reserva }) {
   const {obtenerUsuario, setRecargarReservas} = useMisReservasContext()
-  const esHuesped = obtenerUsuario().tipo === "huesped" ? true : false
+  let esHuesped = null
+  if(obtenerUsuario()){
+    esHuesped = obtenerUsuario().tipo === "huesped" ? true : false
+  }
   const [modalEditarAbierto, setModalEditarAbierto] = useState(false)
 
   const {
@@ -84,6 +87,8 @@ function ReservationCardHorizontal({ reserva }) {
   const mostrarBotonesHuesped = estado !== 'cancelada' && estado !== 'rechazada'
   const mostrarBotonesAnfitrion = estado === 'pendiente' || estado === 'confirmada'
 
+  const cantidadDeDias = rangoFechas.fechaFin.diff(rangoFechas.fechaInicio, "day")
+
   return (
     <section className="reservation-cardHorizontal">
       <div className="reservation-image-containerHorizontal">
@@ -127,7 +132,7 @@ function ReservationCardHorizontal({ reserva }) {
 
           {estado === 'cancelada' && (
             <Tag color="gray" style={{ marginTop: '5px' }}>
-              Cancelada por el huésped
+              Cancelada
             </Tag>
           )}
 
@@ -185,7 +190,7 @@ function ReservationCardHorizontal({ reserva }) {
             </>
           )}
 
-          <h4 className="reservation-cardHorizontal-price">{handlePrice(elAlojamiento.moneda)}{precioPorNoche}</h4>
+          <h4 className="reservation-cardHorizontal-price">{handlePrice(elAlojamiento.moneda)}{precioPorNoche * cantidadDeDias}</h4>
 
         </div>
       </div>
@@ -244,7 +249,7 @@ function ReservationCardHorizontal({ reserva }) {
           reserva.cantHuespedes = nuevaData.cantHuespedes
           setModalEditarAbierto(false)
         }}
-        usuarioId={obtenerUsuario().id}
+        usuarioId={!obtenerUsuario() ? null : obtenerUsuario().id}
       />
     </section>
   )
