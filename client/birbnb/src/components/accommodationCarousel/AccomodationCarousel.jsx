@@ -37,12 +37,11 @@ function AccommodationCarousel({title, fetchAlojamientos}) {
           <div key={index} className="accommodations-group">
             <Row gutter={5} justify="center" align="stretch">
               {grupo.map((alojamiento, idx) => (
-                  <Col
-                    key={idx}
-                    span={5}
-                    offset={idx === 0 ? 1 : 0}
-                    style={{ display: 'flex' }}
-                  >
+              <Col
+                key={idx}
+                span={5}
+                style={{ display: 'flex', justifyContent: 'center' }}
+              >
                   <AccomodationCard alojamiento={alojamiento} />
                 </Col>
               ))}
