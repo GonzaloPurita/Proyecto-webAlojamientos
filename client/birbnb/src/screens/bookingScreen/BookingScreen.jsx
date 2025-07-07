@@ -35,6 +35,14 @@ function BookingScreen() {
   const [fechaTocada, setFechaTocada] = useState(false)
   const [avisoFechasIncompletas, setAvisoFechasIncompletas] = useState(false);
 
+  const cantDias = (fecha1, fecha2) => {
+    const fechaInicio = new Date(fecha1);
+    const fechaFin = new Date(fecha2);
+    const diferenciaEnMs = Math.abs(fechaInicio - fechaFin);
+    const dias = Math.floor(diferenciaEnMs / (1000 * 60 * 60 * 24));
+    return dias;
+  };
+
   useEffect(() => {
     const handleResize = () => {
       const changeResolution = window.innerWidth <= 1100;
@@ -110,35 +118,50 @@ function BookingScreen() {
       return 'no_es_huesped';
     }
     else{
-      setFechaTocada(true)
       Swal.fire({
-        icon: 'success',
-        title: `¡Reserva realizada con éxito!`,
-        text: 'Encontrará la reserva en Mis Reservas',
-        showCancelButton: true,
+        icon: 'question',
+        title: '¿Confirmar reserva?',
+        text: `Usted realizará una reserva en ${alojamiento.nombre} del día ${fechas[0].toDate().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} al día ${fechas[1].toDate().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} con un precio de ${alojamiento.precioPorNoche} por noche`,
         confirmButtonColor: '#003580',
-        confirmButtonText: 'Ir a Mis Reservas',
-        cancelButtonText: 'Cerrar',
-      }).then(async (result) => {
+        showCancelButton: true,
+        confirmButtonText: 'Sí, confirmar',
+        cancelButtonText: 'Cancelar'
+       }).then(async (result) => {
         if (result.isConfirmed) {
           navigate(`/myReservations`);
+          setFechaTocada(true)
+          Swal.fire({
+            icon: 'success',
+            title: `¡Reserva realizada con éxito!`,
+            text: 'Encontrará la reserva en Mis Reservas',
+            showCancelButton: true,
+            confirmButtonColor: '#003580',
+            confirmButtonText: 'Ir a Mis Reservas',
+            cancelButtonText: 'Cerrar',
+          }).then(async (result) => {
+            if (result.isConfirmed) {
+              navigate(`/myReservations`);
+            }
+            else
+              navigate(`/`);
+          });
+          getByEmail(user.email).then((huesped) => {
+            const reserva = {
+              huespedId: huesped.id,
+              alojamientoId: alojamiento.id,
+              rangoFechas: {
+                fechaInicio: fechas[0].toDate(),
+                fechaFin: fechas[1].toDate(),
+              },
+              cantHuespedes: huespedes,
+            };
+            console.log("Creando reserva", reserva)
+            postReserva(reserva); // Crea en la BD
+            setRecargarReservas(true)
+          });
         }
-        else
-          navigate(`/`);
       });
-      getByEmail(user.email).then((huesped) => {
-        const reserva = {
-          huespedId: huesped.id,
-          alojamientoId: alojamiento.id,
-          rangoFechas: {
-            fechaInicio: fechas[0].toDate(),
-            fechaFin: fechas[1].toDate(),
-          },
-          cantHuespedes: huespedes,
-        };
-        postReserva(reserva); // Crea en la BD
-        setRecargarReservas(true)
-      });
+
       return 'reserva_exitosa';
     }
   };

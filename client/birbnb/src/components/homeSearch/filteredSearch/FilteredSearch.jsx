@@ -9,7 +9,7 @@ import { SearchBox } from '@mapbox/search-js-react';
 import { useFiltrosContext } from "../../../store/FiltrosContext.jsx";
 import dayjs from 'dayjs';
 import { useMisReservasContext } from '../../../store/MisReservasContext.jsx'
-
+import { obtenerFechasOcupadas } from "../../../services/accommodationServices.js"
 
 const armadoDeUbicacion = (filtros) => {
   
@@ -30,6 +30,8 @@ function FilteredSearch() {
   const [cantHuespedes, setHuespedes] = useState(filtros.cantHuespedes || null);
   const [cambioResolucion, setcambioResolucion] = useState(false);
   const { isLoading, cargarFechas } = useMisReservasContext()
+
+  let fechasOcupadas = []
 
   useEffect(() => {
     const handleResize = () => {
@@ -81,6 +83,11 @@ function FilteredSearch() {
     }
   };
 
+  fechasOcupadas = obtenerFechasOcupadas(null)
+  const disabledDate = (current) => {
+    return fechasOcupadas.some(fecha => current.isSame(fecha, 'day'))
+  }
+
 return (
   <form className='filtered-search-container' onSubmit={handleSubmit}>
     {cambioResolucion ? (
@@ -102,6 +109,7 @@ return (
               <DatePicker.RangePicker
                 placeholder={["Desde", "Hasta"]}
                 suffixIcon={null}
+                disabledDate={disabledDate}
                 value={fechas}
                 onChange=
                 {(values) => setFechas(values)}
@@ -176,6 +184,7 @@ return (
             placeholder={["Desde", "Hasta"]}
             suffixIcon={null}
             value={fechas}
+            disabledDate={disabledDate}
             onChange={(values) => setFechas(values)}
             onKeyDown={(e) => {
               const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];

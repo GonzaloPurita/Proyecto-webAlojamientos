@@ -6,19 +6,24 @@ import { getAllAccommodations } from '../../services/accommodationServices.js';
 import { useEffect, useState } from 'react';
 import { useFiltrosContext } from '../../store/FiltrosContext.jsx';
 import ListVerticalSkeleton from '../loadingWrapper/AccommodationVerticalSkeleton.jsx';
+import { useLocation } from "react-router-dom";
 
 function AccommodationCarousel({title, fetchAlojamientos}) {
   const[alojamientos, setAlojamientos] = useState([]);
-  const { isLoading } = useFiltrosContext()
+  const location = useLocation();
+
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const findData = async () => {
-    const alojamientos = await fetchAlojamientos()
-    setAlojamientos(alojamientos)
-  }
+      setLoading(true);
+      const alojamientos = await fetchAlojamientos();
+      setAlojamientos(alojamientos);
+      setLoading(false);
+  };
 
-    findData()
-  }, [])
+    findData();
+  }, [location.pathname]);
 
   const popularAccommodations = () => {
     return [...alojamientos].sort((a1, a2) => a1.reservas.length - a2.reservas.length)
@@ -34,7 +39,7 @@ function AccommodationCarousel({title, fetchAlojamientos}) {
   return (
     <div className="accommodations-carousel">
       <h2>{title}</h2>
-      {isLoading ? 
+      {loading ? 
       (<ListVerticalSkeleton cant={4}/>)
       :
         (<Carousel arrows={true} autoplay={false} autoplaySpeed={3000}>

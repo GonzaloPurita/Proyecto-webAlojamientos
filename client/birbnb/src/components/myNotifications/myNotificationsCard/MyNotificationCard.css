@@ -134,31 +134,35 @@
 
 #cardClass p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.70em;
   text-align: start;
   color: black;
   word-wrap: break-word;
   overflow-wrap: break-word;
   white-space: normal;
+  margin-bottom: 3rem;
 }
 
 
 .notification-card.sidebar .card-header strong {
-  font-size: 0.85rem;
+  font-size: 0.70rem;
   font-weight: 600;
   color: #222;
 }
 
 .notification-card.sidebar .card-content p {
   margin-bottom: 0.4rem; 
-  white-space: nowrap;   
-  text-overflow: ellipsis;
+  white-space: normal;         /* ← Permitir quiebre de línea */
+  word-break: break-word;      /* ← Forzar quiebre en palabras largas */
+  overflow-wrap: break-word;   /* ← Alternativa para compatibilidad */
+  padding-bottom: 3rem;
+  
 }
 
 .notification-card.sidebar .card-footer {
   display: flex;
   justify-content: space-between;
-  font-size: 1vw;
+  font-size: 0.70rem;
   color: #777;
   margin-top: 0.5rem;
 }

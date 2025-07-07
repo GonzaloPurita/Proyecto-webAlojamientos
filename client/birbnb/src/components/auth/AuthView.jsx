@@ -18,12 +18,17 @@ function AuthView() {
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
-  const handleLogin = async (e) => {
+    const handleLogin = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError(null);
     setSuccessMessage(null);
 
+    if (!userInput || !password) {
+      setError("Ambos campos son obligatorios");
+      return;
+    }
+
+    setLoading(true);
     try {
       await loginContext(userInput, password); 
       Swal.fire({

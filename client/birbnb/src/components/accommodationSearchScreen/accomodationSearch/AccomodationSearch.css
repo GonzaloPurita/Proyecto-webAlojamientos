@@ -21,6 +21,7 @@
   margin: 5px;
   font-family: var(--letra);
   height: 80%;
+  min-width: 240px;
 }
 
 .filters-container.no-border {

@@ -4,6 +4,7 @@ import AccomodationCarousel from "../accommodationCarousel/AccomodationCarousel.
 import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { getAllAccommodations, getWeekendAccommodations} from "../../services/accommodationServices.js";
 import { useEffect, useState, useContext } from "react";
+import { useFiltrosContext } from '../../store/FiltrosContext.jsx';
 
 function HomeScreen() {
   const [cambioResolucion, setcambioResolucion] = useState(false);

@@ -13,6 +13,7 @@ export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
     const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos` + queryParams
     try {
+        console.log(queryParams)
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
     } catch (error) {
@@ -26,7 +27,6 @@ export const postAlojamiento = async (alojamiento) => {
     try {
         const response = await axios.post(ruta, alojamiento);
         console.log("esto devuelve el back")
-        console.log(response.data)
         return response.data;
     } catch (error) {
         console.error('Error al crear el alojamiento', error);
@@ -37,7 +37,6 @@ export const postAlojamiento = async (alojamiento) => {
 export const getAlojamientosByAnfitrion = async (idAnfitrion) => {
     console.log("Buscando alojamientos con id", idAnfitrion)
     const ruta = `${BASIC_URL_ACCOMMODATION}/anfitrion/${idAnfitrion}/alojamientos`
-    console.log("Ruta", ruta)
     try {
         const response = await axios.get(ruta)
         console.log("Respuesta", response)
@@ -168,24 +167,25 @@ function createQueryParams(filtros) {
 }
 
 export function obtenerFechasOcupadas(alojamiento) {
-  if (!alojamiento || !Array.isArray(alojamiento.reservas)) return []
-
   const fechasOcupadas = new Set()
 
-  // Agregar fechas ocupadas por reservas
-  alojamiento.reservas.forEach(reserva => {
-    const inicio = dayjs(reserva.rangoFechas.fechaInicio).startOf('day')
-    const fin = dayjs(reserva.rangoFechas.fechaFin).startOf('day')
-
-    for (
-      let fecha = inicio.clone();
-      fecha.isSameOrBefore(fin);
-      fecha = fecha.add(1, 'day')
-    ) {
-      fechasOcupadas.add(fecha.format('YYYY-MM-DD'))
+  if(alojamiento){
+    if(Array.isArray(alojamiento.reservas)){
+        // Agregar fechas ocupadas por reservas
+            alojamiento.reservas.forEach(reserva => {
+            const inicio = dayjs(reserva.rangoFechas.fechaInicio).startOf('day')
+            const fin = dayjs(reserva.rangoFechas.fechaFin).startOf('day')
+    
+            for (
+            let fecha = inicio.clone();
+            fecha.isSameOrBefore(fin);
+            fecha = fecha.add(1, 'day')
+            ) {
+            fechasOcupadas.add(fecha.format('YYYY-MM-DD'))
+            }
+        })
     }
-  })
-
+    }
   // Agregar todas las fechas anteriores a hoy
   const hoy = dayjs().startOf('day')
   const fechaMinima = dayjs('2025-01-01') // Puedes cambiar esta fecha según tu caso

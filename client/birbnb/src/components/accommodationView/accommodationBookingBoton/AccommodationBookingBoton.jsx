@@ -48,6 +48,22 @@ function AccommodationBookingBoton({ alojamiento }) {
   }, []);
 
   const handleReservar = async () => {
+
+    const confirmResult = await Swal.fire({
+      icon: 'question',
+      title: '¿Confirmar reserva?',
+      text: '¿Estás seguro de que quieres proceder con esta reserva?',
+      confirmButtonColor: '#003580',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, confirmar',
+      cancelButtonText: 'Cancelar'
+    });
+
+    if (!confirmResult.isConfirmed) {
+      navigate('/');
+      return;
+    }
+    
     if(!user) {
         Swal.fire({
         icon: 'error',

@@ -1,5 +1,5 @@
 import AccomodationImage from '../accomodationImage/AccommodationImage.jsx'
-import { FaMapMarkerAlt, FaHome } from "react-icons/fa"
+import { FaMapMarkerAlt, FaHome, FaStar } from "react-icons/fa"
 import "./AccommodationCardHorizontal.css"
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
@@ -37,6 +37,8 @@ function AccommodationCardHorizontal({ alojamiento }) {
         return () => window.removeEventListener('resize', handleResize);
     }, [cambioResolucion]); 
 
+    const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
     const handlePrice = (moneda) => {
         switch(moneda) {
             case 'dolar':
@@ -61,6 +63,9 @@ function AccommodationCardHorizontal({ alojamiento }) {
                     <h4 className="accommodation-cardHorizontal-name">{nombre}</h4>
                     <h5 className="accommodation-cardHorizontal-cantHuespedes-text">
                         <span> <FaHome /> </span> {cantHuespedes} Huespedes
+                    </h5>
+                    <h5 className="accommodation-cardHorizontal-cantHuespedes-text">
+                        <span> <FaStar /> </span> {caracteristicas.map(c => capitalize(c)).join(', ')}
                     </h5>
                 </div>
                 <div className="accommodation-cardHorizontal-details">
@@ -88,6 +93,9 @@ function AccommodationCardHorizontal({ alojamiento }) {
                     <h4 className="accommodation-cardHorizontal-name">{nombre}</h4>
                     <h5 className="accommodation-cardHorizontal-cantHuespedes-text">
                         <span> <FaHome /> </span> {cantHuespedes} Huespedes
+                    </h5>
+                    <h5 className="accommodation-cardHorizontal-cantHuespedes-text">
+                        <span> <FaStar /> </span> {caracteristicas.join(', ')}
                     </h5>
                 </div>
                 <div className="accommodation-cardHorizontal-details">

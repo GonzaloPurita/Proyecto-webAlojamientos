@@ -49,7 +49,7 @@ function AccommodationView({ id }) {
 
     if (!alojamiento) return <div><LoadingWrapper mensaje="Cargando el alojamiento"></LoadingWrapper></div>;
     const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
-    console.log("Alojamiento",alojamiento)
+
     if(!cambioResolucion) 
     return (
         <div className="accommodation-view">
