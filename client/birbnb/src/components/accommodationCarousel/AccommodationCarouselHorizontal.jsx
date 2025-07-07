@@ -1,9 +1,11 @@
 import { Carousel } from 'antd';
 import AccomodationCardHorizontal from '../accommodationCard/AccommodationCardHorizontal.jsx';
 import "./AccommodationCarouselHorizontal.css";
+import { useFiltrosContext } from '../../store/FiltrosContext.jsx';
+import ListaSkeletons from '../loadingWrapper/AccommodationSkeleton.jsx';
 
 function AccommodationCarouselHorizontal({alojamientos}) {
-
+  const { isLoading } = useFiltrosContext()
   const slides = [];
   for (let i = 0; i < alojamientos.length; i += 4) {
     slides.push(alojamientos.slice(i, i + 4));
@@ -11,7 +13,9 @@ function AccommodationCarouselHorizontal({alojamientos}) {
 
   return (
       <div className="accommodations-carouselHorizontal">
-        <Carousel>
+        {isLoading? 
+        (<ListaSkeletons/>)
+        :(<Carousel>
           {slides.map((grupo, index) => (
             <div className="accomodationHorizontal-column-container" key={index}>
               <div className="accommodationHorizontal-column">
@@ -23,7 +27,7 @@ function AccommodationCarouselHorizontal({alojamientos}) {
               </div>
             </div>
           ))}
-        </Carousel>
+        </Carousel>)}
       </div>
   )
 }

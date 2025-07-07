@@ -8,6 +8,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   background-color: white;
   flex-shrink: 0;
+  align-items: center;
 }
 
 .accommodation-cardHorizontal-location {
@@ -29,7 +30,7 @@
   color: var(--grisOscuro);
   margin-bottom: 2px;
   margin-top: 3px;
-  margin-left: 0px;
+  margin-left: 15px;
   padding-top: 0%;
   gap: 0;
   white-space: nowrap;
@@ -66,7 +67,7 @@
 }
 
 .accommodation-cardHorizontal img {
-  width: 250px;
+  width: 100%;
   height: 100%;
   object-fit: cover;
 }
@@ -82,10 +83,15 @@
 .accomodation-image-containerHorizontal {
   display: flex;
   align-items: center;
-  padding: 2% 0 2% 2%;
-  width: auto;
-  height: 100% !important;
-  aspect-ratio: 1 / 1;
+  justify-content: center;  
+  width: 180px;
+  height: 150px;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 8px;
+  margin: 10px;
+  transform: translateX(7px);
 }
 
 .accommodation-cardHorizontal-name h4{
@@ -162,6 +168,9 @@
 
   .accomodation-image-containerHorizontal {
     height: 86%;
+    width: 200px;
+    margin-top: 15px;
+    transform: translateX(10px);
   }
 
   .accommodation-cardHorizontal-location {
@@ -190,11 +199,11 @@
     padding: 0 12px 8px 12px;
   }
 
-  .accommodation-cardHorizontal-location span {
+  .accommodation-cardHorizontal-location span { 
     margin: 0% !important
   }
 
-  @media (max-width: 500px) {
+  @media (max-width: 524px) {
   .accommodation-cardHorizontal {
     width: 95%;
     margin: 2.5% auto;
@@ -251,22 +260,26 @@
     padding: 4px 8px;
   }
 
-  .accommodation-cardHorizontal-location span {
+.accommodation-cardHorizontal-location span {
     font-size: 11px !important;
   }
 
-  .accomodation-image-containerHorizontal {
-    width: 100%;
-    height: 180px;
-    padding: 10px;
-    border-radius: 10px 10px 0 0;
-    box-sizing: border-box; 
-  }
-
-  .accommodation-cardHorizontal img {
+.accomodation-image-containerHorizontal {
     display: flex;
+    align-items: center;
     justify-content: center;
-  }
+    width: 98% !important;
+    height: 140px;
+    overflow: hidden;
+    border-radius: 7px 0 0 7px;
+    margin-right: 6.6% !important;
+    margin-top: 3% !important;
+}
+
+.accommodation-cardHorizontal img {
+  width: 100%;
+  height: 100%;
+}
 
 
 }

@@ -4,10 +4,12 @@ import "./AccomodationCarousel.css"
 import alojamientos from '../../mocks/alojamientos.js';
 import { getAllAccommodations } from '../../services/accommodationServices.js';
 import { useEffect, useState } from 'react';
-
+import { useFiltrosContext } from '../../store/FiltrosContext.jsx';
+import ListVerticalSkeleton from '../loadingWrapper/AccommodationVerticalSkeleton.jsx';
 
 function AccommodationCarousel({title, fetchAlojamientos}) {
   const[alojamientos, setAlojamientos] = useState([]);
+  const { isLoading } = useFiltrosContext()
 
   useEffect(() => {
     const findData = async () => {
@@ -32,23 +34,27 @@ function AccommodationCarousel({title, fetchAlojamientos}) {
   return (
     <div className="accommodations-carousel">
       <h2>{title}</h2>
-      <Carousel arrows={true} autoplay={false} autoplaySpeed={3000}>
-        {slides.map((grupo, index) => (
-          <div key={index} className="accommodations-group">
-            <Row gutter={5} justify="center" align="stretch">
-              {grupo.map((alojamiento, idx) => (
-              <Col
-                key={idx}
-                span={5}
-                style={{ display: 'flex', justifyContent: 'center' }}
-              >
-                  <AccomodationCard alojamiento={alojamiento} />
-                </Col>
-              ))}
-            </Row>
-          </div>
-        ))}
-      </Carousel>
+      {isLoading ? 
+      (<ListVerticalSkeleton cant={4}/>)
+      :
+        (<Carousel arrows={true} autoplay={false} autoplaySpeed={3000}>
+          {slides.map((grupo, index) => (
+            <div key={index} className="accommodations-group">
+              <Row gutter={5} justify="center" align="stretch">
+                {grupo.map((alojamiento, idx) => (
+                <Col
+                  key={idx}
+                  span={5}
+                  style={{ display: 'flex', justifyContent: 'center' }}
+                >
+                    <AccomodationCard alojamiento={alojamiento} />
+                  </Col>
+                ))}
+              </Row>
+            </div>
+          ))}
+        </Carousel>)
+      }
     </div>
 )
 }

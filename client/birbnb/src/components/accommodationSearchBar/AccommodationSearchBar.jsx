@@ -1,5 +1,6 @@
 import FilteredSearch from "../homeSearch/filteredSearch/FilteredSearch";
 import "./AccommodationSearchBar.css"
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
 
 function AccommodationSearchBar() {
   return (

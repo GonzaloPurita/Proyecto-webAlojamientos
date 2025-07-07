@@ -7,9 +7,11 @@ import isSameOrBefore from 'dayjs/plugin/isSameOrBefore.js'
 dayjs.extend(isBetween)
 dayjs.extend(isSameOrBefore)
 
+const BASIC_URL_ACCOMMODATION = `https://birbnb-ktw2.onrender.com`
+
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
-    const ruta = `http://localhost:3000/alojamientos` + queryParams
+    const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos` + queryParams
     try {
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
@@ -20,7 +22,7 @@ export const getAllAccommodations = async (filtros) => {
 }
 
 export const postAlojamiento = async (alojamiento) => {
-    const ruta = `http://localhost:3000/alojamientos`;
+    const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos`;
     try {
         const response = await axios.post(ruta, alojamiento);
         console.log("esto devuelve el back")
@@ -34,7 +36,7 @@ export const postAlojamiento = async (alojamiento) => {
 
 export const getAlojamientosByAnfitrion = async (idAnfitrion) => {
     console.log("Buscando alojamientos con id", idAnfitrion)
-    const ruta = `http://localhost:3000/anfitrion/${idAnfitrion}/alojamientos`
+    const ruta = `${BASIC_URL_ACCOMMODATION}/anfitrion/${idAnfitrion}/alojamientos`
     console.log("Ruta", ruta)
     try {
         const response = await axios.get(ruta)
@@ -47,7 +49,7 @@ export const getAlojamientosByAnfitrion = async (idAnfitrion) => {
 }
 
 export const getAccommodationById = async (id) => {
-    const ruta = 'http://localhost:3000/alojamientos/' + id
+    const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos/` + id
     try {
         const response = await axios.get(ruta)
         return response.data // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc

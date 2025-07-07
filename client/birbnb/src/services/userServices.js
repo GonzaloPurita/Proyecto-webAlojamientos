@@ -1,5 +1,7 @@
 import axios from 'axios'
 
+const BASIC_URL_USER = 'https://birbnb-ktw2.onrender.com'
+
 export const userExists = async (usuario) => {
     const usuarios = getAllUsers()
     const usuarioBuscado = usuarios.filter(u => u.nombre === usuario.nombre && u.email === usuario.email)
@@ -18,7 +20,7 @@ export const emailExists = async (unEmail) => {
 }
 
 export const getAllUsers = async () => {
-    const ruta = "http://localhost:3000/usuarios"
+    const ruta = `${BASIC_URL_USER}/usuarios`
     try {
         const response = await axios.get(ruta)
         return response.data.datos
@@ -29,7 +31,7 @@ export const getAllUsers = async () => {
 }
 
 export const getByEmail = async (email) => {
-    const ruta = "http://localhost:3000/usuarios/byEmail/" + email
+    const ruta = `${BASIC_URL_USER}/usuarios/byEmail/` + email
     try {
         const response = await axios.get(ruta)
         return response.data
@@ -42,7 +44,7 @@ export const getByEmail = async (email) => {
 
 export const postUsers = async (usuario) => {
     try {
-      const response = await fetch("http://localhost:3000/usuarios", {
+      const response = await fetch(`${BASIC_URL_USER}"/usuarios`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(usuario),
@@ -61,7 +63,7 @@ export const postUsers = async (usuario) => {
 export async function login(user, password) {
   const data = { user, password };
 
-  const response = await fetch("http://localhost:3000/auth/login", {
+  const response = await fetch(`${BASIC_URL_USER}/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -85,7 +87,7 @@ export function logout() {
 export async function register({ nombre, email, tipo, password }) {
   const usuarioData = { nombre, email, tipo, password };
 
-  const response = await fetch("http://localhost:3000/usuarios", {
+  const response = await fetch(`${BASIC_URL_USER}/usuarios`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(usuarioData),
@@ -102,7 +104,7 @@ export async function register({ nombre, email, tipo, password }) {
 export async function changeUserType(email, newType) {
   const token = localStorage.getItem("token");
   
-  const response = await fetch(`http://localhost:3000/usuarios/gestionTipo/${newType}`, {
+  const response = await fetch(`${BASIC_URL_USER}/usuarios/gestionTipo/${newType}`, {
     method: "PUT",
     headers: { 
       "Content-Type": "application/json",

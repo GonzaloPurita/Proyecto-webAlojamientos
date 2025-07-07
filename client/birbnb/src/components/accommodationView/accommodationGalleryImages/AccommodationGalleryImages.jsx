@@ -7,28 +7,22 @@ function AccommodationGalleryImages({ fotos }) {
   }
 
   return (
-    <div className="imageWrapper">
-      <Image className="image"
-        src={fotos[0].path}
-        alt={fotos[0].descripcion}
-      />
+    <div className="carousel-container">
+      <Image.PreviewGroup>
+        <Carousel dots autoplay className="carousel">
+          {fotos.map((foto, idx) => (
+            <div key={idx} className="carousel-slide">
+              <Image
+                src={foto.path}
+                alt={foto.descripcion || `Imagen ${idx + 1}`}
+                className="carousel-image"
+              />
+            </div>
+          ))}
+        </Carousel>
+      </Image.PreviewGroup>
     </div>
   );
 }
 
-
 export default AccommodationGalleryImages;
-
-
-/*function AccommodationGalleryImages({ fotos }) {
-  return (
-    <div className="gallery-contain">
-      {fotos.map((foto, index) => (
-        <Image className="image" key={index}
-          src={foto.path}
-          alt={foto.descripcion}
-        />
-      ))}
-    </div>
-  )
-}*/

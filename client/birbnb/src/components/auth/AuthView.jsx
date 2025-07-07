@@ -1,10 +1,10 @@
-import { useState,useContext } from "react";
+import { useState, useContext } from "react";
 import { AuthContext } from "../../context/authContext/AuthContext";
 import "./AuthView.css";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { login } from "../../services/userServices";
-import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
-import Swal from 'sweetalert2';
+import { Modal, Spin } from "antd";
+import Swal from "sweetalert2";
 
 function AuthView() {
   const [userInput, setUserInput] = useState("");
@@ -12,19 +12,20 @@ function AuthView() {
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
   const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
-  const { login, user } = useContext(AuthContext);
+  const { login: loginContext } = useContext(AuthContext);
   const location = useLocation();
   const from = location.state?.from?.pathname || "/";
 
-const handleLogin = async (e) => {
-  e.preventDefault();
-  setLoading(true);
-  setError(null);
-  setSuccessMessage(null);
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    setSuccessMessage(null);
 
     try {
-      await login(userInput, password); 
+      await loginContext(userInput, password); 
       Swal.fire({
         icon: 'success',
         title: '¡Bienvenido!',
@@ -32,24 +33,40 @@ const handleLogin = async (e) => {
         confirmButtonColor: '#003580',
       });
       navigate(from, { replace: true });
-
     } catch (err) {
       Swal.fire({
-      icon: 'error',
-      title: 'Error',
-      text: 'Error al iniciar sesión',
-      confirmButtonColor: '#d33',
-    });
+        icon: 'error',
+        title: 'Error',
+        text: 'Error al iniciar sesión',
+        confirmButtonColor: '#d33',
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-  <div className="general-container">
-    {loading ? (
-      <LoadingWrapper mensaje="Iniciando sesión..." />
-    ) : (
+    <div className="general-container">
+      <Modal
+        open={loading}
+        footer={null}
+        closable={false}
+        centered
+        bodyStyle={{
+          backgroundColor: "#fff",     
+          textAlign: "center",
+          padding: "40px"
+        }}
+        maskStyle={{
+          backgroundColor: "rgba(0, 0, 0, 0.2)" 
+        }}
+      >
+        <Spin size="large" />
+        <p style={{ marginTop: "20px", fontSize: "16px", color: "#333" }}>
+          Iniciando sesión...
+        </p>
+      </Modal>
+
       <div className="login-card">
         <img
           src="/LOGO.png"
@@ -92,9 +109,8 @@ const handleLogin = async (e) => {
           </div>
         </div>
       </div>
-    )}
-  </div>
-);
+    </div>
+  );
 }
 
 export default AuthView;

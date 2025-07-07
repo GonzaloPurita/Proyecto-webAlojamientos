@@ -1,3 +1,10 @@
+.my-accommodations-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
 .accommodation-image {
     position: relative;
     background-image: url(../../../public/mainImage.png);
@@ -6,8 +13,7 @@
     background-repeat: no-repeat;
 
     height: 20vh;
-    width: 90%;
-    max-width: 1350px;
+    width: 70vw;
 
     display: flex;
     flex-direction: column;
@@ -17,22 +23,42 @@
     margin: 2rem auto;
 }
 
+.my-accommodations-results-container {
+    width: 65vw;
+    margin: 5px;
+}
+
 .my-accommodations-container h3 {
     font-family: var(--letra);
-    margin-left: 18rem;
+    font-size: 25px;
+    margin-left: 15px;
 }
 
 .division-line {
     border: none;
     height: 0.1vh;
-    width: 90%;
-    max-width: 1350px;
+    width: 100%;
     background-color: var(--gris);
-    margin: 10px auto 2% auto;
+    margin: 10px 0 2% 0;
 }
 
 .MyAccomodation-pagination-container {
-    width: 90%;
-    max-width: 1350px;
-    margin: 0 auto;
+    width: 100%;
+}
+
+.my-accommodations-container .accommodation-cardHorizontal-name {
+    margin-left: 12px;
+}
+
+.my-accommodations-container .accommodation-cardHorizontal-name-container {
+    padding-left: 10px;
+}
+
+@media (max-width: 768px) {
+    .my-accommodations-container .accomodation-image-containerHorizontal {
+        width: 120px;
+        height: 120px;
+        transform: translateX(8px);
+        margin-left: 5px;
+    }
 }

@@ -25,6 +25,18 @@
   width: 95%;
 }
 
+.accommodation-item .accommodation-cardHorizontal .accomodation-image-containerHorizontal{
+  padding: 0;
+  margin: 0;
+  align-items: center;
+}
+
+.accommodation-item .accommodation-cardHorizontal .accomodation-image-containerHorizontal .image{
+  margin: 2%;
+  border-radius: 8%;
+  height: 100% !important;
+}
+
 .accomodationHorizontal-column-container {
   width: 100%;
   margin-bottom: 2px;

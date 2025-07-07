@@ -1,10 +1,11 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:3000/usuario'
+const API_BASE_URL = 'https://birbnb-ktw2.onrender.com'
+const URL_USER = 'usuario'
 
 export const getNotifications = async (userId,pageNum,limit) => {
     try{
-        const response = await axios.get(`${API_BASE_URL}/${userId}/notificaciones`, 
+        const response = await axios.get(`${API_BASE_URL}/${URL_USER}/${userId}/notificaciones`, 
                                           {params: {pageNum: pageNum, limit:limit}}
         )
         
@@ -26,7 +27,7 @@ export const getNotifications = async (userId,pageNum,limit) => {
 
 export const getRead = async (userId,pageNum,limit) => {
     try{
-        const response = await axios.get(`${API_BASE_URL}/${userId}/leidas`, 
+        const response = await axios.get(`${API_BASE_URL}/${URL_USER}/${userId}/leidas`, 
                                           {params: {pageNum: pageNum, limit:limit}} 
         )
         console.log("ESTO ES LO QUE MANDA EL GETREAD", response)
@@ -44,7 +45,7 @@ export const getRead = async (userId,pageNum,limit) => {
 
 export const getUnRead = async (userId,pageNum,limit) => {
     try{
-        const response = await axios.get(`${API_BASE_URL}/${userId}/no-leidas`, 
+        const response = await axios.get(`${API_BASE_URL}/${URL_USER}/${userId}/no-leidas`, 
                                           {params: {pageNum: pageNum, limit:limit}}
         )
         console.log("ESTO ES LO QUE MANDA EL GETREAD", response)
@@ -62,7 +63,7 @@ export const getUnRead = async (userId,pageNum,limit) => {
 
 export const hasUnreadNoti = async (userId) => {
     try{
-        const response = await axios.get(`${API_BASE_URL}/${userId}/unread-count`)
+        const response = await axios.get(`${API_BASE_URL}/${URL_USER}/${userId}/unread-count`)
         return{
             hasUnreadNotifications: response.data.hasUnRead
         }
@@ -73,7 +74,7 @@ export const hasUnreadNoti = async (userId) => {
 }
 
 export async function markAsRead(notificationId) {
-  const res = await fetch(`http://localhost:3000/notificaciones/${notificationId}`, {
+  const res = await fetch(`${API_BASE_URL}/notificaciones/${notificationId}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json",

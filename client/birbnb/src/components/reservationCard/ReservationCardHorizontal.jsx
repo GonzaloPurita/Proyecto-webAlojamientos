@@ -12,7 +12,7 @@ import { useMisReservasContext } from "../../store/MisReservasContext.jsx";
 import EditarReservaModal from "./EditarReservaModal.jsx";
 import { Modal, Input, Tag, Spin } from "antd";
 import Swal from "sweetalert2";
-import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx";
+import AlojamientoSkeletonCard from "../loadingWrapper/AccommodationSkeleton.jsx"
 
 function ReservationCardHorizontal({ reserva }) {
   const { obtenerUsuario, setRecargarReservas } = useMisReservasContext();
@@ -49,12 +49,7 @@ function ReservationCardHorizontal({ reserva }) {
 
   if (!elAlojamiento) 
     return (
-        <div style={{ textAlign: 'center', padding: '30px 0' }}>
-          <Spin size="large" />
-          <div style={{ marginTop: 16, fontSize: 16 }}>
-            {'Cargando reservas...'}
-          </div>
-        </div>
+      <AlojamientoSkeletonCard/>
     )
     
   const abrirModal = (accion) => {

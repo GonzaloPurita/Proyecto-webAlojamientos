@@ -3,7 +3,7 @@ import HomeSearch from "../homeSearch/HomeSearch.jsx";
 import AccomodationCarousel from "../accommodationCarousel/AccomodationCarousel.jsx";
 import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx";
 import { getAllAccommodations, getWeekendAccommodations} from "../../services/accommodationServices.js";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 
 function HomeScreen() {
   const [cambioResolucion, setcambioResolucion] = useState(false);

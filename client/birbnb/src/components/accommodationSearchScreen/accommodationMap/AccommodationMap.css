@@ -19,9 +19,37 @@
   font-size: 0;
 }
 
+.leaflet-control-container{
+    margin: 6px;
+}
+
+.map-container .accommodation-card-location{
+  display: none;
+}
+
+.map-container .accommodation-card-characteristics-container{
+  display: none;
+}
+
+.map-container .accommodation-card {
+    height: 180px;
+    width: 130px;
+}
+
+.map-container .accommodation-image-container{
+  height: 50% !important;
+}
+
+.map-container .accommodation-image-container .image{
+  height: unset;
+}
+
+.map-container .h4{
+  font-size: 13px !important;
+}
+
 @media (max-width: 1350px) {
   .map-container {
     height: 400px;
   }
-
 }

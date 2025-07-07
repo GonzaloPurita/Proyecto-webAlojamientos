@@ -1,8 +1,10 @@
 import axios from 'axios';
 
+const BASIC_URL_BOOKING = `https://birbnb-ktw2.onrender.com`
+
 export const getUserReservations = async (idHuesped) => {
     console.log("Me estan llamando")
-    const ruta = `http://localhost:3000/reservas?limit=50&huespedId=` + idHuesped
+    const ruta = `${BASIC_URL_BOOKING}/reservas?limit=50&huespedId=` + idHuesped
     console.log(ruta)
     try {
         const response = await axios.get(ruta)
@@ -14,7 +16,7 @@ export const getUserReservations = async (idHuesped) => {
 }
 
 export const getAnfitrionReservations = async (idAnfitrion) => {
-    const ruta = `http://localhost:3000/alojamientos/reservas/` + idAnfitrion
+    const ruta = `${BASIC_URL_BOOKING}/alojamientos/reservas/` + idAnfitrion
     console.log(ruta)
     try {
         const response = await axios.get(ruta)
@@ -26,7 +28,7 @@ export const getAnfitrionReservations = async (idAnfitrion) => {
 }
 
 export const postReserva = async (reserva) => {
-    const ruta = `http://localhost:3000/reservas`;
+    const ruta = `${BASIC_URL_BOOKING}/reservas`;
     try {
         const response = await axios.post(ruta, reserva);
         return response.data;
@@ -37,7 +39,7 @@ export const postReserva = async (reserva) => {
 };
 
 export const putReserva = async (reservaId, reserva) => {
-    const ruta = `http://localhost:3000/reservas/`+ reservaId;
+    const ruta = `${BASIC_URL_BOOKING}/reservas/`+ reservaId;
     try {
         const response = await axios.put(ruta, reserva);
         return { ok: true, data: response.data };
@@ -47,7 +49,7 @@ export const putReserva = async (reservaId, reserva) => {
 };
 
 export const confirmarReserva = async (reservaId) => {
-    const ruta = `http://localhost:3000/gestion/confirmacion/` + reservaId;
+    const ruta = `${BASIC_URL_BOOKING}/gestion/confirmacion/` + reservaId;
     try {
         const response = await axios.patch(ruta);
         return response.data;
@@ -58,7 +60,7 @@ export const confirmarReserva = async (reservaId) => {
 };
 
 export const cancelarReserva = async (reservaId, motivo) => {
-    const ruta = `http://localhost:3000/gestion/cancelacion/` + reservaId;
+    const ruta = `${BASIC_URL_BOOKING}/gestion/cancelacion/` + reservaId;
     try {
         const response = await axios.patch(ruta, motivo);
         return response.data;
@@ -69,7 +71,7 @@ export const cancelarReserva = async (reservaId, motivo) => {
 };
 
 export const rechazarReserva = async (reservaId, motivo) => {
-    const ruta = `http://localhost:3000/gestion/rechazo/` + reservaId;
+    const ruta = `${BASIC_URL_BOOKING}/gestion/rechazo/` + reservaId;
     try {
         const response = await axios.patch(ruta, motivo);
         return response.data;

@@ -6,6 +6,8 @@ import "./AccomodationSearchScreen.css";
 import { useEffect, useState } from "react";
 import { Spinner } from "react-bootstrap";
 import { FaSlidersH } from "react-icons/fa";
+import { useFiltrosContext } from "../../store/FiltrosContext.jsx";
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
 
 function AccomodationSearchScreen() {
   const [AlojamientosConPrecios, setAlojamientosConPrecios] = useState({
@@ -71,10 +73,11 @@ function AccomodationSearchScreen() {
           style={{
             display: "flex",
             justifyContent: "center",
-            marginTop: "2rem",
+            alignItems: "center",
+            marginTop: "14rem",
           }}
         >
-          <Spinner />
+          <LoadingWrapper mensaje="Cargando búsqueda..."/>
         </div>
       ) : (
         <>

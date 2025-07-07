@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "./AccommodationMap.css"; // Asegurate de importar tu CSS
+import AccommodationCard from "../../accommodationCard/AccommodationCard";
 
 // Fix para los íconos de marker
 delete L.Icon.Default.prototype._getIconUrl;
@@ -56,7 +57,8 @@ const AccommodationMap = ({ alojamientos }) => {
             key={idx}
             position={[alojamiento.direccion.latitud, alojamiento.direccion.longitud]}
           >
-            <Popup>{alojamiento.nombre || "Alojamiento"}</Popup>
+            {/* <Popup>{alojamiento.nombre || "Alojamiento"}</Popup> */}
+            <Popup>{<AccommodationCard alojamiento={alojamiento}></AccommodationCard> || "Alojamiento"}</Popup>
           </Marker>
         ))}
       </MapContainer>

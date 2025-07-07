@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const monedasRoute = "http://localhost:3000/caracteristicas"
+const monedasRoute = "https://birbnb-ktw2.onrender.com"
 
 export const getCharacteristics = async () => {
     try {

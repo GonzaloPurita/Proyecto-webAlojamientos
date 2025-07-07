@@ -7,8 +7,7 @@ import AccommodationBookingBoton from "./accommodationBookingBoton/Accommodation
 import { FaMapMarkerAlt } from "react-icons/fa"
 import { getAccommodationById } from '../../services/accommodationServices.js';
 import { useEffect, useState } from "react";
-import { useParams } from "react-router"
-import { useFiltrosContext } from "../../store/FiltrosContext.jsx"
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
 import { getAllAccommodations, getRelatedAccommodations } from "../../services/accommodationServices.js";
 
 
@@ -48,9 +47,9 @@ function AccommodationView({ id }) {
         fetchRelatedAccommodations()
     }, [alojamiento])
 
-    if (!alojamiento) return <div>Alojamiento no encontrado</div>;
+    if (!alojamiento) return <div><LoadingWrapper mensaje="Cargando el alojamiento"></LoadingWrapper></div>;
     const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
-    
+    console.log("Alojamiento",alojamiento)
     if(!cambioResolucion) 
     return (
         <div className="accommodation-view">

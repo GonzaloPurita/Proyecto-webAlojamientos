@@ -5,7 +5,7 @@ import AccommodationView from "../../components/accommodationView/AccommodationV
 
 function AccommodationScreen() {
   const { id } = useParams();
-
+  console.log("Alojamiento",id)
   return (
     <div className="accommodation-screen">
       <div className="accomodation-search-screen">
