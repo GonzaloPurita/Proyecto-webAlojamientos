@@ -104,10 +104,22 @@ return (
                 suffixIcon={null}
                 value={fechas}
                 onChange=
-                {
-                  (values) => setFechas(values)
-                    
-                }
+                {(values) => setFechas(values)}
+                                onKeyDown={(e) => {
+                  const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+                  const isNumberKey = /^[0-9]$/.test(e.key);
+
+                  if (!isNumberKey && !allowedKeys.includes(e.key)) {
+                    e.preventDefault();
+                  }
+                }}
+                onPaste={(e) => {
+                  const paste = (e.clipboardData || window.clipboardData).getData('text');
+                  if (!/^\d+$/.test(paste)) {
+                    e.preventDefault(); 
+                  }
+                }}
+                style={{ width: '100%' }}
               />
             </div>
 
@@ -120,6 +132,20 @@ return (
                 onChange={(value) => {
                   if (typeof value === 'number' && !isNaN(value)) {
                     setHuespedes(value);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+                  const isNumberKey = /^[0-9]$/.test(e.key);
+
+                  if (!isNumberKey && !allowedKeys.includes(e.key)) {
+                    e.preventDefault();
+                  }
+                }}
+                onPaste={(e) => {
+                  const paste = (e.clipboardData || window.clipboardData).getData('text');
+                  if (!/^\d+$/.test(paste)) {
+                    e.preventDefault(); // bloqueamos pegar letras o símbolos
                   }
                 }}
                 style={{ width: '100%' }}
@@ -151,17 +177,50 @@ return (
             suffixIcon={null}
             value={fechas}
             onChange={(values) => setFechas(values)}
+            onKeyDown={(e) => {
+              const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+              const isNumberKey = /^[0-9]$/.test(e.key);
+
+              if (!isNumberKey && !allowedKeys.includes(e.key)) {
+                e.preventDefault(); 
+              }
+            }}
+            onPaste={(e) => {
+              const paste = (e.clipboardData || window.clipboardData).getData('text');
+              if (!/^\d+$/.test(paste)) {
+                e.preventDefault(); 
+              }
+            }}
           />
         </div>
 
         <div className="filtered-search-element">
           <FaMale className="fa-icons" />
-          <InputNumber
-            min={1}
-            placeholder="Huéspedes"
-            value={cantHuespedes}
-            onChange={(value) => setHuespedes(value)}
-          />
+              <InputNumber
+                min={1}
+                placeholder="Huéspedes"
+                value={cantHuespedes}
+                onChange={(value) => {
+                  if (typeof value === 'number' && !isNaN(value)) {
+                    setHuespedes(value);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+                  const isNumberKey = /^[0-9]$/.test(e.key);
+
+                  if (!isNumberKey && !allowedKeys.includes(e.key)) {
+                    e.preventDefault(); // bloqueamos letras o símbolos
+                  }
+                }}
+                onPaste={(e) => {
+                  const paste = (e.clipboardData || window.clipboardData).getData('text');
+                  if (!/^\d+$/.test(paste)) {
+                    e.preventDefault(); // bloqueamos pegar letras o símbolos
+                  }
+                }}
+                style={{ width: '100%' }}
+              />
         </div>
 
         <button className='filtered-search-button' type="submit">Buscar</button>

@@ -63,7 +63,7 @@ export const FiltrosProvider = ({ children }) => {
   };
 
   const getAlojamientoPorId = (id) => {
-  return alojamientos.find(a => a.id == id);
+  return alojamientos.find(a => a.id === id);
   };
 
   return (

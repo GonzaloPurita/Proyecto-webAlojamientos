@@ -9,6 +9,7 @@ import dayjs from "dayjs";
 import { useAuthContext } from "../../../context/authContext/AuthContext.jsx";
 import Swal from "sweetalert2";
 import { useLocation } from "react-router-dom";
+import { obtenerFechasOcupadas } from "../../../services/accommodationServices.js"
 
 function AccommodationBookingBoton({ alojamiento }) {
   const navigate = useNavigate();
@@ -19,6 +20,11 @@ function AccommodationBookingBoton({ alojamiento }) {
   );
   const { user, changeUserType } = useAuthContext();
   const location = useLocation();
+
+  const fechasOcupadas = obtenerFechasOcupadas(alojamiento)
+  const disabledDate = (current) => {
+    return fechasOcupadas.some(fecha => current.isSame(fecha, 'day'))
+  }
 
   useEffect(() => {
     // Verificar si el usuario está autenticado
@@ -105,8 +111,14 @@ function AccommodationBookingBoton({ alojamiento }) {
         <DatePicker.RangePicker
           placeholder={["Desde", "Hasta"]}
           suffixIcon={null}
+          disabledDate={disabledDate}
           value={fechas}
           onChange={handleDateChange}
+          renderExtraFooter={() => (
+            <div style={{ textAlign: 'center', fontSize: 15, color: '#888' }}>
+              Las fechas marcadas en gris no están disponibles
+            </div>
+          )}
         />
       </div>
       <h4>

@@ -49,12 +49,13 @@ function RegisterView() {
         title: "Registro exitoso",
         text: "Tu cuenta fue creada correctamente.",
         icon: "success",
-        confirmButtonText: "Iniciar sesión"
+        confirmButtonText: "Iniciar sesión",
+        confirmButtonColor: "#003580"
       }).then(() => {
         navigate("/auth/login");
       });
     } catch (err) {
-      Swal.fire("Error", err.message || "Error al registrar", "error");
+      Swal.fire("Error", "usuario no encontrado" || "Error al registrar", "error");
     } finally {
       setLoading(false);
     }

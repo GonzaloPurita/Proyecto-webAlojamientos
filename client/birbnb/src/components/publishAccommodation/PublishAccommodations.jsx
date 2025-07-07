@@ -2,6 +2,9 @@ import './PublishAccommodations.css';
 import { useState } from 'react';
 import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.jsx';
 import { useAuthContext } from '../../context/authContext/AuthContext.jsx';
+import { Upload, message } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
+import Swal from "sweetalert2";
 
 function PublishAccommodations() {
   const [nombre, setNombre] = useState('');
@@ -10,7 +13,8 @@ function PublishAccommodations() {
   const [precioPorNoche, setPrecioPorNoche] = useState('');
   const [moneda, setMoneda] = useState("USD");
   const [cantHuespedes, setCantHuespedes] = useState(''); 
-  const [caracteristicas, setCaracteristicas] = useState([]); 
+  const [caracteristicas, setCaracteristicas] = useState([]);
+  const [imagenes, setImagenes] = useState([]);
   
   const { cargarAlojamientos } = useMisAlojamientosContext();
   const { user } = useAuthContext();
@@ -19,11 +23,33 @@ function PublishAccommodations() {
 
   const handleCaracteristicaChange = (caracteristica) => {
     setCaracteristicas(prev => 
-      prev.includes(caracteristica) 
-        ? prev.filter(c => c !== caracteristica)
-        : [...prev, caracteristica]
+      prev.includes(caracteristica) ? prev.filter(c => c !== caracteristica) : [...prev, caracteristica]
     );
   };
+
+  const handleImageChange = ({ imagenes }) => {
+    setImagenes(imagenes);
+  };
+
+  const beforeUpload = (imagen) => {
+    const esPng = imagen.type === 'image/png';
+    if (!esPng) {
+      message.error('Solo puedes subir archivos JPG/PNG!'); // como un alert de Ant
+    }
+    
+    const tamañoImagen = imagen.size / 1024 / 1024; // En Mb
+    if (tamañoImagen > 2) {
+      message.error('La imagen debe ser menor a 2MB!');
+    }
+    return false; // Evita la subida automática
+  };
+
+  const uploadButton = (
+    <div>
+      <PlusOutlined />
+      <div style={{ marginTop: 8 }}>Subir Imagen</div>
+    </div>
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -38,6 +64,7 @@ function PublishAccommodations() {
         moneda,
         cantHuespedes: parseInt(cantHuespedes), // de String a int
         caracteristicas,
+        imagenes: imagenes.map(img => img.originFileObj || img) // extrae el archivo real de los objetos que maneja Ant
       };
       
       cargarAlojamientos(nuevoAlojamiento);
@@ -48,8 +75,14 @@ function PublishAccommodations() {
       setPrecioPorNoche('');
       setCantHuespedes('');
       setCaracteristicas([]);
+      setImagenes([]);
       
-      alert('¡Alojamiento publicado!');
+      Swal.fire({
+        icon: 'success',
+        title: '¡Alojamiento publicado!',
+        text: 'Gracias por confiar en nosotros',
+        confirmButtonColor: '#003580',
+      });
     }
   };
 
@@ -140,6 +173,24 @@ function PublishAccommodations() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div>
+          <label>Imágenes del Alojamiento:</label>
+          <Upload
+            listType="picture-card" // le doy un estilo de Ant
+            fileList={imagenes}
+            onChange={handleImageChange}
+            beforeUpload={beforeUpload} // validaciones que se hacen antes q se añada la imagen a la lista
+            multiple={true} // permuite subir varias imágenes
+            accept="image/*" // es para q solo acepte imágenes
+            className="upload-container"
+          >
+            {imagenes.length >= 8 ? null : uploadButton} {/* se oculta el boton si hay mas de 8 imagenes */}
+          </Upload>
+          <p style={{ color: '#666', fontSize: '14px', marginTop: '8px' }}>
+            Puedes subir hasta 8 imágenes (JPG/PNG, máx. 2MB cada una)
+          </p>
         </div>
 
         <button type="submit">Publicar</button>

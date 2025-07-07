@@ -1,7 +1,6 @@
 import "./AccommodationView.css"
 import Accommodationcarousel from "../accommodationCarousel/AccomodationCarousel.jsx"
 import AccommodationCarouselHorizontal from "../accommodationCarousel/AccommodationCarouselHorizontal.jsx"
-import alojamientos from "../../mocks/alojamientos.js"
 import AccommodationCharasteristics from "../accommodationCharacteristics/AccommodationCharasteristics.jsx"
 import AccommodationGalleryImages from "./accommodationGalleryImages/AccommodationGalleryImages.jsx"
 import AccommodationBookingBoton from "./accommodationBookingBoton/AccommodationBookingBoton.jsx"
@@ -11,6 +10,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router"
 import { useFiltrosContext } from "../../store/FiltrosContext.jsx"
 import { getAllAccommodations, getRelatedAccommodations } from "../../services/accommodationServices.js";
+
 
 function AccommodationView({ id }) {
     const [alojamiento, setAlojamiento] = useState(null);

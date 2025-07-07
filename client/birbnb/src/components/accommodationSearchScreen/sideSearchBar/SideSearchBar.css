@@ -1,31 +1,107 @@
 .side-search-bar {
   position: fixed;
   top: 0;
-  left: -300px;
   height: 100%;
-  width: 250px;
+  width: 270px;
   background-color: white;
   box-shadow: 2px 0 5px rgba(0,0,0,0.3);
   transition: left 0.3s ease;
   z-index: 1000;
   padding: 1rem;
+  overflow-y: auto;
+  cursor: grab; 
+}
+
+.close-button {
+  background: #003580;
+  color: white;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  height: 100%;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.close-button:hover {
+  background: #002a5c;
 }
 
 .side-search-bar.open {
   left: 0px;
+  font-family: var(--letra);
+  cursor: ew-resize; 
+  user-select: none;
 }
 
-.close-button {
-  background: var(--azul-oscuro);
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  float: right;
-  height: auto;
+.side-top-line{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
-  padding: 6px 13px;
 }
 
-.content {
-  margin-top: 4rem;
+.header-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.clear-filters-button {
+  background: #ffffff;
+  border: 1px solid #003580;
+  color: #003580;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s;
+}
+
+.clear-filters-button:hover {
+  background: #003580;
+  color: white;
+}
+
+.sort-button {
+  background: #ffffff;
+  border: 1px solid #ddd;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.sort-button:hover {
+  background: #f8f9fa;
+  border-color: #003580;
+}
+
+.sort-button.active {
+  background: #003580;
+  color: white;
+  border-color: #003580;
+}
+
+.side-search-button {
+  background: #003580;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  width: 100%;
+  margin-top: 20px;
+  transition: background-color 0.2s;
+}
+
+.side-search-button:hover {
+  background: #002a5c;
 }

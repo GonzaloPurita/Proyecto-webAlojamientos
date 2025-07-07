@@ -81,13 +81,6 @@ function AccomodationSearchScreen() {
           {cambioResolucion ? (
             // si la resolucio es menor a 1100px
             <>
-              <button
-                className="buscar-toggle-button"
-                onClick={() => setShowSideBar(true)} >
-                <FaSlidersH /> Filtros
-              </button>
-
-              <SideSearchBar AlojamientosConPrecios={AlojamientosConPrecios} isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
               <div className="filtered-search-component"> </div>
               <hr className="division-line" />
               <div className="contenedor-accomodation-search">

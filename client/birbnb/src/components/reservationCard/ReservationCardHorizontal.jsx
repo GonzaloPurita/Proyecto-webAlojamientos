@@ -229,6 +229,7 @@ function ReservationCardHorizontal({ reserva }) {
         />
       </Modal>
       <EditarReservaModal
+        alojamiento={elAlojamiento}
         open={modalEditarAbierto}
         onCancel={() => setModalEditarAbierto(false)}
         reserva={reserva}
