@@ -7,6 +7,7 @@ import { validarReservaService } from "../validadores/validadoresReserva.js";
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
 import { BirBnBError, NotFoundError, ValidationError, ConflictError, CastError } from "../errors/birbnbError.js";
 import { mongoose } from "mongoose";
+import { FactoryNotificacion } from "../models/entities/notificaciones/factoryNotificacion.js"
 
 export class ReservaService {
   constructor(constructorReservaService) {
@@ -89,6 +90,10 @@ export class ReservaService {
 
     // Aviso al anfitrion
     this.notificacionService.create(nuevaReserva, null)
+
+    const factory = new FactoryNotificacion()
+    const nuevaParaHuesped = factory.crearNotificacionParaHuesped(reserva)
+    const notificacionParaHuesped = await this.notificacionService.notificacionRepository.save(nuevaParaHuesped)
 
      return toDTO(reservaGuardada)
   }
@@ -181,6 +186,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
+    //TODO: aca hay que cambiar el create por update
     this.notificacionService.create(reservaCancelada, motivo)
     return toDTO(reservaCancelada);
   }
@@ -216,6 +222,7 @@ export class ReservaService {
     const cambioEstadoCreado = await this.cambioEstadoReservaRepository.save(cambioEstado);
 
     // Persistencia de la notificacion
+    //TODO: aca hay que cambiar el create por update
     this.notificacionService.create(reservaConfirmada, null)
     return toDTO(reservaConfirmada);
   }
