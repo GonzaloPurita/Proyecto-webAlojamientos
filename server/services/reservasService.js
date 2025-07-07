@@ -7,6 +7,7 @@ import { validarReservaService } from "../validadores/validadoresReserva.js";
 import { TipoDeUsuario } from "../models/entities/enums/tipoDeUsuario.js";
 import { BirBnBError, NotFoundError, ValidationError, ConflictError, CastError } from "../errors/birbnbError.js";
 import { mongoose } from "mongoose";
+import { FactoryNotificacion } from "../models/entities/notificaciones/factoryNotificacion.js"
 
 export class ReservaService {
   constructor(constructorReservaService) {
@@ -89,12 +90,6 @@ export class ReservaService {
 
     // Aviso al anfitrion
     this.notificacionService.create(nuevaReserva, null)
-
-
-    // Aviso al huesped
-    // const factory = new FactoryNotificacion()
-    // const nuevaParaHuesped = factory.crearNotificacionParaHuesped(reserva)
-    // const notificacionParaHuesped = await this.notificacionService.notificacionRepository.save(nuevaParaHuesped)
 
      return toDTO(reservaGuardada)
   }
