@@ -127,7 +127,7 @@ function ReservationCardHorizontal({ reserva }) {
 
           {estado === 'cancelada' && (
             <Tag color="gray" style={{ marginTop: '5px' }}>
-              Cancelada por el huésped
+              Cancelada
             </Tag>
           )}
 
