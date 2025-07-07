@@ -3,10 +3,11 @@ import { useState } from 'react'
 import dayjs from 'dayjs'
 import { putReserva } from '../../services/bookingServices'
 import { useMisReservasContext } from '../../store/MisReservasContext'
+import { obtenerFechasOcupadas } from "../../services/accommodationServices.js"
 
 const { RangePicker } = DatePicker
 
-function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
+function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId, alojamiento }) {
   const [fechas, setFechas] = useState([
     dayjs(reserva.rangoFechas.fechaInicio),
     dayjs(reserva.rangoFechas.fechaFin)
@@ -18,6 +19,11 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
   const [exito, setExito] = useState(false)
   const {setRecargarReservas} = useMisReservasContext()
   
+  const fechasOcupadas = obtenerFechasOcupadas(alojamiento)
+  const disabledDate = (current) => {
+    return fechasOcupadas.some(fecha => current.isSame(fecha, 'day'))
+  }
+
   const handleOk = async () => {
     setLoading(true)
     setErrorAlModificar(false)
@@ -34,7 +40,9 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
       precioPorNoche: reserva.precioPorNoche,
       cantHuespedes: cantidad
     })
+    console.log("Resultado put", resultadoPut)
     setRecargarReservas(true)
+
 
     if (resultadoPut.ok) {
       setExito(true)
@@ -49,7 +57,7 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
       setDetalleErrorAlModificar(resultadoPut.error)
     }
   }
-
+  
   return (
     <Modal
       title="Modificar Reserva"
@@ -85,8 +93,14 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId }) {
           <Form.Item label="Rango de fechas">
             <RangePicker
               value={fechas}
+              validRange={[dayjs().startOf('day'), null]}
               onChange={(values) => setFechas(values)}
               style={{ width: '100%' }}
+              renderExtraFooter={() => (
+                <div style={{ textAlign: 'center', fontSize: 15, color: '#888' }}>
+                    Las fechas marcadas en gris no están disponibles
+                </div>
+              )}
             />
           </Form.Item>
           <Form.Item label="Cantidad de huéspedes">

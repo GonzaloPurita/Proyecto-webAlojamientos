@@ -1,0 +1,7 @@
+.loading-wrapper-msg {
+    margin-top: 16px; 
+    font-size: 16px;
+    font-family: var(--letra);
+    font-weight: bold;
+    color: var(--grisOscuro)
+}

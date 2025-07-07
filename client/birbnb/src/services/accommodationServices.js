@@ -1,6 +1,11 @@
 import axios from 'axios'
 //import dotenv from "dotenv"
 //dotenv.config()
+import dayjs from 'dayjs'
+import isBetween from 'dayjs/plugin/isBetween.js'
+import isSameOrBefore from 'dayjs/plugin/isSameOrBefore.js'
+dayjs.extend(isBetween)
+dayjs.extend(isSameOrBefore)
 
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
@@ -8,6 +13,33 @@ export const getAllAccommodations = async (filtros) => {
     try {
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
+    } catch (error) {
+        console.error('Error al obtener los alojamientos', error)
+        return []
+    }
+}
+
+export const postAlojamiento = async (alojamiento) => {
+    const ruta = `http://localhost:3000/alojamientos`;
+    try {
+        const response = await axios.post(ruta, alojamiento);
+        console.log("esto devuelve el back")
+        console.log(response.data)
+        return response.data;
+    } catch (error) {
+        console.error('Error al crear el alojamiento', error);
+        return null;
+    }
+};
+
+export const getAlojamientosByAnfitrion = async (idAnfitrion) => {
+    console.log("Buscando alojamientos con id", idAnfitrion)
+    const ruta = `http://localhost:3000/anfitrion/${idAnfitrion}/alojamientos`
+    console.log("Ruta", ruta)
+    try {
+        const response = await axios.get(ruta)
+        console.log("Respuesta", response)
+        return response.data
     } catch (error) {
         console.error('Error al obtener los alojamientos', error)
         return []
@@ -132,6 +164,41 @@ function createQueryParams(filtros) {
     if (queryParams === "?") return ""
     return queryParams
 }
+
+export function obtenerFechasOcupadas(alojamiento) {
+  if (!alojamiento || !Array.isArray(alojamiento.reservas)) return []
+
+  const fechasOcupadas = new Set()
+
+  // Agregar fechas ocupadas por reservas
+  alojamiento.reservas.forEach(reserva => {
+    const inicio = dayjs(reserva.rangoFechas.fechaInicio).startOf('day')
+    const fin = dayjs(reserva.rangoFechas.fechaFin).startOf('day')
+
+    for (
+      let fecha = inicio.clone();
+      fecha.isSameOrBefore(fin);
+      fecha = fecha.add(1, 'day')
+    ) {
+      fechasOcupadas.add(fecha.format('YYYY-MM-DD'))
+    }
+  })
+
+  // Agregar todas las fechas anteriores a hoy
+  const hoy = dayjs().startOf('day')
+  const fechaMinima = dayjs('2025-01-01') // Puedes cambiar esta fecha según tu caso
+
+  for (
+    let fecha = fechaMinima.clone();
+    fecha.isBefore(hoy);
+    fecha = fecha.add(1, 'day')
+  ) {
+    fechasOcupadas.add(fecha.format('YYYY-MM-DD'))
+  }
+
+  return Array.from(fechasOcupadas).map(fecha => dayjs(fecha))
+}
+
 
 let alojamiento = {
         "id": "6868335cd5a2d3821b79ee59",

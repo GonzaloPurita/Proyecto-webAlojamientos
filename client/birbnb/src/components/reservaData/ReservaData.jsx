@@ -9,12 +9,12 @@ function ReservaData({ handleReservaSubmit, alojamiento, cambiandoTipo }) {
   const { user } = useAuthContext();
   const [avisoHuespedMaximo, setAvisoHuespedMaximo] = useState(false);
 
-  // Resetear el estado submited cuando el usuario cambie de tipo
+  // Resetear el estado submited cuando el usuario cambie de tipo a huésped
   useEffect(() => {
     if (user && user.tipo === 'huesped' && submited) {
       setSubmited(false);
     }
-  }, [user, submited]);
+  }, [user, submited]); // Depende del usuario y del estado submited
 
   const handleIncrement = () => {
     if (huespedes < (alojamiento.cantHuespedes || 10)) setHuespedes(huespedes + 1);
@@ -26,12 +26,15 @@ function ReservaData({ handleReservaSubmit, alojamiento, cambiandoTipo }) {
     if (avisoHuespedMaximo) setAvisoHuespedMaximo(false)
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setTocado(true);
     if (huespedes >= 1 && huespedes <= (alojamiento.huespedes || 10)) {
-      handleReservaSubmit(huespedes);
-      setSubmited(true);
+      const resultado = await handleReservaSubmit(huespedes);
+      // Solo marcar como enviado si la reserva fue exitosa
+      if (resultado === 'reserva_exitosa') {
+        setSubmited(true);
+      }
     }
   };
 
@@ -41,7 +44,7 @@ function ReservaData({ handleReservaSubmit, alojamiento, cambiandoTipo }) {
       <div className="intro-ingresoDato">
         <div className="circulo">✔</div>
         <p>
-          Selecciona la cantidad de huéspedes <span>*</span>
+          Selecciona la cantidad de huéspedes
         </p>
       </div>
       <div className="ingreso-datos-container">

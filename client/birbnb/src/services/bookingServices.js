@@ -60,7 +60,6 @@ export const confirmarReserva = async (reservaId) => {
 export const cancelarReserva = async (reservaId, motivo) => {
     const ruta = `http://localhost:3000/gestion/cancelacion/` + reservaId;
     try {
-        console.log("Cancelando con motivo", motivo)
         const response = await axios.patch(ruta, motivo);
         return response.data;
     } catch (error) {

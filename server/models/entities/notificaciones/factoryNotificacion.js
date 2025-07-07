@@ -1,5 +1,6 @@
 import { ConflictError } from "../../Excepciones/conflictError.js";
 import { EstadoReserva } from "../enums/estadoReserva.js"
+import { Reserva } from "../reservas/reserva.js";
 import { Notificacion } from "./notificacion.js"
 
 class FactoryNotificacion {
@@ -18,12 +19,20 @@ class FactoryNotificacion {
     }
 
     crearNotificacionParaHuesped(reserva){
-        let receptor = reserva.huespedReservador
-        let mensaje = "¡Tu reserva fue realizada con exito, el anfitrion ya ha sido notificado!"
-        const notificacion = new Notificacion(mensaje,receptor)
-        notificacion.fechaAlta = new Date()
-        return notificacion
+            let receptor = reserva.huespedReservador
+            let plantilla = this.plantillaMensajes.mensajeParaHuesped
+            const variables = {
+                    nombre: reserva.nombreDeReservador(),
+                    fecha: reserva.fechaInicialEnArg(),
+                    dias: reserva.cantDiasEstadia(),
+                    alojamiento: reserva.nombreDeAlojamiento()
+            }            
+            const mensaje = this.interpolarEnMensaje(plantilla,variables)
+            const notificacion = new Notificacion(mensaje,receptor)
+            notificacion.fechaAlta = new Date()
+            return notificacion
     }
+    
     
     calcularReceptor(reserva) {
         if(reserva.estado == EstadoReserva.RECHAZADA){
@@ -52,7 +61,8 @@ class FactoryNotificacion {
                 [EstadoReserva.CONFIRMADA]: "¡Tu reserva para el {fecha} en {alojamiento} fue confirmada!",
                 [EstadoReserva.CANCELADA]: "¡{nombre} canceló la reserva del {fecha} en {alojamiento} debido a: {motivo}!",
                 [EstadoReserva.RECHAZADA]: "{nombre}, tu reserva para el {fecha} en {alojamiento} fue rechazada debido a: {motivo}"
-            }
+            },
+            mensajeParaHuesped: "Tu reserva para el {fecha} en {alojamiento} se encuentra en estado pendiente. El anfitrion ya ha sido notificado"
         };
         return mensajes;
     }

@@ -2,7 +2,8 @@ import { useState,useContext } from "react";
 import { AuthContext } from "../../context/authContext/AuthContext";
 import "./AuthView.css";
 import { useNavigate, Link, useLocation } from "react-router-dom";
-import { login } from "../../services/userService";
+import { login } from "../../services/userServices";
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
 import Swal from 'sweetalert2';
 
 function AuthView() {
@@ -36,7 +37,7 @@ const handleLogin = async (e) => {
       Swal.fire({
       icon: 'error',
       title: 'Error',
-      text: err.message || 'Error al iniciar sesión',
+      text: 'Error al iniciar sesión',
       confirmButtonColor: '#d33',
     });
     } finally {
@@ -45,7 +46,10 @@ const handleLogin = async (e) => {
   };
 
   return (
-    <div className="general-container">
+  <div className="general-container">
+    {loading ? (
+      <LoadingWrapper mensaje="Iniciando sesión..." />
+    ) : (
       <div className="login-card">
         <img
           src="/LOGO.png"
@@ -72,13 +76,13 @@ const handleLogin = async (e) => {
               value={password}
             />
             <button className="login-button" type="submit" disabled={loading}>
-              {loading ? "Ingresando..." : "Iniciar sesión"}
+              Iniciar sesión
             </button>
             {error && <p style={{ color: "red" }}>{error}</p>}
             {successMessage && <p style={{ color: "green" }}>{successMessage}</p>}
           </form>
 
-           <div style={{ marginTop: "1.5rem" }}>
+          <div style={{ marginTop: "1.5rem" }}>
             <p style={{ marginBottom: "0.5rem", color: "#333" }}>
               ¿No estás registrado?
             </p>
@@ -88,8 +92,9 @@ const handleLogin = async (e) => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    )}
+  </div>
+);
 }
 
 export default AuthView;

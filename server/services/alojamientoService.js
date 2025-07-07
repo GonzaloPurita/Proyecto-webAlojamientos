@@ -31,6 +31,13 @@ export class AlojamientoService {
             .flatMap(alojamiento => alojamiento.reservas || [])
         return reservas
     }
+    
+    async findByIdAnfitrion(idAnfitrion) {
+        const alojamientosPaginados = await this.findAll({})
+        const alojamientos = alojamientosPaginados.datos
+            .filter(alojamiento => alojamiento.anfitrion == idAnfitrion)
+        return alojamientos
+    }
 
     async findById(id) {
         if(!mongoose.isValidObjectId(id)) {

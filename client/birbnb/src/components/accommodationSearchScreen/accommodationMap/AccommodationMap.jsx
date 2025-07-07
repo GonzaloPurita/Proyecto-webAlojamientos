@@ -1,55 +1,66 @@
-import mapboxgl from "mapbox-gl";
-import "./AccommodationMap.css"; 
-import { useEffect, useState, useRef } from "react";
+import React, { useEffect } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import "./AccommodationMap.css"; // Asegurate de importar tu CSS
 
-mapboxgl.accessToken = 'pk.eyJ1Ijoib3NvZWYiLCJhIjoiY21icGZuOTY4MDRibzJrcTQ0dzZjY2FrZyJ9.EP9fmcdY71yIew2yVbw3Jw' ;
+// Fix para los íconos de marker
+delete L.Icon.Default.prototype._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: require("leaflet/dist/images/marker-icon-2x.png"),
+  iconUrl: require("leaflet/dist/images/marker-icon.png"),
+  shadowUrl: require("leaflet/dist/images/marker-shadow.png"),
+});
 
-const AccommodationMap = ({alojamientos}) => {
-  const mapContainer = useRef(null);
-  const map = useRef(null);
-  const [markers, setMarkers] = useState([]);
-
-  useEffect(() => {
-    if (map.current) return;
-
-    map.current = new mapboxgl.Map({
-      container: mapContainer.current,
-      style: 'mapbox://styles/mapbox/streets-v12',
-      center: [-58.3816, -34.6037], // nos posicionamos en bs as aprox
-      zoom: 5,
-      attributionControl: false // para sacar la marca de agua
-    });
-  }, []);
+const MapAutoCenter = ({ alojamientos }) => {
+  const map = useMap();
 
   useEffect(() => {
-  if (!map.current) return;
+    if (alojamientos.length > 0) {
+      const bounds = alojamientos.map(a => [
+        a.direccion.latitud,
+        a.direccion.longitud
+      ]);
+      map.fitBounds(bounds);
+    }
+  }, [alojamientos, map]);
 
-  // Limpiar markers existentes
-  markers.forEach((marker) => marker.remove());
-  setMarkers([]);
-
-  // Crear nuevos markers válidos
-  const newMarkers = alojamientos
-    .filter(alojamiento => {
-      const lat = alojamiento?.direccion?.latitud;
-      const lng = alojamiento?.direccion?.longitud;
-      return lat && lng})
-    .map(alojamiento => {
-      const lat = Number(alojamiento.direccion.latitud);
-      const lng = Number(alojamiento.direccion.longitud);
-
-      const marker = new mapboxgl.Marker()
-        .setLngLat([lng, lat]) 
-        .setPopup(new mapboxgl.Popup().setText(alojamiento.nombre || "Alojamiento"))
-        .addTo(map.current);
-
-      return marker;
-    });
-    console.log(newMarkers)
-    setMarkers(newMarkers);
-  }, [alojamientos]);
-  
-  return <div ref={mapContainer} className="map-container" />;
+  return null;
 };
 
+const AccommodationMap = ({ alojamientos }) => {
+  const centroInicial = alojamientos.length > 0
+    ? [alojamientos[0].direccion.latitud, alojamientos[0].direccion.longitud]
+    : [-34.6037, -58.3816]; // fallback: Buenos Aires
+
+  return (
+    <div className="map-container">
+      <MapContainer   
+        center={centroInicial}
+        zoom={13}
+        style={{ height: "100%", width: "100%" }}
+        minZoom={2}
+        maxBounds={[
+          [-90, -180],
+          [90, 180],
+        ]}
+        maxBoundsViscosity={1.0}>
+          
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        />
+        <MapAutoCenter alojamientos={alojamientos} />
+        {alojamientos.map((alojamiento, idx) => (
+          <Marker
+            key={idx}
+            position={[alojamiento.direccion.latitud, alojamiento.direccion.longitud]}
+          >
+            <Popup>{alojamiento.nombre || "Alojamiento"}</Popup>
+          </Marker>
+        ))}
+      </MapContainer>
+    </div>
+  );
+}
 export default AccommodationMap;

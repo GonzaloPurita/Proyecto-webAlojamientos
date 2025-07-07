@@ -20,6 +20,19 @@
   gap: 1.5rem;
 }
 
+.calle-altura {
+  display: flex;
+  flex-direction: row !important;
+  gap: 1rem;
+}
+
+.calle-altura > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
 .publish-form > div:not(.precio-container) {
   display: flex;
   flex-direction: column;
@@ -77,6 +90,12 @@
   .precio-container {
     gap: 0.5rem;
   }
+
+  .calle-altura {
+  display: flex;
+  flex-direction: column !important;
+  gap: 1rem;
+}
 }
 
 .precio-container {
@@ -127,5 +146,38 @@
 @media (max-width: 768px) {
   .caracteristicas-container {
     gap: 0.5rem;
+  }
+}
+
+.upload-container {
+  margin-top: 0.5rem;
+}
+
+.upload-container .ant-upload-select-picture-card {
+  width: 104px;
+  height: 104px;
+  border: 2px dashed var(--gris);
+  border-radius: 4px;
+  background-color: #fafafa;
+}
+
+.upload-container .ant-upload-select-picture-card:hover {
+  border-color: var(--azul-oscuro);
+}
+
+.upload-container .ant-upload-list-picture-card-container {
+  width: 104px;
+  height: 104px;
+}
+
+.upload-container .ant-upload-list-picture-card .ant-upload-list-item {
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .upload-container .ant-upload-select-picture-card,
+  .upload-container .ant-upload-list-picture-card-container {
+    width: 80px;
+    height: 80px;
   }
 }

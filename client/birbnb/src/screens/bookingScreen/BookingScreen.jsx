@@ -19,6 +19,7 @@ import { FaCalendarDay } from "react-icons/fa"
 import '../../components/homeSearch/filteredSearch/FilteredSearch.css'
 import AccommodationCardHorizontal from "../../components/accommodationCard/AccommodationCardHorizontal.jsx";
 import { useAuthContext } from "../../context/authContext/AuthContext.jsx";
+import { obtenerFechasOcupadas } from "../../services/accommodationServices.js"
 
 function BookingScreen() {
   const { filtros, filtradoPor } = useFiltrosContext();
@@ -31,6 +32,8 @@ function BookingScreen() {
   const [cambioResolucion, setcambioResolucion] = useState(false);
   const [cambiandoTipo, setCambiandoTipo] = useState(false);
   const { user, changeUserType } = useAuthContext();
+  const [fechaTocada, setFechaTocada] = useState(false)
+  const [avisoFechasIncompletas, setAvisoFechasIncompletas] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
@@ -45,8 +48,17 @@ function BookingScreen() {
     return () => window.removeEventListener('resize', handleResize);
   }, [cambioResolucion]);
 
+  const fechasOcupadas = obtenerFechasOcupadas(alojamiento)
+  const disabledDate = (current) => {
+    return fechasOcupadas.some(fecha => current.isSame(fecha, 'day'))
+  }
+
   const handleReservaSubmit = async (huespedes) => {
-    if(!user) {
+    if(!fechas || fechas.length === 0 || !fechas[0] || !fechas[1]) {
+      setAvisoFechasIncompletas(true);
+      return 'fechas_incompletas';
+    }
+    else if(!user) {
       Swal.fire({
         icon: 'error',
         title: `¡Debes iniciar sesión para realizar una reserva!`,
@@ -60,11 +72,9 @@ function BookingScreen() {
           navigate(`/auth/login`, { state: { from: location } });
         }
       });
-      return;
-    }
-
-    if ( user.tipo !== "huesped") {
-      Swal.fire({
+      return 'no_logueado';
+    }    else if ( user.tipo !== "huesped") {
+      const result = await Swal.fire({
         icon: "error",
         title: `¡Solo los huespedes pueden hacer reservas!`,
         text: "Por favor, cambie a su perfil a modo huesped para realizar reservas",
@@ -72,33 +82,35 @@ function BookingScreen() {
         showCancelButton: true,
         confirmButtonText: "Cambiar a huésped",
         cancelButtonText: "Cerrar",
-      }).then(async (result) => {
-        console.log("Tipo de usuario: ", user.tipo);
-        if (result.isConfirmed) {
-          setCambiandoTipo(true);
-          try {
-            await changeUserType('huesped');
-            setCambiandoTipo(false);
-            Swal.fire({
-              icon: 'success',
-              title: '¡Cambio exitoso!',
-              text: 'Ahora puedes realizar tu reserva',
-              confirmButtonColor: '#003580',
-              confirmButtonText: 'Continuar',
-            });
-          } catch (error) {
-            setCambiandoTipo(false);
-            Swal.fire({
-              icon: 'error',
-              title: 'Error al cambiar tipo de usuario',
-              text: 'Inténtalo nuevamente',
-              confirmButtonColor: '#003580',
-            });
-          }
-        }
       });
-    } 
+      
+      if (result.isConfirmed) {
+        setCambiandoTipo(true);
+        try {
+          await changeUserType('huesped');
+          setCambiandoTipo(false);
+          await Swal.fire({
+            icon: 'success',
+            title: '¡Cambio exitoso!',
+            text: 'Ahora puedes realizar tu reserva',
+            confirmButtonColor: '#003580',
+            confirmButtonText: 'Continuar',
+          });
+        } catch (error) {
+          setCambiandoTipo(false);
+          await Swal.fire({
+            icon: 'error',
+            title: 'Error al cambiar tipo de usuario',
+            text: 'Inténtalo nuevamente',
+            confirmButtonColor: '#003580',
+          });
+        }
+      }
+      
+      return 'no_es_huesped';
+    }
     else{
+      setFechaTocada(true)
       Swal.fire({
         icon: 'success',
         title: `¡Reserva realizada con éxito!`,
@@ -108,12 +120,11 @@ function BookingScreen() {
         confirmButtonText: 'Ir a Mis Reservas',
         cancelButtonText: 'Cerrar',
       }).then(async (result) => {
-        console.log("Tipo de usuario: ", user.tipo);
         if (result.isConfirmed) {
           navigate(`/myReservations`);
         }
         else
-          navigate(`/auth/login`, { state: { from: location } });
+          navigate(`/`);
       });
       getByEmail(user.email).then((huesped) => {
         const reserva = {
@@ -124,10 +135,11 @@ function BookingScreen() {
             fechaFin: fechas[1].toDate(),
           },
           cantHuespedes: huespedes,
-        }; 
+        };
         postReserva(reserva); // Crea en la BD
         setRecargarReservas(true)
       });
+      return 'reserva_exitosa';
     }
   };
 
@@ -137,6 +149,7 @@ function BookingScreen() {
         ...filtros,
         fechas: fechas.map(f => f.toISOString())
     })
+    if(fechas[0] && fechas[1]) setAvisoFechasIncompletas(false)
   };
 
   useEffect(() => {
@@ -177,7 +190,6 @@ function BookingScreen() {
             )}
           </div>
           <div className="booking-info-container">
-            {/* ALREADY LOGIN CONTAINER */}
             {user && (
               <div className="booking-userData-container">
                 <FaUser color="skyblue" />
@@ -220,8 +232,16 @@ function BookingScreen() {
                   suffixIcon={null}
                   value={fechas}
                   onChange={(values) => handleInputFechas(values)}
+                  disabledDate={disabledDate}
+                  renderExtraFooter={() => (
+                    <div style={{ textAlign: 'center', fontSize: 15, color: '#888' }}>
+                       Las fechas marcadas en gris no están disponibles
+                    </div>
+                  )}
                 />
+                
               </div>
+              {avisoFechasIncompletas && (<span style={{ color: "red" }}>Por favor ingrese una fecha</span>)}
             </div>
 
             {/* HORARIO CHECK-IN */}

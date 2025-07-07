@@ -3,11 +3,11 @@ import AccommodationCarouselHorizontal from "../accommodationCarousel/Accommodat
 import { useMisAlojamientosContext } from "../../store/MisAlojamientosContext.jsx"
 import { Spinner } from "react-bootstrap";
 import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodationSearch/PaginacionCarouselHorizontal.jsx";
-
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx";
 const MyAccommodations = () => {
   const { alojamientos, isLoading, currentPage, setCurrentPage, totalDeAlojamientos } = useMisAlojamientosContext();
   
-  const limit = 2;
+  const limit = 4;
   
   const indiceDesdeDondeEmpezar = (currentPage - 1) * limit;
   const indiceHastaDondeMostrar = indiceDesdeDondeEmpezar + limit;
@@ -20,7 +20,7 @@ const MyAccommodations = () => {
       <hr className="division-line" />
       <div className="MyAccomodation-pagination-container">
       {isLoading ? ( // cuando está cargando muestra un spinner
-          <div><Spinner /></div>
+          <div><LoadingWrapper mensaje="Cargango alojamientos..."/></div>
         ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
           <div style={{ marginLeft: "20px" }}>No se encontraron alojamientos.</div>
         ) : ( // sino muestra los alojamientos encontrados

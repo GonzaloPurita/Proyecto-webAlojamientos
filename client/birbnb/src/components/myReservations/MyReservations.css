@@ -35,3 +35,11 @@
     max-width: 1350px;
     margin: 0 auto;
 }
+
+@media (max-width: 768px) {
+    .my-reservations-container h3 {
+        margin-left: 0;
+        text-align: center;
+        width: 100%;
+    }
+}
