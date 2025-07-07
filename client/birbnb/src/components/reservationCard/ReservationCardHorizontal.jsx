@@ -15,7 +15,10 @@ import Swal from "sweetalert2";
 
 function ReservationCardHorizontal({ reserva }) {
   const { obtenerUsuario, setRecargarReservas } = useMisReservasContext();
-  const esHuesped = obtenerUsuario().tipo === "huesped" ? true : false;
+  let esHuesped = null
+  if(obtenerUsuario()){
+    esHuesped = obtenerUsuario().tipo === "huesped" ? true : false;
+  }
   const [modalEditarAbierto, setModalEditarAbierto] = useState(false);
 
   const {
@@ -279,7 +282,7 @@ function ReservationCardHorizontal({ reserva }) {
           reserva.cantHuespedes = nuevaData.cantHuespedes;
           setModalEditarAbierto(false);
         }}
-        usuarioId={obtenerUsuario().id}
+        usuarioId={obtenerUsuario() ? obtenerUsuario().id : null}
       />
     </section>
   );
