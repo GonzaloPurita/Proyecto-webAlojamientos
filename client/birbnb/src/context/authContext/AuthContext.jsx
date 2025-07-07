@@ -1,9 +1,9 @@
 import React, { createContext, useState, useEffect } from "react";
 import { useContext } from "react";
 import { jwtDecode } from "jwt-decode";
-import * as userServices from "../../services/userService";
+//import * as userServices from "../../services/userService";
 import Swal from "sweetalert2";
-import { getByEmail } from "../../services/userServices";
+import * as userServices from "../../services/userServices";
 export const AuthContext = createContext();
 
 export const useAuthContext = () => useContext(AuthContext);
@@ -74,7 +74,7 @@ export function AuthProvider({ children }) {
           // Cargar datos completos del usuario
           (async () => {
             try {
-              const usuarioData = await getByEmail(decoded.email);
+              const usuarioData = await userServices.getByEmail(decoded.email);
               setUser(usuarioData);
             } catch (error) {
               console.error("Error al cargar usuario:", error);
@@ -108,7 +108,7 @@ export function AuthProvider({ children }) {
       setToken(token);
       
       // Cargar datos completos del usuario
-      const usuarioData = await getByEmail(decoded.email);
+      const usuarioData = await userServices.getByEmail(decoded.email);
       setUser(usuarioData);
       
       handleTokenExpiration(token); 

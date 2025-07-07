@@ -67,14 +67,16 @@
 
 .sort-button {
   background: #ffffff;
-  border: 1px solid #ddd;
+  border: 1px solid;
+  border-color: var(--gris);
   color: #333;
   padding: 8px 12px;
-  border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
   transition: all 0.2s;
-  width: 100%;
+  width: 25vh;
+  margin-left: 2%;
+  margin-bottom: 0% !important;
 }
 
 .sort-button:hover {
@@ -105,3 +107,4 @@
 .side-search-button:hover {
   background: #002a5c;
 }
+

@@ -170,9 +170,10 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
       <div className="accomodation-search-container">
         <div className="accommodation-search-filters">
         
-            <button className="buscar-toggle-button" onClick={() => setShowSideBar(true)}>
-              <FaSlidersH /> Filtros
-            </button>
+          <button className="buscar-toggle-button" onClick={() => setShowSideBar(true)}>
+            <FaSlidersH className="icono-filtros" />
+            <span className="texto-filtros">Filtros</span>
+          </button>
 
             <SideSearchBar AlojamientosConPrecios={AlojamientosConPrecios} isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
           

@@ -1,7 +1,7 @@
 import "./RegisterView.css";
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { register } from "../../services/userService";
+import { register } from "../../services/userServices";
 import Swal from "sweetalert2";
 
 function RegisterView() {

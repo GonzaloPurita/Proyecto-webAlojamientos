@@ -19,6 +19,17 @@ export const getAllAccommodations = async (filtros) => {
     }
 }
 
+export const postAlojamiento = async (alojamiento) => {
+    const ruta = `http://localhost:3000/alojamientos`;
+    try {
+        const response = await axios.post(ruta, alojamiento);
+        return response.data;
+    } catch (error) {
+        console.error('Error al crear el alojamiento', error);
+        return null;
+    }
+};
+
 export const getAccommodationById = async (id) => {
     const ruta = 'http://localhost:3000/alojamientos/' + id
     try {

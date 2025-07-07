@@ -2,7 +2,7 @@ import { useState,useContext } from "react";
 import { AuthContext } from "../../context/authContext/AuthContext";
 import "./AuthView.css";
 import { useNavigate, Link, useLocation } from "react-router-dom";
-import { login } from "../../services/userService";
+import { login } from "../../services/userServices";
 import Swal from 'sweetalert2';
 
 function AuthView() {
@@ -36,7 +36,7 @@ const handleLogin = async (e) => {
       Swal.fire({
       icon: 'error',
       title: 'Error',
-      text: err.message || 'Error al iniciar sesión',
+      text: 'Error al iniciar sesión',
       confirmButtonColor: '#d33',
     });
     } finally {

@@ -4,6 +4,7 @@ import { useMisAlojamientosContext } from '../../store/MisAlojamientosContext.js
 import { useAuthContext } from '../../context/authContext/AuthContext.jsx';
 import { Upload, message } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
+import { postAlojamiento } from '../../services/accommodationServices.js';
 import Swal from "sweetalert2";
 
 function PublishAccommodations() {
@@ -66,7 +67,9 @@ function PublishAccommodations() {
         caracteristicas,
         imagenes: (imagenes || []).map(img => img.originFileObj || img) // extrae el archivo real de los objetos que maneja Ant
       };
-      
+      console.log("este es el alojamiento que guarda en el context")
+      console.log(nuevoAlojamiento)
+      postAlojamiento(nuevoAlojamiento)
       cargarAlojamientos(nuevoAlojamiento);
       
       // para limpiar el formulario
