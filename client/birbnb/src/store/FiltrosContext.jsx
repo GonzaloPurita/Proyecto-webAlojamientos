@@ -14,6 +14,8 @@ export const FiltrosProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [todosLosAlojamientos, setTodosLosAlojamientos] = useState([])
 
+  const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
   const fetchAlojamientos = async () => {
     setIsLoading(true);
     const filtrosCompletos = {
@@ -21,7 +23,7 @@ export const FiltrosProvider = ({ children }) => {
       page: currentPage,
       limit,
     };
-
+  
     try {
       const alojamientosConPagindo = await getAllAccommodations(filtrosCompletos);
       setAlojamientos(alojamientosConPagindo);

@@ -4,6 +4,7 @@ import { getNotifications, getRead, getUnRead, hasUnread,markAsRead } from "../.
 import { FaEnvelope, FaCheckCircle, FaBellSlash } from "react-icons/fa";
 import { jwtDecode } from "jwt-decode";
 import { use, useEffect, useState } from "react";
+import LoadingWrapper from "../../loadingWrapper/LoadingWrapper.jsx"
 
 import NotificationDetail from "../myNotificationDetail/MyNotificationDetail";
 
@@ -102,7 +103,7 @@ function MyNotificationPannel() {
           </p>
         )}
 
-        {loading && <p style={{ textAlign: 'center' }}>Cargando...</p>}
+        {loading && <LoadingWrapper mensaje="Cargando notificaciones..." />}
       </div>
     </div>
   );

@@ -23,12 +23,28 @@ export const postAlojamiento = async (alojamiento) => {
     const ruta = `http://localhost:3000/alojamientos`;
     try {
         const response = await axios.post(ruta, alojamiento);
+        console.log("esto devuelve el back")
+        console.log(response.data)
         return response.data;
     } catch (error) {
         console.error('Error al crear el alojamiento', error);
         return null;
     }
 };
+
+export const getAlojamientosByAnfitrion = async (idAnfitrion) => {
+    console.log("Buscando alojamientos con id", idAnfitrion)
+    const ruta = `http://localhost:3000/anfitrion/${idAnfitrion}/alojamientos`
+    console.log("Ruta", ruta)
+    try {
+        const response = await axios.get(ruta)
+        console.log("Respuesta", response)
+        return response.data
+    } catch (error) {
+        console.error('Error al obtener los alojamientos', error)
+        return []
+    }
+}
 
 export const getAccommodationById = async (id) => {
     const ruta = 'http://localhost:3000/alojamientos/' + id

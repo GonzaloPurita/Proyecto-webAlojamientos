@@ -1,6 +1,7 @@
 import "./MyReservations.css"
 import { useMisReservasContext } from "../../store/MisReservasContext.jsx"
 import { Spinner } from "react-bootstrap"
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
 import PaginacionCarouselHorizontal from "../accommodationSearchScreen/accomodationSearch/PaginacionCarouselHorizontal.jsx"
 import ReservationCardHorizontal from "../reservationCard/ReservationCardHorizontal.jsx"
 const MyReservations = () => {
@@ -19,7 +20,7 @@ const MyReservations = () => {
       <hr className="division-line" />
       <div className="MyReservations-pagination-container">
       {isLoading ? ( // cuando está cargando muestra un spinner
-          <div><Spinner /></div>
+          <div><LoadingWrapper mensaje="Cargango reservas..."/></div>
         ) : reservas.length === 0 ? ( // si no hay reservas muestra un mensaje
           <div style={{ marginLeft: "20px" }}>No se encontraron reservas.</div>
         ) : ( // sino muestra las reservas encontrados

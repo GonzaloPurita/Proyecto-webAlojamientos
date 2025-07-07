@@ -23,6 +23,11 @@
   height: 80%;
 }
 
+.filters-container.no-border {
+  border: none !important;
+  box-shadow: none !important; /* si usás sombra */
+}
+
 .division-filter-line {
   border: none;
   height: 2px;

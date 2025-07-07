@@ -10,6 +10,9 @@ import PaginacionCarouselHorizontal from "./PaginacionCarouselHorizontal.jsx";
 import { FaSlidersH } from "react-icons/fa";
 import SideSearchBar from "../sideSearchBar/SideSearchBar.jsx";
 import AccommodationMap from "../accommodationMap/AccommodationMap.jsx";
+import ListaSkeletons from "../../loadingWrapper/AccommodationSkeleton.jsx";
+import SideSearchSkeleton from "../../loadingWrapper/FilterBarSkeleton.jsx";
+import { Skeleton } from "antd";
 
 const limit = 4;
 
@@ -94,93 +97,125 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
   if (!cambioResolucion)
     return (
       <div className="accomodation-search-container">
-        <aside className="filters-container">
-          <h3>Filtrar por</h3>
-          <hr cla sName="division-filter-line" />
-          <h4>Tu presupuesto (por noche)</h4>
-          <h5>
-            ${precioMinimo} - ${precioMaximo} +
-          </h5>
-          <div className="slider-container">
-            <div className="slider-input-container">
-              <Slider
-                className="accommodation-search-price-slider"
-                range
-                draggableTrack
-                defaultValue={[precioMinimo, precioMaximo]}
-                min={precioMinimo}
-                max={precioMaximo}
-                step={10}
-                onAfterChange={handleChangeSlider}
-              />
-            </div>
-          </div>
-          <hr className="division-filter-line" />
-          <div>
-            <h4>Filtros Populares</h4>
-            <PopularFilters filtrar={filtrar} />
-          </div>
-          <hr className="division-filter-line" />
-          <div className="ubicacion-input-container">
-            <AccommodationMap alojamientos={todosLosAlojamientos} />
-          </div>
+        <aside className={`filters-container ${isLoading ? "no-border" : ""}`}>
+          {isLoading ? (
+            <SideSearchSkeleton />
+          ) : (
+            <>
+              <h3>Filtrar por</h3>
+              <hr className="division-filter-line" />
+              <h4>Tu presupuesto (por noche)</h4>
+              <h5>
+                ${precioMinimo} - ${precioMaximo} +
+              </h5>
+              <div className="slider-container">
+                <div className="slider-input-container">
+                  <Slider
+                    className="accommodation-search-price-slider"
+                    range
+                    draggableTrack
+                    defaultValue={[precioMinimo, precioMaximo]}
+                    min={precioMinimo}
+                    max={precioMaximo}
+                    step={10}
+                    onAfterChange={handleChangeSlider}
+                  />
+                </div>
+              </div>
+              <hr className="division-filter-line" />
+              <div>
+                <h4>Filtros Populares</h4>
+                <PopularFilters filtrar={filtrar} />
+              </div>
+              <hr className="division-filter-line" />
+              <div className="ubicacion-input-container">
+                <AccommodationMap alojamientos={todosLosAlojamientos} />
+              </div>
+            </>
+          )}
         </aside>
 
         <div className="accomodation-search-results-container">
-          <div className="sort-button" onClick={togglePriceSort}>
-            <span className="icon">⬍</span>
-            <span className="text">Ordenar por: Precio</span>
-            <span className="dropdown-icon">
-              {ordenPrecio === TYPE_SORT.NONE_SORT && "⬌"}
-              {ordenPrecio === TYPE_SORT.ASC_SORT && "⬆"}
-              {ordenPrecio === TYPE_SORT.DESC_SORT && "⬇"}
-            </span>
-          </div>
+          {isLoading ? (
+            <>
+              <Skeleton.Button active style={{ width: 180, height: 40, marginBottom: 10 }} />
+              <Skeleton.Input active style={{ width: 250, height: 20, marginBottom: 10 }} />
+            </>
+          ) : (
+            <>
+              <div className="sort-button" onClick={togglePriceSort}>
+                <span className="icon">⬍</span>
+                <span className="text">Ordenar por: Precio</span>
+                <span className="dropdown-icon">
+                  {ordenPrecio === TYPE_SORT.NONE_SORT && "⬌"}
+                  {ordenPrecio === TYPE_SORT.ASC_SORT && "⬆"}
+                  {ordenPrecio === TYPE_SORT.DESC_SORT && "⬇"}
+                </span>
+              </div>
 
-          <h4 className="search-results-quantity">
-            {totalDeAlojamientos} alojamientos encontrados...
-          </h4>
+              <h4 className="search-results-quantity">
+                {totalDeAlojamientos} alojamientos encontrados...
+              </h4>
+            </>
+          )}
 
           <div className="accomodation-pagination-container">
-            {isLoading ? ( // cuando está cargando muestra un spinner
-              <div>
-                <Spinner />
-              </div>
-            ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
+            {isLoading ? (
+              <ListaSkeletons count={4} />
+            ) : alojamientos.length === 0 ? (
               <div style={{ marginLeft: "20px" }}>
                 No se encontraron alojamientos.
               </div>
             ) : (
-              // sino muestra los alojamientos encontrados
               <AccommodationCarouselHorizontal alojamientos={alojamientos} />
             )}
 
+          {isLoading ? (
+            <>
+              <Skeleton.Button active style={{ width: 180, height: 40, marginBottom: 10 }} />
+            </>
+          ) : (
             <PaginacionCarouselHorizontal
               currentPage={currentPage}
               setCurrentPage={setCurrentPage}
               total={totalDeAlojamientos}
               limit={limit}
             />
+          )}
           </div>
         </div>
       </div>
     );
-  else
-    return (
-      <div className="accomodation-search-container">
-        <div className="accommodation-search-filters">
-        
-          <button className="buscar-toggle-button" onClick={() => setShowSideBar(true)}>
-            <FaSlidersH className="icono-filtros" />
-            <span className="texto-filtros">Filtros</span>
-          </button>
+else
+  return (
+    <div className="accomodation-search-container">
+      <div className="accommodation-search-filters">
 
-            <SideSearchBar AlojamientosConPrecios={AlojamientosConPrecios} isOpen={showSideBar} onClose={() => setShowSideBar(false)} />
-          
+        {isLoading ? (
+          <>
+            <Skeleton.Button active style={{ width: 180, height: 40, marginBottom: 10 }} />
+          </>
+        ) : (
+        <button className="buscar-toggle-button" onClick={() => setShowSideBar(true)}>
+          <FaSlidersH className="icono-filtros" />
+          <span className="texto-filtros">Filtros</span>
+        </button>
+        )}
+
+        <SideSearchBar
+          AlojamientosConPrecios={AlojamientosConPrecios}
+          isOpen={showSideBar}
+          onClose={() => setShowSideBar(false)}
+        />
+
+        {isLoading ? (
+          <>
+            <Skeleton.Button active style={{ width: 180, height: 40, marginBottom: 10 }} />
+            <Skeleton.Input active style={{ width: 250, height: 20, marginBottom: 10 }} />
+          </>
+        ) : (
           <div
-            className={`sort-button ${
-              cambioResolucion ? "sort-button-tablet" : ""
-            }`}
+            className={`sort-button ${cambioResolucion ? "sort-button-tablet" : ""}`}
             onClick={togglePriceSort}
           >
             <span className="icon">⬍</span>
@@ -191,30 +226,38 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
               {ordenPrecio === TYPE_SORT.DESC_SORT && "⬇"}
             </span>
           </div>
-        </div>
-        <div className="accomodation-pagination-container">
-          {isLoading ? ( // cuando está cargando muestra un spinner
-            <div>
-              <Spinner />
-            </div>
-          ) : alojamientos.length === 0 ? ( // si no hay alojamientos muestra un mensaje
-            <div style={{ marginLeft: "20px" }}>
-              No se encontraron alojamientos.
-            </div>
-          ) : (
-            // sino muestra los alojamientos encontrados
-            <AccommodationCarouselHorizontal alojamientos={alojamientos} />
-          )}
-
-          <PaginacionCarouselHorizontal
-            currentPage={currentPage}
-            setCurrentPage={setCurrentPage}
-            total={totalDeAlojamientos}
-            limit={limit}
-          />
-        </div>
+        )}
       </div>
-    );
+
+      <div className="accomodation-pagination-container">
+        {isLoading ? (
+          <>
+            <ListaSkeletons count={4} />
+            <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
+              <Skeleton.Button active style={{ width: 40, height: 40 }} />
+              <Skeleton.Button active style={{ width: 40, height: 40 }} />
+              <Skeleton.Button active style={{ width: 40, height: 40 }} />
+              <Skeleton.Button active style={{ width: 40, height: 40 }} />
+            </div>
+          </>
+        ) : alojamientos.length === 0 ? (
+          <div style={{ marginLeft: "20px" }}>
+            No se encontraron alojamientos.
+          </div>
+        ) : (
+          <>
+            <AccommodationCarouselHorizontal alojamientos={alojamientos} />
+            <PaginacionCarouselHorizontal
+              currentPage={currentPage}
+              setCurrentPage={setCurrentPage}
+              total={totalDeAlojamientos}
+              limit={limit}
+            />
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
-export default AccomodationSearch;
+export default AccomodationSearch

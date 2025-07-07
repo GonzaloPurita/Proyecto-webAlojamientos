@@ -3,6 +3,8 @@ import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { register } from "../../services/userServices";
 import Swal from "sweetalert2";
+import { Spin } from "antd";
+import LoadingWrapper from "../loadingWrapper/LoadingWrapper.jsx"
 
 function RegisterView() {
   const [nombre, setNombre] = useState("");
@@ -64,53 +66,57 @@ function RegisterView() {
 
   return (
     <div className="general-container">
-      <div className="login-card">
-        <img
-          src="/LOGO.png"
-          alt="UTN Logo"
-          style={{ width: "80px", marginBottom: "10px" }}
-        />
-        <div className="login-header">
-          <h2>Crear una cuenta</h2>
+      {loading ? (
+         <LoadingWrapper mensaje="Registrando..." />
+      ) : (
+        <div className="login-card">
+          <img
+            src="/LOGO.png"
+            alt="UTN Logo"
+            style={{ width: "80px", marginBottom: "10px" }}
+          />
+          <div className="login-header">
+            <h2>Crear una cuenta</h2>
+          </div>
+          <div className="login-inputs">
+            <form onSubmit={handleRegister}>
+              <label>Nombre completo</label>
+              <input
+                type="text"
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+                placeholder="Ej: Juan Pérez"
+              />
+
+              <label>Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ejemplo@correo.com"
+              />
+
+              <label>Tipo de usuario</label>
+              <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
+                <option value="huesped">Huésped</option>
+                <option value="anfitrion">Anfitrión</option>
+              </select>
+
+              <label>Contraseña</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+              />
+
+              <button className="login-button" type="submit" disabled={loading}>
+                Registrarse
+              </button>
+            </form>
+          </div>
         </div>
-        <div className="login-inputs">
-          <form onSubmit={handleRegister}>
-            <label>Nombre completo</label>
-            <input
-              type="text"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-              placeholder="Ej: Juan Pérez"
-            />
-
-            <label>Email</label>
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="ejemplo@correo.com"
-            />
-
-            <label>Tipo de usuario</label>
-            <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
-              <option value="huesped">Huésped</option>
-              <option value="anfitrion">Anfitrión</option>
-            </select>
-
-            <label>Contraseña</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-            />
-
-            <button className="login-button" type="submit" disabled={loading}>
-              {loading ? "Registrando..." : "Registrarse"}
-            </button>
-          </form>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

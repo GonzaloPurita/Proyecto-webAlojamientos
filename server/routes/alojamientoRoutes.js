@@ -14,6 +14,10 @@ export default function alojamientoRoutes(getController) {
     router.get(PATH_ALOJAMIENTO + "/:id", (req, res, next) => {
         getController(AlojamientoController).findById(req, res, next)
     }) 
+
+    router.get("/anfitrion/:idAnfitrion/alojamientos", (req, res, next) => {
+        getController(AlojamientoController).findByIdAnfitrion(req, res, next)
+    }) 
     
     router.get(PATH_ALOJAMIENTO + "/reservas/:id", (req, res, next) => {
         getController(AlojamientoController).findReservasAnfitrion(req, res, next)

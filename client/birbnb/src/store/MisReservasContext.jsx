@@ -15,6 +15,8 @@ export const MisReservasProvider = ({ children }) => {
   const [recargarReservas, setRecargarReservas] = useState(false)
   const {user} = useAuthContext()
 
+  const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
   useEffect(() => {
     async function fetchReservas() {
       setIsLoading(true);
