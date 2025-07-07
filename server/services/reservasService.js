@@ -91,6 +91,9 @@ export class ReservaService {
     // Aviso al anfitrion
     this.notificacionService.create(nuevaReserva, null)
 
+    // Aviso al huesped
+    this.notificacionService.createForHuesped(nuevaReserva)
+    
      return toDTO(reservaGuardada)
   }
 

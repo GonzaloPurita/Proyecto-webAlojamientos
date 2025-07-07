@@ -38,10 +38,16 @@ export class NotificacionService {
 
     async create(reserva, motivo, motivoCambioEstado){
         const factory = new FactoryNotificacion()
-        console.log("Reserva1",reserva)
         const nueva = factory.crearNotificacionSegunReserva(reserva, motivo, motivoCambioEstado);
         const notificacionCreada = await this.notificacionRepository.save(nueva)
         return this.toDTO(notificacionCreada);
+    }
+    
+    async createForHuesped(reserva){
+        const factory = new FactoryNotificacion()
+        const nuevaHuesped = factory.crearNotificacionParaHuesped(reserva)
+        const notificacionCreadaHuesped = await this.notificacionRepository.save(nuevaHuesped)
+        return this.toDTO(notificacionCreadaHuesped);
     }
 
     

@@ -1,5 +1,6 @@
 import { ConflictError } from "../../Excepciones/conflictError.js";
 import { EstadoReserva } from "../enums/estadoReserva.js"
+import { Reserva } from "../reservas/reserva.js";
 import { Notificacion } from "./notificacion.js"
 
 class FactoryNotificacion {
