@@ -62,4 +62,5 @@ const AccommodationMap = ({ alojamientos }) => {
       </MapContainer>
     </div>
   );
+}
 export default AccommodationMap;
