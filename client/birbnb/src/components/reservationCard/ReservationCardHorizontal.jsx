@@ -190,6 +190,12 @@ function ReservationCardHorizontal({ reserva }) {
 
           {!esHuesped && mostrarBotonesAnfitrion && (
             <>
+              <button
+                onClick={() => abrirModal("rechazar")}
+                className="reservation-cardHorizontal-button-cancel"
+              >
+                Rechazar
+              </button>
               {estado === "pendiente" && (
                 <button
                   onClick={() => {
@@ -206,12 +212,6 @@ function ReservationCardHorizontal({ reserva }) {
                   Confirmar
                 </button>
               )}
-              <button
-                onClick={() => abrirModal("rechazar")}
-                className="reservation-cardHorizontal-button-cancel"
-              >
-                Rechazar
-              </button>
             </>
           )}
 
