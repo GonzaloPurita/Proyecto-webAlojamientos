@@ -13,7 +13,6 @@ export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
     const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos` + queryParams
     try {
-        console.log(queryParams)
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
     } catch (error) {
@@ -26,7 +25,6 @@ export const postAlojamiento = async (alojamiento) => {
     const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos`;
     try {
         const response = await axios.post(ruta, alojamiento);
-        console.log("esto devuelve el back")
         return response.data;
     } catch (error) {
         console.error('Error al crear el alojamiento', error);
@@ -39,7 +37,6 @@ export const getAlojamientosByAnfitrion = async (idAnfitrion) => {
     const ruta = `${BASIC_URL_ACCOMMODATION}/anfitrion/${idAnfitrion}/alojamientos`
     try {
         const response = await axios.get(ruta)
-        console.log("Respuesta", response)
         return response.data
     } catch (error) {
         console.error('Error al obtener los alojamientos', error)

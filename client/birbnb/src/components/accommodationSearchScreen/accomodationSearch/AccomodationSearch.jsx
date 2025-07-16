@@ -94,7 +94,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     filtrar({ rangoPrecios: event });
   };
 
-  if (!cambioResolucion)
+  if (!cambioResolucion || window.innerWidth > 500)
     return (
       <div className="accomodation-search-container">
         <aside className="filters-container">
