@@ -15,7 +15,7 @@ function AccommodationCarouselHorizontal({alojamientos}) {
       <div className="accommodations-carouselHorizontal">
         {isLoading? 
         (<ListaSkeletons/>)
-        :(<Carousel>
+        :(<Carousel autoplay={true} autoplaySpeed={5000}>
           {slides.map((grupo, index) => (
             <div className="accomodationHorizontal-column-container" key={index}>
               <div className="accommodationHorizontal-column">

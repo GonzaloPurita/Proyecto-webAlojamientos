@@ -57,6 +57,8 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId, aloj
       setDetalleErrorAlModificar(resultadoPut.error)
     }
   }
+
+  const cantidadInvalida = cantidad > alojamiento.cantHuespedes;
   
   return (
     <Modal
@@ -71,7 +73,7 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId, aloj
           backgroundColor: '#003580',
           color: '#fff',
         },
-        disabled: loading || exito,
+        disabled: loading || exito || cantidadInvalida,
       }}
       cancelButtonProps={{
         style: {
@@ -93,7 +95,7 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId, aloj
           <Form.Item label="Rango de fechas">
             <RangePicker
               value={fechas}
-              validRange={[dayjs().startOf('day'), null]}
+              disabledDate={disabledDate}
               onChange={(values) => setFechas(values)}
               style={{ width: '100%' }}
               renderExtraFooter={() => (
@@ -110,6 +112,11 @@ function EditarReservaModal({ open, onCancel, onSubmit, reserva, usuarioId, aloj
               onChange={setCantidad}
               style={{ width: '100%' }}
             />
+            {cantidad > alojamiento.cantHuespedes && (
+              <div style={{ color: 'red', fontSize: '13px', marginTop: '6px' }}>
+                Puedes elegir hasta {alojamiento.cantHuespedes} huéspedes
+              </div>
+            )}
           </Form.Item>
           {errorAlModificar && (
             <div style={{ color: 'red', fontSize: '13px', marginTop: 8 }}>

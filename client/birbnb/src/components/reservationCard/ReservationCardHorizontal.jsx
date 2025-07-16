@@ -57,9 +57,16 @@ function ReservationCardHorizontal({ reserva }) {
     setIsModalOpen(true);
   };
 
+  const esHoyLaReserva = () => {
+    const hoy = new Date()
+    const fechaInicioDeReserva = new Date(rangoFechas.fechaInicio)
+    return hoy.getFullYear() === fechaInicioDeReserva.getFullYear() 
+      && hoy.getMonth() === fechaInicioDeReserva.getMonth()
+      && hoy.getDay() === fechaInicioDeReserva.getDay()
+  }
+
   const confirmarAccion = async () => {
-    if (accionPendiente === "cancelar") {
-      console.log("ENTRÉ");
+    if (accionPendiente === "cancelar") {      
       await cancelarReserva(id, { motivo });
       setRecargarReservas(true);
     } else if (accionPendiente === "rechazar") {
@@ -190,6 +197,12 @@ function ReservationCardHorizontal({ reserva }) {
 
           {!esHuesped && mostrarBotonesAnfitrion && (
             <>
+              <button
+                onClick={() => abrirModal("rechazar")}
+                className="reservation-cardHorizontal-button-cancel"
+              >
+                Rechazar
+              </button>
               {estado === "pendiente" && (
                 <button
                   onClick={() => {
@@ -206,12 +219,6 @@ function ReservationCardHorizontal({ reserva }) {
                   Confirmar
                 </button>
               )}
-              <button
-                onClick={() => abrirModal("rechazar")}
-                className="reservation-cardHorizontal-button-cancel"
-              >
-                Rechazar
-              </button>
             </>
           )}
 
@@ -226,18 +233,39 @@ function ReservationCardHorizontal({ reserva }) {
       <Modal
         title="Ingresá el motivo"
         open={isModalOpen}
-        onOk={() => {
-          confirmarAccion();
-          Swal.fire({
-            icon: "success",
-            title: `¡Reserva ${
-              accionPendiente === "cancelar" ? "cancelada" : "rechazada"
-            } correctamente!`,
-            text: `Se comunicarán los cambios al ${
-              accionPendiente === "cancelar" ? "anfitrión" : "huesped"
-            }`,
-            confirmButtonColor: "#003580",
-          });
+        onOk={async () => {
+          try {
+            await confirmarAccion();
+            Swal.fire({
+              icon: "success",
+              title: `¡Reserva ${
+                accionPendiente === "cancelar" ? "cancelada" : "rechazada"
+              } correctamente!`,
+              text: `Se comunicarán los cambios al ${
+                accionPendiente === "cancelar" ? "anfitrión" : "huesped"
+              }`,
+              confirmButtonColor: "#003580",
+            });
+          } catch(error) {
+            if(esHoyLaReserva()) {
+              cerrarModal();
+              Swal.fire({
+                icon: 'error',
+                title: 'Ups!',
+                text: '¡No puede cancelar el mismo día que inicia la reserva!',
+                confirmButtonColor: '#003580'
+              })
+            } 
+            else {
+              cerrarModal();
+              Swal.fire({
+                icon: 'error',
+                title: 'Ocurrió un error',
+                text: 'No se pudo cancelar la reserva. Intenta nuevamente más tarde.',
+                confirmButtonColor: '#003580'
+              })
+            }
+        }
         }}
         onCancel={() => {
           cerrarModal();

@@ -40,8 +40,8 @@ function AccommodationView({ id }) {
     useEffect(() => {
         if(!alojamiento) return
         async function fetchRelatedAccommodations() {
-            
             const data = await getRelatedAccommodations({caracteristicasAny: alojamiento.caracteristicas})
+            console.log(data)
             setRelatedAccommodations(data)
         }
         fetchRelatedAccommodations()
@@ -49,6 +49,8 @@ function AccommodationView({ id }) {
 
     if (!alojamiento) return <div><LoadingWrapper mensaje="Cargando el alojamiento"></LoadingWrapper></div>;
     const { nombre, descripcion, direccion, caracteristicas, fotos } = alojamiento;
+
+    console.log(relatedAccommodations)
 
     if(!cambioResolucion) 
     return (
@@ -84,7 +86,7 @@ function AccommodationView({ id }) {
             <div className= "myAccommodation-carousel">
                 <hr className="division-line" />
                 <div className="carrousel">
-                    <Accommodationcarousel title="Búsquedas con tus mismos intereses" fetchAlojamientos={getAllAccommodations}/>
+                    <Accommodationcarousel title="Búsquedas con tus mismos intereses" fetchAlojamientos={getRelatedAccommodations}/>
                 </div>
             </div>
         </div>

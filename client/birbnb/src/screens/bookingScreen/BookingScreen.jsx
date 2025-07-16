@@ -61,6 +61,19 @@ function BookingScreen() {
     return fechasOcupadas.some(fecha => current.isSame(fecha, 'day'))
   }
 
+  const handlePrice = (moneda) => {
+    switch(moneda) {
+        case 'dolar':
+            return 'US$'
+        case 'peso argentino':
+            return 'ARS$'
+        case 'reales':
+            return 'R$'
+        default:
+            return '$'
+    }
+  }
+
   const handleReservaSubmit = async (huespedes) => {
     if(!fechas || fechas.length === 0 || !fechas[0] || !fechas[1]) {
       setAvisoFechasIncompletas(true);
@@ -121,7 +134,7 @@ function BookingScreen() {
       Swal.fire({
         icon: 'question',
         title: '¿Confirmar reserva?',
-        text: `Usted realizará una reserva en ${alojamiento.nombre} del día ${fechas[0].toDate().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} al día ${fechas[1].toDate().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} con un precio de ${alojamiento.precioPorNoche} por noche`,
+        text: `Usted realizará una reserva en ${alojamiento.nombre} desde el día ${fechas[0].toDate().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} al día ${fechas[1].toDate().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })} con un precio de ${handlePrice(alojamiento.moneda)}${alojamiento.precioPorNoche} por noche para ${huespedes} persona/s`,
         confirmButtonColor: '#003580',
         showCancelButton: true,
         confirmButtonText: 'Sí, confirmar',

@@ -9,7 +9,6 @@ export class AlojamientoMongooseRepository {
 
 async findAll(filtros = {}, pageNum = 0, limit = 20) {
     const etapas = new QueryFilterFactory(filtros).crear(); // se crean los etapas para filtrar
-
     const offset = (pageNum - 1) * limit;
 
     //se agrega la paginacion
