@@ -65,10 +65,10 @@ export default class QueryFilterFactory {
     agregarFiltroAnyCaracteristica() {
         const { caracteristicasAny } = this.filtros
         if (Array.isArray(caracteristicasAny) && caracteristicasAny.length > 0) 
-            this.query.caracteristicasAny = { $in: caracteristicasAny }
-
+            this.query.caracteristicas = { $in: caracteristicasAny }
+        
         if (typeof caracteristicasAny === "string") {
-            this.query.caracteristicasAny = caracteristicasAny;
+            this.query.caracteristicas = caracteristicasAny;
         }
     }
 

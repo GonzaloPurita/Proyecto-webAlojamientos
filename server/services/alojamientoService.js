@@ -87,7 +87,6 @@ export class AlojamientoService {
 
     async obtenerAlojamientosPaginados(numeroPaginas, numeroLimiteDePags, parametrosCriterios) {
         const alojamientos = await this.alojamientoRepository.findAll(parametrosCriterios, numeroPaginas, numeroLimiteDePags)
-
         if(alojamientos.length == 0) {
             throw new NotFoundError("¡Alojamientos no encontrados!")
         }

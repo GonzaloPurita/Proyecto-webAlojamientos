@@ -12,6 +12,7 @@ const BASIC_URL_ACCOMMODATION = `https://birbnb-ktw2.onrender.com`
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)
     const ruta = `${BASIC_URL_ACCOMMODATION}/alojamientos` + queryParams
+    console.log(ruta)
     try {
         const response = await axios.get(ruta)
         return response.data.datos // Accedemos a 'data' ya que la info de los alojamientos esta dentro de la clave data. Response devuelve un json con status code, data, etc
