@@ -61,13 +61,9 @@ export const confirmarReserva = async (reservaId) => {
 
 export const cancelarReserva = async (reservaId, motivo) => {
     const ruta = `${BASIC_URL_BOOKING}/gestion/cancelacion/` + reservaId;
-    try {
-        const response = await axios.patch(ruta, motivo);
-        return response.data;
-    } catch (error) {
-        console.error('Error al cancelar la reserva', error);
-        return null;
-    }
+    const response = await axios.patch(ruta, motivo);
+    return response.data;
+
 };
 
 export const rechazarReserva = async (reservaId, motivo) => {
