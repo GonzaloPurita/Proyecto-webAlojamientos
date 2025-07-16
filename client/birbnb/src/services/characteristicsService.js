@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const characteristicsRoute = "https://birbnb-ktw2.onrender.com"
+const characteristicsRoute = 'https://birbnb-ktw2.onrender.com'
 
 export const getCharacteristics = async () => {
     

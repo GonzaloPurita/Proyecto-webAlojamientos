@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASIC_URL_BOOKING = `https://birbnb-ktw2.onrender.com`
+const BASIC_URL_BOOKING = 'https://birbnb-ktw2.onrender.com'
 
 export const getUserReservations = async (idHuesped) => {
     const ruta = `${BASIC_URL_BOOKING}/reservas?limit=50&huespedId=` + idHuesped

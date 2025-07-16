@@ -170,6 +170,9 @@
     justify-content: center;
   }
   
+  :where(.css-dev-only-do-not-override-mc1tut).ant-carousel .slick-dots-bottom {
+    display: none !important;
+  }
 }
 
 @media (max-width: 500px) {

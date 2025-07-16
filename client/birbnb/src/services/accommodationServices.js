@@ -1,13 +1,12 @@
 import axios from 'axios'
-//import dotenv from "dotenv"
-//dotenv.config()
 import dayjs from 'dayjs'
 import isBetween from 'dayjs/plugin/isBetween.js'
 import isSameOrBefore from 'dayjs/plugin/isSameOrBefore.js'
+
 dayjs.extend(isBetween)
 dayjs.extend(isSameOrBefore)
 
-const BASIC_URL_ACCOMMODATION = `https://birbnb-ktw2.onrender.com`
+const BASIC_URL_ACCOMMODATION = 'https://birbnb-ktw2.onrender.com'
 
 export const getAllAccommodations = async (filtros) => {
     let queryParams = createQueryParams(filtros)

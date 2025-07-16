@@ -192,7 +192,17 @@
   }
 
   .accomodation-search-results-container .accommodationHorizontal-column .accommodation-cardHorizontal-location h5 {
-    margin-left: 7% !important;
+    margin-left: 2.5% !important;  
+    position: absolute;
+    overflow: hidden;      
+    text-overflow: ellipsis; 
+    max-width: 90% !important;  
+  }
+
+  .accomodation-search-results-container .accommodationHorizontal-column .accommodation-cardHorizontal-details {
+    overflow: hidden;      
+    text-overflow: ellipsis; 
+    max-width: 100% !important;  
   }
 }
 
@@ -233,10 +243,19 @@
   }
 
   .accomodation-search-screen .accommodationHorizontal-column .accommodation-cardHorizontal-location h5 {
-    margin-left: 7.8% !important;
+    margin-left: 5% !important;
     font-size: 15px !important;
+    position: absolute;
+    overflow: hidden;      
+    text-overflow: ellipsis; 
+    max-width: 90% !important;      
   }
 
+  .accomodation-search-screen .accommodationHorizontal-column .accommodation-cardHorizontal-cantHuespedes-text {
+    overflow: hidden;      
+    text-overflow: ellipsis; 
+    max-width: 58% !important;  
+  }
 
 }
 
