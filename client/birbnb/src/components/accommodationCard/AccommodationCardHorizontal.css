@@ -179,11 +179,12 @@
   }
 
   .accommodation-cardHorizontal-location h5 {
-    margin-left: 0;
+    margin-left: 6.5%;
   }
 
   .accommodation-cardHorizontal-name {
     width: 68%;
+    margin-left: 2%;
   }
 
   .accommodation-cardHorizontal-cantHuespedes-text {

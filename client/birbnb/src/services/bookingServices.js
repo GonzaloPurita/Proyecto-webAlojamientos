@@ -1,11 +1,9 @@
 import axios from 'axios';
 
-const BASIC_URL_BOOKING = `https://birbnb-ktw2.onrender.com`
+const BASIC_URL_BOOKING = 'https://birbnb-ktw2.onrender.com'
 
 export const getUserReservations = async (idHuesped) => {
-    console.log("Me estan llamando")
     const ruta = `${BASIC_URL_BOOKING}/reservas?limit=50&huespedId=` + idHuesped
-    console.log(ruta)
     try {
         const response = await axios.get(ruta)
         return response.data
@@ -17,7 +15,6 @@ export const getUserReservations = async (idHuesped) => {
 
 export const getAnfitrionReservations = async (idAnfitrion) => {
     const ruta = `${BASIC_URL_BOOKING}/alojamientos/reservas/` + idAnfitrion
-    console.log(ruta)
     try {
         const response = await axios.get(ruta)
         return response.data
@@ -61,13 +58,9 @@ export const confirmarReserva = async (reservaId) => {
 
 export const cancelarReserva = async (reservaId, motivo) => {
     const ruta = `${BASIC_URL_BOOKING}/gestion/cancelacion/` + reservaId;
-    try {
-        const response = await axios.patch(ruta, motivo);
-        return response.data;
-    } catch (error) {
-        console.error('Error al cancelar la reserva', error);
-        return null;
-    }
+    const response = await axios.patch(ruta, motivo);
+    return response.data;
+
 };
 
 export const rechazarReserva = async (reservaId, motivo) => {

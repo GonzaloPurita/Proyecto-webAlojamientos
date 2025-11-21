@@ -11,7 +11,6 @@ import { FaSlidersH } from "react-icons/fa";
 import SideSearchBar from "../sideSearchBar/SideSearchBar.jsx";
 import AccommodationMap from "../accommodationMap/AccommodationMap.jsx";
 import ListaSkeletons from "../../loadingWrapper/AccommodationSkeleton.jsx";
-import SideSearchSkeleton from "../../loadingWrapper/FilterBarSkeleton.jsx";
 import { Skeleton } from "antd";
 
 const limit = 4;
@@ -66,35 +65,17 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
     } else {
       nuevoOrden = TYPE_SORT.NONE_SORT;
     }
-    console.log("Valor: " + nuevoOrden);
     setOrdenPrecio(nuevoOrden);
     filtradoPor({ ordenPorPrecio: nuevoOrden });
     setCurrentPage(1);
   };
 
-  const handleChangeLatitud = (event) => {
-    filtrar({
-      coordenadas: {
-        latitud: event.target.value,
-        longitud: null, // vas a tener que mantener este estado si querés el otro valor también
-      },
-    });
-  };
-
-  const handleChangeLongitud = (event) => {
-    filtrar({
-      coordenadas: {
-        latitud: null,
-        longitud: event.target.value,
-      },
-    });
-  };
   const [showSideBar, setShowSideBar] = useState(false);
   const handleChangeSlider = (event) => {
     filtrar({ rangoPrecios: event });
   };
 
-  if (!cambioResolucion)
+  if (!cambioResolucion || window.innerWidth > 500)
     return (
       <div className="accomodation-search-container">
         <aside className="filters-container">
@@ -125,7 +106,7 @@ function AccomodationSearch({ AlojamientosConPrecios }) {
           </div>
           <hr className="division-filter-line" />
           <div className="ubicacion-input-container">
-            <AccommodationMap alojamientos={todosLosAlojamientos} />
+            <AccommodationMap alojamientos={alojamientos} />
           </div>
         </aside>
 

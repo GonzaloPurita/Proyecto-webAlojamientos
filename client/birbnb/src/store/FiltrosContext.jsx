@@ -28,8 +28,8 @@ export const FiltrosProvider = ({ children }) => {
       const alojamientosConPagindo = await getAllAccommodations(filtrosCompletos);
       setAlojamientos(alojamientosConPagindo);
       const alojamientosSinPagindo = await getAllAccommodations({ ...filtros});
-      setTotalDeAlojamientos(alojamientosSinPagindo.length);
       setTodosLosAlojamientos(alojamientosSinPagindo)
+      setTotalDeAlojamientos(alojamientosSinPagindo.length); 
     } catch (err) {
       console.error("Error al obtener alojamientos:", err);
     } finally {
