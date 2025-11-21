@@ -1,4 +1,4 @@
-# Trabajo Practico Birbnb
+# Trabajo Practico BirBnb
 
 # GIT Flow
 Utilizaremos el siguiente GitHub Flow:
